@@ -392,6 +392,18 @@
       "evidence": [
         "Changed: packages/core/README.md at d4e4ba45418b5e9c29c07c2cb92642c48890f943"
       ]
+    },
+    "source:CONTRIBUTING.md": {
+      "fingerprint": "453e8440edadedd2fdf0129236321b5660e21f0e0d51d15d8ab22980e9e0966b",
+      "snapshot": {
+        "CONTRIBUTING.md": "47886f1b60b77a720a788bf30b8f7df395a18804afaf3a3c3583bb7b7d100034"
+      },
+      "head": "68e5cac8e3bffc62ac1ff417d401c0c78682c853",
+      "outcome": "no-change",
+      "reason": "Contributor guide and check script only; no skill teaches them",
+      "evidence": [
+        "Changed: CONTRIBUTING.md at 68e5cac8e3bffc62ac1ff417d401c0c78682c853"
+      ]
     }
   }
 }
