@@ -19,7 +19,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/orama-adapter"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -47,7 +48,8 @@
     "typescript",
     "scout",
     "tanstack-query",
-    "react-native"
+    "react-native",
+    "tanstack-intent"
   ],
   "homepage": "https://priemskiyyy.github.io/scout/",
   "peerDependencies": {
