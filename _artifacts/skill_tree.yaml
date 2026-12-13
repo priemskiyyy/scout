@@ -1,0 +1,372 @@
+library:
+  name: scout-workspace
+generated_from:
+  domain_map: _artifacts/domain_map.yaml
+  skill_spec: _artifacts/skill_spec.md
+skills:
+  - name: declare-indexes
+    slug: declare-indexes
+    domain: indexes
+    package: packages/core
+    path: skills/declare-indexes/SKILL.md
+    description:
+      'Use when declaring a Scout search index or binding engines to it
+      (@priemskiyyy/scout): index({ schema, id, searchable, filterable,
+      facetable, highlightable, sorts, profiles, validate }) with a Zod, Valibot
+      or ArkType schema, new Scout({ indexes, adapters }), naming sorts and
+      profiles, adapter configuration keyed by sort or profile name, validate
+      "error" or "skip", serving one declaration from several engines, or fixing
+      compile errors about undeclared fields, sorts, profiles or adapters. Not
+      for building searches (build-searches) or disposing a Scout
+      (scout-lifecycle).'
+    sources:
+      - src/utils/defineIndex.ts
+      - src/utils/Scout.ts
+      - src/types/IndexDefinition.ts
+      - src/types/FilterField.ts
+      - src/utils/internal/validateDocument.ts
+      - priemskiyyy/scout:docs/indexes.md
+      - priemskiyyy/scout:docs/profiles-and-sorts.md
+      - priemskiyyy/scout:docs/getting-started.md
+    requires: []
+    purpose:
+      Teach how to declare an index as the portable contract every search is
+      typed from, and how to bind exactly one adapter to each index, so that
+      undeclared fields, sorts and engines fail at compile time instead of at a
+      call site.
+  - name: build-searches
+    slug: build-searches
+    domain: searching
+    package: packages/core
+    path: skills/build-searches/SKILL.md
+    description: "Use when searching with Scout (@priemskiyyy/scout):
+      scout.index(name).search(text) with where filters, and/or/not, conditional
+      filters, sort, profile, facets, highlight, page, provider options, key()
+      and execute({ signal }); reading hits, total accuracy, page.next, facets,
+      highlight parts, skipped and took; browsing with an empty query; or
+      handling ScoutError codes such as unsupported-feature. Not for declaring
+      the index (declare-indexes) or fetching through TanStack Query
+      (@priemskiyyy/scout-tanstack-query#query-searches)."
+    sources:
+      - src/types/SearchBuilder.ts
+      - src/utils/internal/createSearchBuilder.ts
+      - src/utils/internal/executeSearch.ts
+      - src/utils/internal/getSearchPage.ts
+      - src/types/SearchResult.ts
+      - src/types/SearchTotal.ts
+      - src/utils/ScoutError.ts
+      - priemskiyyy/scout:docs/search-builder.md
+      - priemskiyyy/scout:docs/filters.md
+      - priemskiyyy/scout:docs/pagination.md
+      - priemskiyyy/scout:docs/facets.md
+      - priemskiyyy/scout:docs/highlights.md
+      - priemskiyyy/scout:docs/troubleshooting.md
+    requires:
+      - declare-indexes
+    purpose:
+      Teach how to build an immutable Scout search, execute it with a signal,
+      and read its result without discarding what the engine admitted about
+      totals, pages, facets and highlights.
+    references:
+      - references/errors.md
+  - name: scout-lifecycle
+    slug: scout-lifecycle
+    domain: lifecycle
+    package: packages/core
+    path: skills/scout-lifecycle/SKILL.md
+    description:
+      "Use when deciding where a Scout instance lives and when it ends
+      (@priemskiyyy/scout): one Scout per application or per security context,
+      scout.dispose() on sign-out or an account, tenant or permission change,
+      one Scout per request in server rendering, holding the current instance so
+      components never search a disposed one, aborting searches and which
+      engines cancel on the wire, keeping credentials out of fingerprints,
+      provider options and query keys, filters versus restricted keys, and what
+      the index.native client escape hatch costs."
+    sources:
+      - src/utils/Scout.ts
+      - src/utils/internal/executeSearch.ts
+      - src/types/SearchAdapter.ts
+      - priemskiyyy/scout:docs/security.md
+      - priemskiyyy/scout:docs/native-access.md
+      - priemskiyyy/scout:docs/internals/query-identity.md
+      - priemskiyyy/scout:docs/adapters.md
+    requires:
+      - declare-indexes
+    purpose:
+      Teach who creates, owns and disposes a Scout, so results computed under
+      one account, tenant or request can never reach another, and so code
+      observes the current instance instead of a copied, disposed one.
+  - name: write-adapter
+    slug: write-adapter
+    domain: engines
+    package: packages/core
+    path: skills/write-adapter/SKILL.md
+    description: "Use when writing a Scout adapter for a search engine, SDK or
+      in-process index that has none (@priemskiyyy/scout,
+      @priemskiyyy/scout/adapter, @priemskiyyy/scout/testing): the SearchAdapter
+      object with name, native, fingerprint, search, reservedOptions, sorts,
+      profiles and dispose; translating the normalised filter; refusing with
+      unsupported-feature; mapping totals and facet exhaustiveness honestly;
+      highlight markers with createHighlightMarkers and splitHighlight;
+      matchesFilter for an in-process engine; and passing the testSearchAdapter
+      conformance suite. For a JSON endpoint you own, use
+      @priemskiyyy/scout-http (http-adapter) instead."
+    sources:
+      - src/types/SearchAdapter.ts
+      - src/types/AdapterSearchRequest.ts
+      - src/types/AdapterSearchResponse.ts
+      - src/utils/createHighlightMarkers.ts
+      - src/utils/splitHighlight.ts
+      - src/utils/matchesFilter.ts
+      - src/testing/testSearchAdapter.ts
+      - src/utils/internal/executeSearch.ts
+      - priemskiyyy/scout:docs/writing-an-adapter.md
+      - priemskiyyy/scout:docs/highlights.md
+    requires:
+      - declare-indexes
+    purpose:
+      "Teach how to map one engine onto Scout's adapter contract and nothing
+      more: translate the resolved request, refuse what the engine cannot
+      express, report what the engine admitted about counts, and prove it with
+      the shared conformance suite."
+  - name: test-searches
+    slug: test-searches
+    domain: testing
+    package: packages/core
+    path: skills/test-searches/SKILL.md
+    description: "Use when testing application code that searches with Scout
+      (@priemskiyyy/scout/mock): createMockSearchAdapter to record the resolved
+      request an engine would receive, answer with documents, hold answers and
+      settle them in any order, fail or refuse a search, ignore the abort signal
+      and count disposals; testing filters built from UI state, cancellation,
+      stale answers, error states and TanStack Query options without a search
+      engine. Not for testing an adapter against the conformance suite
+      (write-adapter)."
+    sources:
+      - src/mock/createMockSearchAdapter.ts
+      - src/mock/types/MockSearchAdapterOptions.ts
+      - src/mock/types/MockSearchRequest.ts
+      - src/utils/internal/executeSearch.ts
+      - priemskiyyy/scout:docs/writing-an-adapter.md
+      - priemskiyyy/scout:docs/installation.md
+    requires:
+      - build-searches
+    purpose:
+      Teach how to test code that builds and runs Scout searches against the
+      mock adapter, so tests assert the request the core resolved and the result
+      it mapped instead of mocking Scout itself.
+  - name: query-searches
+    slug: query-searches
+    domain: caching
+    package: packages/tanstack-query
+    path: skills/query-searches/SKILL.md
+    description: "Use when fetching Scout searches through TanStack Query
+      (@priemskiyyy/scout-tanstack-query) in React, React Native, Vue, Solid or
+      Svelte: queryOptions(search) and infiniteQueryOptions(search) with
+      useQuery, useInfiniteQuery, createQuery, prefetchQuery or ensureQueryData;
+      deriving the search from component state instead of copying results in an
+      effect; infinite scroll with flattenHits and page.next 'unknown'; search
+      as you type with debounce and enabled; staleTime and retry choices;
+      wrapping queryFn without losing the signal; invalidating the ['scout']
+      prefix; and sort names read from a URL."
+    sources:
+      - src/queryOptions.ts
+      - src/infiniteQueryOptions.ts
+      - src/flattenHits.ts
+      - priemskiyyy/scout:docs/tanstack-query.md
+      - priemskiyyy/scout:docs/recipes.md
+      - priemskiyyy/scout:docs/pagination.md
+      - priemskiyyy/scout:docs/internals/query-identity.md
+    requires:
+      - "@priemskiyyy/scout#build-searches"
+    purpose:
+      Teach how to let TanStack Query observe a Scout search derived from state,
+      so results, cancellation, caching and paging come from the query instead
+      of copied values and hand-built keys.
+    references:
+      - references/frameworks.md
+  - name: typesense-adapter
+    slug: typesense-adapter
+    domain: engines
+    package: packages/adapters/typesense
+    path: skills/typesense-adapter/SKILL.md
+    description: "Use when binding a Scout index to Typesense
+      (@priemskiyyy/scout-typesense): typesense({ client, collection, profiles
+      }), a SearchClient with a search-only or scoped search key, a collection
+      schema that serves the declared filters, facets and sorts, prefix
+      profiles, TypesenseSearchOptions through .provider() (num_typos,
+      max_facet_values, include_fields, search_cutoff_ms), estimated totals,
+      grouped searches through the native client, and the 250 hit page and three
+      field sort limits."
+    sources:
+      - src/typesense.ts
+      - src/types/TypesenseAdapterOptions.ts
+      - src/types/TypesenseSearchOptions.ts
+      - src/utils/getSearchParameters.ts
+      - src/utils/getFilterByFromFilter.ts
+      - src/utils/getTotalEntriesCountFromResponse.ts
+      - src/utils/getFacetsFromResponse.ts
+      - src/utils/constants/limits.ts
+      - src/utils/constants/parameters.ts
+      - priemskiyyy/scout:docs/adapters.md
+      - priemskiyyy/scout:docs/security.md
+    requires:
+      - "@priemskiyyy/scout#declare-indexes"
+    purpose:
+      "Teach how to serve a Scout index from one Typesense collection: what the
+      collection schema and key must allow, what Scout translates, what
+      Typesense refuses, and which provider options break validation or counts."
+  - name: http-adapter
+    slug: http-adapter
+    domain: engines
+    package: packages/adapters/http
+    path: skills/http-adapter/SKILL.md
+    description: "Use when a Scout index is served by your own backend endpoint
+      (@priemskiyyy/scout-http): http({ fingerprint, request }) with your own
+      fetch or API client, passing the signal, reading the current auth token
+      per request, validating an untrusted answer, typed provider options with
+      http<TOptions>(), the ScoutWireResponse and refusal wire format, and
+      writing the endpoint that receives the portable search: allow-lists,
+      tenant from the session, honest totals and highlight parts."
+    sources:
+      - src/http.ts
+      - src/types/HttpAdapterOptions.ts
+      - src/types/HttpRequest.ts
+      - src/types/ScoutWireResponse.ts
+      - src/types/ScoutWireRefusal.ts
+      - src/utils/getFacetsFromResponse.ts
+      - priemskiyyy/scout:docs/adapters.md
+      - priemskiyyy/scout:docs/security.md
+    requires:
+      - "@priemskiyyy/scout#declare-indexes"
+    purpose:
+      "Teach how to put Scout in front of an endpoint you own: what the request
+      function must do with the signal and credentials, what the backend must
+      answer, and what the backend must not trust in the search it receives."
+  - name: orama-adapter
+    slug: orama-adapter
+    domain: engines
+    package: packages/adapters/orama
+    path: skills/orama-adapter/SKILL.md
+    description: "Use when binding a Scout index to an in-process Orama database
+      (@priemskiyyy/scout-orama): orama({ db, search, revision, profiles }) with
+      Orama's own search function, an Orama schema whose property kinds serve
+      the declared filters, facets and sorts (enum for filtered strings, number
+      for ranges), a corpus revision bumped after every insert, update, remove
+      or load, boost, tolerance and threshold profiles, no provider options, no
+      highlights, and no cancellation."
+    sources:
+      - src/orama.ts
+      - src/types/OramaSearchAdapterOptions.ts
+      - src/types/OramaSearchProfile.ts
+      - src/utils/getSearchParameters.ts
+      - src/utils/getWhereFromFilter.ts
+      - src/utils/getSortByFromSort.ts
+      - src/utils/getFacetDefinitionsFromFields.ts
+      - priemskiyyy/scout:docs/adapters.md
+    requires:
+      - "@priemskiyyy/scout#declare-indexes"
+    purpose:
+      "Teach how to serve a Scout index from an Orama database in the same
+      process: which Orama property kinds each declared capability needs, and
+      how the revision keeps cached results in step with a corpus Scout cannot
+      watch."
+  - name: minisearch-adapter
+    slug: minisearch-adapter
+    domain: engines
+    package: packages/adapters/minisearch
+    path: skills/minisearch-adapter/SKILL.md
+    description: "Use when binding a Scout index to an in-process MiniSearch
+      instance (@priemskiyyy/scout-minisearch): minisearch({ index, wildcard,
+      revision, resolve, profiles }), MiniSearch.wildcard for empty-query
+      browsing, storeFields or resolve so results pass the schema and filters
+      can read fields, a corpus revision bumped after add, discard, replace or
+      removeAll, prefix, fuzzy, boost and combineWith profiles, provider options
+      that must stay plain data, and refused facets and highlights."
+    sources:
+      - src/minisearch.ts
+      - src/types/MiniSearchOptions.ts
+      - src/types/MiniSearchProfile.ts
+      - src/utils/getResultsFromIndex.ts
+      - src/utils/getSearchOptions.ts
+      - src/utils/getDocumentFromResult.ts
+      - src/utils/constants/parameters.ts
+      - priemskiyyy/scout:docs/adapters.md
+    requires:
+      - "@priemskiyyy/scout#declare-indexes"
+    purpose:
+      "Teach how to serve a Scout index from a MiniSearch instance in the same
+      process: what a result must carry to become a valid document, how browsing
+      works, and how the revision keeps cached results in step with a corpus
+      Scout cannot watch."
+  - name: fuse-adapter
+    slug: fuse-adapter
+    domain: engines
+    package: packages/adapters/fuse
+    path: skills/fuse-adapter/SKILL.md
+    description: "Use when binding a Scout index to a Fuse.js instance
+      (@priemskiyyy/scout-fuse) for fuzzy search in process: fuse({ index,
+      revision }), Fuse keys that cover every searchable and profile field,
+      includeMatches for highlights, profiles over fewer keys and the extended
+      and token search refusal, a corpus revision bumped after setCollection,
+      add or remove, filters and sorts evaluated over every match, no facets and
+      no provider options."
+    sources:
+      - src/fuse.ts
+      - src/types/FuseAdapterOptions.ts
+      - src/types/FuseIndex.ts
+      - src/utils/getQueryFromRequest.ts
+      - src/utils/getSortedHits.ts
+      - src/utils/getHighlightsFromHit.ts
+      - priemskiyyy/scout:docs/adapters.md
+    requires:
+      - "@priemskiyyy/scout#declare-indexes"
+    purpose: "Teach how to serve a Scout index from a Fuse.js instance: what the
+      instance must be built with for each declared capability, and how the
+      revision keeps cached results in step with a collection Scout cannot
+      watch."
+  - name: migrate-to-scout
+    slug: migrate-to-scout
+    domain: adoption
+    package: packages/core
+    path: skills/migrate-to-scout/SKILL.md
+    status: planned
+    description: Moving from direct engine SDK calls to Scout.
+  - name: algolia-adapter
+    slug: algolia-adapter
+    domain: engines
+    package: packages/adapters/algolia
+    path: skills/algolia-adapter/SKILL.md
+    status: planned
+    description: Algolia through @priemskiyyy/scout-algolia.
+  - name: meilisearch-adapter
+    slug: meilisearch-adapter
+    domain: engines
+    package: packages/adapters/meilisearch
+    path: skills/meilisearch-adapter/SKILL.md
+    status: planned
+    description: Meilisearch through @priemskiyyy/scout-meilisearch.
+  - name: mongodb-adapter
+    slug: mongodb-adapter
+    domain: engines
+    package: packages/adapters/mongodb
+    path: skills/mongodb-adapter/SKILL.md
+    status: planned
+    description: MongoDB Search through @priemskiyyy/scout-mongodb.
+  - name: elasticsearch-adapter
+    slug: elasticsearch-adapter
+    domain: engines
+    package: packages/adapters/elasticsearch
+    path: skills/elasticsearch-adapter/SKILL.md
+    status: planned
+    description: Elasticsearch through @priemskiyyy/scout-elasticsearch.
+  - name: opensearch-adapter
+    slug: opensearch-adapter
+    domain: engines
+    package: packages/adapters/opensearch
+    path: skills/opensearch-adapter/SKILL.md
+    status: planned
+    description: OpenSearch through @priemskiyyy/scout-opensearch.
+distribution:
+  mode: none

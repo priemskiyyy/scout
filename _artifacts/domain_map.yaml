@@ -1,0 +1,565 @@
+library:
+  name: scout-workspace
+  version: 0.1.0
+  repository: https://github.com/priemskiyyy/scout
+  description: Provider-independent typed search with typed indexes, an immutable search builder, a portable filter, deterministic query identity and adapters for search engines.
+  primary_framework: framework-agnostic
+domains:
+  - name: Declaring indexes
+    slug: indexes
+    description: "The index declaration as the typed contract every search is checked against, and one adapter bound per index."
+  - name: Searching
+    slug: searching
+    description: "Immutable searches, and reading totals, pages, facets, highlights and errors as the engine reported them."
+  - name: Scout lifecycle
+    slug: lifecycle
+    description: "Where a Scout lives, when it is disposed, what an abort stops, and credentials kept out of query identity."
+  - name: Caching searches
+    slug: caching
+    description: "TanStack Query options, keys, infinite pages and framework subscriptions over Scout searches."
+  - name: Connecting engines
+    slug: engines
+    description: "Adapters for each engine, existing or new, and what each one refuses."
+  - name: Testing searches
+    slug: testing
+    description: "Tests for search code over the mock adapter."
+  - name: Adopting Scout
+    slug: adoption
+    description: "Moving an application from direct engine SDK calls to Scout."
+skills:
+  - name: declare-indexes
+    slug: declare-indexes
+    domain: indexes
+    description: 'Use when declaring a Scout search index or binding engines to it (@priemskiyyy/scout): index({ schema, id, searchable, filterable, facetable, highlightable, sorts, profiles, validate }) with a Zod, Valibot or ArkType schema, new Scout({ indexes, adapters }), naming sorts and profiles, adapter configuration keyed by sort or profile name, validate "error" or "skip", serving one declaration from several engines, or fixing compile errors about undeclared fields, sorts, profiles or adapters. Not for building searches (build-searches) or disposing a Scout (scout-lifecycle).'
+    packages:
+      - "@priemskiyyy/scout"
+    tasks:
+      - Declare a typed index from a Standard Schema
+      - Declare searchable, filterable, facetable and highlightable fields, sorts and profiles
+      - Bind one adapter per index in new Scout
+      - Choose what an invalid document does
+    covers: []
+    failure_modes:
+      - mistake: "Declaring a field the engine is not configured for"
+        mechanism: 'Declaring `facetable: { brand: "string" }` does not configure the engine, and Scout has no indexing or admin API, so a field the engine''s schema does not serve surfaces at search time as a `provider` error or an adapter refusal.'
+        source: "docs/indexes.md#filterable-facetable-and-highlightable"
+        priority: HIGH
+        status: active
+      - mistake: "An id that is not stable"
+        mechanism: "`hit.id` is the only handle on a result, and lists, selections and `flattenHits` de-duplication key on it, so an id taken from a name drops distinct products that share it and one taken from a position shifts between pages."
+        source: "docs/indexes.md#the-document-id"
+        priority: HIGH
+        status: active
+      - mistake: "An asynchronous schema"
+        mechanism: "A schema with async refinements answers with a promise, which Scout treats as a validation failure for every hit rather than awaiting it."
+        source: "src/utils/internal/validateDocument.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Index names from runtime strings"
+        mechanism: "`scout.index(name)` is typed by the keys of `indexes`. Casting a URL segment to reach it trades the compile error for a `configuration` error at runtime."
+        source: "src/utils/Scout.ts"
+        priority: MEDIUM
+        status: active
+      - mistake: "Hiding `skipped`"
+        mechanism: '`validate: "skip"` keeps the page working when some documents are incomplete, but a page that silently holds fewer hits than its size looks like a pagination bug.'
+        source: "docs/indexes.md#invalid-documents"
+        priority: MEDIUM
+        status: active
+  - name: build-searches
+    slug: build-searches
+    domain: searching
+    description: "Use when searching with Scout (@priemskiyyy/scout): scout.index(name).search(text) with where filters, and/or/not, conditional filters, sort, profile, facets, highlight, page, provider options, key() and execute({ signal }); reading hits, total accuracy, page.next, facets, highlight parts, skipped and took; browsing with an empty query; or handling ScoutError codes such as unsupported-feature. Not for declaring the index (declare-indexes) or fetching through TanStack Query (@priemskiyyy/scout-tanstack-query#query-searches)."
+    packages:
+      - "@priemskiyyy/scout"
+    tasks:
+      - Build an immutable search with filters, sort, profile, facets, highlights and a page
+      - Read totals, pages, facets and highlight parts honestly
+      - Handle ScoutError codes
+    covers: []
+    failure_modes:
+      - mistake: "Discarding the returned builder"
+        mechanism: "Every method returns a new builder over a frozen state; the first version executes without the filter."
+        source: "docs/search-builder.md"
+        priority: HIGH
+        status: active
+      - mistake: "Copying results into component state"
+        mechanism: "`useEffect(() => { search.execute().then(setResults) }, [text])` has no cancellation, lets a slow early answer overwrite a later one, and caches nothing."
+        source: "docs/tanstack-query.md"
+        priority: HIGH
+        status: active
+      - mistake: 'Treating `page.next === "unknown"` as the end'
+        mechanism: 'An engine that counted enough to fill this page but not enough to commit to the next answers `"unknown"`.'
+        source: "docs/pagination.md"
+        priority: HIGH
+        status: active
+      - mistake: "Filtering, sorting or counting the returned page"
+        mechanism: "A page is not the result set. Facet counts tallied from `result.hits`, or a filter applied to the hits after they arrive, produce numbers that look right and are wrong."
+        source: "docs/facets.md#counts-are-scoped-to-the-result-including-the-filter-on-that-field"
+        priority: HIGH
+        status: active
+      - mistake: "Turning highlight parts back into HTML"
+        mechanism: "Joining parts into a string with `<mark>` tags and rendering it with `dangerouslySetInnerHTML` or `v-html` reintroduces the injection the parts exist to prevent: a document containing markup becomes markup."
+        source: "docs/security.md#highlights-cannot-inject-markup"
+        priority: HIGH
+        status: active
+      - mistake: "Retrying every failure"
+        mechanism: "Only `provider` failures can succeed on a retry. `unsupported-feature`, `configuration` and `validation` give the same answer every time, and `aborted` and `disposed` were stopped on purpose."
+        source: "docs/tanstack-query.md#defaults-stay-yours"
+        priority: MEDIUM
+        status: active
+  - name: scout-lifecycle
+    slug: scout-lifecycle
+    domain: lifecycle
+    description: "Use when deciding where a Scout instance lives and when it ends (@priemskiyyy/scout): one Scout per application or per security context, scout.dispose() on sign-out or an account, tenant or permission change, one Scout per request in server rendering, holding the current instance so components never search a disposed one, aborting searches and which engines cancel on the wire, keeping credentials out of fingerprints, provider options and query keys, filters versus restricted keys, and what the index.native client escape hatch costs."
+    packages:
+      - "@priemskiyyy/scout"
+    tasks:
+      - Create one Scout per application or security context
+      - Dispose a Scout on a security context change
+      - Scope a Scout to one server request
+      - Cancel searches and keep credentials out of query keys
+    covers: []
+    failure_modes:
+      - mistake: "One instance and one cache across accounts"
+        mechanism: "Keeping the same `Scout` and `QueryClient` after sign-out, or after switching tenant, serves results fetched under the previous credentials from the cache, and a search in flight can land in the new session."
+        source: "docs/security.md#one-scout-per-security-context"
+        priority: CRITICAL
+        status: active
+      - mistake: "A module singleton on the server"
+        mechanism: "A module-level `Scout` on a server is shared by every request. Built with one user's scoped key it answers for everyone; built with an admin key it renders more than the client is allowed to refetch."
+        source: "docs/security.md#server-rendering"
+        priority: CRITICAL
+        status: active
+      - mistake: "Treating filters as authorization"
+        mechanism: "`.where((product) => product.tenantId.eq(tenant))` in a browser is a request parameter the user can change."
+        source: "docs/security.md#use-the-engines-restricted-credentials"
+        priority: HIGH
+        status: active
+      - mistake: "Creating or disposing a Scout in render code"
+        mechanism: "`new Scout(...)` in a component body creates an instance per render, and a cleanup that disposes on every render rejects in-flight searches with `disposed`."
+        source: "docs/troubleshooting.md#disposed"
+        priority: HIGH
+        status: active
+      - mistake: "Capturing an instance that a session swap disposes"
+        mechanism: 'A module-level `const products = createScout(key).index("products")`, or a closure that captured the old `scout`, keeps searching the disposed instance after a swap, and every search rejects with `disposed`.'
+        source: "src/utils/internal/executeSearch.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Expecting `dispose()` to close the client"
+        mechanism: "Scout borrowed the client, so `dispose()` leaves it open, and the bundled adapters own nothing to release."
+        source: "src/utils/Scout.ts"
+        priority: MEDIUM
+        status: active
+  - name: write-adapter
+    slug: write-adapter
+    domain: engines
+    description: "Use when writing a Scout adapter for a search engine, SDK or in-process index that has none (@priemskiyyy/scout, @priemskiyyy/scout/adapter, @priemskiyyy/scout/testing): the SearchAdapter object with name, native, fingerprint, search, reservedOptions, sorts, profiles and dispose; translating the normalised filter; refusing with unsupported-feature; mapping totals and facet exhaustiveness honestly; highlight markers with createHighlightMarkers and splitHighlight; matchesFilter for an in-process engine; and passing the testSearchAdapter conformance suite. For a JSON endpoint you own, use @priemskiyyy/scout-http (http-adapter) instead."
+    packages:
+      - "@priemskiyyy/scout"
+    tasks:
+      - Map one engine onto the SearchAdapter contract
+      - Refuse what the engine cannot express
+      - Run the conformance suite against an adapter
+    covers: []
+    failure_modes:
+      - mistake: "Emulating a feature over the returned page"
+        mechanism: "Filtering, sorting or counting facets over the page a remote engine returned produces results and totals that look right and are wrong, invisibly."
+        source: "docs/writing-an-adapter.md#decide-the-mapping-before-you-write-it"
+        priority: CRITICAL
+        status: active
+      - mistake: "Fixed highlight tags or returned markup"
+        mechanism: "Asking the engine for `<em>` lets a document that contains `<em>` forge a match, and slicing by UTF-8 byte offsets corrupts non-ASCII text."
+        source: "docs/highlights.md#a-document-cannot-forge-a-match"
+        priority: HIGH
+        status: active
+      - mistake: "Fabricating an exact total"
+        mechanism: 'Reporting `hits.length`, or `"exact"` for a capped or estimated count, makes `page.next` and "N results" lie.'
+        source: "src/types/SearchTotal.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Unescaped values and token equality"
+        mechanism: 'Interpolating a string into a filter expression lets a value change the expression''s meaning, and a token-matching operator makes `eq("red")` also match "dark red".'
+        source: "docs/writing-an-adapter.md#translating-a-filter"
+        priority: HIGH
+        status: active
+      - mistake: "A credential, or no revision, in the fingerprint"
+        mechanism: "The fingerprint reaches cache keys, logs and devtools, and the suite fails one that binds a name like `apiKey` or `token` to a value."
+        source: "docs/writing-an-adapter.md#fingerprint"
+        priority: HIGH
+        status: active
+      - mistake: "Owning the client"
+        mechanism: "Importing the SDK at runtime ties the package to one SDK build and platform; type the client structurally and pin it to the real types in a `*.contracts.ts` file."
+        source: "docs/writing-an-adapter.md#the-sdk-is-injected-never-imported"
+        priority: MEDIUM
+        status: active
+  - name: test-searches
+    slug: test-searches
+    domain: testing
+    description: "Use when testing application code that searches with Scout (@priemskiyyy/scout/mock): createMockSearchAdapter to record the resolved request an engine would receive, answer with documents, hold answers and settle them in any order, fail or refuse a search, ignore the abort signal and count disposals; testing filters built from UI state, cancellation, stale answers, error states and TanStack Query options without a search engine. Not for testing an adapter against the conformance suite (write-adapter)."
+    packages:
+      - "@priemskiyyy/scout"
+    tasks:
+      - Test search code against the mock adapter
+      - Test cancellation, ordering and refusals
+    covers: []
+    failure_modes:
+      - mistake: "Mocking Scout instead of binding the mock adapter"
+        mechanism: '`vi.mock("src/search")` or a hand-rolled fake builder skips filter normalisation, identity, validation and page derivation, so tests pass while production searches send something else.'
+        source: "src/mock/createMockSearchAdapter.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Asserting that a search ran instead of what it asked"
+        mechanism: "`expect(mock.requests).toHaveLength(1)` alone proves nothing about the filter, sort, facets or page."
+        source: "src/types/AdapterSearchRequest.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Fixture documents that fail the schema"
+        mechanism: 'A response document missing a schema field rejects the whole search with `validation`, or is dropped and counted on `skipped` under `validate: "skip"`.'
+        source: "src/utils/internal/mapSearchResponse.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Expecting the mock to evaluate filters"
+        mechanism: "The mock answers with `response(request)` or an empty result; it never matches documents against the query or filter."
+        source: "src/mock/createMockSearchAdapter.ts"
+        priority: MEDIUM
+        status: active
+      - mistake: "Settling a request that is not held"
+        mechanism: "Without `hold: true`, the mock answers at once, so a later `settle` or `fail` changes nothing."
+        source: "src/mock/createMockSearchAdapter.ts"
+        priority: MEDIUM
+        status: active
+      - mistake: "Sharing one instance across tests"
+        mechanism: "A `Scout` or mock shared between tests carries recorded requests and held answers into the next test."
+        source: "src/mock/createMockSearchAdapter.ts"
+        priority: MEDIUM
+        status: active
+  - name: query-searches
+    slug: query-searches
+    domain: caching
+    description: "Use when fetching Scout searches through TanStack Query (@priemskiyyy/scout-tanstack-query) in React, React Native, Vue, Solid or Svelte: queryOptions(search) and infiniteQueryOptions(search) with useQuery, useInfiniteQuery, createQuery, prefetchQuery or ensureQueryData; deriving the search from component state instead of copying results in an effect; infinite scroll with flattenHits and page.next 'unknown'; search as you type with debounce and enabled; staleTime and retry choices; wrapping queryFn without losing the signal; invalidating the ['scout'] prefix; and sort names read from a URL."
+    packages:
+      - "@priemskiyyy/scout-tanstack-query"
+    tasks:
+      - Run a search through useQuery or an infinite query
+      - Search as you type in React, Vue, Solid or Svelte
+      - Choose staleTime, retries and invalidation for search
+    covers: []
+    failure_modes:
+      - mistake: "Copying results into state from an effect"
+        mechanism: 'The effect has no signal, so a slow answer for "bo" can land after "boots" and overwrite it; it caches nothing, drops errors and refetches on every remount.'
+        source: "docs/tanstack-query.md#what-queryoptions-actually-returns"
+        priority: HIGH
+        status: active
+      - mistake: "Writing the query key by hand"
+        mechanism: '`useQuery({ queryKey: ["products", text], queryFn: () => search.execute() })` leaves out filters, sort, profile, facets, page, provider options and the adapter fingerprint, so two different searches share an entry and render each other''s results, and no signal reaches the engine.'
+        source: "docs/internals/query-identity.md"
+        priority: HIGH
+        status: active
+      - mistake: "Wrapping `queryFn` without forwarding the signal"
+        mechanism: "When adding a second abort source or logging, keep `({ signal }) => options.queryFn({ signal })`, or combine signals with `AbortSignal.any`."
+        source: "src/queryOptions.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Stitching pages together in state"
+        mechanism: "Incrementing a page number in state and appending each `useQuery` result to an array duplicates hits when the window shifts, loses the list on remount and keeps no cache."
+        source: "docs/recipes.md#de-duplicate-after-flattening"
+        priority: HIGH
+        status: active
+      - mistake: "Building options once in Vue, Solid or Svelte"
+        mechanism: "`useQuery(queryOptions(search.value))` in Vue, or options computed outside the tracked function in Solid and Svelte, captures the first search: the query never sees later input."
+        source: "references/frameworks.md"
+        priority: HIGH
+        status: active
+      - mistake: "Casting a URL value into `.sort()`"
+        mechanism: '`.sort(params.get("sort") as "priceAsc")` compiles, but an unknown value makes `queryOptions` throw `configuration` during render, because it calls `search.key()` while building the options.'
+        source: "src/queryOptions.ts"
+        priority: MEDIUM
+        status: active
+      - mistake: "Flattening outside a memo"
+        mechanism: "`flattenHits(query.data)` in a render body returns a new array every render, which re-runs effects and resets virtualisers keyed on it."
+        source: "src/flattenHits.ts"
+        priority: MEDIUM
+        status: active
+  - name: typesense-adapter
+    slug: typesense-adapter
+    domain: engines
+    description: "Use when binding a Scout index to Typesense (@priemskiyyy/scout-typesense): typesense({ client, collection, profiles }), a SearchClient with a search-only or scoped search key, a collection schema that serves the declared filters, facets and sorts, prefix profiles, TypesenseSearchOptions through .provider() (num_typos, max_facet_values, include_fields, search_cutoff_ms), estimated totals, grouped searches through the native client, and the 250 hit page and three field sort limits."
+    packages:
+      - "@priemskiyyy/scout-typesense"
+    tasks:
+      - Bind a Typesense collection to an index
+      - Tune profiles and pass Typesense parameters
+    covers: []
+    failure_modes:
+      - mistake: "A collection schema that does not serve the declaration"
+        mechanism: 'Declaring `facetable: { brand: "string" }` over a field without `facet: true`, or a sort over a string field without `sort: true`, compiles and fails at search time with a `provider` error from Typesense.'
+        source: "README.md#what-it-translates"
+        priority: HIGH
+        status: active
+      - mistake: "Trimming documents with `include_fields` or `exclude_fields`"
+        mechanism: '`.provider({ exclude_fields: "tags" })` returns documents without a schema field, so every hit fails validation: the search rejects with `validation`, or every hit is dropped under `validate: "skip"`.'
+        source: "src/utils/getSearchParameters.ts"
+        priority: HIGH
+        status: active
+      - mistake: "The admin key in the browser, or the key in identity"
+        mechanism: "A browser client holds a search-only or scoped key only, because anyone can read it from the bundle."
+        source: "docs/security.md#use-the-engines-restricted-credentials"
+        priority: HIGH
+        status: active
+      - mistake: "Assuming every facet value is listed"
+        mechanism: "A brand filter rendered from `result.facets.brand.values` shows 10 brands by default even when `exhaustive` is `true`."
+        source: "src/utils/getFacetsFromResponse.ts"
+        priority: MEDIUM
+        status: active
+      - mistake: "Pages above 250 or sorts over more than three fields"
+        mechanism: "`.page({ size: 500 })` and a declared sort with four fields are refused with `unsupported-feature` before anything is sent, every time."
+        source: "src/utils/constants/limits.ts"
+        priority: MEDIUM
+        status: active
+  - name: http-adapter
+    slug: http-adapter
+    domain: engines
+    description: "Use when a Scout index is served by your own backend endpoint (@priemskiyyy/scout-http): http({ fingerprint, request }) with your own fetch or API client, passing the signal, reading the current auth token per request, validating an untrusted answer, typed provider options with http<TOptions>(), the ScoutWireResponse and refusal wire format, and writing the endpoint that receives the portable search: allow-lists, tenant from the session, honest totals and highlight parts."
+    packages:
+      - "@priemskiyyy/scout-http"
+    tasks:
+      - Send searches through the application's own client
+      - Answer searches from a backend in the wire format
+    covers: []
+    failure_modes:
+      - mistake: "Trusting the search the browser sent"
+        mechanism: "An endpoint that applies `search.filter` as given, or reads a tenant from `search.provider`, lets any user widen the filter or name another tenant."
+        source: "docs/security.md#use-the-engines-restricted-credentials"
+        priority: CRITICAL
+        status: active
+      - mistake: "A credential in the fingerprint"
+        mechanism: "`fingerprint` is the string you pass, used as is in every query key, log line and devtools panel; nothing strips a token from it."
+        source: "src/http.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Dropping the signal"
+        mechanism: "`fetch(url, { body })` without `signal` lets every superseded keystroke run to completion on the endpoint."
+        source: "README.md#the-request"
+        priority: HIGH
+        status: active
+      - mistake: "Capturing the token when the Scout is built"
+        mechanism: "`http({ request: () => fetch(url, { headers: { authorization: token } }) })` with a `token` captured at creation keeps sending the expired token after a refresh."
+        source: "src/types/HttpRequest.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Counting the total from the page"
+        mechanism: 'An endpoint answering `{ value: hits.length, accuracy: "exact" }` makes `page.next` end the list after one page.'
+        source: "src/http.ts"
+        priority: MEDIUM
+        status: active
+      - mistake: "Expecting the adapter to retry"
+        mechanism: "A search is sent once. Retries belong to TanStack Query (retry only `provider` errors) or to your client."
+        source: "README.md#behavior"
+        priority: MEDIUM
+        status: active
+  - name: orama-adapter
+    slug: orama-adapter
+    domain: engines
+    description: "Use when binding a Scout index to an in-process Orama database (@priemskiyyy/scout-orama): orama({ db, search, revision, profiles }) with Orama's own search function, an Orama schema whose property kinds serve the declared filters, facets and sorts (enum for filtered strings, number for ranges), a corpus revision bumped after every insert, update, remove or load, boost, tolerance and threshold profiles, no provider options, no highlights, and no cancellation."
+    packages:
+      - "@priemskiyyy/scout-orama"
+    tasks:
+      - Bind an in-process Orama database to an index
+      - Keep the corpus revision current
+    covers: []
+    failure_modes:
+      - mistake: "Filtering a property declared `string` in Orama"
+        mechanism: '`.where((product) => product.brand.eq("Nimbus"))` over an Orama `brand: "string"` is refused with `unsupported-feature`.'
+        source: "src/utils/getWhereFromFilter.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Searching a property declared `enum` in Orama"
+        mechanism: '`searchable: ["name", "brand"]` over an Orama `brand: "enum"` browses fine with an empty query and fails every typed query with `provider`, because Orama searches `string` properties only and rejects the others (`UNKNOWN_INDEX` on `cause`).'
+        source: "src/utils/getSearchParameters.ts"
+        priority: HIGH
+        status: active
+      - mistake: "A revision that never changes"
+        mechanism: "`revision: () => 1`, or a value copied at creation (`const current = revision; orama({ revision: () => current })`), freezes every query key, so cached searches keep answering from the old corpus until they go stale or are invalidated, and with a long `staleTime` inserts stay invisible."
+        source: "src/orama.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Asking Orama for highlights"
+        mechanism: '`.highlight("name")` is refused with `unsupported-feature`, because Orama''s keyword search reports no match offsets.'
+        source: "src/orama.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Expecting an abort to stop the work"
+        mechanism: "Orama takes no signal. An abort settles the caller at once and the search still runs to the end in the same thread, so a very large corpus searched on every keystroke still costs CPU; debounce input."
+        source: "README.md#cancellation"
+        priority: MEDIUM
+        status: active
+      - mistake: "Browsing with a negation after removals"
+        mechanism: "In Orama 3.1, a negated filter on an empty query also returns documents removed with `remove()`, as empty documents that fail Scout's schema check, and counts them in the total."
+        source: "README.md#oramas-own-quirks"
+        priority: MEDIUM
+        status: active
+  - name: minisearch-adapter
+    slug: minisearch-adapter
+    domain: engines
+    description: "Use when binding a Scout index to an in-process MiniSearch instance (@priemskiyyy/scout-minisearch): minisearch({ index, wildcard, revision, resolve, profiles }), MiniSearch.wildcard for empty-query browsing, storeFields or resolve so results pass the schema and filters can read fields, a corpus revision bumped after add, discard, replace or removeAll, prefix, fuzzy, boost and combineWith profiles, provider options that must stay plain data, and refused facets and highlights."
+    packages:
+      - "@priemskiyyy/scout-minisearch"
+    tasks:
+      - Bind an in-process MiniSearch index to an index
+      - Keep the corpus revision current
+    covers: []
+    failure_modes:
+      - mistake: "Results missing schema fields"
+        mechanism: '`new MiniSearch({ fields: ["name"] })` with no `storeFields` answers ids and scores only, and the search is refused with `configuration`; storing some fields fails `validation` on the missing ones.'
+        source: "src/utils/getDocumentFromResult.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Browsing without the wildcard"
+        mechanism: "An empty search box, `enabled` left on, and an adapter built without `wildcard: MiniSearch.wildcard` make the first render reject with `unsupported-feature`."
+        source: "src/utils/getResultsFromIndex.ts"
+        priority: HIGH
+        status: active
+      - mistake: "A revision that never changes"
+        mechanism: "`revision: () => 1`, or a copy taken at creation, freezes every query key, so cached searches keep answering from the old corpus until they go stale or are invalidated: added documents stay missing and discarded ones keep rendering."
+        source: "src/minisearch.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Functions in provider options"
+        mechanism: "`.provider({ prefix: (term) => term.length > 3 })` compiles against `MiniSearchProfile` and is refused with `configuration` when the key is built, because functions cannot be part of query identity."
+        source: "src/types/MiniSearchProfile.ts"
+        priority: MEDIUM
+        status: active
+      - mistake: "Asking for facets or highlights"
+        mechanism: "Both are refused with `unsupported-feature` before the index is searched."
+        source: "src/minisearch.ts"
+        priority: MEDIUM
+        status: active
+  - name: fuse-adapter
+    slug: fuse-adapter
+    domain: engines
+    description: "Use when binding a Scout index to a Fuse.js instance (@priemskiyyy/scout-fuse) for fuzzy search in process: fuse({ index, revision }), Fuse keys that cover every searchable and profile field, includeMatches for highlights, profiles over fewer keys and the extended and token search refusal, a corpus revision bumped after setCollection, add or remove, filters and sorts evaluated over every match, no facets and no provider options."
+    packages:
+      - "@priemskiyyy/scout-fuse"
+    tasks:
+      - Bind an in-memory Fuse.js instance to an index
+      - Keep the corpus revision current
+    covers: []
+    failure_modes:
+      - mistake: "A searchable or profile field that is not a Fuse key"
+        mechanism: '`searchable: ["name", "brand"]` over `new Fuse(items, { keys: ["name"] })` compiles, and every search on a profile that includes `brand` (the default one here) is refused with `configuration`, naming the profile and the field.'
+        source: "src/utils/getQueryFromRequest.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Highlights without `includeMatches`"
+        mechanism: '`.highlight("name")` on an instance built without `includeMatches: true` is refused with `unsupported-feature`, every time.'
+        source: "src/fuse.ts"
+        priority: HIGH
+        status: active
+      - mistake: "A revision that never changes"
+        mechanism: "`revision: () => 1`, or a value copied at creation, freezes every query key: `setCollection` swaps the data, but cached searches keep rendering the old collection until they go stale or are invalidated."
+        source: "src/fuse.ts"
+        priority: HIGH
+        status: active
+      - mistake: "A narrower profile with extended or token search"
+        mechanism: 'With `useExtendedSearch: true` or `useTokenSearch: true`, a typed query on a profile such as `autocomplete: { searchable: ["name"] }` over a Fuse instance keyed on `name` and `brand` is refused with `unsupported-feature`; only the empty box still browses.'
+        source: "src/utils/getQueryFromRequest.ts"
+        priority: MEDIUM
+        status: active
+      - mistake: "Expecting facets or provider options"
+        mechanism: "Facets are refused with `unsupported-feature`, and the provider option type is `never`, so `.provider()` takes nothing."
+        source: "src/fuse.ts"
+        priority: MEDIUM
+        status: active
+gaps:
+  - skill: migrate-to-scout
+    question: "Write the migration skill from direct engine SDK calls to Scout."
+    context: "Each adapter README covers its engine; the move itself (hand-written keys, results in component state, filters built as strings) has its own mistakes."
+    status: open
+  - skill: algolia-adapter
+    question: "Write the algolia adapter skill."
+    context: "Planned in skill_tree.yaml; the adapter README covers it until then."
+    status: open
+  - skill: meilisearch-adapter
+    question: "Write the meilisearch adapter skill."
+    context: "Planned in skill_tree.yaml; the adapter README covers it until then."
+    status: open
+  - skill: mongodb-adapter
+    question: "Write the mongodb adapter skill."
+    context: "Planned in skill_tree.yaml; the adapter README covers it until then."
+    status: open
+  - skill: elasticsearch-adapter
+    question: "Write the elasticsearch adapter skill."
+    context: "Planned in skill_tree.yaml; the adapter README covers it until then."
+    status: open
+  - skill: opensearch-adapter
+    question: "Write the opensearch adapter skill."
+    context: "Planned in skill_tree.yaml; the adapter README covers it until then."
+    status: open
+  - skill: query-searches
+    question: "Type-check the Vue and Svelte components that call the composables in references/frameworks.md."
+    context: "The reference shows a Vue composable in a .ts module and a Svelte .svelte.ts module, both compiled; no single-file component is shown or checked."
+    status: open
+  - skill: typesense-adapter
+    question: "Run the collection schema and scoped key examples against a Typesense server."
+    context: "Both are checked by types against typesense 3.0.6 and the translation against the adapter source; nothing here ran a server."
+    status: open
+  - skill: http-adapter
+    question: "Show and test a backend that answers the wire format."
+    context: "The client side is compiled; the endpoint's duties (scoping the search, honest totals, refusals) are prose, checked against the README and docs/security.md."
+    status: open
+tensions:
+  - name: Cancellation is not uniform
+    skills:
+      - scout-lifecycle
+      - typesense-adapter
+      - http-adapter
+      - orama-adapter
+      - minisearch-adapter
+      - fuse-adapter
+    description: "Scout settles an aborted search at once on every engine, but only adapters that pass the signal on stop the work: Typesense and the HTTP adapter forward it, while Orama, MiniSearch and Fuse.js run each search to the end in the same thread."
+    implication: "Treating an abort as free on an in-process engine spends CPU on every superseded keystroke over a large corpus; debounce input there."
+  - name: Revision versus invalidation
+    skills:
+      - query-searches
+      - orama-adapter
+      - minisearch-adapter
+      - fuse-adapter
+      - write-adapter
+    description: "A revision in the fingerprint changes the keys built after a write, while a query already on screen keeps its key until its component renders again."
+    implication: "Bumping the revision alone leaves the visible list stale, and invalidating alone lets other cached searches answer from the old corpus later; a write path does both."
+  - name: Refusal versus in-process evaluation
+    skills:
+      - write-adapter
+      - build-searches
+      - orama-adapter
+      - minisearch-adapter
+      - fuse-adapter
+    description: "A remote adapter refuses what its engine cannot express, while in-process adapters that hold every match may filter and sort all of them before cutting a page."
+    implication: "Copying the in-process approach into a remote adapter filters only the returned page, which produces totals, facets and pages that look right and are wrong."
+  - name: Which provider errors are transient
+    skills:
+      - build-searches
+      - query-searches
+      - typesense-adapter
+      - orama-adapter
+    description: "Retrying only `provider` errors is the rule, but `provider` also covers engine configuration that fails the same way every time, such as a Typesense field without `facet: true` or an Orama enum property that a profile searches."
+    implication: "A retry policy over `provider` errors needs a cap, and a `provider` error that repeats on every search points at the engine's schema, not the network."
+cross_references:
+  - from: declare-indexes
+    to: typesense-adapter
+    reason: "The declaration does not configure the engine; the Typesense collection schema has to serve every declared field."
+  - from: declare-indexes
+    to: orama-adapter
+    reason: "Orama's property kinds decide which declared fields can be searched, filtered, faceted and sorted."
+  - from: build-searches
+    to: query-searches
+    reason: "Results belong in TanStack Query's cache, not in component state."
+  - from: scout-lifecycle
+    to: query-searches
+    reason: "Disposing a Scout on a session change goes with clearing the QueryClient that cached its results."
+  - from: test-searches
+    to: write-adapter
+    reason: "An adapter of your own is verified with the conformance suite; the mock adapter is for code that searches."
+  - from: http-adapter
+    to: write-adapter
+    reason: "A backend that answers the wire format owes the same honesty as an adapter, and the conformance suite checks it."
