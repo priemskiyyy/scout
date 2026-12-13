@@ -19,7 +19,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/fuse-adapter"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -41,7 +42,8 @@
     "fuse.js",
     "fuzzy-search",
     "typescript",
-    "scout"
+    "scout",
+    "tanstack-intent"
   ],
   "homepage": "https://priemskiyyy.github.io/scout/",
   "peerDependencies": {
