@@ -19,7 +19,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/query-searches"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -45,7 +46,8 @@
     "pagination",
     "typescript",
     "scout",
-    "react-native"
+    "react-native",
+    "tanstack-intent"
   ],
   "homepage": "https://priemskiyyy.github.io/scout/",
   "peerDependencies": {
