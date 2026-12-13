@@ -19,7 +19,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/typesense-adapter"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -45,7 +46,8 @@
     "highlighting",
     "typescript",
     "scout",
-    "adapter"
+    "adapter",
+    "tanstack-intent"
   ],
   "homepage": "https://priemskiyyy.github.io/scout/",
   "peerDependencies": {
