@@ -52,9 +52,9 @@ The runtime has these owners. Follow them in this order:
    `execute()` instead checks disposal and the caller's signal, answers a
    filter that can match nothing itself, and otherwise hands the request to the
    adapter with a signal.
-4. The adapter translates the request into engine parameters, refusing what the
-   engine cannot express with `"unsupported-feature"` before it sends
-   anything, and maps the answer into hits, a total, facets and a time.
+4. The adapter translates the request into engine parameters, refusing what it
+   knows the engine cannot express with `"unsupported-feature"` before it
+   sends anything, and maps the answer into hits, a total, facets and a time.
 5. The core validates documents and derives ids, decodes facet values to their
    declared types, fills requested facet and highlight fields the engine left
    out, and derives the page. A missing facet keeps unknown exhaustiveness.

@@ -7,10 +7,12 @@ description: "Build a Scout adapter for an engine that has none: the plain objec
 ## Before you start: is your backend an HTTP endpoint?
 
 If it is, use `@priemskiyyy/scout-http` instead of writing an adapter from
-scratch. It owns the parts every HTTP backend needs identically, which is
-`fetch`, the abort signal, status and parse failures, and a fingerprint with
-the credentials stripped out, and it ships a ready-made wire format for when
-you control both ends. [Adapters](adapters.md) has its options.
+scratch. You keep `fetch`, the address, authentication and status checks in
+the `request` function you give it, along with a fingerprint free of
+credentials; it maps the answer, turns a refusal into `unsupported-feature`
+and anything else that fails into `provider`, and ships a ready-made wire
+format for when you control both ends. [Adapters](adapters.md) has its
+options.
 
 Write an adapter from scratch when the engine is not reached over HTTP at all,
 such as an in-process engine or one behind a vendor SDK, or when its client
@@ -243,8 +245,9 @@ portable semantics, over the whole match set before it pages.
 being queried, a replica mapping, and for a local engine the corpus revision the
 application supplies. It takes part in the query identity and therefore in cache
 keys, logs and devtools, so it must never carry a credential. A local engine
-without a revision in its fingerprint serves stale results forever, because
-nothing else can see that the corpus changed.
+without a revision in its fingerprint lets every cache keep serving answers
+from the old corpus until they go stale or are invalidated, because nothing
+else can see that the corpus changed.
 
 ## Lay it out like the others
 

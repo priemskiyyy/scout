@@ -81,8 +81,8 @@ the whole model.
 
 ## It refuses instead of degrading
 
-An engine that cannot express what you asked for refuses before anything is
-sent:
+An engine that cannot express what you asked for refuses, before anything is
+sent wherever the adapter knows the limit:
 
 ```ts
 // ScoutError { code: "unsupported-feature" }: MiniSearch reports no facets.

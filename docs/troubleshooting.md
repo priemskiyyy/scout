@@ -18,7 +18,7 @@ try {
   }
 
   if (error.code === "unsupported-feature") {
-    // This engine cannot do it. Nothing was sent.
+    // This engine cannot do it, and a retry will not change that.
     return renderWithoutFacets();
   }
 
@@ -36,10 +36,12 @@ words, and `cause` carries the original where there is one.
 
 ## `"unsupported-feature"`
 
-**What you see.** A rejected search, and no request to the engine.
+**What you see.** A rejected search, usually with no request to the engine.
 
 **Why.** The adapter's engine cannot express part of the search, so the adapter
-refused it before sending anything. A feature an engine does not have is
+refused it, before sending anything when it knows the limit in advance. An HTTP
+backend's refusal, and a Typesense preset that turns on grouping, can only be
+refused once the answer arrives. A feature an engine does not have is
 refused rather than dropped, and never emulated by filtering or sorting the page
 that came back, because a silently narrower search returns results that look
 right and are not.
@@ -120,10 +122,11 @@ render. See [security](security.md) for when disposal is the right move.
 ## `"provider"`
 
 **What you see.** A rejected search naming the adapter and the index, with the
-engine's own error on `cause`.
+engine's own error on `cause` when the engine or its client failed.
 
 **Why.** The engine rejected the request or failed to answer, or it returned a
-facet value that cannot be read as the type the index declared. Scout adds
+facet value that cannot be read as the type the index declared, which the
+message names and which has no `cause`. Scout adds
 nothing to the message that could carry a credential and never flattens the
 original into it, so read `error.cause` for the stack and the engine's own
 message. A timeout, an auth failure or an unknown field name arrives this way.

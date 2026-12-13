@@ -138,7 +138,7 @@ result.hits[0]?.highlights.name; // readonly HighlightFragment[]
 ```
 
 Names accumulate, de-duplicate and sort the same way. A requested field the
-engine did not highlight is present and empty rather than missing. See
+adapter returned nothing for is present and empty rather than missing. See
 [highlights](highlights.md).
 
 ## `page({ current, size })`
@@ -152,9 +152,10 @@ products.search(text).page({ current: 2, size: 50 });
 products.search(text).page({ size: 50 }).page({ current: 3 }); // page 3 of 50
 ```
 
-Zero, a negative number, a fraction, and a bare number such as `page(2)` are
-refused as you call them, with a `ScoutError` whose code is
-`"configuration"`. A page size the engine cannot
+Zero, a negative number and a fraction are refused as you call them, with a
+`ScoutError` whose code is `"configuration"`. A bare number such as `page(2)`
+is a compile error, because `page` takes `{ current, size }`. A page size the
+engine cannot
 serve is refused by the adapter with `"unsupported-feature"` when the search
 runs, before anything is sent. See [pagination](pagination.md).
 
@@ -215,9 +216,10 @@ The order inside `execute()` is fixed:
 5. Map the answer into hits, page, total, facets and highlights, validating
    each document on the way.
 
-Nothing reaches the engine before step 4, and an adapter refuses what its
-engine cannot express before it sends anything, so a search that cannot mean
-what it says is never sent and never billed.
+Nothing reaches the engine before step 4, and an adapter refuses what it knows
+its engine cannot express before it sends anything, so such a search is never
+sent and never billed. What only the answer can show, such as an HTTP backend's
+refusal, is refused when the answer arrives.
 
 The `signal` is optional. When it aborts, the promise rejects at once with a
 `ScoutError` whose code is `"aborted"` and whose `cause` is the signal's

@@ -22,7 +22,9 @@ const scout = new Scout({
 ```
 
 What an engine cannot express, its adapter refuses with a `ScoutError` whose
-`code` is `"unsupported-feature"`, before anything is sent. It is never dropped
+`code` is `"unsupported-feature"`: before anything is sent when the limit is
+known in advance, and when the answer arrives when only the answer shows it, as
+with an HTTP backend's refusal. It is never dropped
 and never emulated over the one page that came back, because a silently
 narrower search returns results that look right and are not.
 
@@ -303,7 +305,7 @@ fuse({
 Fuse returns every match, so the adapter filters, sorts and pages the whole set
 in process and the total is exact. A profile over fewer keys than Fuse indexes
 becomes a Fuse logical query naming each of them, which extended and token
-search cannot run, so there it is refused. Highlights need `includeMatches` on
+search cannot run, so there a non-blank query is refused. Highlights need `includeMatches` on
 the instance you pass. Facets are refused.
 
 ## HTTP, your own endpoint

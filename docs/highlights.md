@@ -63,8 +63,10 @@ result.hits[0]?.highlights.name; // [] when the engine highlighted nothing
 ```
 
 The core fills an empty array for every field the search requested, so rendering
-never checks for `undefined`. An empty array means the engine matched nothing
-in that field, which is the truth rather than a gap.
+never checks for `undefined`. An empty array means the adapter returned nothing
+for that field. Fuse.js returns a field it did not match as one part with
+`matched: false` instead, so render parts the same way whether or not any
+matched.
 
 ## `truncated` says whether the value was cut
 

@@ -69,11 +69,11 @@ returned no buckets for that field, which is usually because nothing matched.
 
 ## `exhaustive` is the engine's own admission
 
-`exhaustive` says whether the engine counted every match or only a sample. It is
-`"unknown"` when the engine said nothing, and it is never inferred from the
-number of buckets that arrived. Typesense reports `sampled` on each facet, so a
-sampled facet is `false` and any other is `true`. [Adapters](adapters.md) says
-what the others report.
+`exhaustive` says whether the facet is complete. It is `"unknown"` when the
+engine said nothing, and what incomplete means is the engine's. Typesense
+reports `sampled` on each facet, so a sampled facet is `false` and any other is
+`true`; Orama counts every match but lists only some values, so a truncated
+list is `false`. [Adapters](adapters.md) says what the others report.
 
 A filter that can match nothing is answered by the core without the engine,
 and then every requested facet is empty and `exhaustive: true`, because an

@@ -85,8 +85,8 @@ Each is a `ScoutError`, raised before Fuse is asked anything.
 - A facet is `unsupported-feature`: Fuse has no facet index.
 - A highlight is `unsupported-feature` when Fuse was built without
   `includeMatches`, rather than an invented range.
-- A profile over fewer keys than Fuse indexes is `unsupported-feature` with
-  `useTokenSearch` on, whose logical queries lack the corpus statistics token
+- A non-blank query on a profile over fewer keys than Fuse indexes is
+  `unsupported-feature` with `useTokenSearch` on, whose logical queries lack the corpus statistics token
   search needs, or with `useExtendedSearch` on, where `!term` would read per
   key instead of across them.
 - A profile searching a field Fuse does not index is `configuration`.

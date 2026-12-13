@@ -88,8 +88,8 @@ sets none of their defaults.
 Every failure is a `ScoutError` with a `code`: `"configuration"`,
 `"unsupported-feature"`, `"validation"`, `"provider"`, `"aborted"` or
 `"disposed"`. An engine that cannot express part of a search refuses it with
-`"unsupported-feature"` before anything is sent, and never answers a narrower
-search. An engine's own error is preserved on `cause`.
+`"unsupported-feature"`, before anything is sent wherever the adapter knows the
+limit, and never answers a narrower search. An engine's own error is preserved on `cause`.
 
 `execute()` rejects rather than returning an error value, because it feeds
 TanStack Query, which only enters its error state when the query function
