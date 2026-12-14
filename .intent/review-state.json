@@ -655,6 +655,18 @@
       "evidence": [
         "Changed: packages/adapters/typesense/README.md at a588992fc7cb4c123d4fcee2b14a774128276a8c"
       ]
+    },
+    "source:scripts/verify-release.mjs": {
+      "fingerprint": "a6fe60eec0e91a9f2d64378541c4b918198d1fd00eec8e0261f4ca57869d0033",
+      "snapshot": {
+        "scripts/verify-release.mjs": "02e9e7c6b52d511d2b1b05be24d92b3e478892473807f201fe90ad42f93e113e"
+      },
+      "head": "05270cf088df10e19f250f50b0e84459cd2fa2be",
+      "outcome": "no-change",
+      "reason": "Release tooling: the tag parser strips only a whole version. No skill covers releasing.",
+      "evidence": [
+        "Changed: scripts/verify-release.mjs at 05270cf088df10e19f250f50b0e84459cd2fa2be"
+      ]
     }
   }
 }
