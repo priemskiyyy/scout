@@ -35,15 +35,16 @@ const packages = Object.fromEntries(
 
 const tag = process.env.RELEASE_TAG;
 
-// A release tag names its package: `<unscoped name>-v<version>`. A version
-// always starts with a digit, so a package name ending in `-v...` is never
-// mistaken for the version suffix.
+// A release tag names its package: `<name>-v<version>`. Only a whole
+// `x.y.z` version is stripped, so a name ending in `-v6` stays intact.
 const fromTag =
   tag === undefined
     ? []
     : [
         Object.keys(packages).find(
-          (name) => name.split("/").at(-1) === tag.replace(/-v\d[\w.+-]*$/, ""),
+          (name) =>
+            name.split("/").at(-1) ===
+            tag.replace(/-v\d+\.\d+\.\d+(?:-[\w.-]+)?$/, ""),
         ) ?? tag,
       ];
 
