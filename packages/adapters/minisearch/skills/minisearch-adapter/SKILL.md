@@ -48,7 +48,7 @@ const catalogue = new MiniSearch<Product>({
 
 let revision = 0;
 
-export const addProducts = (items: readonly Product[]) => {
+export const addProducts = (items: Product[]) => {
   catalogue.addAll(items);
   revision += 1;
 };
@@ -97,7 +97,7 @@ const catalogue = new MiniSearch<Product>({ fields: ["name", "brand"] });
 
 let revision = 0;
 
-export const loadProducts = (items: readonly Product[]) => {
+export const loadProducts = (items: Product[]) => {
   for (const item of items) {
     byId.set(item.id, item);
   }
