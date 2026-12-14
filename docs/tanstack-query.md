@@ -29,7 +29,7 @@ The result keeps every type the index gave it: `hit.document` is your document,
 
 Two fields, and nothing else:
 
-```ts
+```ts no-check
 {
   queryKey: search.key(),
   queryFn: ({ signal }) => search.execute({ signal }),

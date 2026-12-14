@@ -247,7 +247,7 @@ anything:
 
 ```ts
 // ScoutError { code: "unsupported-feature" }: MiniSearch reports no facets.
-await minisearchBacked.search("boot").facets("category").execute();
+await minisearchBacked.search("boot").facets("brand").execute();
 ```
 
 It is never dropped, and it is never emulated over the one page that came back,

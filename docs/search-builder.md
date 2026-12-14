@@ -115,7 +115,7 @@ replica index on Algolia.
 
 Requests facets, and puts the requested fields on the result type.
 
-```ts
+```ts expect-error=TS2339
 const result = await products.search(text).facets("brand").execute();
 
 result.facets.brand.values; // typed

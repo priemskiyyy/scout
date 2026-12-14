@@ -26,7 +26,7 @@ cache of your own. Never build one by hand.
 
 ## The shape
 
-```ts
+```ts no-check
 ["scout", indexName, canonicalRequest];
 ```
 

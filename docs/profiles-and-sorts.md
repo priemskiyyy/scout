@@ -64,7 +64,7 @@ same thing. No adapter sorts the page it got back.
 Algolia has no per request sort. An alternative order is a replica index, so its
 adapter takes one replica per sort:
 
-```ts
+```ts no-check
 replicas: { priceAsc: "products_price_asc" },
 ```
 

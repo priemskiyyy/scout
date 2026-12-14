@@ -10,24 +10,26 @@ closed union, so one handler covers all of them.
 ```ts
 import { ScoutError } from "@priemskiyyy/scout";
 
-try {
-  await products.search(text).facets("brand").execute();
-} catch (error) {
-  if (!(error instanceof ScoutError)) {
+export const showBrands = async (text: string) => {
+  try {
+    return renderBrands(await products.search(text).facets("brand").execute());
+  } catch (error) {
+    if (!(error instanceof ScoutError)) {
+      throw error;
+    }
+
+    if (error.code === "unsupported-feature") {
+      // This engine cannot do it, and a retry will not change that.
+      return renderWithoutFacets();
+    }
+
+    if (error.code === "validation") {
+      return reportSchemaDrift(error);
+    }
+
     throw error;
   }
-
-  if (error.code === "unsupported-feature") {
-    // This engine cannot do it, and a retry will not change that.
-    return renderWithoutFacets();
-  }
-
-  if (error.code === "validation") {
-    return reportSchemaDrift(error);
-  }
-
-  throw error;
-}
+};
 ```
 
 The codes are `"configuration"`, `"unsupported-feature"`, `"validation"`,

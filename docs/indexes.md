@@ -47,7 +47,7 @@ const scout = new Scout({
   },
 });
 
-const products = scout.index("products");
+const productIndex = scout.index("products");
 ```
 
 Each index is bound to the adapter under the same name. An index without an
@@ -88,7 +88,7 @@ hits would otherwise await fifty times.
 
 ## The document id
 
-```ts
+```ts no-check
 id: (product) => product.id;
 ```
 
@@ -106,7 +106,7 @@ does it; see [recipes](recipes.md).
 
 ## Searchable
 
-```ts
+```ts no-check
 searchable: ["name", "brand"],
 ```
 
@@ -146,7 +146,7 @@ kind. Scout has no indexing or admin API, so the engine side stays yours.
 
 ## Sorts and profiles
 
-```ts
+```ts no-check
 sorts: { priceAsc: { price: "asc" } },
 profiles: { autocomplete: { searchable: ["name"] } },
 ```

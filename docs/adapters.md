@@ -63,6 +63,8 @@ pnpm add @priemskiyyy/scout-typesense@next typesense
 ```
 
 ```ts
+import { typesense } from "@priemskiyyy/scout-typesense";
+
 typesense({
   client,
   collection: "products",
@@ -86,6 +88,9 @@ pnpm add @priemskiyyy/scout-algolia algoliasearch
 ```
 
 ```ts
+import { algolia } from "@priemskiyyy/scout-algolia";
+import { algoliasearch } from "algoliasearch";
+
 algolia({
   client: algoliasearch(appId, searchOnlyApiKey),
   indexName: "products",
@@ -123,6 +128,11 @@ pnpm add @priemskiyyy/scout-meilisearch@next meilisearch
 ```
 
 ```ts
+import { meilisearch } from "@priemskiyyy/scout-meilisearch";
+import { Meilisearch } from "meilisearch";
+
+const client = new Meilisearch({ host, apiKey: searchKey });
+
 meilisearch({
   index: client.index("products"),
   profiles: { titles: { matchingStrategy: "all" } },
@@ -153,6 +163,11 @@ pnpm add @priemskiyyy/scout-mongodb@next mongodb
 ```
 
 ```ts
+import { mongodb } from "@priemskiyyy/scout-mongodb";
+import { MongoClient } from "mongodb";
+
+const client = new MongoClient(uri);
+
 mongodb({
   collection: client.db("shop").collection("products"),
   index: "products",
@@ -185,6 +200,11 @@ pnpm add @priemskiyyy/scout-elasticsearch@next @elastic/elasticsearch
 ```
 
 ```ts
+import { Client } from "@elastic/elasticsearch";
+import { elasticsearch } from "@priemskiyyy/scout-elasticsearch";
+
+const client = new Client({ node, auth: { apiKey } });
+
 elasticsearch({
   client,
   index: "products",
@@ -217,6 +237,11 @@ pnpm add @priemskiyyy/scout-opensearch@next @opensearch-project/opensearch
 ```
 
 ```ts
+import { Client } from "@opensearch-project/opensearch";
+import { opensearch } from "@priemskiyyy/scout-opensearch";
+
+const client = new Client({ node });
+
 opensearch({
   client,
   index: "products",
@@ -237,6 +262,9 @@ pnpm add @priemskiyyy/scout-orama@next @orama/orama
 ```
 
 ```ts
+import { search } from "@orama/orama";
+import { orama } from "@priemskiyyy/scout-orama";
+
 orama({
   db,
   search,
@@ -269,6 +297,9 @@ pnpm add @priemskiyyy/scout-minisearch@next minisearch
 ```
 
 ```ts
+import { minisearch } from "@priemskiyyy/scout-minisearch";
+import MiniSearch from "minisearch";
+
 minisearch({
   index: catalogue,
   wildcard: MiniSearch.wildcard,
@@ -293,6 +324,9 @@ pnpm add @priemskiyyy/scout-fuse@next fuse.js
 ```
 
 ```ts
+import { fuse } from "@priemskiyyy/scout-fuse";
+import Fuse from "fuse.js";
+
 fuse({
   index: new Fuse(documents, {
     keys: ["name", "description"],
@@ -315,6 +349,8 @@ pnpm add @priemskiyyy/scout-http@next
 ```
 
 ```ts
+import { http } from "@priemskiyyy/scout-http";
+
 http({
   fingerprint: "catalogue-api",
   request: async ({ search, signal }) => {
