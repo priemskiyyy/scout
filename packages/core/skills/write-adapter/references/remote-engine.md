@@ -165,7 +165,11 @@ export const engine = ({
 ## Translating the filter tree
 
 ```ts
-import type { FilterExpression, FilterValue } from "@priemskiyyy/scout";
+import type {
+  FilterExpression,
+  FilterOperator,
+  FilterValue,
+} from "@priemskiyyy/scout";
 
 type Operand = FilterValue | readonly FilterValue[];
 
@@ -178,7 +182,7 @@ const OPERATORS = {
   lte: "<=",
   in: "IN",
   "not-in": "NOT IN",
-};
+} satisfies Record<Exclude<FilterOperator, "between">, string>;
 
 const encode = (value: Operand): string => {
   if (typeof value === "string") {
@@ -219,5 +223,6 @@ This grammar is made up: map each node onto the engine's own syntax and escaping
 
 - The filter is `null` when nothing is filtered out, and never reaches the adapter when it can match nothing.
 - Every group has at least two members and none of its own kind. Set operands are sorted and de-duplicated, and each comparison carries its operator's value type, so a translator reads operands and never checks them. The AST spells the set negation `"not-in"`.
+- `OPERATORS` satisfies a record over every operator but `between`, so an operator Scout adds later fails the build until the translator maps it.
 - Escape every string value, because the conformance suite sends `a"b\c:d`. Map `eq` to the engine's exact equality, never a token match, and push a negation down where the engine cannot negate a group.
 - Refuse a tree or a field the engine cannot express with `unsupported-feature`, and a value it cannot encode with `configuration`.

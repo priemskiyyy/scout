@@ -168,8 +168,14 @@ export const findBrand = async (brand: string, signal: AbortSignal) => {
 
 Use this when showing a result count.
 
-```ts
+<!-- snippet: check -->
+
+```ts no-check
 import type { SearchTotal } from "@priemskiyyy/scout";
+
+const assertNever = (value: never): never => {
+  throw new Error(`Unhandled: ${JSON.stringify(value)}`);
+};
 
 export const getResultsLabel = (total: SearchTotal) => {
   if (total.accuracy === "unknown") {
@@ -180,15 +186,20 @@ export const getResultsLabel = (total: SearchTotal) => {
     return `${total.value} results`;
   }
 
+  if (total.accuracy === "estimated") {
+    return `About ${total.value} results`;
+  }
+
   if (total.accuracy === "lower-bound") {
     return `${total.value}+ results`;
   }
 
-  return `About ${total.value} results`;
+  return assertNever(total.accuracy);
 };
 ```
 
 - `total.value` does not exist on the `"unknown"` branch, so the compiler forces the check.
+- Each accuracy gets its own branch, and `assertNever` fails the build when a new one appears instead of labelling it like another.
 - `"estimated"` is the engine's approximation, and `"lower-bound"` is a capped count.
 - Scout never computes a total from the hits it received.
 

@@ -70,6 +70,8 @@ export const loadFacets = async (text: string, signal: AbortSignal) => {
 };
 ```
 
+Every other code is rethrown on purpose, so the caller's error handling sees it unchanged.
+
 Read `error.cause` for the engine's own message and stack on a `provider` error that wraps an adapter failure. Scout does not flatten it into `message`, which never carries a credential.
 
 ## Retry only provider failures
