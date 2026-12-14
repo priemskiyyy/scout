@@ -2,20 +2,40 @@
 
 Every failure Scout reports is a `ScoutError` with a `code` from a closed union, and an adapter failure it wraps keeps the original error on `cause`. Nothing in Scout returns an error value.
 
-| Code                  | Raised when                                                                                                                                                                                                                                        | Retry?                                    |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| `configuration`       | a mistake visible without the engine: a sort with no fields, a missing or extra adapter, an undeclared index, sort, profile, facet, highlight or filter field, an invalid page, reversed `between` bounds, a reserved or non-plain provider option | No: fix the code                          |
-| `unsupported-feature` | the adapter's engine cannot express part of the search; adapters refuse their known limits before sending, while an HTTP backend's refusal and a Typesense preset that turns on grouping are refused after the request                             | No: the same search is refused every time |
-| `validation`          | a returned document failed the index schema (with `validate: "error"`); the issues are on `cause`                                                                                                                                                  | No: fix the schema or use `"skip"`        |
-| `provider`            | the engine or its SDK failed, with the original on `cause`, or returned a facet value that is not of its declared type, named in the message                                                                                                       | Yes, with backoff                         |
-| `aborted`             | the signal passed to `execute({ signal })` fired; `cause` is the signal's reason (`undefined` on React Native)                                                                                                                                     | No: it was stopped on purpose             |
-| `disposed`            | `scout.dispose()` ran before the search settled, or before it started                                                                                                                                                                              | No: build a new `Scout`                   |
+| Code                  | Raised when                                                               | Retry                                     |
+| --------------------- | ------------------------------------------------------------------------- | ----------------------------------------- |
+| `configuration`       | A mistake is visible without the engine, as listed below                  | No: fix the code                          |
+| `unsupported-feature` | The adapter's engine cannot express part of the search                    | No: the same search is refused every time |
+| `validation`          | A returned document failed the index schema under `validate: "error"`     | No: fix the schema or use `"skip"`        |
+| `provider`            | The engine or its SDK failed, or returned a facet value of the wrong type | Yes, with backoff                         |
+| `aborted`             | The signal passed to `execute({ signal })` fired                          | No: it was stopped on purpose             |
+| `disposed`            | `scout.dispose()` ran before the search settled, or before it started     | No: build a new `Scout`                   |
+
+A `configuration` error reports one of these:
+
+- a sort with no fields;
+- a missing or extra adapter;
+- an undeclared index, sort, profile, facet, highlight or filter field;
+- an invalid page;
+- reversed `between` bounds;
+- a reserved or non-plain provider option.
+
+What each code carries:
+
+- `unsupported-feature`: adapters refuse their known limits before sending. An HTTP backend's refusal, and a Typesense preset that turns on grouping, are refused after the request.
+- `validation`: the schema's issues are on `cause`.
+- `provider`: the original error is on `cause`. A facet value that is not of its declared type is named in the message.
+- `aborted`: `cause` is the signal's reason, which is `undefined` on React Native.
 
 ## Where each one surfaces
 
-- `index()`, `new Scout()`, `.page()`, `.where()` and `key()` throw synchronously: `.where()` runs its callback at once, so reversed `between` bounds throw there, and `key()` resolves the search, so an undeclared sort read from a URL throws there.
-- `execute()` never throws synchronously; it rejects with every code, including the `configuration` errors that resolving the search finds.
-- `queryOptions(search)` and `infiniteQueryOptions(search)` call `key()` while building the options, so they throw synchronously for a search `key()` would refuse.
+- These throw synchronously:
+  - `index()` and `new Scout()`;
+  - `.page()`;
+  - `.where()`, which runs its callback at once, so reversed `between` bounds throw there;
+  - `key()`, which resolves the search, so an undeclared sort read from a URL throws there.
+- `execute()` never throws synchronously. It rejects with every code, including the `configuration` errors that resolving the search finds.
+- `queryOptions(search)` and `infiniteQueryOptions(search)` call `key()` while building the options. So they throw synchronously for any search that `key()` refuses.
 
 ## Handle by code
 
@@ -50,7 +70,7 @@ export const loadFacets = async (text: string, signal: AbortSignal) => {
 };
 ```
 
-Read `error.cause` for the engine's own message and stack on a `provider` error that wraps an adapter failure; Scout does not flatten it into `message`, which never carries a credential.
+Read `error.cause` for the engine's own message and stack on a `provider` error that wraps an adapter failure. Scout does not flatten it into `message`, which never carries a credential.
 
 ## Retry only provider failures
 

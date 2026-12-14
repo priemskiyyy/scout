@@ -1,13 +1,13 @@
 ---
 name: test-searches
-description: "Use when testing application code that searches with Scout
-  (@priemskiyyy/scout/mock): createMockSearchAdapter to record the resolved
-  request an engine would receive, answer with documents, hold answers and
-  settle them in any order, fail or refuse a search, ignore the abort signal
-  and count disposals; testing filters built from UI state, cancellation,
-  stale answers, error states and TanStack Query options without a search
-  engine. Not for testing an adapter against the conformance suite
-  (write-adapter)."
+description: "Use when writing tests for application code that searches
+  with @priemskiyyy/scout, without a search engine: checking the request a
+  filter built from UI state sends, answering with fixture documents,
+  controlling the order answers arrive in, testing cancellation and stale
+  answers, simulating an engine failure or refusal, counting disposals, or
+  testing TanStack Query options. Uses createMockSearchAdapter from
+  @priemskiyyy/scout/mock. Not for testing an adapter against the conformance
+  suite (write-adapter)."
 metadata:
   purpose: "Teach how to test code that builds and runs Scout searches against the mock adapter, so tests assert the request the core resolved and the result it mapped instead of mocking Scout itself."
   type: core
@@ -28,7 +28,21 @@ requires:
 
 Read build-searches first: these tests exercise the builders and results it describes.
 
-`createMockSearchAdapter` from `@priemskiyyy/scout/mock` is an adapter for tests. Bound to the application's own index declaration in a real `Scout`, it records every request after the core resolved it, answers with what the test says, and can hold, fail, refuse or ignore cancellation on purpose. Everything else stays real: filter normalisation, query identity, document validation, facet decoding and page derivation.
+`createMockSearchAdapter` from `@priemskiyyy/scout/mock` is an adapter for tests. Bound to the application's own index declaration in a real `Scout`, it records every request after the core resolved it, answers with what the test says, and can hold, fail, refuse or ignore cancellation on purpose. Everything else stays real:
+
+- filter normalisation;
+- query identity;
+- document validation;
+- facet decoding;
+- page derivation.
+
+## Rules
+
+- Bind the mock adapter to the real index declaration in a real `Scout`, and never mock Scout itself (see Setup).
+- Assert the resolved request's fields, the mapped result or the error code, never only that a search ran (see Common Mistakes).
+- Check fixture documents against the schema's type with `satisfies` (see Answer with documents that pass the schema).
+- Pass `hold: true` whenever the test controls when answers arrive (see Hold answers to test cancellation and ordering).
+- Create the `Scout` and the mock in each test, and dispose the `Scout` at the end (see Setup).
 
 ## Setup
 
@@ -88,21 +102,30 @@ test("a price cap reaches the engine as a range", async () => {
 });
 ```
 
-Code under test takes an index handle typed with `SearchAdapter`, so production passes `scout.index("products")` from the Typesense-backed instance and the test passes the mock-backed one; both are the same declaration. Keep the declaration in its own module so a test imports it without building the production client.
+- Code under test takes an index handle typed with `SearchAdapter`. Production passes `scout.index("products")` from the Typesense-backed instance and the test passes the mock-backed one, over the same declaration.
+- Keep the declaration in its own module, so a test imports it without building the production client.
 
-| Option                                 | Effect                                                                             |
-| -------------------------------------- | ---------------------------------------------------------------------------------- |
-| `response`                             | `(request) => response`, the answer when not holding; throwing refuses or fails    |
-| `hold`                                 | every answer waits until the test calls `settle` or `fail` on the recorded request |
-| `ignoreSignal`                         | the mock keeps running after abort, like an SDK with no cancellation               |
-| `fingerprint`                          | what `fingerprint()` returns, `"mock"` by default; it joins every `key()`          |
-| `sorts`, `profiles`, `reservedOptions` | the adapter configuration the `Scout` constructor and resolution check             |
+| Option                                 | Effect                                                                                      |
+| -------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `response`                             | A function from the request to the answer, used when not holding; throwing refuses or fails |
+| `hold`                                 | Every answer waits until the test calls `settle` or `fail` on the recorded request          |
+| `ignoreSignal`                         | The mock keeps running after an abort, like an SDK with no cancellation                     |
+| `fingerprint`                          | What `fingerprint()` returns, `"mock"` by default; it joins every `key()`                   |
+| `sorts`, `profiles`, `reservedOptions` | The adapter configuration that the `Scout` constructor and search resolution check          |
 
-Without `response` or `hold`, every search answers with no hits and an exact total of 0. `mock.requests` holds `{ request, aborted(), settle(response), fail(reason) }` per search; `mock.disposals()` counts `dispose` calls.
+Without `response` or `hold`, every search answers with no hits and an exact total of 0. Each entry of `mock.requests` is one search, with:
+
+- `request`, the resolved request the engine would receive;
+- `aborted()`, whether its signal fired;
+- `settle(response)` and `fail(reason)`, which answer a held request.
+
+`mock.disposals()` counts `dispose` calls.
 
 ## Core Patterns
 
 ### Answer with documents that pass the schema
+
+Use this when a test checks how results, facets and pages are mapped.
 
 ```ts
 import { Scout } from "@priemskiyyy/scout";
@@ -158,9 +181,12 @@ test("results map documents, facets and the page", async () => {
 });
 ```
 
-Documents pass through the index schema, so an invalid fixture fails the search with `validation` exactly as production would. Check fixtures against the schema's type with `satisfies`. The page is derived by the core from the total, the page size and the hit count, so assert it rather than setting it.
+- Documents pass through the index schema, so an invalid fixture fails the search with `validation` exactly as production would. Check fixtures against the schema's type with `satisfies`.
+- The core derives the page from the total, the page size and the hit count, so assert it rather than setting it.
 
 ### Hold answers to test cancellation and ordering
+
+Use this when a test covers aborts, stale answers or answers that arrive out of order.
 
 ```ts
 import { Scout } from "@priemskiyyy/scout";
@@ -208,9 +234,13 @@ test("an aborted search rejects even if its answer arrives later", async () => {
 });
 ```
 
-The adapter is called synchronously inside `execute()`, so `mock.requests` holds the request as soon as `execute()` returns. With `hold`, the test settles requests in any order. `ignoreSignal` models an SDK that cannot cancel: the core still rejects the caller at once and refuses the late answer.
+- The adapter is called synchronously inside `execute()`, so `mock.requests` holds the request as soon as `execute()` returns.
+- With `hold`, the test settles requests in any order.
+- `ignoreSignal` models an SDK that cannot cancel: the core still rejects the caller at once and refuses the late answer.
 
 ### Fail and refuse on purpose
+
+Use this when a test covers an error state or a screen's fallback for a refused feature.
 
 ```ts
 import { Scout, ScoutError } from "@priemskiyyy/scout";
@@ -262,9 +292,12 @@ test("a refusal reaches the caller unchanged", async () => {
 });
 ```
 
-Anything that is not a `ScoutError` becomes `provider` with the original on `cause`; a `ScoutError` passes through unchanged, which is how a test drives the screen's `unsupported-feature` fallback.
+- Anything that is not a `ScoutError` becomes `provider`, with the original on `cause`.
+- A `ScoutError` passes through unchanged, which is how a test drives the screen's `unsupported-feature` fallback.
 
 ### Test TanStack Query options without a component
+
+Use this when a test checks query identity or cache sharing.
 
 ```ts
 import { Scout } from "@priemskiyyy/scout";
@@ -297,25 +330,150 @@ test("two equivalent searches share one cache entry", async () => {
 });
 ```
 
-The query key is `search.key()`, which already includes the mock's fingerprint, so a test asserts cache sharing by counting cache entries. Counting `mock.requests` instead also counts refetches: with the default `staleTime` of 0, the second `fetchQuery` fetches again into the same entry.
+- The query key is `search.key()`, which already includes the mock's fingerprint, so a test asserts cache sharing by counting cache entries.
+- Counting `mock.requests` instead also counts refetches: with the default `staleTime` of 0, the second `fetchQuery` fetches again into the same entry.
 
 ## Common Mistakes
 
 ### HIGH: Mocking Scout instead of binding the mock adapter
 
-`vi.mock("src/search")` or a hand-rolled fake builder skips filter normalisation, identity, validation and page derivation, so tests pass while production searches send something else. Bind `createMockSearchAdapter().adapter` to the real declaration in a real `Scout`. Source: src/mock/createMockSearchAdapter.ts.
+Wrong:
+
+```ts
+import { expect, test, vi } from "vitest";
+import { searchProducts } from "src/searchProducts";
+import type { ProductIndex } from "src/searchProducts";
+
+test("a price cap filters the search", () => {
+  const where = vi.fn();
+  const page = () => ({ where });
+  const fakeIndex = { search: () => ({ facets: () => ({ page }) }) };
+
+  searchProducts(fakeIndex as unknown as ProductIndex, "boots", 100);
+
+  expect(where).toHaveBeenCalled();
+});
+```
+
+Correct:
+
+```ts
+import { Scout } from "@priemskiyyy/scout";
+import { createMockSearchAdapter } from "@priemskiyyy/scout/mock";
+import { expect, test } from "vitest";
+import { products } from "src/products";
+import { searchProducts } from "src/searchProducts";
+
+test("a price cap reaches the engine as a range", async () => {
+  const mock = createMockSearchAdapter();
+  const scout = new Scout({
+    indexes: { products },
+    adapters: { products: mock.adapter },
+  });
+
+  await searchProducts(scout.index("products"), "boots", 100).execute();
+
+  expect(mock.requests[0]?.request.filter).toEqual({
+    type: "comparison",
+    field: "price",
+    operator: "lte",
+    value: 100,
+  });
+
+  scout.dispose();
+});
+```
+
+A `vi.mock("src/search")` or a hand-rolled fake builder skips filter normalisation, identity, validation and page derivation, so tests pass while production searches send something else. Bind `createMockSearchAdapter().adapter` to the real declaration in a real `Scout`. Source: src/mock/createMockSearchAdapter.ts.
 
 ### HIGH: Asserting that a search ran instead of what it asked
 
-`expect(mock.requests).toHaveLength(1)` alone proves nothing about the filter, sort, facets or page. Assert `mock.requests[n]?.request` with the values the UI state should produce; the request is the resolved one, with the sort as `{ name, by }`, the profile's `searchable` fields and the normalised filter. Source: src/types/AdapterSearchRequest.ts.
+Wrong:
+
+```ts
+import { Scout } from "@priemskiyyy/scout";
+import { createMockSearchAdapter } from "@priemskiyyy/scout/mock";
+import { expect, test } from "vitest";
+import { products } from "src/products";
+import { searchProducts } from "src/searchProducts";
+
+test("a price cap searches", async () => {
+  const mock = createMockSearchAdapter();
+  const scout = new Scout({
+    indexes: { products },
+    adapters: { products: mock.adapter },
+  });
+
+  await searchProducts(scout.index("products"), "boots", 100).execute();
+
+  expect(mock.requests).toHaveLength(1);
+
+  scout.dispose();
+});
+```
+
+Correct:
+
+```ts
+import { Scout } from "@priemskiyyy/scout";
+import { createMockSearchAdapter } from "@priemskiyyy/scout/mock";
+import { expect, test } from "vitest";
+import { products } from "src/products";
+import { searchProducts } from "src/searchProducts";
+
+test("a price cap reaches the engine as a range", async () => {
+  const mock = createMockSearchAdapter();
+  const scout = new Scout({
+    indexes: { products },
+    adapters: { products: mock.adapter },
+  });
+
+  await searchProducts(scout.index("products"), "boots", 100).execute();
+
+  expect(mock.requests[0]?.request).toMatchObject({
+    query: "boots",
+    facets: ["brand"],
+    filter: { field: "price", operator: "lte", value: 100 },
+  });
+
+  scout.dispose();
+});
+```
+
+A request count alone proves nothing about the filter, sort, facets or page. Assert `mock.requests[n]?.request` with the values the UI state should produce. The request is the resolved one, with the sort as `{ name, by }`, the profile's `searchable` fields and the normalised filter. Source: src/types/AdapterSearchRequest.ts.
 
 ### HIGH: Fixture documents that fail the schema
 
-A response document missing a schema field rejects the whole search with `validation`, or is dropped and counted on `skipped` under `validate: "skip"`. Check fixtures against the schema's output type with `satisfies`. Source: src/utils/internal/mapSearchResponse.ts.
+Wrong:
+
+```ts
+export const boots = {
+  id: "p1",
+  name: "Trail boots",
+  price: 120,
+};
+```
+
+Correct:
+
+```ts
+import type { Product } from "src/products";
+
+export const boots = {
+  id: "p1",
+  name: "Trail boots",
+  brand: "Nimbus",
+  price: 120,
+  inStock: true,
+  tags: ["waterproof"],
+} satisfies Product;
+```
+
+A response document missing a schema field rejects the whole search with `validation`, or is dropped and counted on `skipped` under `validate: "skip"`. Check fixtures against the schema's output type with `satisfies`, so the compiler finds the missing field first. Source: src/utils/internal/mapSearchResponse.ts.
 
 ### MEDIUM: Expecting the mock to evaluate filters
 
-The mock answers with `response(request)` or an empty result; it never matches documents against the query or filter. When a test needs real matching, bind an in-process engine (Fuse.js, MiniSearch, Orama) to the same declaration instead. Source: src/mock/createMockSearchAdapter.ts.
+The mock answers with `response(request)` or an empty result, and never matches documents against the query or filter. When a test needs real matching, bind an in-process engine such as Fuse.js, MiniSearch or Orama to the same declaration instead. Source: src/mock/createMockSearchAdapter.ts.
 
 ### MEDIUM: Settling a request that is not held
 
@@ -327,6 +485,7 @@ A `Scout` or mock shared between tests carries recorded requests and held answer
 
 ## Completion
 
-- Each test builds its own `Scout` over the real declaration with a fresh mock, and disposes it.
-- Assertions name the resolved request's fields, the mapped result, or the `ScoutError` code, never only that something was called.
-- Watch each new test fail once (break the filter, drop the signal) before trusting it.
+- Each test builds its own `Scout` over the real declaration with a fresh mock, and disposes it. If a `Scout` or a mock lives at module level, move it into the test.
+- Assertions name the resolved request's fields, the mapped result or the `ScoutError` code. If a test only checks that something was called, assert `mock.requests[n]?.request` instead.
+- Search the tests for `vi.mock` of a module that exports a `Scout`: there are none. If there is one, bind the mock adapter instead.
+- Break the filter or drop the signal once, and watch each new test fail before trusting it. If it still passes, it asserts too little.
