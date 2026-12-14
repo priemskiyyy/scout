@@ -141,6 +141,10 @@ whatever `id()` returned, so it is stable across pages and refetches.
 The total is the part most wrappers throw away:
 
 ```ts
+const assertNever = (value: never): never => {
+  throw new Error(`Unhandled: ${JSON.stringify(value)}`);
+};
+
 const getLabel = (total: SearchTotal) => {
   if (total.accuracy === "unknown") {
     return "Many results";
@@ -150,14 +154,22 @@ const getLabel = (total: SearchTotal) => {
     return `${total.value} results`;
   }
 
-  return `About ${total.value} results`;
+  if (total.accuracy === "estimated") {
+    return `About ${total.value} results`;
+  }
+
+  if (total.accuracy === "lower-bound") {
+    return `${total.value}+ results`;
+  }
+
+  return assertNever(total.accuracy);
 };
 ```
 
 The `"unknown"` branch carries no `value` at all, so the compiler makes you
-handle it. Each accuracy maps to something the engine actually reported, and
-Scout never fabricates a count. [Pagination](pagination.md) covers the whole
-model.
+handle it, and `assertNever` fails the build if an accuracy is ever added. Each
+accuracy maps to something the engine actually reported, and Scout never
+fabricates a count. [Pagination](pagination.md) covers the whole model.
 
 Highlights come back as parts rather than HTML:
 

@@ -124,6 +124,10 @@ So reading `result.total.value` without checking `accuracy` first is a compile
 error, not a runtime surprise:
 
 ```ts
+const assertNever = (value: never): never => {
+  throw new Error(`Unhandled: ${JSON.stringify(value)}`);
+};
+
 const getLabel = (total: SearchTotal) => {
   if (total.accuracy === "unknown") {
     return "Many results";
@@ -133,11 +137,15 @@ const getLabel = (total: SearchTotal) => {
     return `${total.value} results`;
   }
 
+  if (total.accuracy === "estimated") {
+    return `About ${total.value} results`;
+  }
+
   if (total.accuracy === "lower-bound") {
     return `${total.value}+ results`;
   }
 
-  return `About ${total.value} results`;
+  return assertNever(total.accuracy);
 };
 ```
 
