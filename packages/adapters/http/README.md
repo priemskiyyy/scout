@@ -73,6 +73,7 @@ const scout = new Scout({
 When the answer's shape is not yours to vouch for, check it inside `request` with your schema library before Scout reads it:
 
 ```ts
+import { http } from "@priemskiyyy/scout-http";
 import { z } from "zod";
 
 const Answer = z.union([
