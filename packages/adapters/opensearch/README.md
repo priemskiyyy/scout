@@ -19,6 +19,7 @@ reaches the same index through your own endpoint and
 ## Use
 
 ```ts
+// src/search.ts
 import { Client } from "@opensearch-project/opensearch";
 import { index, Scout } from "@priemskiyyy/scout";
 import { opensearch } from "@priemskiyyy/scout-opensearch";
@@ -36,7 +37,7 @@ const products = index({
   profiles: { names: { searchable: ["name"] } },
 });
 
-const scout = new Scout({
+export const scout = new Scout({
   indexes: { products },
   adapters: {
     products: opensearch({
@@ -71,6 +72,8 @@ Parameters Scout does not write pass through `.provider()`, typed as
 `OpenSearchSearchOptions`. They go in the body beside what Scout writes:
 
 ```ts
+import { scout } from "src/search";
+
 scout.index("products").search("shoe").provider({ min_score: 1.5 });
 ```
 
