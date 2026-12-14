@@ -110,7 +110,7 @@
       ]
     },
     "skill:packages/core/skills/build-searches/SKILL.md": {
-      "fingerprint": "c0a02699d5bc7834054ea5571dd89965c50a7931a7f145158d31f0ffb3b5e0c9",
+      "fingerprint": "642f3ee2af0d23724ff5e73838ea38ea8cbe5f18e029e288d4609af433bf9aa8",
       "snapshot": {
         "docs/facets.md": "5fbbd79a23e6bde3036e74154f3a3f9508061697bfa85ffd0514f293ddcebd47",
         "docs/filters.md": "2c98e410da15f4c0f41b9be6bc558a316450dbeb0a1d141dce521269fb023a16",
@@ -122,22 +122,17 @@
         "packages/core/skills/build-searches/references/errors.md": "9e44b60cac76efbfc5364c86cf4a2e50bfca8c05500650afaea0f7be95d366e1",
         "packages/core/src/types/SearchBuilder.ts": "9899833dedd069e6cd8483853f156f091128cdd972e8dfb0f4711ae580e3a1b8",
         "packages/core/src/types/SearchResult.ts": "d0128145f8992f0d93d07d1035a7770304203733a27e50e91a582e392332f6c3",
-        "packages/core/src/types/SearchTotal.ts": "dbee8d8d1569f06ea5efc6f3aa10da74f295ac04d7d60fed1a3f1ef7465e2fe0",
+        "packages/core/src/types/SearchTotal.ts": "7de535152ec01d524c1c9dbf6e41bee82385d049f1831ac65a41355772efacc3",
         "packages/core/src/utils/ScoutError.ts": "58b37c6c881cfa03ecd8bb00cc0f5ed7182aa66f5c2e1a265f733488c75169d2",
         "packages/core/src/utils/internal/createSearchBuilder.ts": "a4ba873ae4419d39c931083bbecaeec79514d46bf94b6f84dac1c391750c78bc",
         "packages/core/src/utils/internal/executeSearch.ts": "60bee45154af333530bbf82c33e57b21954671f5402b5eea1c05b5a4713de6fa",
         "packages/core/src/utils/internal/getSearchPage.ts": "0e4ed767f03b8151b39764e45975ca8d9e692ab6506071a15733f29f0299d7dc"
       },
-      "head": "e0e067b0f544907c97a9407cb1cf175da2194743",
-      "outcome": "updated",
-      "reason": "Dispatch on closed unions made exhaustive: the results label gives every total accuracy its own branch ending in assertNever, kept no-check for Intent and checked by the snippet verifier through the snippet check marker; the filter translator lookup satisfies a record over every operator but between; the errors reference says the other codes are rethrown on purpose",
+      "head": "f2a86aedbf4d0c51da83f8ebbb87a4528a1ca1e9",
+      "outcome": "no-change",
+      "reason": "JSDoc example only: it now labels every accuracy like build-searches already does",
       "evidence": [
-        "Changed: docs/pagination.md",
-        "Changed: docs/search-builder.md",
-        "Changed: docs/troubleshooting.md",
-        "Changed: packages/core/skills/build-searches/SKILL.md",
-        "Changed: packages/core/skills/build-searches/references/errors.md",
-        "node scripts/verify-snippets.mjs: 269 snippets compile, 160 of them in skills"
+        "Changed: packages/core/src/types/SearchTotal.ts at f2a86aedbf4d0c51da83f8ebbb87a4528a1ca1e9"
       ]
     },
     "skill:packages/core/skills/declare-indexes/SKILL.md": {
@@ -250,7 +245,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "2394dfdd38845dbf30cb14869551937014261720e35dc1249e97f0858a0e8286",
+      "fingerprint": "9684abeae97f11fa8db63fd6970522c9dca476363e7aac549b7e29cb8fc05647",
       "snapshot": {
         "_artifacts/domain_map.yaml": "ae2c027856a53a42bd1938d582902b4703b3a3376a71845b6aeafa6d95281510",
         "_artifacts/skill_spec.md": "8e2dc80f66259015ded14c63fa4891f62692c7cc7a09e1bffe5d1a5f6048e7e7",
@@ -330,7 +325,7 @@
         "packages/core/src/types/SearchAdapter.ts": "e0c5a723e0c23944fb5280fc7f953e68567c614fb7beec2c512d9a36ca7341b2",
         "packages/core/src/types/SearchBuilder.ts": "9899833dedd069e6cd8483853f156f091128cdd972e8dfb0f4711ae580e3a1b8",
         "packages/core/src/types/SearchResult.ts": "d0128145f8992f0d93d07d1035a7770304203733a27e50e91a582e392332f6c3",
-        "packages/core/src/types/SearchTotal.ts": "dbee8d8d1569f06ea5efc6f3aa10da74f295ac04d7d60fed1a3f1ef7465e2fe0",
+        "packages/core/src/types/SearchTotal.ts": "7de535152ec01d524c1c9dbf6e41bee82385d049f1831ac65a41355772efacc3",
         "packages/core/src/utils/Scout.ts": "dd2605014b6c7348f41a1d460378f39e301eebc7a15a777d6e1081078638ff37",
         "packages/core/src/utils/ScoutError.ts": "58b37c6c881cfa03ecd8bb00cc0f5ed7182aa66f5c2e1a265f733488c75169d2",
         "packages/core/src/utils/createHighlightMarkers.ts": "9d0d666a252f34232db3fb6b2ecc8d6882269d8bb858f4bb16a17d711c09a71a",
@@ -347,23 +342,11 @@
         "packages/tanstack-query/src/infiniteQueryOptions.ts": "5f1d038498463ae5569a6a02d3348bdb63a49e6f23e36fd069d6bb0bfc5c2114",
         "packages/tanstack-query/src/queryOptions.ts": "18a5f696d7a7061b65d860db355d508587bc23471816cf5993b3ef1bbba83542"
       },
-      "head": "e0e067b0f544907c97a9407cb1cf175da2194743",
+      "head": "f2a86aedbf4d0c51da83f8ebbb87a4528a1ca1e9",
       "outcome": "no-change",
-      "reason": "Docs examples and two skill examples were corrected without changing what the skills cover, so the planning records still hold",
+      "reason": "JSDoc example only: it now labels every accuracy like build-searches already does",
       "evidence": [
-        "Changed: docs/adapters.md",
-        "Changed: docs/getting-started.md",
-        "Changed: docs/indexes.md",
-        "Changed: docs/internals/query-identity.md",
-        "Changed: docs/pagination.md",
-        "Changed: docs/profiles-and-sorts.md",
-        "Changed: docs/search-builder.md",
-        "Changed: docs/tanstack-query.md",
-        "Changed: docs/troubleshooting.md",
-        "Changed: packages/core/skills/build-searches/SKILL.md",
-        "Changed: packages/core/skills/build-searches/references/errors.md",
-        "Changed: packages/core/skills/write-adapter/references/remote-engine.md",
-        "node scripts/verify-snippets.mjs: 269 snippets compile, 160 of them in skills"
+        "Changed: packages/core/src/types/SearchTotal.ts at f2a86aedbf4d0c51da83f8ebbb87a4528a1ca1e9"
       ]
     },
     "source:docs/index.md": {
