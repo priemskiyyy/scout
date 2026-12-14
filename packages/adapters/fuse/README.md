@@ -37,7 +37,7 @@ const products = index({
   profiles: { names: { searchable: ["name"] } },
 });
 
-const engine = new Fuse(catalogue, {
+const engine = new Fuse(documents, {
   keys: ["name", "description"],
   threshold: 0.3,
   includeMatches: true,
