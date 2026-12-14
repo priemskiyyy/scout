@@ -19,6 +19,7 @@ endpoint, for example with `@priemskiyyy/scout-http`.
 ## Use
 
 ```ts
+// src/search.ts
 import { index, Scout } from "@priemskiyyy/scout";
 import { mongodb } from "@priemskiyyy/scout-mongodb";
 import { MongoClient } from "mongodb";
@@ -36,7 +37,7 @@ const products = index({
   profiles: { names: { searchable: ["name"] } },
 });
 
-const scout = new Scout({
+export const scout = new Scout({
   indexes: { products },
   adapters: {
     products: mongodb({
@@ -85,6 +86,8 @@ Options Scout does not write pass through `.provider()`, typed as
 `MongoSearchOptions`:
 
 ```ts
+import { scout } from "src/search";
+
 scout.index("products").search("shoe").provider({ concurrent: true });
 ```
 
