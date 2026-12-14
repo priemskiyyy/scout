@@ -174,12 +174,12 @@ Scout runs one typed search against several engines: the index declaration is th
 
 ## Subsystems & Reference Candidates
 
-| Skill          | Subsystems                                                                | Reference candidates                  |
-| -------------- | ------------------------------------------------------------------------- | ------------------------------------- |
-| build-searches | filters, sorts and profiles, pages and totals, facets, highlights, errors | errors (references/errors.md)         |
-| query-searches | single and infinite queries, React, Vue, Solid, Svelte                    | frameworks (references/frameworks.md) |
-| write-adapter  | filter translation, highlights, totals, fingerprint, conformance suite    | none                                  |
-| test-searches  | mock adapter, held answers, refusals and failures                         | none                                  |
+| Skill          | Subsystems                                                                | Reference candidates                        |
+| -------------- | ------------------------------------------------------------------------- | ------------------------------------------- |
+| build-searches | filters, sorts and profiles, pages and totals, facets, highlights, errors | errors (references/errors.md)               |
+| query-searches | single and infinite queries, React, Vue, Solid, Svelte                    | frameworks (references/frameworks.md)       |
+| write-adapter  | filter translation, highlights, totals, fingerprint, conformance suite    | remote-engine (references/remote-engine.md) |
+| test-searches  | mock adapter, held answers, refusals and failures                         | none                                        |
 
 ## Remaining Gaps
 

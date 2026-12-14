@@ -30,7 +30,7 @@ skills:
   - name: declare-indexes
     slug: declare-indexes
     domain: indexes
-    description: 'Use when declaring a Scout search index or binding engines to it (@priemskiyyy/scout): index({ schema, id, searchable, filterable, facetable, highlightable, sorts, profiles, validate }) with a Zod, Valibot or ArkType schema, new Scout({ indexes, adapters }), naming sorts and profiles, adapter configuration keyed by sort or profile name, validate "error" or "skip", serving one declaration from several engines, or fixing compile errors about undeclared fields, sorts, profiles or adapters. Not for building searches (build-searches) or disposing a Scout (scout-lifecycle).'
+    description: "Use when declaring what a Scout search index holds and allows with @priemskiyyy/scout: typing searches from a Zod, Valibot or ArkType schema, naming sorts and profiles, binding each index to a search engine adapter, serving one declaration from several engines, deciding what happens to a document that fails the schema, or fixing compile errors about undeclared fields, sorts, profiles or adapters. Not for building or running searches (build-searches) or deciding where the Scout instance lives (scout-lifecycle)."
     packages:
       - "@priemskiyyy/scout"
     tasks:
@@ -68,7 +68,7 @@ skills:
   - name: build-searches
     slug: build-searches
     domain: searching
-    description: "Use when searching with Scout (@priemskiyyy/scout): scout.index(name).search(text) with where filters, and/or/not, conditional filters, sort, profile, facets, highlight, page, provider options, key() and execute({ signal }); reading hits, total accuracy, page.next, facets, highlight parts, skipped and took; browsing with an empty query; or handling ScoutError codes such as unsupported-feature. Not for declaring the index (declare-indexes) or fetching through TanStack Query (@priemskiyyy/scout-tanstack-query#query-searches)."
+    description: "Use when building, running or reading a search with @priemskiyyy/scout: filtering with where and and, or, not, adding a filter only when a value is set, sorting, choosing a profile, requesting facets and highlights, paging, passing engine-specific options, cancelling with a signal, browsing with an empty query, showing totals, next pages, facet counts and highlighted text, or handling a ScoutError such as unsupported-feature. Not for declaring the index (declare-indexes) or caching searches (@priemskiyyy/scout-tanstack-query#query-searches)."
     packages:
       - "@priemskiyyy/scout"
     tasks:
@@ -110,7 +110,7 @@ skills:
   - name: scout-lifecycle
     slug: scout-lifecycle
     domain: lifecycle
-    description: "Use when deciding where a Scout instance lives and when it ends (@priemskiyyy/scout): one Scout per application or per security context, scout.dispose() on sign-out or an account, tenant or permission change, one Scout per request in server rendering, holding the current instance so components never search a disposed one, aborting searches and which engines cancel on the wire, keeping credentials out of fingerprints, provider options and query keys, filters versus restricted keys, and what the index.native client escape hatch costs."
+    description: "Use when deciding where a Scout instance lives and when it ends with @priemskiyyy/scout: one instance for the app, per signed-in session or per server request, replacing it on sign-out or an account, tenant or permission change, letting components read the current instance, aborting searches, keeping credentials out of query keys, restricting results with engine keys instead of filters, or calling the engine client directly. Not for declaring indexes (declare-indexes) or caching searches (@priemskiyyy/scout-tanstack-query#query-searches)."
     packages:
       - "@priemskiyyy/scout"
     tasks:
@@ -158,7 +158,7 @@ skills:
   - name: write-adapter
     slug: write-adapter
     domain: engines
-    description: "Use when writing a Scout adapter for a search engine, SDK or in-process index that has none (@priemskiyyy/scout, @priemskiyyy/scout/adapter, @priemskiyyy/scout/testing): the SearchAdapter object with name, native, fingerprint, search, reservedOptions, sorts, profiles and dispose; translating the normalised filter; refusing with unsupported-feature; mapping totals and facet exhaustiveness honestly; highlight markers with createHighlightMarkers and splitHighlight; matchesFilter for an in-process engine; and passing the testSearchAdapter conformance suite. For a JSON endpoint you own, use @priemskiyyy/scout-http (http-adapter) instead."
+    description: "Use when connecting @priemskiyyy/scout to a search engine, SDK or in-process index that has no adapter yet: writing the SearchAdapter object, translating the filter tree, refusing what the engine cannot do, reporting totals and facet completeness honestly, mapping highlights safely with the helpers from @priemskiyyy/scout/adapter, matching filters in process, or running the testSearchAdapter conformance suite from @priemskiyyy/scout/testing. Not for a JSON endpoint you own (@priemskiyyy/scout-http#http-adapter) or for testing application code (test-searches)."
     packages:
       - "@priemskiyyy/scout"
     tasks:
@@ -200,7 +200,7 @@ skills:
   - name: test-searches
     slug: test-searches
     domain: testing
-    description: "Use when testing application code that searches with Scout (@priemskiyyy/scout/mock): createMockSearchAdapter to record the resolved request an engine would receive, answer with documents, hold answers and settle them in any order, fail or refuse a search, ignore the abort signal and count disposals; testing filters built from UI state, cancellation, stale answers, error states and TanStack Query options without a search engine. Not for testing an adapter against the conformance suite (write-adapter)."
+    description: "Use when writing tests for application code that searches with @priemskiyyy/scout, without a search engine: checking the request a filter built from UI state sends, answering with fixture documents, controlling the order answers arrive in, testing cancellation and stale answers, simulating an engine failure or refusal, counting disposals, or testing TanStack Query options. Uses createMockSearchAdapter from @priemskiyyy/scout/mock. Not for testing an adapter against the conformance suite (write-adapter)."
     packages:
       - "@priemskiyyy/scout"
     tasks:
@@ -241,7 +241,7 @@ skills:
   - name: query-searches
     slug: query-searches
     domain: caching
-    description: "Use when fetching Scout searches through TanStack Query (@priemskiyyy/scout-tanstack-query) in React, React Native, Vue, Solid or Svelte: queryOptions(search) and infiniteQueryOptions(search) with useQuery, useInfiniteQuery, createQuery, prefetchQuery or ensureQueryData; deriving the search from component state instead of copying results in an effect; infinite scroll with flattenHits and page.next 'unknown'; search as you type with debounce and enabled; staleTime and retry choices; wrapping queryFn without losing the signal; invalidating the ['scout'] prefix; and sort names read from a URL."
+    description: "Use when showing Scout results with TanStack Query through @priemskiyyy/scout-tanstack-query in React, React Native, Vue, Solid or Svelte: building query options from a search, deriving the search from component state, infinite scroll and load more, search as you type with a debounce, loading on the server or in a route loader, refreshing results after a write, choosing staleTime and retry, wrapping queryFn, or reading a sort name from the URL. Not for building the search itself (@priemskiyyy/scout#build-searches) or deciding where the QueryClient lives (@priemskiyyy/scout#scout-lifecycle)."
     packages:
       - "@priemskiyyy/scout-tanstack-query"
     tasks:
@@ -293,7 +293,7 @@ skills:
   - name: typesense-adapter
     slug: typesense-adapter
     domain: engines
-    description: "Use when binding a Scout index to Typesense (@priemskiyyy/scout-typesense): typesense({ client, collection, profiles }), a SearchClient with a search-only or scoped search key, a collection schema that serves the declared filters, facets and sorts, prefix profiles, TypesenseSearchOptions through .provider() (num_typos, max_facet_values, include_fields, search_cutoff_ms), estimated totals, grouped searches through the native client, and the 250 hit page and three field sort limits."
+    description: "Use when serving a Scout index from a Typesense collection with @priemskiyyy/scout-typesense: creating a collection schema that serves the declared filters, facets and sorts, giving the browser a search-only or per-tenant scoped key, tuning typos, facet value counts and cutoffs through provider options, running grouped searches, or fixing provider errors, failed validation and refused page sizes or sorts. Not for declaring the index (declare-indexes) or deciding where the Scout instance lives (scout-lifecycle)."
     packages:
       - "@priemskiyyy/scout-typesense"
     tasks:
@@ -329,7 +329,7 @@ skills:
   - name: http-adapter
     slug: http-adapter
     domain: engines
-    description: "Use when a Scout index is served by your own backend endpoint (@priemskiyyy/scout-http): http({ fingerprint, request }) with your own fetch or API client, passing the signal, reading the current auth token per request, validating an untrusted answer, typed provider options with http<TOptions>(), the ScoutWireResponse and refusal wire format, and writing the endpoint that receives the portable search: allow-lists, tenant from the session, honest totals and highlight parts."
+    description: "Use when a Scout index is served by your own backend endpoint with @priemskiyyy/scout-http: writing the request function with your own fetch or API client, passing the abort signal, reading a fresh auth token per request, validating an answer from a backend you do not control, typing request parameters as provider options, answering in Scout's wire format, or writing the endpoint so it trusts nothing the browser sends. Not for adapting a search engine SDK (write-adapter)."
     packages:
       - "@priemskiyyy/scout-http"
     tasks:
@@ -370,7 +370,7 @@ skills:
   - name: orama-adapter
     slug: orama-adapter
     domain: engines
-    description: "Use when binding a Scout index to an in-process Orama database (@priemskiyyy/scout-orama): orama({ db, search, revision, profiles }) with Orama's own search function, an Orama schema whose property kinds serve the declared filters, facets and sorts (enum for filtered strings, number for ranges), a corpus revision bumped after every insert, update, remove or load, boost, tolerance and threshold profiles, no provider options, no highlights, and no cancellation."
+    description: "Use when serving a Scout index from an Orama database in the same process with @priemskiyyy/scout-orama: choosing Orama property kinds so declared filters, facets and sorts work, tuning boost, tolerance and threshold per profile, keeping cached results current after inserts, updates and removals, refreshing a list already on screen, or fixing searches refused for a string filter, an enum search, highlights or provider options. Not for declaring the index (declare-indexes) or highlighting matches (fuse-adapter)."
     packages:
       - "@priemskiyyy/scout-orama"
     tasks:
@@ -411,7 +411,7 @@ skills:
   - name: minisearch-adapter
     slug: minisearch-adapter
     domain: engines
-    description: "Use when binding a Scout index to an in-process MiniSearch instance (@priemskiyyy/scout-minisearch): minisearch({ index, wildcard, revision, resolve, profiles }), MiniSearch.wildcard for empty-query browsing, storeFields or resolve so results pass the schema and filters can read fields, a corpus revision bumped after add, discard, replace or removeAll, prefix, fuzzy, boost and combineWith profiles, provider options that must stay plain data, and refused facets and highlights."
+    description: "Use when serving a Scout index from a MiniSearch instance in the same process with @priemskiyyy/scout-minisearch: storing or resolving the fields each result needs, browsing with an empty search box, tuning prefix, fuzzy and boost per profile or per search, keeping cached results current after adding or discarding documents, or fixing searches refused for missing fields, the wildcard, functions in provider options, facets or highlights. Not for declaring the index (declare-indexes)."
     packages:
       - "@priemskiyyy/scout-minisearch"
     tasks:
@@ -447,7 +447,7 @@ skills:
   - name: fuse-adapter
     slug: fuse-adapter
     domain: engines
-    description: "Use when binding a Scout index to a Fuse.js instance (@priemskiyyy/scout-fuse) for fuzzy search in process: fuse({ index, revision }), Fuse keys that cover every searchable and profile field, includeMatches for highlights, profiles over fewer keys and the extended and token search refusal, a corpus revision bumped after setCollection, add or remove, filters and sorts evaluated over every match, no facets and no provider options."
+    description: "Use when serving a Scout index from a Fuse.js instance in the same process with @priemskiyyy/scout-fuse: building the instance so every searched field and highlight works, narrowing a search with a profile, browsing with an empty box, keeping cached results current after adding, removing or replacing documents, or fixing searches refused for a missing key, highlights, facets or provider options. Not for declaring the index (declare-indexes) or counting facets in process (orama-adapter)."
     packages:
       - "@priemskiyyy/scout-fuse"
     tasks:
