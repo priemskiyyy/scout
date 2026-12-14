@@ -7,7 +7,7 @@ description: "Fuse.js fuzzy search with portable filters and sorts, exact pagina
 ## Installation
 
 ```sh
-pnpm add @priemskiyyy/scout@next @priemskiyyy/scout-fuse@next fuse.js
+pnpm add @priemskiyyy/scout @priemskiyyy/scout-fuse fuse.js
 ```
 
 | Scout       | Fuse.js mapping                                                        |

@@ -14,8 +14,7 @@ TanStack Query keeps the fetching and caching it is already good at.
 
 ## npm preview
 
-The initial npm preview uses the `next` dist-tag. Add `@next` when installing
-Scout packages. This release includes the core, TanStack Query integration,
+This npm preview includes the core, TanStack Query integration,
 HTTP, Typesense, Algolia, Meilisearch, MongoDB Search, Elasticsearch,
 OpenSearch, Orama, MiniSearch and Fuse.js adapters.
 
@@ -26,7 +25,7 @@ limits. The API may change during the preview.
 ## Search something
 
 ```sh
-pnpm add @priemskiyyy/scout@next @priemskiyyy/scout-typesense@next zod
+pnpm add @priemskiyyy/scout @priemskiyyy/scout-typesense zod
 ```
 
 ```ts
@@ -111,7 +110,7 @@ without it.
 ## With TanStack Query
 
 ```sh
-pnpm add @priemskiyyy/scout-tanstack-query@next
+pnpm add @priemskiyyy/scout-tanstack-query
 ```
 
 ```ts
