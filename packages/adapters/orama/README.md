@@ -81,8 +81,12 @@ for the index through its fingerprint. Bump it whenever the corpus changes:
 after an insert, an update, a removal, a `load()` or a rebuild.
 
 ```ts
-insert(db, product);
-revision += 1;
+import { insert } from "@orama/orama";
+
+export const addProduct = async (product: Product) => {
+  await insert(db, product);
+  revision += 1;
+};
 ```
 
 Forget to bump it and TanStack Query keeps answering from the old corpus until
