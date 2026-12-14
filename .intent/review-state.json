@@ -3,10 +3,10 @@
   "baseline": "d4e4ba45418b5e9c29c07c2cb92642c48890f943",
   "items": {
     "skill:packages/adapters/fuse/skills/fuse-adapter/SKILL.md": {
-      "fingerprint": "729a6c70469d191cce2b66d54ea22d058d88cb6574fb8f47c37af3a15750be07",
+      "fingerprint": "acd036fe537eac4ffa26a38ac88a8a5f68d5988c141d8da3c63a9de939041cf1",
       "snapshot": {
         "docs/adapters.md": "389b2f0a2922f1acf4cb3233ad7a014e4a6f6161f3fd63deec34cb1fc231d96b",
-        "packages/adapters/fuse/skills/fuse-adapter/SKILL.md": "e78a6faf1698996050d591724516e6b7a3ea4a1f5af6066405f88889c2bd19a4",
+        "packages/adapters/fuse/skills/fuse-adapter/SKILL.md": "814cfc07b86ca68fd7caa53d6b7d4a01c010191e1d48d57d3320d3ec11c9d0af",
         "packages/adapters/fuse/src/fuse.ts": "ea7efe3e3e02d171155697853495bbfa2d475c3c353dab6efff6b5158dbdfd6b",
         "packages/adapters/fuse/src/types/FuseAdapterOptions.ts": "29b1edc37069e528bc549f16a636ed40e6ac76c77c8bc8f9d924f13d75b7179b",
         "packages/adapters/fuse/src/types/FuseIndex.ts": "7913bc4fcf8d96ca9b6102ef73497717391a294fd3c2482461b3933a58bb5473",
@@ -14,19 +14,19 @@
         "packages/adapters/fuse/src/utils/getQueryFromRequest.ts": "02abd1e9f0ce3361ee1debd928535f75293fb7937f5173feb017b400141bef0b",
         "packages/adapters/fuse/src/utils/getSortedHits.ts": "d4c8bde08bc1462a9dcb64fb207b26a5de6ed891161209132584f7a7499d2019"
       },
-      "head": "a588992fc7cb4c123d4fcee2b14a774128276a8c",
+      "head": "1933de0ed2c7296884654dad6336344a900df947",
       "outcome": "no-change",
-      "reason": "Install wording only: the packages install from the default dist-tag",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "Changed: docs/adapters.md at a588992fc7cb4c123d4fcee2b14a774128276a8c"
+        "Changed: packages/adapters/fuse/skills/fuse-adapter/SKILL.md at 1933de0ed2c7296884654dad6336344a900df947"
       ]
     },
     "skill:packages/adapters/http/skills/http-adapter/SKILL.md": {
-      "fingerprint": "dc29609b3e8e56b02f1bc821369cd7f3ecb26b8d3c4a2d984c91854ff6ab0017",
+      "fingerprint": "a15a8974d3b7b84af18d67363b7f3385c26aca6f957c72fc71a586d0ca634695",
       "snapshot": {
         "docs/adapters.md": "389b2f0a2922f1acf4cb3233ad7a014e4a6f6161f3fd63deec34cb1fc231d96b",
         "docs/security.md": "ae8f44e3e81e9425b62a23a276b8d7c330fed5f5c84d4bb76454f08c8a22760a",
-        "packages/adapters/http/skills/http-adapter/SKILL.md": "b43c128881c34ad76bb667812774f96bab7167feabeb4adaf7e6376e3e10d16a",
+        "packages/adapters/http/skills/http-adapter/SKILL.md": "ca4e06bdd0878b80df1834264fa18c5c996e455fa70c80c32598dbaa38f60588",
         "packages/adapters/http/src/http.ts": "5aa548a477742002f964d7da760e4dd402aa34259fd8ff733150815fb89675b5",
         "packages/adapters/http/src/types/HttpAdapterOptions.ts": "cc79d4c34b110cbbc644aba40cdbd9359b85d3857752f920f460eb2f21415d4b",
         "packages/adapters/http/src/types/HttpRequest.ts": "d8ba68d711eb272243472a7038eef73e5940f15e7b89fc496ad6131373f65eb8",
@@ -34,18 +34,18 @@
         "packages/adapters/http/src/types/ScoutWireResponse.ts": "a04173f6df6386c71bead3660300392ae78a24926696cc6542666145ae9729d3",
         "packages/adapters/http/src/utils/getFacetsFromResponse.ts": "221cb0ab97915468c72162b46438359f30c2e0d9820358c6f5c1b629ca421803"
       },
-      "head": "a588992fc7cb4c123d4fcee2b14a774128276a8c",
+      "head": "1933de0ed2c7296884654dad6336344a900df947",
       "outcome": "no-change",
-      "reason": "Install wording only: the packages install from the default dist-tag",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "Changed: docs/adapters.md at a588992fc7cb4c123d4fcee2b14a774128276a8c"
+        "Changed: packages/adapters/http/skills/http-adapter/SKILL.md at 1933de0ed2c7296884654dad6336344a900df947"
       ]
     },
     "skill:packages/adapters/minisearch/skills/minisearch-adapter/SKILL.md": {
-      "fingerprint": "812bca0d2158630b23de2df9ceed5a4acdf1b2bc6b5b79807e1ca92cb25dd078",
+      "fingerprint": "b43718c36ce7af205d87e16e21c50b5007fc2250668cf3780082aae5fb7b0665",
       "snapshot": {
         "docs/adapters.md": "389b2f0a2922f1acf4cb3233ad7a014e4a6f6161f3fd63deec34cb1fc231d96b",
-        "packages/adapters/minisearch/skills/minisearch-adapter/SKILL.md": "e82f3bc494cc058e5d76f7a1b93a881ab19b3b04c58b5e3d0281491a66122651",
+        "packages/adapters/minisearch/skills/minisearch-adapter/SKILL.md": "17c3d796c27c31960c76e1d22005a25d1797040e1b1498f89519bd083dc977b9",
         "packages/adapters/minisearch/src/minisearch.ts": "1f475f4035b8772da91f049c54a8fc0e2606834f0fc3383ec3897a5a42231850",
         "packages/adapters/minisearch/src/types/MiniSearchOptions.ts": "a46394a0608a82b777186f4566bdee60a2137abde59364e4746a6b12833543e3",
         "packages/adapters/minisearch/src/types/MiniSearchProfile.ts": "ff96478beed33bc5e66b01a8712bc4a6ba7ed762cd4b830339a68bedcc05083d",
@@ -54,18 +54,18 @@
         "packages/adapters/minisearch/src/utils/getResultsFromIndex.ts": "40b038cc4f0178f1b2ff5d0f7bbbbdb85892a5da792b9b5164c3a9a6915b830f",
         "packages/adapters/minisearch/src/utils/getSearchOptions.ts": "59626ecda8feeac496a9c38251583d1f3ac5f83bea4013039c00c27f41edf14e"
       },
-      "head": "a588992fc7cb4c123d4fcee2b14a774128276a8c",
+      "head": "1933de0ed2c7296884654dad6336344a900df947",
       "outcome": "no-change",
-      "reason": "Install wording only: the packages install from the default dist-tag",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "Changed: docs/adapters.md at a588992fc7cb4c123d4fcee2b14a774128276a8c"
+        "Changed: packages/adapters/minisearch/skills/minisearch-adapter/SKILL.md at 1933de0ed2c7296884654dad6336344a900df947"
       ]
     },
     "skill:packages/adapters/orama/skills/orama-adapter/SKILL.md": {
-      "fingerprint": "a3432da00002cfbff1e2bf65bb7691c1d5234983a3ee201bc20b34d86d1dc701",
+      "fingerprint": "ebc42565862cb6f5326f85ecf159a815974cd04fcd3578558fad271e45cfb734",
       "snapshot": {
         "docs/adapters.md": "389b2f0a2922f1acf4cb3233ad7a014e4a6f6161f3fd63deec34cb1fc231d96b",
-        "packages/adapters/orama/skills/orama-adapter/SKILL.md": "ca5d1960d236100bd0ce6da29227eac62fcc5ce94c6df3f3afc63b00ba93273d",
+        "packages/adapters/orama/skills/orama-adapter/SKILL.md": "4ccd126b151bf430535420fce5c40ead66ea2c18809e1fed02281c14f39ac502",
         "packages/adapters/orama/src/orama.ts": "f1840092877dc53a27f683f5ebf8c88371eaa99ae731b0e89829f69f9bd25d8a",
         "packages/adapters/orama/src/types/OramaSearchAdapterOptions.ts": "6c8f46043d9a12f3e8614a4b65d91294eca9a9b86cc7eaee3a3a7d5a6cfdfd0e",
         "packages/adapters/orama/src/types/OramaSearchProfile.ts": "f67cb58d2bcf48042f399207099914c9700db951270bcb7d23ad7068cb7a1af5",
@@ -74,19 +74,19 @@
         "packages/adapters/orama/src/utils/getSortByFromSort.ts": "f80af341aff0b7bf6a34e9d36a3b6190c05c2c88d583cc18ca442a611382f933",
         "packages/adapters/orama/src/utils/getWhereFromFilter.ts": "17aaa56e65039c323989b21e7fd49fd5b8f0c355131819df32f3d3a6430a0f27"
       },
-      "head": "a588992fc7cb4c123d4fcee2b14a774128276a8c",
+      "head": "1933de0ed2c7296884654dad6336344a900df947",
       "outcome": "no-change",
-      "reason": "Install wording only: the packages install from the default dist-tag",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "Changed: docs/adapters.md at a588992fc7cb4c123d4fcee2b14a774128276a8c"
+        "Changed: packages/adapters/orama/skills/orama-adapter/SKILL.md at 1933de0ed2c7296884654dad6336344a900df947"
       ]
     },
     "skill:packages/adapters/typesense/skills/typesense-adapter/SKILL.md": {
-      "fingerprint": "747d05edfc2869700ec1454df533aa179d41f6b1850b971116e701bc4491c6e6",
+      "fingerprint": "e2bcaf3e523e7fedcf32357a706bc2670a4ffecdaed926afe9b910af691b6ee4",
       "snapshot": {
         "docs/adapters.md": "389b2f0a2922f1acf4cb3233ad7a014e4a6f6161f3fd63deec34cb1fc231d96b",
         "docs/security.md": "ae8f44e3e81e9425b62a23a276b8d7c330fed5f5c84d4bb76454f08c8a22760a",
-        "packages/adapters/typesense/skills/typesense-adapter/SKILL.md": "8be2f1d043898c5f9ab970c70c0c27c1802e39d9d082dcd7efe0cfe033892629",
+        "packages/adapters/typesense/skills/typesense-adapter/SKILL.md": "3d6445b18791a21fe8b5572301a2d33441d219f5b64cf16ee9bac700924ad94d",
         "packages/adapters/typesense/src/types/TypesenseAdapterOptions.ts": "2512f8d698200587c5d955d2c234d48967540d451ca0e1dcc97daf6b91c591d6",
         "packages/adapters/typesense/src/types/TypesenseSearchOptions.ts": "b5f11fc71dcafb551834e47cf7f89755635eb4e098983d9cd38a019531022fa0",
         "packages/adapters/typesense/src/typesense.ts": "663cc73888872da4e886bc2aeec670414852b5eb8a3d536fc5e089ff92493ae9",
@@ -97,15 +97,15 @@
         "packages/adapters/typesense/src/utils/getSearchParameters.ts": "0364510b40544766ea9bf095c22c7e57139b184cf20acfcf6b3c3ad283d852e6",
         "packages/adapters/typesense/src/utils/getTotalEntriesCountFromResponse.ts": "156c6cd884aaeb94f05a2804d2d002919919ab3922f76c6782900418e6b88ed1"
       },
-      "head": "a588992fc7cb4c123d4fcee2b14a774128276a8c",
+      "head": "1933de0ed2c7296884654dad6336344a900df947",
       "outcome": "no-change",
-      "reason": "Install wording only: the packages install from the default dist-tag",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "Changed: docs/adapters.md at a588992fc7cb4c123d4fcee2b14a774128276a8c"
+        "Changed: packages/adapters/typesense/skills/typesense-adapter/SKILL.md at 1933de0ed2c7296884654dad6336344a900df947"
       ]
     },
     "skill:packages/core/skills/build-searches/SKILL.md": {
-      "fingerprint": "642f3ee2af0d23724ff5e73838ea38ea8cbe5f18e029e288d4609af433bf9aa8",
+      "fingerprint": "f023bdbc17cda0400f96021d058cc1523a531c2e9245a416f052007c6c816051",
       "snapshot": {
         "docs/facets.md": "5fbbd79a23e6bde3036e74154f3a3f9508061697bfa85ffd0514f293ddcebd47",
         "docs/filters.md": "2c98e410da15f4c0f41b9be6bc558a316450dbeb0a1d141dce521269fb023a16",
@@ -113,7 +113,7 @@
         "docs/pagination.md": "1fb5107aee4b6bfa2c0f8cdcc92456b3b19ddb06db6abb313ac7cc847b490164",
         "docs/search-builder.md": "d40f05501b72fb59ebc554353be16f687ad56012bf9155f191898eb28be2f747",
         "docs/troubleshooting.md": "a780762bdbaf1924ce1e03ea804ed76ba42f21c017be0c383fbdafc993d8097a",
-        "packages/core/skills/build-searches/SKILL.md": "5d75a195cc1c9a9feff5934b6f0bb755bf38315ddf698ccf3b5f34e59cfa01fa",
+        "packages/core/skills/build-searches/SKILL.md": "b05ce9a4c578bd57476979bdae7e4d7dc67b31a69f8a4ddd6d775078ba07d5ff",
         "packages/core/skills/build-searches/references/errors.md": "9e44b60cac76efbfc5364c86cf4a2e50bfca8c05500650afaea0f7be95d366e1",
         "packages/core/src/types/SearchBuilder.ts": "9899833dedd069e6cd8483853f156f091128cdd972e8dfb0f4711ae580e3a1b8",
         "packages/core/src/types/SearchResult.ts": "d0128145f8992f0d93d07d1035a7770304203733a27e50e91a582e392332f6c3",
@@ -123,76 +123,76 @@
         "packages/core/src/utils/internal/executeSearch.ts": "60bee45154af333530bbf82c33e57b21954671f5402b5eea1c05b5a4713de6fa",
         "packages/core/src/utils/internal/getSearchPage.ts": "0e4ed767f03b8151b39764e45975ca8d9e692ab6506071a15733f29f0299d7dc"
       },
-      "head": "f2a86aedbf4d0c51da83f8ebbb87a4528a1ca1e9",
+      "head": "1933de0ed2c7296884654dad6336344a900df947",
       "outcome": "no-change",
-      "reason": "JSDoc example only: it now labels every accuracy like build-searches already does",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "Changed: packages/core/src/types/SearchTotal.ts at f2a86aedbf4d0c51da83f8ebbb87a4528a1ca1e9"
+        "Changed: packages/core/skills/build-searches/SKILL.md at 1933de0ed2c7296884654dad6336344a900df947"
       ]
     },
     "skill:packages/core/skills/declare-indexes/SKILL.md": {
-      "fingerprint": "864d7309f134a0aacc7b60f1f5956d5e0cac2f9cf52a6c67bc44fc8ac6bb6b9d",
+      "fingerprint": "f7eab900861603ca8cc34a347d1446ba42ea073ed05af8302a73e98fdf79e016",
       "snapshot": {
         "docs/getting-started.md": "3eff12aa437c84a6a76d864e0baa7171444a219fca0f058926d7efa66b952fab",
         "docs/indexes.md": "b19c098237e150b151eed872a9faeef16934e4297c04747a88f5d29a9798a132",
         "docs/profiles-and-sorts.md": "417e4ecb8d9933ec203caf54b8726bfb2f439502cf96ed0154126baeaa9ce454",
-        "packages/core/skills/declare-indexes/SKILL.md": "6123500870b5efc0deaf44112af99ca75e514e1a644c8a8a3ce3c91ea125855d",
+        "packages/core/skills/declare-indexes/SKILL.md": "fa3914f933b95b1201a33b6810c3f71d69838f9fb2bcfbc41b431ba29d91de5f",
         "packages/core/src/types/FilterField.ts": "4d745132be4b9d24571ea3c7d1e3f7346d72010abfceb2c472a829129631ff50",
         "packages/core/src/types/IndexDefinition.ts": "313176c436cb2574ab13845aa30050bff02d55d017798e4dec09288f657f9731",
         "packages/core/src/utils/Scout.ts": "dd2605014b6c7348f41a1d460378f39e301eebc7a15a777d6e1081078638ff37",
         "packages/core/src/utils/defineIndex.ts": "011830b2a95001a99f0393f467cc892ae9916126d84ee33abd33d18529b3b54d",
         "packages/core/src/utils/internal/validateDocument.ts": "dfd4995e2729a4baec6d8c7b22da66219ad75e2da7c35ba1df8019c41b24c67e"
       },
-      "head": "a588992fc7cb4c123d4fcee2b14a774128276a8c",
+      "head": "1933de0ed2c7296884654dad6336344a900df947",
       "outcome": "no-change",
-      "reason": "Install wording only: the packages install from the default dist-tag",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "Changed: docs/getting-started.md at a588992fc7cb4c123d4fcee2b14a774128276a8c"
+        "Changed: packages/core/skills/declare-indexes/SKILL.md at 1933de0ed2c7296884654dad6336344a900df947"
       ]
     },
     "skill:packages/core/skills/scout-lifecycle/SKILL.md": {
-      "fingerprint": "f381b51b4a43b3be9e416cbb232a6ef1de2f3e2ee17f82731b490a6a48314fca",
+      "fingerprint": "fc9759592200fbf6760a9cb2b9c4fb236794e14445429914d6bce4c9c3dc3f11",
       "snapshot": {
         "docs/adapters.md": "389b2f0a2922f1acf4cb3233ad7a014e4a6f6161f3fd63deec34cb1fc231d96b",
         "docs/internals/query-identity.md": "74442e3dd841bc5d7fdffc7a0bde8aa3e95d0bfbdbeba44c6c2183ff251dd90c",
         "docs/native-access.md": "6e41335b0bf8167e1e1766f16632a7590591350667fdfb810f0e3896ada8e7bd",
         "docs/security.md": "ae8f44e3e81e9425b62a23a276b8d7c330fed5f5c84d4bb76454f08c8a22760a",
-        "packages/core/skills/scout-lifecycle/SKILL.md": "e376abfac1a4424f55e169180f61598b7c2f5ffb28cee651a699d527b258c4eb",
+        "packages/core/skills/scout-lifecycle/SKILL.md": "5b7c42acb4960f35507fc993b7193774ad0c7d2d1e5d002af3dc144462446af9",
         "packages/core/src/types/SearchAdapter.ts": "e0c5a723e0c23944fb5280fc7f953e68567c614fb7beec2c512d9a36ca7341b2",
         "packages/core/src/utils/Scout.ts": "dd2605014b6c7348f41a1d460378f39e301eebc7a15a777d6e1081078638ff37",
         "packages/core/src/utils/internal/executeSearch.ts": "60bee45154af333530bbf82c33e57b21954671f5402b5eea1c05b5a4713de6fa"
       },
-      "head": "a588992fc7cb4c123d4fcee2b14a774128276a8c",
+      "head": "1933de0ed2c7296884654dad6336344a900df947",
       "outcome": "no-change",
-      "reason": "Install wording only: the packages install from the default dist-tag",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "Changed: docs/adapters.md at a588992fc7cb4c123d4fcee2b14a774128276a8c"
+        "Changed: packages/core/skills/scout-lifecycle/SKILL.md at 1933de0ed2c7296884654dad6336344a900df947"
       ]
     },
     "skill:packages/core/skills/test-searches/SKILL.md": {
-      "fingerprint": "95d919443e4c2aa67e718209aa7d700f331ed27a8bbf96194470039d219614f3",
+      "fingerprint": "6eb9974fc0675fb39c738126479e52fba9b89710947bd93ac45a105b950380bc",
       "snapshot": {
         "docs/installation.md": "a1a672f23e6b67fcf6968de19fc1af70534414f87f338fa342ce2419eed99fc9",
         "docs/writing-an-adapter.md": "64fb894ee58ffc16e0da140a248f5e6f5b8dc9eefc3c2a72347f3d1e8c6ff3f3",
-        "packages/core/skills/test-searches/SKILL.md": "d964b963ee6da3a4e96748268649b74ee4413c202899593e74fc49e07045005b",
+        "packages/core/skills/test-searches/SKILL.md": "5e1057c8301e15407fdc980c3f382f0819cfd925531b5da3dfd010d52536b180",
         "packages/core/src/mock/createMockSearchAdapter.ts": "426649f51bbd4cf067ff96d02b7f0e9299b327e28a6a314633f3873e0d9574e6",
         "packages/core/src/mock/types/MockSearchAdapterOptions.ts": "257a60763f4b4a8d53ac6130d1302b3beb9f51c92ef975e95ad941e3e5210e99",
         "packages/core/src/mock/types/MockSearchRequest.ts": "b6dc8cbb8f6e314f21389929642254d032f250c8143214fc5b3c1d1440b733bf",
         "packages/core/src/utils/internal/executeSearch.ts": "60bee45154af333530bbf82c33e57b21954671f5402b5eea1c05b5a4713de6fa"
       },
-      "head": "a588992fc7cb4c123d4fcee2b14a774128276a8c",
+      "head": "1933de0ed2c7296884654dad6336344a900df947",
       "outcome": "no-change",
-      "reason": "Install wording only: the packages install from the default dist-tag",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "Changed: docs/installation.md at a588992fc7cb4c123d4fcee2b14a774128276a8c"
+        "Changed: packages/core/skills/test-searches/SKILL.md at 1933de0ed2c7296884654dad6336344a900df947"
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "f1006a861fb235b6f3a9daba174fad77c7c4d06bb4268055d89be9e080449d36",
+      "fingerprint": "e5ced45c1988a82c7ee1050acd5b502b6fa74e872375bdfad2f9e88e31d5f8c1",
       "snapshot": {
         "docs/highlights.md": "28243763ce5b26f17a7c031f9ee7f6c31acf6402dac115f86c1704a7e51fc731",
         "docs/writing-an-adapter.md": "64fb894ee58ffc16e0da140a248f5e6f5b8dc9eefc3c2a72347f3d1e8c6ff3f3",
-        "packages/core/skills/write-adapter/SKILL.md": "6b339182509cdc47f12c3d7901642391a6b866a9abdc08abefba1d398693ca99",
+        "packages/core/skills/write-adapter/SKILL.md": "2da5ba4445c05579f64d2c2851ae85f02dff7cfd09006857688cd09fc8b5c294",
         "packages/core/skills/write-adapter/references/remote-engine.md": "bdd33c786533b727e124eafe57d1649287c46529ae64a15c59001d43fd6ef6bd",
         "packages/core/src/testing/testSearchAdapter.ts": "a3e6aafec9eccde1b8bc898c095da5ccf97926cffb61c5ea4d2d624062569406",
         "packages/core/src/types/AdapterSearchRequest.ts": "a4542ca42db79c921f2324bcb91e684c613fa3bac1e02a14c74f420788b5df33",
@@ -203,39 +203,35 @@
         "packages/core/src/utils/matchesFilter.ts": "01e2ba9e91069dff6be0e16ab67ef487c18fb7254d7f71ef4392391586ac1ee5",
         "packages/core/src/utils/splitHighlight.ts": "05af3cbcdb95272f12fa69e3e7666be1e664ff9180ac9d8f2c9e214b2668ffae"
       },
-      "head": "e0e067b0f544907c97a9407cb1cf175da2194743",
-      "outcome": "updated",
-      "reason": "Dispatch on closed unions made exhaustive: the results label gives every total accuracy its own branch ending in assertNever, kept no-check for Intent and checked by the snippet verifier through the snippet check marker; the filter translator lookup satisfies a record over every operator but between; the errors reference says the other codes are rethrown on purpose",
+      "head": "1933de0ed2c7296884654dad6336344a900df947",
+      "outcome": "no-change",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "Changed: packages/core/skills/write-adapter/references/remote-engine.md",
-        "node scripts/verify-snippets.mjs: 269 snippets compile, 160 of them in skills"
+        "Changed: packages/core/skills/write-adapter/SKILL.md at 1933de0ed2c7296884654dad6336344a900df947"
       ]
     },
     "skill:packages/tanstack-query/skills/query-searches/SKILL.md": {
-      "fingerprint": "b31f949f8b3f1aedf1a68f232daaa0c2f8889e02565909b9718ca42ae503a27f",
+      "fingerprint": "fdc65891811cecc3536372dcbb81be71a528d08b979f073374a892189264124e",
       "snapshot": {
         "docs/internals/query-identity.md": "74442e3dd841bc5d7fdffc7a0bde8aa3e95d0bfbdbeba44c6c2183ff251dd90c",
         "docs/pagination.md": "1fb5107aee4b6bfa2c0f8cdcc92456b3b19ddb06db6abb313ac7cc847b490164",
         "docs/recipes.md": "a873867d230fbc606cb244aeaf7a4e09b7ed275933ae0bb3f718cf3351e8bae6",
         "docs/tanstack-query.md": "ba7adfb96c09c1714d146c87f000c3da0f3313a6b247cf44038a5f9b5d09e858",
-        "packages/tanstack-query/skills/query-searches/SKILL.md": "fd8ca935d560413c4e4ded522f0f5a3e1be2186e6733f8d1dc62663be9e371e9",
+        "packages/tanstack-query/skills/query-searches/SKILL.md": "367511d4ded9fd9380dab6032358719a931d6e4b5eff65f328c0d1894c6e818e",
         "packages/tanstack-query/skills/query-searches/references/frameworks.md": "3023db7907919aefe202915f571f4dcbc966c2f42753a497db6f2a4e7428d9ab",
         "packages/tanstack-query/src/flattenHits.ts": "807ecf8a1ce141f6855c0be3a64770f6cb54f8aced9c58cd8f9b6e8491c2bcdd",
         "packages/tanstack-query/src/infiniteQueryOptions.ts": "5f1d038498463ae5569a6a02d3348bdb63a49e6f23e36fd069d6bb0bfc5c2114",
         "packages/tanstack-query/src/queryOptions.ts": "18a5f696d7a7061b65d860db355d508587bc23471816cf5993b3ef1bbba83542"
       },
-      "head": "e0e067b0f544907c97a9407cb1cf175da2194743",
+      "head": "1933de0ed2c7296884654dad6336344a900df947",
       "outcome": "no-change",
-      "reason": "Only the cited docs pages changed, to make their examples compile under the snippet verifier: missing imports and clients, a function around a top-level return, a declared facet, expect-error on the deliberate compile error and no-check on declaration key fragments; the skill guidance is unaffected",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "Changed: docs/internals/query-identity.md",
-        "Changed: docs/pagination.md",
-        "Changed: docs/tanstack-query.md",
-        "node scripts/verify-snippets.mjs: 269 snippets compile, 160 of them in skills"
+        "Changed: packages/tanstack-query/skills/query-searches/SKILL.md at 1933de0ed2c7296884654dad6336344a900df947"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "11985186f58869fbf1a20711e93062c2526060dda55cd7f12d74c8e9f955a338",
+      "fingerprint": "9ce680497d832d2c5918474286a64c50a87431d4e1fa063b39194663080048d7",
       "snapshot": {
         "_artifacts/domain_map.yaml": "ae2c027856a53a42bd1938d582902b4703b3a3376a71845b6aeafa6d95281510",
         "_artifacts/skill_spec.md": "8e2dc80f66259015ded14c63fa4891f62692c7cc7a09e1bffe5d1a5f6048e7e7",
@@ -257,21 +253,21 @@
         "docs/tanstack-query.md": "ba7adfb96c09c1714d146c87f000c3da0f3313a6b247cf44038a5f9b5d09e858",
         "docs/troubleshooting.md": "a780762bdbaf1924ce1e03ea804ed76ba42f21c017be0c383fbdafc993d8097a",
         "docs/writing-an-adapter.md": "64fb894ee58ffc16e0da140a248f5e6f5b8dc9eefc3c2a72347f3d1e8c6ff3f3",
-        "packages/adapters/fuse/skills/fuse-adapter/SKILL.md": "e78a6faf1698996050d591724516e6b7a3ea4a1f5af6066405f88889c2bd19a4",
+        "packages/adapters/fuse/skills/fuse-adapter/SKILL.md": "814cfc07b86ca68fd7caa53d6b7d4a01c010191e1d48d57d3320d3ec11c9d0af",
         "packages/adapters/fuse/src/fuse.ts": "ea7efe3e3e02d171155697853495bbfa2d475c3c353dab6efff6b5158dbdfd6b",
         "packages/adapters/fuse/src/types/FuseAdapterOptions.ts": "29b1edc37069e528bc549f16a636ed40e6ac76c77c8bc8f9d924f13d75b7179b",
         "packages/adapters/fuse/src/types/FuseIndex.ts": "7913bc4fcf8d96ca9b6102ef73497717391a294fd3c2482461b3933a58bb5473",
         "packages/adapters/fuse/src/utils/getHighlightsFromHit.ts": "4b97a9d45905f3d81ce9c65615963b0e5db87ff1aef647bd354624e4fd9656d4",
         "packages/adapters/fuse/src/utils/getQueryFromRequest.ts": "02abd1e9f0ce3361ee1debd928535f75293fb7937f5173feb017b400141bef0b",
         "packages/adapters/fuse/src/utils/getSortedHits.ts": "d4c8bde08bc1462a9dcb64fb207b26a5de6ed891161209132584f7a7499d2019",
-        "packages/adapters/http/skills/http-adapter/SKILL.md": "b43c128881c34ad76bb667812774f96bab7167feabeb4adaf7e6376e3e10d16a",
+        "packages/adapters/http/skills/http-adapter/SKILL.md": "ca4e06bdd0878b80df1834264fa18c5c996e455fa70c80c32598dbaa38f60588",
         "packages/adapters/http/src/http.ts": "5aa548a477742002f964d7da760e4dd402aa34259fd8ff733150815fb89675b5",
         "packages/adapters/http/src/types/HttpAdapterOptions.ts": "cc79d4c34b110cbbc644aba40cdbd9359b85d3857752f920f460eb2f21415d4b",
         "packages/adapters/http/src/types/HttpRequest.ts": "d8ba68d711eb272243472a7038eef73e5940f15e7b89fc496ad6131373f65eb8",
         "packages/adapters/http/src/types/ScoutWireRefusal.ts": "f79d26d22623b45d8837879040f800f7a80ec00c3c837c563d30091491e34943",
         "packages/adapters/http/src/types/ScoutWireResponse.ts": "a04173f6df6386c71bead3660300392ae78a24926696cc6542666145ae9729d3",
         "packages/adapters/http/src/utils/getFacetsFromResponse.ts": "221cb0ab97915468c72162b46438359f30c2e0d9820358c6f5c1b629ca421803",
-        "packages/adapters/minisearch/skills/minisearch-adapter/SKILL.md": "e82f3bc494cc058e5d76f7a1b93a881ab19b3b04c58b5e3d0281491a66122651",
+        "packages/adapters/minisearch/skills/minisearch-adapter/SKILL.md": "17c3d796c27c31960c76e1d22005a25d1797040e1b1498f89519bd083dc977b9",
         "packages/adapters/minisearch/src/minisearch.ts": "1f475f4035b8772da91f049c54a8fc0e2606834f0fc3383ec3897a5a42231850",
         "packages/adapters/minisearch/src/types/MiniSearchOptions.ts": "a46394a0608a82b777186f4566bdee60a2137abde59364e4746a6b12833543e3",
         "packages/adapters/minisearch/src/types/MiniSearchProfile.ts": "ff96478beed33bc5e66b01a8712bc4a6ba7ed762cd4b830339a68bedcc05083d",
@@ -279,7 +275,7 @@
         "packages/adapters/minisearch/src/utils/getDocumentFromResult.ts": "8da902e74b9d08fe5ea57293dec355ebe0b0b8613155b30f34c77b24c8da1137",
         "packages/adapters/minisearch/src/utils/getResultsFromIndex.ts": "40b038cc4f0178f1b2ff5d0f7bbbbdb85892a5da792b9b5164c3a9a6915b830f",
         "packages/adapters/minisearch/src/utils/getSearchOptions.ts": "59626ecda8feeac496a9c38251583d1f3ac5f83bea4013039c00c27f41edf14e",
-        "packages/adapters/orama/skills/orama-adapter/SKILL.md": "ca5d1960d236100bd0ce6da29227eac62fcc5ce94c6df3f3afc63b00ba93273d",
+        "packages/adapters/orama/skills/orama-adapter/SKILL.md": "4ccd126b151bf430535420fce5c40ead66ea2c18809e1fed02281c14f39ac502",
         "packages/adapters/orama/src/orama.ts": "f1840092877dc53a27f683f5ebf8c88371eaa99ae731b0e89829f69f9bd25d8a",
         "packages/adapters/orama/src/types/OramaSearchAdapterOptions.ts": "6c8f46043d9a12f3e8614a4b65d91294eca9a9b86cc7eaee3a3a7d5a6cfdfd0e",
         "packages/adapters/orama/src/types/OramaSearchProfile.ts": "f67cb58d2bcf48042f399207099914c9700db951270bcb7d23ad7068cb7a1af5",
@@ -287,7 +283,7 @@
         "packages/adapters/orama/src/utils/getSearchParameters.ts": "9537c63b18c6214bc928b429ebc1980c87c5e750a4a08d6a30ec24221e895b35",
         "packages/adapters/orama/src/utils/getSortByFromSort.ts": "f80af341aff0b7bf6a34e9d36a3b6190c05c2c88d583cc18ca442a611382f933",
         "packages/adapters/orama/src/utils/getWhereFromFilter.ts": "17aaa56e65039c323989b21e7fd49fd5b8f0c355131819df32f3d3a6430a0f27",
-        "packages/adapters/typesense/skills/typesense-adapter/SKILL.md": "8be2f1d043898c5f9ab970c70c0c27c1802e39d9d082dcd7efe0cfe033892629",
+        "packages/adapters/typesense/skills/typesense-adapter/SKILL.md": "3d6445b18791a21fe8b5572301a2d33441d219f5b64cf16ee9bac700924ad94d",
         "packages/adapters/typesense/src/types/TypesenseAdapterOptions.ts": "2512f8d698200587c5d955d2c234d48967540d451ca0e1dcc97daf6b91c591d6",
         "packages/adapters/typesense/src/types/TypesenseSearchOptions.ts": "b5f11fc71dcafb551834e47cf7f89755635eb4e098983d9cd38a019531022fa0",
         "packages/adapters/typesense/src/typesense.ts": "663cc73888872da4e886bc2aeec670414852b5eb8a3d536fc5e089ff92493ae9",
@@ -297,12 +293,12 @@
         "packages/adapters/typesense/src/utils/getFilterByFromFilter.ts": "8a440600899dcf81a1fde6127e8d2dda7fb01cb1ae68c9181c38c29b9749a7b2",
         "packages/adapters/typesense/src/utils/getSearchParameters.ts": "0364510b40544766ea9bf095c22c7e57139b184cf20acfcf6b3c3ad283d852e6",
         "packages/adapters/typesense/src/utils/getTotalEntriesCountFromResponse.ts": "156c6cd884aaeb94f05a2804d2d002919919ab3922f76c6782900418e6b88ed1",
-        "packages/core/skills/build-searches/SKILL.md": "5d75a195cc1c9a9feff5934b6f0bb755bf38315ddf698ccf3b5f34e59cfa01fa",
+        "packages/core/skills/build-searches/SKILL.md": "b05ce9a4c578bd57476979bdae7e4d7dc67b31a69f8a4ddd6d775078ba07d5ff",
         "packages/core/skills/build-searches/references/errors.md": "9e44b60cac76efbfc5364c86cf4a2e50bfca8c05500650afaea0f7be95d366e1",
-        "packages/core/skills/declare-indexes/SKILL.md": "6123500870b5efc0deaf44112af99ca75e514e1a644c8a8a3ce3c91ea125855d",
-        "packages/core/skills/scout-lifecycle/SKILL.md": "e376abfac1a4424f55e169180f61598b7c2f5ffb28cee651a699d527b258c4eb",
-        "packages/core/skills/test-searches/SKILL.md": "d964b963ee6da3a4e96748268649b74ee4413c202899593e74fc49e07045005b",
-        "packages/core/skills/write-adapter/SKILL.md": "6b339182509cdc47f12c3d7901642391a6b866a9abdc08abefba1d398693ca99",
+        "packages/core/skills/declare-indexes/SKILL.md": "fa3914f933b95b1201a33b6810c3f71d69838f9fb2bcfbc41b431ba29d91de5f",
+        "packages/core/skills/scout-lifecycle/SKILL.md": "5b7c42acb4960f35507fc993b7193774ad0c7d2d1e5d002af3dc144462446af9",
+        "packages/core/skills/test-searches/SKILL.md": "5e1057c8301e15407fdc980c3f382f0819cfd925531b5da3dfd010d52536b180",
+        "packages/core/skills/write-adapter/SKILL.md": "2da5ba4445c05579f64d2c2851ae85f02dff7cfd09006857688cd09fc8b5c294",
         "packages/core/skills/write-adapter/references/remote-engine.md": "bdd33c786533b727e124eafe57d1649287c46529ae64a15c59001d43fd6ef6bd",
         "packages/core/src/mock/createMockSearchAdapter.ts": "426649f51bbd4cf067ff96d02b7f0e9299b327e28a6a314633f3873e0d9574e6",
         "packages/core/src/mock/types/MockSearchAdapterOptions.ts": "257a60763f4b4a8d53ac6130d1302b3beb9f51c92ef975e95ad941e3e5210e99",
@@ -326,17 +322,17 @@
         "packages/core/src/utils/internal/validateDocument.ts": "dfd4995e2729a4baec6d8c7b22da66219ad75e2da7c35ba1df8019c41b24c67e",
         "packages/core/src/utils/matchesFilter.ts": "01e2ba9e91069dff6be0e16ab67ef487c18fb7254d7f71ef4392391586ac1ee5",
         "packages/core/src/utils/splitHighlight.ts": "05af3cbcdb95272f12fa69e3e7666be1e664ff9180ac9d8f2c9e214b2668ffae",
-        "packages/tanstack-query/skills/query-searches/SKILL.md": "fd8ca935d560413c4e4ded522f0f5a3e1be2186e6733f8d1dc62663be9e371e9",
+        "packages/tanstack-query/skills/query-searches/SKILL.md": "367511d4ded9fd9380dab6032358719a931d6e4b5eff65f328c0d1894c6e818e",
         "packages/tanstack-query/skills/query-searches/references/frameworks.md": "3023db7907919aefe202915f571f4dcbc966c2f42753a497db6f2a4e7428d9ab",
         "packages/tanstack-query/src/flattenHits.ts": "807ecf8a1ce141f6855c0be3a64770f6cb54f8aced9c58cd8f9b6e8491c2bcdd",
         "packages/tanstack-query/src/infiniteQueryOptions.ts": "5f1d038498463ae5569a6a02d3348bdb63a49e6f23e36fd069d6bb0bfc5c2114",
         "packages/tanstack-query/src/queryOptions.ts": "18a5f696d7a7061b65d860db355d508587bc23471816cf5993b3ef1bbba83542"
       },
-      "head": "a588992fc7cb4c123d4fcee2b14a774128276a8c",
+      "head": "1933de0ed2c7296884654dad6336344a900df947",
       "outcome": "no-change",
-      "reason": "Install wording only: the packages install from the default dist-tag",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "Changed: docs/adapters.md, docs/getting-started.md, docs/installation.md at a588992fc7cb4c123d4fcee2b14a774128276a8c"
+        "Changed: packages/adapters/fuse/skills/fuse-adapter/SKILL.md, packages/adapters/http/skills/http-adapter/SKILL.md, packages/adapters/minisearch/skills/minisearch-adapter/SKILL.md, packages/adapters/orama/skills/orama-adapter/SKILL.md, packages/adapters/typesense/skills/typesense-adapter/SKILL.md, packages/core/skills/build-searches/SKILL.md, packages/core/skills/declare-indexes/SKILL.md, packages/core/skills/scout-lifecycle/SKILL.md, packages/core/skills/test-searches/SKILL.md, packages/core/skills/write-adapter/SKILL.md, packages/tanstack-query/skills/query-searches/SKILL.md at 1933de0ed2c7296884654dad6336344a900df947"
       ]
     },
     "source:docs/index.md": {

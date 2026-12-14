@@ -13,7 +13,7 @@ metadata:
   purpose: "Teach how to let TanStack Query observe a Scout search derived from state, so results, cancellation, caching and paging come from the query instead of copied values and hand-built keys."
   type: composition
   library: "@priemskiyyy/scout-tanstack-query"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/queryOptions.ts
   - src/infiniteQueryOptions.ts

@@ -11,7 +11,7 @@ metadata:
   purpose: "Teach how to put Scout in front of an endpoint you own: what the request function must do with the signal and credentials, what the backend must answer, and what the backend must not trust in the search it receives."
   type: sub-skill
   library: "@priemskiyyy/scout-http"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/http.ts
   - src/types/HttpAdapterOptions.ts

@@ -11,7 +11,7 @@ metadata:
   purpose: "Teach how to serve a Scout index from a MiniSearch instance in the same process: what a result must carry to become a valid document, how browsing works, and how the revision keeps cached results in step with a corpus Scout cannot watch."
   type: sub-skill
   library: "@priemskiyyy/scout-minisearch"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/minisearch.ts
   - src/types/MiniSearchOptions.ts

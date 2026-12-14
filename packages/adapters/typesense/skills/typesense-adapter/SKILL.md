@@ -12,7 +12,7 @@ metadata:
   purpose: "Teach how to serve a Scout index from one Typesense collection: what the collection schema and key must allow, what Scout translates, what Typesense refuses, and which provider options break validation or counts."
   type: sub-skill
   library: "@priemskiyyy/scout-typesense"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/typesense.ts
   - src/types/TypesenseAdapterOptions.ts

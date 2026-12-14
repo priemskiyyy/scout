@@ -12,7 +12,7 @@ metadata:
   purpose: "Teach how to serve a Scout index from an Orama database in the same process: which Orama property kinds each declared capability needs, and how the revision keeps cached results in step with a corpus Scout cannot watch."
   type: sub-skill
   library: "@priemskiyyy/scout-orama"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/orama.ts
   - src/types/OramaSearchAdapterOptions.ts

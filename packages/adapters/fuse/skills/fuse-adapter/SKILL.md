@@ -11,7 +11,7 @@ metadata:
   purpose: "Teach how to serve a Scout index from a Fuse.js instance: what the instance must be built with for each declared capability, and how the revision keeps cached results in step with a collection Scout cannot watch."
   type: sub-skill
   library: "@priemskiyyy/scout-fuse"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/fuse.ts
   - src/types/FuseAdapterOptions.ts

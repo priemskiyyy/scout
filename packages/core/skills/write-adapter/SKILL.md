@@ -13,7 +13,7 @@ metadata:
   purpose: "Teach how to map one engine onto Scout's adapter contract and nothing more: translate the resolved request, refuse what the engine cannot express, report what the engine admitted about counts, and prove it with the shared conformance suite."
   type: core
   library: "@priemskiyyy/scout"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/types/SearchAdapter.ts
   - src/types/AdapterSearchRequest.ts
