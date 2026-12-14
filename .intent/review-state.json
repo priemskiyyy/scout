@@ -42,10 +42,10 @@
       ]
     },
     "skill:packages/adapters/minisearch/skills/minisearch-adapter/SKILL.md": {
-      "fingerprint": "48d2428d523d6a9d6d2c1d0672584c361ef19751bed75ceebd49e4018053b073",
+      "fingerprint": "e127394c6d636f0f045c11c08299c6029108c52b554e0411a95390bf959e24f4",
       "snapshot": {
         "docs/adapters.md": "b2c8a91d41a45336d40d8c6189d61fd46c616f6fb63931e5434b348b68a51d79",
-        "packages/adapters/minisearch/skills/minisearch-adapter/SKILL.md": "432fcca783a0371e3ef35d4cbd0cfc14ca9d896649534f74eabe39f51d7a6376",
+        "packages/adapters/minisearch/skills/minisearch-adapter/SKILL.md": "3b2e55f8cdba04a515fee4d218c207198223496e09ab2af964a636115d226635",
         "packages/adapters/minisearch/src/minisearch.ts": "1f475f4035b8772da91f049c54a8fc0e2606834f0fc3383ec3897a5a42231850",
         "packages/adapters/minisearch/src/types/MiniSearchOptions.ts": "a46394a0608a82b777186f4566bdee60a2137abde59364e4746a6b12833543e3",
         "packages/adapters/minisearch/src/types/MiniSearchProfile.ts": "ff96478beed33bc5e66b01a8712bc4a6ba7ed762cd4b830339a68bedcc05083d",
@@ -54,11 +54,11 @@
         "packages/adapters/minisearch/src/utils/getResultsFromIndex.ts": "40b038cc4f0178f1b2ff5d0f7bbbbdb85892a5da792b9b5164c3a9a6915b830f",
         "packages/adapters/minisearch/src/utils/getSearchOptions.ts": "59626ecda8feeac496a9c38251583d1f3ac5f83bea4013039c00c27f41edf14e"
       },
-      "head": "d4e4ba45418b5e9c29c07c2cb92642c48890f943",
+      "head": "6e3da2065cf2f3a97b82a2bacaeb7262c6236f6f",
       "outcome": "updated",
-      "reason": "First batch: 11 skills authored and checked against the package sources",
+      "reason": "Style audit: dropped useMemo around search builders and flattenHits, called fetchNextPage without void, moved the search session start and end into sign-in and sign-out handlers, named props types, dropped readonly from app code, checked fixtures with satisfies",
       "evidence": [
-        "Changed: docs/adapters.md, packages/adapters/minisearch/skills/minisearch-adapter/SKILL.md at d4e4ba45418b5e9c29c07c2cb92642c48890f943"
+        "Changed: packages/adapters/minisearch/skills/minisearch-adapter/SKILL.md at 6e3da2065cf2f3a97b82a2bacaeb7262c6236f6f"
       ]
     },
     "skill:packages/adapters/orama/skills/orama-adapter/SKILL.md": {
@@ -105,7 +105,7 @@
       ]
     },
     "skill:packages/core/skills/build-searches/SKILL.md": {
-      "fingerprint": "0080e180d8c8eace09a067fd5be46a9237cd0b27ba418c878b6956d154975f35",
+      "fingerprint": "1e1ba3337c31be519424e05d5ce2e5ecd20341f175240e91192c6be54aed5853",
       "snapshot": {
         "docs/facets.md": "5fbbd79a23e6bde3036e74154f3a3f9508061697bfa85ffd0514f293ddcebd47",
         "docs/filters.md": "2c98e410da15f4c0f41b9be6bc558a316450dbeb0a1d141dce521269fb023a16",
@@ -113,7 +113,7 @@
         "docs/pagination.md": "6e34770ae9547a8ba81b7997d241eb68306a070e48d760aa05e9849277cc6aa4",
         "docs/search-builder.md": "68c98a4086fda6ed6d6f78cd65ee3d8bf29304d2d90538d1d82d23d9c51378c2",
         "docs/troubleshooting.md": "a9ed7b0dbe8a901dcf08d5129ef02ed22aab041bd86692808fe4a33ed371aba2",
-        "packages/core/skills/build-searches/SKILL.md": "5cd162a5415663b5e2969f9802faf95c277914fae7c73c1fe8ee54d2ac42143c",
+        "packages/core/skills/build-searches/SKILL.md": "5d2ab45f5363b3f7653a18a570ebe84d0dd76cbf27eb132af006df48ddda7fbf",
         "packages/core/skills/build-searches/references/errors.md": "a957fa61b08932144fb00c5461a3f89a16147172b519cca4232df15948fc9513",
         "packages/core/src/types/SearchBuilder.ts": "9899833dedd069e6cd8483853f156f091128cdd972e8dfb0f4711ae580e3a1b8",
         "packages/core/src/types/SearchResult.ts": "d0128145f8992f0d93d07d1035a7770304203733a27e50e91a582e392332f6c3",
@@ -123,68 +123,68 @@
         "packages/core/src/utils/internal/executeSearch.ts": "60bee45154af333530bbf82c33e57b21954671f5402b5eea1c05b5a4713de6fa",
         "packages/core/src/utils/internal/getSearchPage.ts": "0e4ed767f03b8151b39764e45975ca8d9e692ab6506071a15733f29f0299d7dc"
       },
-      "head": "d4e4ba45418b5e9c29c07c2cb92642c48890f943",
+      "head": "6e3da2065cf2f3a97b82a2bacaeb7262c6236f6f",
       "outcome": "updated",
-      "reason": "First batch: 11 skills authored and checked against the package sources",
+      "reason": "Style audit: dropped useMemo around search builders and flattenHits, called fetchNextPage without void, moved the search session start and end into sign-in and sign-out handlers, named props types, dropped readonly from app code, checked fixtures with satisfies",
       "evidence": [
-        "Changed: docs/facets.md, docs/highlights.md, docs/search-builder.md, docs/troubleshooting.md, packages/core/skills/build-searches/SKILL.md, packages/core/skills/build-searches/references/errors.md at d4e4ba45418b5e9c29c07c2cb92642c48890f943"
+        "Changed: packages/core/skills/build-searches/SKILL.md at 6e3da2065cf2f3a97b82a2bacaeb7262c6236f6f"
       ]
     },
     "skill:packages/core/skills/declare-indexes/SKILL.md": {
-      "fingerprint": "778b90933f37b3bea1688b42101a84df8b892050610ad103d328badcd4ef8d8e",
+      "fingerprint": "96337aaf595374b024864125ca789b2100ca854fb17d8e4580f1c8a4929b3dec",
       "snapshot": {
-        "docs/getting-started.md": "ab85c3f60c27a2fe30993dc5401d59c08468246c2cc9cb2334de40ec3bd4318e",
+        "docs/getting-started.md": "dc19cd01e7067be0a66a46c967a529e84cdf34160fd1c203388d24bad73114db",
         "docs/indexes.md": "36d034a291cf7982e8051437bbb98744388bf3f2cff44e6d7e5df88a88f033c5",
         "docs/profiles-and-sorts.md": "82638f51cd9a71a8bd337a16b3b11a63eef795abeb71fb58f9d602a92900f51d",
-        "packages/core/skills/declare-indexes/SKILL.md": "680b0095dfd8ae940d174220761c4533b94dc8cac184b6b7382a31e18d243ced",
+        "packages/core/skills/declare-indexes/SKILL.md": "b39e9bec7115d6f9c67762bbec95c21c107eb3732dfb35af375c9d196c62f726",
         "packages/core/src/types/FilterField.ts": "4d745132be4b9d24571ea3c7d1e3f7346d72010abfceb2c472a829129631ff50",
         "packages/core/src/types/IndexDefinition.ts": "313176c436cb2574ab13845aa30050bff02d55d017798e4dec09288f657f9731",
         "packages/core/src/utils/Scout.ts": "dd2605014b6c7348f41a1d460378f39e301eebc7a15a777d6e1081078638ff37",
         "packages/core/src/utils/defineIndex.ts": "011830b2a95001a99f0393f467cc892ae9916126d84ee33abd33d18529b3b54d",
         "packages/core/src/utils/internal/validateDocument.ts": "dfd4995e2729a4baec6d8c7b22da66219ad75e2da7c35ba1df8019c41b24c67e"
       },
-      "head": "d4e4ba45418b5e9c29c07c2cb92642c48890f943",
+      "head": "6e3da2065cf2f3a97b82a2bacaeb7262c6236f6f",
       "outcome": "updated",
-      "reason": "First batch: 11 skills authored and checked against the package sources",
+      "reason": "Style audit: dropped useMemo around search builders and flattenHits, called fetchNextPage without void, moved the search session start and end into sign-in and sign-out handlers, named props types, dropped readonly from app code, checked fixtures with satisfies",
       "evidence": [
-        "Changed: packages/core/skills/declare-indexes/SKILL.md at d4e4ba45418b5e9c29c07c2cb92642c48890f943"
+        "Changed: docs/getting-started.md, packages/core/skills/declare-indexes/SKILL.md at 6e3da2065cf2f3a97b82a2bacaeb7262c6236f6f"
       ]
     },
     "skill:packages/core/skills/scout-lifecycle/SKILL.md": {
-      "fingerprint": "723edf31bb2d57bda28183a10243ce7037e0ce22bf1927eece76b182a2d937dc",
+      "fingerprint": "276714ddeeab48d2a9020afb77cc9be7b845e8f45199700e818377077bfdb6b6",
       "snapshot": {
         "docs/adapters.md": "b2c8a91d41a45336d40d8c6189d61fd46c616f6fb63931e5434b348b68a51d79",
         "docs/internals/query-identity.md": "d4e32ebd50e2b5bb49ddb6c3b1d27642c85e02f2bd7d8f653883fb451fa4e4fc",
         "docs/native-access.md": "6e41335b0bf8167e1e1766f16632a7590591350667fdfb810f0e3896ada8e7bd",
         "docs/security.md": "ae8f44e3e81e9425b62a23a276b8d7c330fed5f5c84d4bb76454f08c8a22760a",
-        "packages/core/skills/scout-lifecycle/SKILL.md": "043be49612688606b48912aa31c05ed0b5340d5291f8e433fab150337df3d1f3",
+        "packages/core/skills/scout-lifecycle/SKILL.md": "a8cf485ecfee513576e3f1e2dcdf5c37b4433cb87d9d8c3839adbd45426ef66d",
         "packages/core/src/types/SearchAdapter.ts": "e0c5a723e0c23944fb5280fc7f953e68567c614fb7beec2c512d9a36ca7341b2",
         "packages/core/src/utils/Scout.ts": "dd2605014b6c7348f41a1d460378f39e301eebc7a15a777d6e1081078638ff37",
         "packages/core/src/utils/internal/executeSearch.ts": "60bee45154af333530bbf82c33e57b21954671f5402b5eea1c05b5a4713de6fa"
       },
-      "head": "d4e4ba45418b5e9c29c07c2cb92642c48890f943",
+      "head": "6e3da2065cf2f3a97b82a2bacaeb7262c6236f6f",
       "outcome": "updated",
-      "reason": "First batch: 11 skills authored and checked against the package sources",
+      "reason": "Style audit: dropped useMemo around search builders and flattenHits, called fetchNextPage without void, moved the search session start and end into sign-in and sign-out handlers, handled the expected abort rejection, named props types, dropped readonly from app code, checked fixtures with satisfies, and recorded the new failure modes",
       "evidence": [
-        "Changed: packages/core/skills/scout-lifecycle/SKILL.md at d4e4ba45418b5e9c29c07c2cb92642c48890f943"
+        "Changed: packages/core/skills/scout-lifecycle/SKILL.md at 6e3da2065cf2f3a97b82a2bacaeb7262c6236f6f"
       ]
     },
     "skill:packages/core/skills/test-searches/SKILL.md": {
-      "fingerprint": "ef2d4b03cdec69d8a42b23ccd8ebcc2982bf9c12b2c80af9609dc827efecdc8e",
+      "fingerprint": "79150aa95e2eccc5b1d3b678321e8c618de4c1515a44afe74882c7de796f255c",
       "snapshot": {
         "docs/installation.md": "70a97c694be6b311eca5effd4faf5447a36dc52a9581fe91558759b04382d9d2",
         "docs/writing-an-adapter.md": "64fb894ee58ffc16e0da140a248f5e6f5b8dc9eefc3c2a72347f3d1e8c6ff3f3",
-        "packages/core/skills/test-searches/SKILL.md": "32d64efa15f9b8bd7ade7f7e5fcf6fc9d1e4eb26879900bcac1710aa3506407f",
+        "packages/core/skills/test-searches/SKILL.md": "395a09df3c6bafbe44e607e721886188285f03bf27fb69ee5a7c09a17242410d",
         "packages/core/src/mock/createMockSearchAdapter.ts": "426649f51bbd4cf067ff96d02b7f0e9299b327e28a6a314633f3873e0d9574e6",
         "packages/core/src/mock/types/MockSearchAdapterOptions.ts": "257a60763f4b4a8d53ac6130d1302b3beb9f51c92ef975e95ad941e3e5210e99",
         "packages/core/src/mock/types/MockSearchRequest.ts": "b6dc8cbb8f6e314f21389929642254d032f250c8143214fc5b3c1d1440b733bf",
         "packages/core/src/utils/internal/executeSearch.ts": "60bee45154af333530bbf82c33e57b21954671f5402b5eea1c05b5a4713de6fa"
       },
-      "head": "d4e4ba45418b5e9c29c07c2cb92642c48890f943",
+      "head": "6e3da2065cf2f3a97b82a2bacaeb7262c6236f6f",
       "outcome": "updated",
-      "reason": "First batch: 11 skills authored and checked against the package sources",
+      "reason": "Style audit: dropped useMemo around search builders and flattenHits, called fetchNextPage without void, moved the search session start and end into sign-in and sign-out handlers, named props types, dropped readonly from app code, checked fixtures with satisfies",
       "evidence": [
-        "Changed: packages/core/skills/test-searches/SKILL.md at d4e4ba45418b5e9c29c07c2cb92642c48890f943"
+        "Changed: packages/core/skills/test-searches/SKILL.md at 6e3da2065cf2f3a97b82a2bacaeb7262c6236f6f"
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
@@ -210,35 +210,35 @@
       ]
     },
     "skill:packages/tanstack-query/skills/query-searches/SKILL.md": {
-      "fingerprint": "07770be581eef8a0ef00a324d97dd33c8cc614e0475121ce61bdbbf156aba778",
+      "fingerprint": "b9dc3ffee5db209495d7890f606f9378d28a10e95f400e6c4419781a6a15e690",
       "snapshot": {
         "docs/internals/query-identity.md": "d4e32ebd50e2b5bb49ddb6c3b1d27642c85e02f2bd7d8f653883fb451fa4e4fc",
         "docs/pagination.md": "6e34770ae9547a8ba81b7997d241eb68306a070e48d760aa05e9849277cc6aa4",
-        "docs/recipes.md": "5b89f494462e5e79b9cdd6c044e8f0cd9d7978ad720e8208f9e9a509ad8f020f",
-        "docs/tanstack-query.md": "096f9b3d9956367735eed68027f296e7685ae26ed2b3b2960c2d99f77d03c027",
-        "packages/tanstack-query/skills/query-searches/SKILL.md": "d6d5b7edab3f4550cac7dbccb876d72fa2662413e4e3a4996d9f6da9036a386b",
-        "packages/tanstack-query/skills/query-searches/references/frameworks.md": "7288b780f812e7e0b4ea7d39988d684861729dc7809aad996d90cd53430b7717",
+        "docs/recipes.md": "a873867d230fbc606cb244aeaf7a4e09b7ed275933ae0bb3f718cf3351e8bae6",
+        "docs/tanstack-query.md": "25130be259cfaee50f9d5a76be17ef8f450f40b8f4d04a3255e6680736be1ae9",
+        "packages/tanstack-query/skills/query-searches/SKILL.md": "db89456819e38bfd4f6ea64caeb2e1646b86d4bdba1778822f190ad20d727331",
+        "packages/tanstack-query/skills/query-searches/references/frameworks.md": "3023db7907919aefe202915f571f4dcbc966c2f42753a497db6f2a4e7428d9ab",
         "packages/tanstack-query/src/flattenHits.ts": "df68604d7e652597ed96eec7ec846ebb77565b4a8d6b60adda8a74fa731a4912",
         "packages/tanstack-query/src/infiniteQueryOptions.ts": "5f1d038498463ae5569a6a02d3348bdb63a49e6f23e36fd069d6bb0bfc5c2114",
         "packages/tanstack-query/src/queryOptions.ts": "18a5f696d7a7061b65d860db355d508587bc23471816cf5993b3ef1bbba83542"
       },
-      "head": "d4e4ba45418b5e9c29c07c2cb92642c48890f943",
+      "head": "6e3da2065cf2f3a97b82a2bacaeb7262c6236f6f",
       "outcome": "updated",
-      "reason": "First batch: 11 skills authored and checked against the package sources",
+      "reason": "Style audit: dropped useMemo around search builders and flattenHits, called fetchNextPage without void, moved the search session start and end into sign-in and sign-out handlers, named props types, dropped readonly from app code, checked fixtures with satisfies",
       "evidence": [
-        "Changed: packages/tanstack-query/skills/query-searches/SKILL.md, packages/tanstack-query/skills/query-searches/references/frameworks.md at d4e4ba45418b5e9c29c07c2cb92642c48890f943"
+        "Changed: docs/recipes.md, docs/tanstack-query.md, packages/tanstack-query/skills/query-searches/SKILL.md, packages/tanstack-query/skills/query-searches/references/frameworks.md at 6e3da2065cf2f3a97b82a2bacaeb7262c6236f6f"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "0c8e0047e1c8efbf7508e851b61cd0be695bff4b32ff1c1cf766fbd13ba9d8ab",
+      "fingerprint": "269220cf7dd4dffc2520e9884ab048c8212e24a6718fdd02a66cad236c2f836b",
       "snapshot": {
-        "_artifacts/domain_map.yaml": "c63cf3f39ab19bf97f29703a4793cc41bf52c51a8439eb19b37377539da74ef0",
-        "_artifacts/skill_spec.md": "e50efdad6414a51c4a0685297c3ea39e8915942d47e14d7a46691cf2511bee8a",
+        "_artifacts/domain_map.yaml": "a101eee851a85d448e313756115621eb3eba0561570bceb82f8f44cf854560f3",
+        "_artifacts/skill_spec.md": "09201a409f7046b65c6b16c2989a2cce0da2f651059b00d16ec07ff5b9eda0f2",
         "_artifacts/skill_tree.yaml": "d149aa0985c953a3c3676df1ccfb58d2e162f62e55acee420ed3f27a7f8fc587",
         "docs/adapters.md": "b2c8a91d41a45336d40d8c6189d61fd46c616f6fb63931e5434b348b68a51d79",
         "docs/facets.md": "5fbbd79a23e6bde3036e74154f3a3f9508061697bfa85ffd0514f293ddcebd47",
         "docs/filters.md": "2c98e410da15f4c0f41b9be6bc558a316450dbeb0a1d141dce521269fb023a16",
-        "docs/getting-started.md": "ab85c3f60c27a2fe30993dc5401d59c08468246c2cc9cb2334de40ec3bd4318e",
+        "docs/getting-started.md": "dc19cd01e7067be0a66a46c967a529e84cdf34160fd1c203388d24bad73114db",
         "docs/highlights.md": "28243763ce5b26f17a7c031f9ee7f6c31acf6402dac115f86c1704a7e51fc731",
         "docs/indexes.md": "36d034a291cf7982e8051437bbb98744388bf3f2cff44e6d7e5df88a88f033c5",
         "docs/installation.md": "70a97c694be6b311eca5effd4faf5447a36dc52a9581fe91558759b04382d9d2",
@@ -246,10 +246,10 @@
         "docs/native-access.md": "6e41335b0bf8167e1e1766f16632a7590591350667fdfb810f0e3896ada8e7bd",
         "docs/pagination.md": "6e34770ae9547a8ba81b7997d241eb68306a070e48d760aa05e9849277cc6aa4",
         "docs/profiles-and-sorts.md": "82638f51cd9a71a8bd337a16b3b11a63eef795abeb71fb58f9d602a92900f51d",
-        "docs/recipes.md": "5b89f494462e5e79b9cdd6c044e8f0cd9d7978ad720e8208f9e9a509ad8f020f",
+        "docs/recipes.md": "a873867d230fbc606cb244aeaf7a4e09b7ed275933ae0bb3f718cf3351e8bae6",
         "docs/search-builder.md": "68c98a4086fda6ed6d6f78cd65ee3d8bf29304d2d90538d1d82d23d9c51378c2",
         "docs/security.md": "ae8f44e3e81e9425b62a23a276b8d7c330fed5f5c84d4bb76454f08c8a22760a",
-        "docs/tanstack-query.md": "096f9b3d9956367735eed68027f296e7685ae26ed2b3b2960c2d99f77d03c027",
+        "docs/tanstack-query.md": "25130be259cfaee50f9d5a76be17ef8f450f40b8f4d04a3255e6680736be1ae9",
         "docs/troubleshooting.md": "a9ed7b0dbe8a901dcf08d5129ef02ed22aab041bd86692808fe4a33ed371aba2",
         "docs/writing-an-adapter.md": "64fb894ee58ffc16e0da140a248f5e6f5b8dc9eefc3c2a72347f3d1e8c6ff3f3",
         "packages/adapters/fuse/skills/fuse-adapter/SKILL.md": "e8d73749b7a1a673dea5b0cd717778cda32c4f677fd37b89c0128b0d4e17d0a4",
@@ -266,7 +266,7 @@
         "packages/adapters/http/src/types/ScoutWireRefusal.ts": "f79d26d22623b45d8837879040f800f7a80ec00c3c837c563d30091491e34943",
         "packages/adapters/http/src/types/ScoutWireResponse.ts": "a04173f6df6386c71bead3660300392ae78a24926696cc6542666145ae9729d3",
         "packages/adapters/http/src/utils/getFacetsFromResponse.ts": "221cb0ab97915468c72162b46438359f30c2e0d9820358c6f5c1b629ca421803",
-        "packages/adapters/minisearch/skills/minisearch-adapter/SKILL.md": "432fcca783a0371e3ef35d4cbd0cfc14ca9d896649534f74eabe39f51d7a6376",
+        "packages/adapters/minisearch/skills/minisearch-adapter/SKILL.md": "3b2e55f8cdba04a515fee4d218c207198223496e09ab2af964a636115d226635",
         "packages/adapters/minisearch/src/minisearch.ts": "1f475f4035b8772da91f049c54a8fc0e2606834f0fc3383ec3897a5a42231850",
         "packages/adapters/minisearch/src/types/MiniSearchOptions.ts": "a46394a0608a82b777186f4566bdee60a2137abde59364e4746a6b12833543e3",
         "packages/adapters/minisearch/src/types/MiniSearchProfile.ts": "ff96478beed33bc5e66b01a8712bc4a6ba7ed762cd4b830339a68bedcc05083d",
@@ -292,11 +292,11 @@
         "packages/adapters/typesense/src/utils/getFilterByFromFilter.ts": "8a440600899dcf81a1fde6127e8d2dda7fb01cb1ae68c9181c38c29b9749a7b2",
         "packages/adapters/typesense/src/utils/getSearchParameters.ts": "0364510b40544766ea9bf095c22c7e57139b184cf20acfcf6b3c3ad283d852e6",
         "packages/adapters/typesense/src/utils/getTotalEntriesCountFromResponse.ts": "156c6cd884aaeb94f05a2804d2d002919919ab3922f76c6782900418e6b88ed1",
-        "packages/core/skills/build-searches/SKILL.md": "5cd162a5415663b5e2969f9802faf95c277914fae7c73c1fe8ee54d2ac42143c",
+        "packages/core/skills/build-searches/SKILL.md": "5d2ab45f5363b3f7653a18a570ebe84d0dd76cbf27eb132af006df48ddda7fbf",
         "packages/core/skills/build-searches/references/errors.md": "a957fa61b08932144fb00c5461a3f89a16147172b519cca4232df15948fc9513",
-        "packages/core/skills/declare-indexes/SKILL.md": "680b0095dfd8ae940d174220761c4533b94dc8cac184b6b7382a31e18d243ced",
-        "packages/core/skills/scout-lifecycle/SKILL.md": "043be49612688606b48912aa31c05ed0b5340d5291f8e433fab150337df3d1f3",
-        "packages/core/skills/test-searches/SKILL.md": "32d64efa15f9b8bd7ade7f7e5fcf6fc9d1e4eb26879900bcac1710aa3506407f",
+        "packages/core/skills/declare-indexes/SKILL.md": "b39e9bec7115d6f9c67762bbec95c21c107eb3732dfb35af375c9d196c62f726",
+        "packages/core/skills/scout-lifecycle/SKILL.md": "a8cf485ecfee513576e3f1e2dcdf5c37b4433cb87d9d8c3839adbd45426ef66d",
+        "packages/core/skills/test-searches/SKILL.md": "395a09df3c6bafbe44e607e721886188285f03bf27fb69ee5a7c09a17242410d",
         "packages/core/skills/write-adapter/SKILL.md": "9e8475726d801171e65839c0e3d866b8795bca302213e49cdb13190f585b68c8",
         "packages/core/src/mock/createMockSearchAdapter.ts": "426649f51bbd4cf067ff96d02b7f0e9299b327e28a6a314633f3873e0d9574e6",
         "packages/core/src/mock/types/MockSearchAdapterOptions.ts": "257a60763f4b4a8d53ac6130d1302b3beb9f51c92ef975e95ad941e3e5210e99",
@@ -320,17 +320,17 @@
         "packages/core/src/utils/internal/validateDocument.ts": "dfd4995e2729a4baec6d8c7b22da66219ad75e2da7c35ba1df8019c41b24c67e",
         "packages/core/src/utils/matchesFilter.ts": "01e2ba9e91069dff6be0e16ab67ef487c18fb7254d7f71ef4392391586ac1ee5",
         "packages/core/src/utils/splitHighlight.ts": "05af3cbcdb95272f12fa69e3e7666be1e664ff9180ac9d8f2c9e214b2668ffae",
-        "packages/tanstack-query/skills/query-searches/SKILL.md": "d6d5b7edab3f4550cac7dbccb876d72fa2662413e4e3a4996d9f6da9036a386b",
-        "packages/tanstack-query/skills/query-searches/references/frameworks.md": "7288b780f812e7e0b4ea7d39988d684861729dc7809aad996d90cd53430b7717",
+        "packages/tanstack-query/skills/query-searches/SKILL.md": "db89456819e38bfd4f6ea64caeb2e1646b86d4bdba1778822f190ad20d727331",
+        "packages/tanstack-query/skills/query-searches/references/frameworks.md": "3023db7907919aefe202915f571f4dcbc966c2f42753a497db6f2a4e7428d9ab",
         "packages/tanstack-query/src/flattenHits.ts": "df68604d7e652597ed96eec7ec846ebb77565b4a8d6b60adda8a74fa731a4912",
         "packages/tanstack-query/src/infiniteQueryOptions.ts": "5f1d038498463ae5569a6a02d3348bdb63a49e6f23e36fd069d6bb0bfc5c2114",
         "packages/tanstack-query/src/queryOptions.ts": "18a5f696d7a7061b65d860db355d508587bc23471816cf5993b3ef1bbba83542"
       },
-      "head": "d4e4ba45418b5e9c29c07c2cb92642c48890f943",
+      "head": "6e3da2065cf2f3a97b82a2bacaeb7262c6236f6f",
       "outcome": "updated",
-      "reason": "First batch: 11 skills authored and checked against the package sources",
+      "reason": "Style audit: dropped useMemo around search builders and flattenHits, called fetchNextPage without void, moved the search session start and end into sign-in and sign-out handlers, handled the expected abort rejection, named props types, dropped readonly from app code, checked fixtures with satisfies, and recorded the new failure modes",
       "evidence": [
-        "Changed: packages/adapters/http/skills/http-adapter/SKILL.md, packages/adapters/orama/skills/orama-adapter/SKILL.md, packages/adapters/typesense/skills/typesense-adapter/SKILL.md, packages/core/skills/declare-indexes/SKILL.md, packages/core/skills/scout-lifecycle/SKILL.md, packages/core/skills/test-searches/SKILL.md, packages/core/skills/write-adapter/SKILL.md, packages/tanstack-query/skills/query-searches/SKILL.md, packages/tanstack-query/skills/query-searches/references/frameworks.md at d4e4ba45418b5e9c29c07c2cb92642c48890f943"
+        "Changed: _artifacts/domain_map.yaml, _artifacts/skill_spec.md, packages/core/skills/scout-lifecycle/SKILL.md at 6e3da2065cf2f3a97b82a2bacaeb7262c6236f6f"
       ]
     },
     "source:docs/index.md": {

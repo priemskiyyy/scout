@@ -59,7 +59,9 @@ import { For, createMemo } from "solid-js";
 import type { Accessor } from "solid-js";
 import { scout } from "src/search";
 
-export const ProductList = (props: { text: Accessor<string> }) => {
+type ProductListProps = { text: Accessor<string> };
+
+export const ProductList = (props: ProductListProps) => {
   const search = createMemo(() =>
     scout.index("products").search(props.text()).page({ size: 20 }),
   );

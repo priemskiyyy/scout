@@ -20,10 +20,10 @@ Scout runs one typed search against several engines: the index declaration is th
 | ------------------ | ----------- | --------- | ---------------------------- | ------------- |
 | declare-indexes    | core        | indexes   | packages/core                | 5             |
 | build-searches     | core        | searching | packages/core                | 6             |
-| scout-lifecycle    | core        | lifecycle | packages/core                | 6             |
+| scout-lifecycle    | core        | lifecycle | packages/core                | 7             |
 | write-adapter      | core        | engines   | packages/core                | 6             |
 | test-searches      | core        | testing   | packages/core                | 6             |
-| query-searches     | composition | caching   | packages/tanstack-query      | 7             |
+| query-searches     | composition | caching   | packages/tanstack-query      | 8             |
 | typesense-adapter  | sub-skill   | engines   | packages/adapters/typesense  | 5             |
 | http-adapter       | sub-skill   | engines   | packages/adapters/http       | 6             |
 | orama-adapter      | sub-skill   | engines   | packages/adapters/orama      | 6             |
@@ -53,7 +53,7 @@ Scout runs one typed search against several engines: the index declaration is th
 | 5   | Turning highlight parts back into HTML           | HIGH     | docs/security.md#highlights-cannot-inject-markup                                  |
 | 6   | Retrying every failure                           | MEDIUM   | docs/tanstack-query.md#defaults-stay-yours                                        |
 
-### scout-lifecycle (6 failure modes)
+### scout-lifecycle (7 failure modes)
 
 | #   | Mistake                                            | Priority | Source                                                  |
 | --- | -------------------------------------------------- | -------- | ------------------------------------------------------- |
@@ -61,8 +61,9 @@ Scout runs one typed search against several engines: the index declaration is th
 | 2   | A module singleton on the server                   | CRITICAL | docs/security.md#server-rendering                       |
 | 3   | Treating filters as authorization                  | HIGH     | docs/security.md#use-the-engines-restricted-credentials |
 | 4   | Creating or disposing a Scout in render code       | HIGH     | docs/troubleshooting.md#disposed                        |
-| 5   | Capturing an instance that a session swap disposes | HIGH     | src/utils/internal/executeSearch.ts                     |
-| 6   | Expecting `dispose()` to close the client          | MEDIUM   | src/utils/Scout.ts                                      |
+| 5   | Swapping the session from an effect                | HIGH     | docs/security.md#one-scout-per-security-context         |
+| 6   | Capturing an instance that a session swap disposes | HIGH     | src/utils/internal/executeSearch.ts                     |
+| 7   | Expecting `dispose()` to close the client          | MEDIUM   | src/utils/Scout.ts                                      |
 
 ### write-adapter (6 failure modes)
 
@@ -86,7 +87,7 @@ Scout runs one typed search against several engines: the index declaration is th
 | 5   | Settling a request that is not held                  | MEDIUM   | src/mock/createMockSearchAdapter.ts     |
 | 6   | Sharing one instance across tests                    | MEDIUM   | src/mock/createMockSearchAdapter.ts     |
 
-### query-searches (7 failure modes)
+### query-searches (8 failure modes)
 
 | #   | Mistake                                          | Priority | Source                                                    |
 | --- | ------------------------------------------------ | -------- | --------------------------------------------------------- |
@@ -96,7 +97,8 @@ Scout runs one typed search against several engines: the index declaration is th
 | 4   | Stitching pages together in state                | HIGH     | docs/recipes.md#de-duplicate-after-flattening             |
 | 5   | Building options once in Vue, Solid or Svelte    | HIGH     | references/frameworks.md                                  |
 | 6   | Casting a URL value into `.sort()`               | MEDIUM   | src/queryOptions.ts                                       |
-| 7   | Flattening outside a memo                        | MEDIUM   | src/flattenHits.ts                                        |
+| 7   | Memoizing the search to keep the key stable      | MEDIUM   | src/queryOptions.ts                                       |
+| 8   | Flattening in render where identity matters      | MEDIUM   | src/flattenHits.ts                                        |
 
 ### typesense-adapter (5 failure modes)
 

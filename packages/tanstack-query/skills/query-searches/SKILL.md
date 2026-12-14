@@ -41,7 +41,7 @@ import {
   useQuery,
 } from "@tanstack/react-query";
 import { queryOptions } from "@priemskiyyy/scout-tanstack-query";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { scout } from "src/search";
 
 const queryClient = new QueryClient();
@@ -58,7 +58,9 @@ type ProductResult = Awaited<
   ReturnType<ReturnType<typeof searchProducts>["execute"]>
 >;
 
-const ProductHits = ({ result }: { result: ProductResult | undefined }) => (
+type ProductHitsProps = { result: ProductResult | undefined };
+
+const ProductHits = ({ result }: ProductHitsProps) => (
   <ul>
     {result?.hits.map((hit) => (
       <li key={hit.id}>{hit.document.name}</li>
@@ -70,13 +72,8 @@ const ProductSearch = () => {
   const [text, setText] = useState("");
   const [inStockOnly, setInStockOnly] = useState(false);
 
-  const search = useMemo(
-    () => searchProducts(text, inStockOnly),
-    [text, inStockOnly],
-  );
-
   const { data, error, isFetching } = useQuery({
-    ...queryOptions(search),
+    ...queryOptions(searchProducts(text, inStockOnly)),
     staleTime: 30_000,
   });
 
@@ -110,7 +107,7 @@ export const App = () => (
 
 ### Derive the search; never copy the result
 
-The search is a pure function of state: text, filters, sort, page size. Rebuild it from state (in React a `useMemo` keeps the key stable between unrelated renders), hand it to the query, and read `data`. A state change produces a new key; TanStack aborts the superseded fetch through the signal and serves cached keys instantly. In Vue, Solid and Svelte the search lives in a `computed`, a `createMemo` or a getter so the query re-reads it: see [frameworks](references/frameworks.md).
+The search is a pure function of state: text, filters, sort, page size. Rebuild it from state on every render, hand it to the query, and read `data`. No `useMemo` is needed: TanStack finds the cache entry by hashing the key's contents, and `queryOptions` calls `key()`, which returns a new array, on every render anyway. A state change produces a new key; TanStack aborts the superseded fetch through the signal and serves cached keys instantly. In Vue, Solid and Svelte the search lives in a `computed`, a `createMemo` or a getter so the query re-reads it: see [frameworks](references/frameworks.md).
 
 ### Page through results with an infinite query
 
@@ -120,25 +117,23 @@ import {
   flattenHits,
   infiniteQueryOptions,
 } from "@priemskiyyy/scout-tanstack-query";
-import { useMemo } from "react";
 import { scout } from "src/search";
 
-export const ProductList = ({ text }: { text: string }) => {
-  const search = useMemo(
-    () => scout.index("products").search(text).page({ size: 20 }),
-    [text],
-  );
+type ProductListProps = { text: string };
 
+export const ProductList = ({ text }: ProductListProps) => {
   const query = useInfiniteQuery({
-    ...infiniteQueryOptions(search),
+    ...infiniteQueryOptions(
+      scout.index("products").search(text).page({ size: 20 }),
+    ),
     staleTime: 30_000,
   });
 
-  const hits = useMemo(() => flattenHits(query.data), [query.data]);
+  const hits = flattenHits(query.data);
 
   const handleEndReached = () => {
     if (query.hasNextPage && !query.isFetchingNextPage) {
-      void query.fetchNextPage();
+      query.fetchNextPage();
     }
   };
 
@@ -152,14 +147,14 @@ export const ProductList = ({ text }: { text: string }) => {
 };
 ```
 
-The page is the page parameter, so the key is built from the search at page 1 with `"infinite"` after the namespace: `["scout", "infinite", "products", "<canonical request>"]`. One entry holds the whole list and never collides with a `useQuery` over the same search. `getNextPageParam` follows `page.next`, and on `"unknown"` (a full page the engine would not count past) asks for `current + 1`; the cost is at most one empty request. `flattenHits` returns a new array of hits de-duplicated by `hit.id`, first occurrence kept, because documents indexed between fetches shift page windows. It never touches `query.data.pages`, which the cache shares with every consumer, and it returns `[]` for `undefined`.
+The page is the page parameter, so the key is built from the search at page 1 with `"infinite"` after the namespace: `["scout", "infinite", "products", "<canonical request>"]`. One entry holds the whole list and never collides with a `useQuery` over the same search. `getNextPageParam` follows `page.next`, and on `"unknown"` (a full page the engine would not count past) asks for `current + 1`; the cost is at most one empty request. `flattenHits` returns a new array of hits de-duplicated by `hit.id`, first occurrence kept, because documents indexed between fetches shift page windows. It never touches `query.data.pages`, which the cache shares with every consumer, and it returns `[]` for `undefined`. The list only maps the hits into rows, so calling it on every render needs no `useMemo`. `fetchNextPage()` is called plainly because its promise never rejects without `throwOnError`: a failed page lands in `error`.
 
 ### Search as you type
 
 ```tsx
 import { useQuery } from "@tanstack/react-query";
 import { queryOptions } from "@priemskiyyy/scout-tanstack-query";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { scout } from "src/search";
 
 export const useProductSuggestions = (text: string) => {
@@ -171,19 +166,15 @@ export const useProductSuggestions = (text: string) => {
     return () => clearTimeout(timer);
   }, [text]);
 
-  const search = useMemo(
-    () =>
+  const query = useQuery({
+    ...queryOptions(
       scout
         .index("products")
         .search(debounced)
         .profile("autocomplete")
         .highlight("name")
         .page({ size: 8 }),
-    [debounced],
-  );
-
-  const query = useQuery({
-    ...queryOptions(search),
+    ),
     enabled: debounced.length > 0,
     staleTime: 60_000,
   });
@@ -192,7 +183,7 @@ export const useProductSuggestions = (text: string) => {
 };
 ```
 
-The effect here debounces an input value; it never touches results. An empty query browses the whole index, so `enabled` decides whether an empty box shows the catalogue or nothing. `isFetching` alone is `false` during the debounce window, when what is on screen is already behind. On an engine that bills per query and cannot cancel (Algolia), an aborted keystroke still runs, so the debounce interval is a cost decision.
+The effect here runs a timer that debounces an input value; it never touches results, and its cleanup clears exactly the timer it set. An empty query browses the whole index, so `enabled` decides whether an empty box shows the catalogue or nothing. `isFetching` alone is `false` during the debounce window, when what is on screen is already behind, so `isBehind` also compares `debounced` with `text`. On an engine that bills per query and cannot cancel (Algolia), an aborted keystroke still runs, so the debounce interval is a cost decision.
 
 ### Load on the server or in a route loader
 
@@ -260,11 +251,13 @@ Wrong:
 import { useEffect, useState } from "react";
 import { scout } from "src/search";
 
-export const ProductSearch = ({ text }: { text: string }) => {
+type ProductSearchProps = { text: string };
+
+export const ProductSearch = ({ text }: ProductSearchProps) => {
   const [names, setNames] = useState<string[]>([]);
 
   useEffect(() => {
-    void scout
+    scout
       .index("products")
       .search(text)
       .execute()
@@ -280,7 +273,6 @@ Correct:
 ```tsx
 import { useQuery } from "@tanstack/react-query";
 import { queryOptions } from "@priemskiyyy/scout-tanstack-query";
-import { useMemo } from "react";
 import { scout } from "src/search";
 
 const searchProducts = (text: string) => scout.index("products").search(text);
@@ -289,13 +281,19 @@ type ProductResult = Awaited<
   ReturnType<ReturnType<typeof searchProducts>["execute"]>
 >;
 
-const ProductNames = ({ result }: { result: ProductResult | undefined }) => (
+type ProductNamesProps = { result: ProductResult | undefined };
+
+const ProductNames = ({ result }: ProductNamesProps) => (
   <p>{result?.hits.map((hit) => hit.document.name).join(", ")}</p>
 );
 
-export const ProductSearch = ({ text }: { text: string }) => {
-  const search = useMemo(() => searchProducts(text), [text]);
-  const { data } = useQuery({ ...queryOptions(search), staleTime: 30_000 });
+type ProductSearchProps = { text: string };
+
+export const ProductSearch = ({ text }: ProductSearchProps) => {
+  const { data } = useQuery({
+    ...queryOptions(searchProducts(text)),
+    staleTime: 30_000,
+  });
 
   return <ProductNames result={data} />;
 };
@@ -323,9 +321,13 @@ Incrementing a page number in state and appending each `useQuery` result to an a
 
 `.sort(params.get("sort") as "priceAsc")` compiles, but an unknown value makes `queryOptions` throw `configuration` during render, because it calls `search.key()` while building the options. Narrow against the declaration first: `Object.hasOwn(products.sorts, value)` holds for `"relevance"` and every declared sort. Source: src/queryOptions.ts.
 
-### MEDIUM: Flattening outside a memo
+### MEDIUM: Memoizing the search to keep the key stable
 
-`flattenHits(query.data)` in a render body returns a new array every render, which re-runs effects and resets virtualisers keyed on it. Wrap it in `useMemo`, `computed` or `createMemo` over `query.data`. Source: src/flattenHits.ts.
+`useMemo(() => products.search(text), [text])` keeps nothing stable that TanStack Query reads. It finds the entry by hashing the key's contents, and `queryOptions` calls `key()`, which resolves the search into a new array, on every render. Build the search inline from state. Source: src/queryOptions.ts.
+
+### MEDIUM: Flattening in render where the array's identity matters
+
+`flattenHits(query.data)` returns a new array on every render. Mapping it into rows does not care, but an effect that depends on it re-runs every render and a virtualiser keyed on it starts over. There, run it as `select: (data) => flattenHits(data)`: TanStack passes the result through structural sharing and keeps the previous array while the hits are the same objects. Source: src/flattenHits.ts.
 
 ## Completion
 

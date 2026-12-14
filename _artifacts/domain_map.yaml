@@ -140,6 +140,11 @@ skills:
         source: "docs/troubleshooting.md#disposed"
         priority: HIGH
         status: active
+      - mistake: "Swapping the session from an effect"
+        mechanism: "An effect that starts the session from a `searchKey` prop and ends it in its cleanup reacts a render late: the first render after a switch still searches the old instance, its cleanup then rejects those searches with `disposed`, and mounted queries keep the old `QueryClient`."
+        source: "docs/security.md#one-scout-per-security-context"
+        priority: HIGH
+        status: active
       - mistake: "Capturing an instance that a session swap disposes"
         mechanism: 'A module-level `const products = createScout(key).index("products")`, or a closure that captured the old `scout`, keeps searching the disposed instance after a swap, and every search rejects with `disposed`.'
         source: "src/utils/internal/executeSearch.ts"
@@ -275,8 +280,13 @@ skills:
         source: "src/queryOptions.ts"
         priority: MEDIUM
         status: active
-      - mistake: "Flattening outside a memo"
-        mechanism: "`flattenHits(query.data)` in a render body returns a new array every render, which re-runs effects and resets virtualisers keyed on it."
+      - mistake: "Memoizing the search to keep the key stable"
+        mechanism: "`useMemo` around the search keeps nothing stable that TanStack Query reads: it hashes the key's contents, and `queryOptions` calls `key()`, which returns a new array, on every render."
+        source: "src/queryOptions.ts"
+        priority: MEDIUM
+        status: active
+      - mistake: "Flattening in render where identity matters"
+        mechanism: "`flattenHits(query.data)` returns a new array on every render, so an effect that depends on it re-runs and a virtualiser keyed on it starts over; `select` keeps the previous array through structural sharing."
         source: "src/flattenHits.ts"
         priority: MEDIUM
         status: active
