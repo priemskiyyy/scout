@@ -209,7 +209,6 @@ should show nothing before the first keystroke.
 For a list that grows:
 
 ```ts
-import { useMemo } from "react";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import {
   flattenHits,
@@ -221,7 +220,7 @@ const query = useInfiniteQuery({
   staleTime: 30_000,
 });
 
-const hits = useMemo(() => flattenHits(query.data), [query.data]);
+const hits = flattenHits(query.data);
 ```
 
 `flattenHits` de-duplicates by `hit.id`, which is needed rather than tidy: page

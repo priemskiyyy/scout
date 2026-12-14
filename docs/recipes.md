@@ -15,7 +15,7 @@ the person typed, what has been searched for, and whether the results on screen
 belong to the first of those.
 
 ```tsx
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryOptions } from "@priemskiyyy/scout-tanstack-query";
 
@@ -30,10 +30,7 @@ export const ProductSearch = () => {
   }, [text]);
 
   // Scout: building a search sends nothing, so rebuilding it is free.
-  const search = useMemo(
-    () => products.search(debounced).facets("brand").highlight("name"),
-    [debounced],
-  );
+  const search = products.search(debounced).facets("brand").highlight("name");
 
   // TanStack Query: fetching, caching and cancellation.
   const { data, isFetching } = useQuery({
@@ -70,9 +67,9 @@ covers the request too.
 
 Rebuilding the search on every render costs nothing. Every builder method
 returns a new frozen description and allocates no request; only `execute()`
-sends, and the TanStack integration is what calls it. The `useMemo` is there to
-keep the query key stable between renders that did not change the text, not to
-save allocation.
+sends, and the TanStack integration is what calls it. Nothing needs a `useMemo`
+either: TanStack Query finds the cache entry by hashing the key's contents, so
+the same search rebuilt on the next render reads the same entry.
 
 The one engine specific note: aborting a superseded keystroke settles the query
 at once on every adapter, but only an engine whose SDK accepts the signal stops
@@ -91,7 +88,6 @@ twice, which React and every virtualiser treat as an application bug.
 occurrence wins, so a hit keeps the position the reader already saw it in.
 
 ```tsx
-import { useMemo } from "react";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import {
   flattenHits,
@@ -103,7 +99,7 @@ const query = useInfiniteQuery({
   staleTime: 30_000,
 });
 
-const hits = useMemo(() => flattenHits(query.data), [query.data]);
+const hits = flattenHits(query.data);
 
 const handleEndReached = () => {
   if (query.hasNextPage && !query.isFetchingNextPage) {

@@ -56,7 +56,6 @@ const result = await queryClient.ensureQueryData(queryOptions(search));
 ## Many pages
 
 ```ts
-import { useMemo } from "react";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import {
   flattenHits,
@@ -68,7 +67,7 @@ const query = useInfiniteQuery({
   staleTime: 30_000,
 });
 
-const hits = useMemo(() => flattenHits(query.data), [query.data]);
+const hits = flattenHits(query.data);
 
 const handleEndReached = () => {
   if (query.hasNextPage) {
@@ -136,6 +135,11 @@ Scout's core does not de-duplicate, because it only ever sees one page.
 `flattenHits` takes an infinite query's data. Handing it a single page is a
 compile error, and handing it `undefined`, which is what `query.data` is before
 the first page answers, returns an empty array.
+
+Calling it on every render is cheap and needs no `useMemo`. When something
+compares the array by reference, such as an effect's dependency or a
+virtualiser, run it as `select: (data) => flattenHits(data)` instead: TanStack
+Query keeps the previous array while the hits are the same objects.
 
 ## Defaults stay yours
 
