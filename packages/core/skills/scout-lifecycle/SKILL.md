@@ -94,9 +94,8 @@ Mint the restricted key (Typesense scoped key, Algolia secured key, Meilisearch 
 ```tsx
 // src/SearchSessionProvider.tsx
 import { QueryClientProvider } from "@tanstack/react-query";
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext } from "react";
 import type { ReactNode } from "react";
-import { endSearchSession, startSearchSession } from "src/searchSession";
 import type { SearchSession } from "src/searchSession";
 
 const ScoutContext = createContext<SearchSession["scout"] | null>(null);
@@ -111,38 +110,60 @@ export const useScout = () => {
   return scout;
 };
 
-export const SearchSessionProvider = ({
-  searchKey,
-  children,
-}: {
-  searchKey: string;
+type SearchSessionProviderProps = {
+  session: SearchSession;
   children: ReactNode;
-}) => {
+};
+
+export const SearchSessionProvider = ({
+  session,
+  children,
+}: SearchSessionProviderProps) => (
+  <QueryClientProvider client={session.queryClient}>
+    <ScoutContext.Provider value={session.scout}>
+      {children}
+    </ScoutContext.Provider>
+  </QueryClientProvider>
+);
+```
+
+```tsx
+// src/App.tsx
+import { useState } from "react";
+import { ProductSearch } from "src/ProductSearch";
+import { SearchSessionProvider } from "src/SearchSessionProvider";
+import { endSearchSession, startSearchSession } from "src/searchSession";
+import type { SearchSession } from "src/searchSession";
+import { SignInForm } from "src/SignInForm";
+
+export const App = () => {
   const [session, setSession] = useState<SearchSession | null>(null);
 
-  useEffect(() => {
-    const next = startSearchSession(searchKey);
-
-    setSession(next);
-
-    return () => endSearchSession(next);
-  }, [searchKey]);
+  const handleSignedIn = (searchKey: string) => {
+    setSession(startSearchSession(searchKey));
+  };
 
   if (session === null) {
-    return null;
+    return <SignInForm onSignedIn={handleSignedIn} />;
   }
 
+  const handleSignOut = () => {
+    endSearchSession(session);
+    setSession(null);
+  };
+
   return (
-    <QueryClientProvider client={session.queryClient}>
-      <ScoutContext.Provider value={session.scout}>
-        {children}
-      </ScoutContext.Provider>
-    </QueryClientProvider>
+    <SearchSessionProvider session={session}>
+      <button type="button" onClick={handleSignOut}>
+        Sign out
+      </button>
+      <ProductSearch />
+    </SearchSessionProvider>
   );
 };
 ```
 
-Components call `useScout().index("products")` at render time, so a new session re-renders them with the new instance. The session is created and disposed by the same effect, keyed on the credential only, so it ends exactly when the security context does; under React StrictMode each development double run disposes its own instance. In Vue or Solid, hold the instance in a `shallowRef` or a signal and build searches from it inside `computed` or `createMemo`.
+Components call `useScout().index("products")` at render time. The handlers that change the credential start and end the session, so the old one ends in the event that changes the security context, once, not a render later. Sign-out unmounts every component that searched, which matters because a mounted `useQuery` keeps the `QueryClient` it started with; an account or tenant switch that skips sign-out remounts the provider with a `key` instead. In Vue or Solid, hold the instance in a `shallowRef` or a signal and build searches from it inside `computed` or `createMemo`.
 
 ### Scope a Scout to one server request
 
@@ -169,6 +190,7 @@ Scout keeps no module-level state and reads no `process.env`, so a request-scope
 ### Abort what nobody waits for
 
 ```ts
+import { ScoutError } from "@priemskiyyy/scout";
 import { scout } from "src/search";
 
 const controller = new AbortController();
@@ -180,10 +202,16 @@ const pending = scout
 
 controller.abort();
 
-await pending.catch(() => undefined);
+const result = await pending.catch((error) => {
+  if (error instanceof ScoutError && error.code === "aborted") {
+    return null;
+  }
+
+  throw error;
+});
 ```
 
-An aborted search always settles at once with `aborted`. Whether the request also stops on the wire is the adapter's: Typesense, Meilisearch, MongoDB, Elasticsearch and OpenSearch cancel it, HTTP cancels when your `request` passes the signal on, Algolia's client takes no signal, so an aborted Algolia search still runs and still bills. Orama, MiniSearch and Fuse.js run in process and take no signal. TanStack Query passes its own signal for you (`@priemskiyyy/scout-tanstack-query#query-searches`); debounce typing on a per-query billed engine.
+An aborted search always settles at once with `aborted`, so the abort is the one rejection to expect here; anything else still throws. Whether the request also stops on the wire is the adapter's: Typesense, Meilisearch, MongoDB, Elasticsearch and OpenSearch cancel it, HTTP cancels when your `request` passes the signal on, Algolia's client takes no signal, so an aborted Algolia search still runs and still bills. Orama, MiniSearch and Fuse.js run in process and take no signal. TanStack Query passes its own signal for you (`@priemskiyyy/scout-tanstack-query#query-searches`); debounce typing on a per-query billed engine.
 
 ### Keep credentials out of identity
 
@@ -220,7 +248,11 @@ A module-level `Scout` on a server is shared by every request. Built with one us
 
 ### HIGH: Creating or disposing a Scout in render code
 
-`new Scout(...)` in a component body creates an instance per render, and a cleanup that disposes on every render rejects in-flight searches with `disposed`. Pairing `useMemo` creation with effect-cleanup disposal leaves a disposed instance after a StrictMode double run. Create and dispose in the same place, keyed on the credential. Source: docs/troubleshooting.md#disposed.
+`new Scout(...)` in a component body creates an instance per render, and a cleanup that disposes on every render rejects in-flight searches with `disposed`. Pairing `useMemo` creation with effect-cleanup disposal leaves a disposed instance after a StrictMode double run. Create and dispose in the handlers that change the credential. Source: docs/troubleshooting.md#disposed.
+
+### HIGH: Swapping the session from an effect keyed on the credential
+
+An effect that starts the session from a `searchKey` prop and ends it in its cleanup reacts a render late: the first render after a switch still searches the old instance, its cleanup then rejects those searches with `disposed`, and mounted queries keep the old `QueryClient`, because a `useQuery` never changes client. Start and end the session in the sign-in and sign-out handlers, and let the provider only provide it. Source: docs/security.md#one-scout-per-security-context.
 
 ### HIGH: Capturing an instance that a session swap disposes
 

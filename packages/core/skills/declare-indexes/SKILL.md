@@ -145,7 +145,7 @@ import Fuse from "fuse.js";
 import { products } from "src/products";
 import type { Product } from "src/products";
 
-export const createOfflineScout = (documents: readonly Product[]) => {
+export const createOfflineScout = (documents: Product[]) => {
   const engine = new Fuse(documents, {
     keys: ["name", "brand"],
     includeMatches: true,

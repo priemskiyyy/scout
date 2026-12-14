@@ -73,7 +73,7 @@ import { scout } from "src/search";
 
 export const searchProducts = (
   text: string,
-  brands: readonly string[],
+  brands: string[],
   maxPrice: number | null,
 ) => {
   let search = scout.index("products").search(text).page({ size: 20 });
@@ -188,7 +188,17 @@ Pages are one-based for every engine. `page.next` is a page number, `null` (no n
 import type { HighlightFragment } from "@priemskiyyy/scout";
 import { scout } from "src/search";
 
-const Highlighted = ({ fragment }: { fragment: HighlightFragment }) => (
+const bootSearch = scout
+  .index("products")
+  .search("boot")
+  .facets("brand")
+  .highlight("name");
+
+type BootResult = Awaited<ReturnType<typeof bootSearch.execute>>;
+
+type HighlightedProps = { fragment: HighlightFragment };
+
+const Highlighted = ({ fragment }: HighlightedProps) => (
   <>
     {fragment.parts.map((part, position) =>
       part.matched ? (
@@ -200,14 +210,9 @@ const Highlighted = ({ fragment }: { fragment: HighlightFragment }) => (
   </>
 );
 
-const result = await scout
-  .index("products")
-  .search("boot")
-  .facets("brand")
-  .highlight("name")
-  .execute();
+type BrandFilterProps = { result: BootResult };
 
-export const BrandFilter = () => (
+export const BrandFilter = ({ result }: BrandFilterProps) => (
   <ul>
     {result.facets.brand.values.map(({ value, count }) => (
       <li key={value}>
@@ -217,7 +222,9 @@ export const BrandFilter = () => (
   </ul>
 );
 
-export const Hits = () => (
+type HitsProps = { result: BootResult };
+
+export const Hits = ({ result }: HitsProps) => (
   <ul>
     {result.hits.map((hit) => (
       <li key={hit.id}>
@@ -230,7 +237,7 @@ export const Hits = () => (
 );
 ```
 
-A requested facet or highlight is always present: a facet the engine skipped has `values: []` and `exhaustive: "unknown"`, and a field the adapter returned nothing for is `[]` (Fuse.js returns an unmatched text field as one part with `matched: false` instead). Facet values arrive as the type the index declared. `exhaustive` is the adapter's report that the facet is complete (`true`), incomplete (`false`) or unknown (`"unknown"`), and what incomplete means is the engine's: Typesense counted a sample, Orama counted every match but listed only some values. Facet counts are scoped to the search as sent, including a filter on the same field. Highlights are `{ text, matched }` parts, never markup, and `fragment.truncated` is `true`, `false` or `"unknown"`. Key rows on `hit.id`, never on position.
+Both components take the result as data, the `data` of `useQuery(queryOptions(bootSearch))` in a screen, and the type follows the search: drop `.facets("brand")` and `BrandFilter` no longer compiles. A requested facet or highlight is always present: a facet the engine skipped has `values: []` and `exhaustive: "unknown"`, and a field the adapter returned nothing for is `[]` (Fuse.js returns an unmatched text field as one part with `matched: false` instead). Facet values arrive as the type the index declared. `exhaustive` is the adapter's report that the facet is complete (`true`), incomplete (`false`) or unknown (`"unknown"`), and what incomplete means is the engine's: Typesense counted a sample, Orama counted every match but listed only some values. Facet counts are scoped to the search as sent, including a filter on the same field. Highlights are `{ text, matched }` parts, never markup, and `fragment.truncated` is `true`, `false` or `"unknown"`. Key rows on `hit.id`, never on position.
 
 ### Pass engine parameters through `.provider()`
 

@@ -111,14 +111,14 @@ import { expect, test } from "vitest";
 import { products } from "src/products";
 import type { Product } from "src/products";
 
-const boots: Product = {
+const boots = {
   id: "p1",
   name: "Trail boots",
   brand: "Nimbus",
   price: 120,
   inStock: true,
   tags: ["waterproof"],
-};
+} satisfies Product;
 
 test("results map documents, facets and the page", async () => {
   const mock = createMockSearchAdapter({
@@ -158,7 +158,7 @@ test("results map documents, facets and the page", async () => {
 });
 ```
 
-Documents pass through the index schema, so an invalid fixture fails the search with `validation` exactly as production would. Type fixtures with the schema's type. The page is derived by the core from the total, the page size and the hit count, so assert it rather than setting it.
+Documents pass through the index schema, so an invalid fixture fails the search with `validation` exactly as production would. Check fixtures against the schema's type with `satisfies`. The page is derived by the core from the total, the page size and the hit count, so assert it rather than setting it.
 
 ### Hold answers to test cancellation and ordering
 
@@ -311,7 +311,7 @@ The query key is `search.key()`, which already includes the mock's fingerprint, 
 
 ### HIGH: Fixture documents that fail the schema
 
-A response document missing a schema field rejects the whole search with `validation`, or is dropped and counted on `skipped` under `validate: "skip"`. Type fixtures as the schema's output type. Source: src/utils/internal/mapSearchResponse.ts.
+A response document missing a schema field rejects the whole search with `validation`, or is dropped and counted on `skipped` under `validate: "skip"`. Check fixtures against the schema's output type with `satisfies`. Source: src/utils/internal/mapSearchResponse.ts.
 
 ### MEDIUM: Expecting the mock to evaluate filters
 
