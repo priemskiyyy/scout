@@ -19,6 +19,7 @@ reaches the same index through your own endpoint and
 ## Use
 
 ```ts
+// src/search.ts
 import { Client } from "@elastic/elasticsearch";
 import { index, Scout } from "@priemskiyyy/scout";
 import { elasticsearch } from "@priemskiyyy/scout-elasticsearch";
@@ -36,7 +37,7 @@ const products = index({
   profiles: { names: { searchable: ["name"] } },
 });
 
-const scout = new Scout({
+export const scout = new Scout({
   indexes: { products },
   adapters: {
     products: elasticsearch({
@@ -71,6 +72,8 @@ Parameters Scout does not write pass through `.provider()`, typed as
 `ElasticsearchSearchOptions`:
 
 ```ts
+import { scout } from "src/search";
+
 scout.index("products").search("shoe").provider({ min_score: 1.5 });
 ```
 
