@@ -615,6 +615,30 @@
         "Changed: scripts/verify-snippets.mjs",
         "node scripts/verify-snippets.mjs: 269 snippets compile, 160 of them in skills"
       ]
+    },
+    "source:CHANGELOG.md": {
+      "fingerprint": "a4834e4aa8259aa7dc466b19e4250f8e4e6c8393486ece2f5a59cf4e3c2bb5e1",
+      "snapshot": {
+        "CHANGELOG.md": "7f92dd1fe82dcb3288c2c854ab1a5cc7e158b9bd29f4f2d29ca5a39e20858b18"
+      },
+      "head": "90529fa49743ecffbdd97b12ba7c14825f88566a",
+      "outcome": "no-change",
+      "reason": "Release preparation: versions and changelog only",
+      "evidence": [
+        "Changed: CHANGELOG.md at 90529fa49743ecffbdd97b12ba7c14825f88566a"
+      ]
+    },
+    "source:README.md": {
+      "fingerprint": "2b2f0252168b94f7b2a055c1acf0ed5e348cbc76829df4da33776603c97a8203",
+      "snapshot": {
+        "README.md": "1e2058501677f8fe2531b7d84eb99f0ce5a49ac6f3cea631e896d11091e82bcf"
+      },
+      "head": "90529fa49743ecffbdd97b12ba7c14825f88566a",
+      "outcome": "no-change",
+      "reason": "Release preparation: versions and changelog only",
+      "evidence": [
+        "Changed: README.md at 90529fa49743ecffbdd97b12ba7c14825f88566a"
+      ]
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/scout-fuse",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Fuse.js adapter for Scout with exact totals, portable filters and sorts, and safe match highlights.",
   "type": "module",
   "license": "MIT",

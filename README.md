@@ -16,12 +16,12 @@ TanStack Query keeps the fetching and caching it is already good at.
 
 The initial npm preview uses the `next` dist-tag. Add `@next` when installing
 Scout packages. This release includes the core, TanStack Query integration,
-HTTP, Typesense, Meilisearch, MongoDB Search, Elasticsearch, OpenSearch,
-Orama, MiniSearch and Fuse.js adapters.
+HTTP, Typesense, Algolia, Meilisearch, MongoDB Search, Elasticsearch,
+OpenSearch, Orama, MiniSearch and Fuse.js adapters.
 
-The Algolia adapter is available as source while hosted-provider verification
-continues. See [verification](docs/verification.md) for the tested environments
-and remaining limits. The API may change during the preview.
+Hosted-provider verification of the Algolia adapter continues. See
+[verification](docs/verification.md) for the tested environments and remaining
+limits. The API may change during the preview.
 
 ## Search something
 

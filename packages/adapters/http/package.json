@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/scout-http",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "HTTP adapter for Scout: search your own backend through your own client, with the portable search as the request and a decoded wire format, refusals included, as the answer.",
   "type": "module",
   "license": "MIT",

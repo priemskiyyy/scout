@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/scout",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Provider-independent typed search: typed indexes, an immutable search builder, a portable filter AST, deterministic query identity, and honest pagination behind a small adapter contract.",
   "type": "module",
   "license": "MIT",

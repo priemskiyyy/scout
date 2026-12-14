@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/scout-typesense",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Typesense adapter for Scout: exact filter_by translation, per search highlight markers parsed into safe parts, honest totals and facet exhaustiveness, and cancellation on the wire.",
   "type": "module",
   "license": "MIT",

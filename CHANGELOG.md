@@ -1,5 +1,9 @@
 # Changelog
 
+## @priemskiyyy/scout 0.1.1 - 2026-12-14
+
+- Ships the `declare-indexes`, `build-searches`, `scout-lifecycle`, `write-adapter` and `test-searches` agent skills. `npx @tanstack/intent@latest install` adds guidance to load them to an agent config file.
+
 ## @priemskiyyy/scout 0.1.0 - 2026-10-30
 
 - First release. One `Scout` per application over named `indexes`, each served by one of its `adapters`, and reached with `scout.index(name)`. An index without an adapter, an adapter without an index, and an adapter that serves sorts through its own configuration but misses one are refused at compile time and when the Scout is built.
@@ -12,6 +16,10 @@
 - Highlights are safe text parts rather than trusted HTML, and malformed highlight metadata degrades to plain text.
 - An adapter is a plain object. It lists the provider options it writes itself as `reservedOptions`, and the core refuses a search that passes one. `@priemskiyyy/scout/adapter` has the helpers adapters build on, `@priemskiyyy/scout/mock` a controllable adapter for tests, and `@priemskiyyy/scout/testing` the conformance suite every adapter runs through a real `Scout`.
 
+## @priemskiyyy/scout-tanstack-query 0.1.1 - 2026-12-14
+
+- Ships the `query-searches` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
+
 ## @priemskiyyy/scout-tanstack-query 0.1.0 - 2026-10-30
 
 - First release. `queryOptions` and `infiniteQueryOptions` turn one search into plain TanStack Query options, so they drop into `useQuery`, `useInfiniteQuery`, `prefetchQuery` or `ensureQueryData` and can be spread over.
@@ -22,6 +30,10 @@
 - No caching, staleness or retry default is set here. Those belong to the application.
 - Requires `@priemskiyyy/scout` 0.1.
 
+## @priemskiyyy/scout-typesense 0.1.1 - 2026-12-14
+
+- Ships the `typesense-adapter` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
+
 ## @priemskiyyy/scout-typesense 0.1.0 - 2026-10-30
 
 - First release. One Typesense collection behind the portable contract: an exact `filter_by` with its own escaping, `sort_by` from the index's sorts, `*` for a browse, one based pages, and per search highlight markers parsed into safe parts.
@@ -30,7 +42,7 @@
 - The client is injected, so this package imports no SDK at runtime, and the signal reaches it.
 - Requires `@priemskiyyy/scout` 0.1 and `typesense` 3.
 
-## @priemskiyyy/scout-algolia 0.1.0 - Unreleased
+## @priemskiyyy/scout-algolia 0.1.0 - 2026-12-14
 
 - First release. Sorts are served by replicas, keyed by the index's sort names and checked against them at compile time and when the Scout is built.
 - Totals follow `exhaustive.nbHits`, and the pages end at `paginationLimitedTo` while the total still counts every match.
@@ -72,6 +84,10 @@
 - The client is injected, so this package imports no SDK at runtime.
 - Requires `@priemskiyyy/scout` 0.1 and `@opensearch-project/opensearch` 3.
 
+## @priemskiyyy/scout-orama 0.1.1 - 2026-12-14
+
+- Ships the `orama-adapter` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
+
 ## @priemskiyyy/scout-orama 0.1.0 - 2026-10-30
 
 - First release. Answers a search from an in process Orama database, with no network round trip, in a browser, in React Native or on a server.
@@ -80,12 +96,20 @@
 - The application owns a corpus `revision` that joins the query identity, since nothing watches a local database.
 - Requires `@priemskiyyy/scout` 0.1 and `@orama/orama` 3.
 
+## @priemskiyyy/scout-http 0.1.1 - 2026-12-14
+
+- Ships the `http-adapter` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
+
 ## @priemskiyyy/scout-http 0.1.0 - 2026-10-30
 
 - First release. Search your own backend through your own client: `http({ fingerprint, request })`. `request({ search, signal })` sends the portable search, whose `JSON.stringify` is its wire form, with the address, authentication, headers and retries your client already owns, and resolves with the backend's JSON body.
 - `request` resolves with the answer typed as a `ScoutWireResponse`, which your client owns the way it owns the address, and validates first if its backend is untrusted. A `{ "refusal": { "message" } }` answer reaches the caller as `unsupported-feature`, and anything that fails otherwise is a `provider` error.
 - A backend can say how far paging reaches with `retrievable`.
 - No SDK and no runtime dependency.
+
+## @priemskiyyy/scout-minisearch 0.1.1 - 2026-12-14
+
+- Ships the `minisearch-adapter` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
 
 ## @priemskiyyy/scout-minisearch 0.1.0 - 2026-10-30
 
@@ -94,6 +118,10 @@
 - An empty query browses through the `wildcard` option, from minisearch 7.2. Facets and highlights are refused rather than emulated.
 - A `resolve` hook builds the document when `storeFields` does not hold every schema field, and the application owns a corpus `revision` that joins the query identity.
 - Requires `@priemskiyyy/scout` 0.1 and `minisearch` 7.
+
+## @priemskiyyy/scout-fuse 0.1.1 - 2026-12-14
+
+- Ships the `fuse-adapter` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
 
 ## @priemskiyyy/scout-fuse 0.1.0 - 2026-10-30
 

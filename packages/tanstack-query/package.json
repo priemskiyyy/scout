@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/scout-tanstack-query",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "TanStack Query integration for Scout: query and infinite query options built from a search builder, with cancellation wired through, a page key that cannot collide, and de-duplicated hits.",
   "type": "module",
   "license": "MIT",
