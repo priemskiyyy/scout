@@ -211,7 +211,7 @@
       ]
     },
     "skill:packages/tanstack-query/skills/query-searches/SKILL.md": {
-      "fingerprint": "9f0cd375523fc697f0c05e3e0dcf0bdce013d6b65089526a104e5d33dc0964f6",
+      "fingerprint": "2738b637f02d24b03623d8c56799b11d727db49bf73c0c6e02f5a3c1c7b1d364",
       "snapshot": {
         "docs/internals/query-identity.md": "d4e32ebd50e2b5bb49ddb6c3b1d27642c85e02f2bd7d8f653883fb451fa4e4fc",
         "docs/pagination.md": "6e34770ae9547a8ba81b7997d241eb68306a070e48d760aa05e9849277cc6aa4",
@@ -219,19 +219,19 @@
         "docs/tanstack-query.md": "25130be259cfaee50f9d5a76be17ef8f450f40b8f4d04a3255e6680736be1ae9",
         "packages/tanstack-query/skills/query-searches/SKILL.md": "fd8ca935d560413c4e4ded522f0f5a3e1be2186e6733f8d1dc62663be9e371e9",
         "packages/tanstack-query/skills/query-searches/references/frameworks.md": "3023db7907919aefe202915f571f4dcbc966c2f42753a497db6f2a4e7428d9ab",
-        "packages/tanstack-query/src/flattenHits.ts": "df68604d7e652597ed96eec7ec846ebb77565b4a8d6b60adda8a74fa731a4912",
+        "packages/tanstack-query/src/flattenHits.ts": "807ecf8a1ce141f6855c0be3a64770f6cb54f8aced9c58cd8f9b6e8491c2bcdd",
         "packages/tanstack-query/src/infiniteQueryOptions.ts": "5f1d038498463ae5569a6a02d3348bdb63a49e6f23e36fd069d6bb0bfc5c2114",
         "packages/tanstack-query/src/queryOptions.ts": "18a5f696d7a7061b65d860db355d508587bc23471816cf5993b3ef1bbba83542"
       },
-      "head": "97a3155217b69fe18e32b307b43e8a70c84c4a30",
-      "outcome": "updated",
-      "reason": "Format rewrite: activation descriptions in task language, a Rules list of defaults, one when-sentence and at most four bullets per pattern, fenced Wrong and Correct blocks for every CRITICAL and HIGH mistake, Completion items that say what to do on failure, and lists instead of identifier runs; the full remote adapter sketch and a filter translator moved to write-adapter references/remote-engine.md; every fact kept and both fence checkers pass",
+      "head": "0f3117ee538274b390292a11a7ca327264b8eb00",
+      "outcome": "no-change",
+      "reason": "Only the flattenHits JSDoc example and README dropped a useMemo; the skill already flattens in render",
       "evidence": [
-        "Changed: packages/tanstack-query/skills/query-searches/SKILL.md at 97a3155217b69fe18e32b307b43e8a70c84c4a30"
+        "Changed: packages/tanstack-query/src/flattenHits.ts at 0f3117ee538274b390292a11a7ca327264b8eb00"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "d3f876f16b69886273c2febdf96e7c28cfaacde95851fcca05bd6d8c8a076dac",
+      "fingerprint": "1836e2f3b06d8bebbccc602e6c7442d75ada0013856083499f42766b669b817a",
       "snapshot": {
         "_artifacts/domain_map.yaml": "ae2c027856a53a42bd1938d582902b4703b3a3376a71845b6aeafa6d95281510",
         "_artifacts/skill_spec.md": "8e2dc80f66259015ded14c63fa4891f62692c7cc7a09e1bffe5d1a5f6048e7e7",
@@ -324,15 +324,15 @@
         "packages/core/src/utils/splitHighlight.ts": "05af3cbcdb95272f12fa69e3e7666be1e664ff9180ac9d8f2c9e214b2668ffae",
         "packages/tanstack-query/skills/query-searches/SKILL.md": "fd8ca935d560413c4e4ded522f0f5a3e1be2186e6733f8d1dc62663be9e371e9",
         "packages/tanstack-query/skills/query-searches/references/frameworks.md": "3023db7907919aefe202915f571f4dcbc966c2f42753a497db6f2a4e7428d9ab",
-        "packages/tanstack-query/src/flattenHits.ts": "df68604d7e652597ed96eec7ec846ebb77565b4a8d6b60adda8a74fa731a4912",
+        "packages/tanstack-query/src/flattenHits.ts": "807ecf8a1ce141f6855c0be3a64770f6cb54f8aced9c58cd8f9b6e8491c2bcdd",
         "packages/tanstack-query/src/infiniteQueryOptions.ts": "5f1d038498463ae5569a6a02d3348bdb63a49e6f23e36fd069d6bb0bfc5c2114",
         "packages/tanstack-query/src/queryOptions.ts": "18a5f696d7a7061b65d860db355d508587bc23471816cf5993b3ef1bbba83542"
       },
-      "head": "97a3155217b69fe18e32b307b43e8a70c84c4a30",
-      "outcome": "updated",
-      "reason": "Format rewrite: activation descriptions in task language, a Rules list of defaults, one when-sentence and at most four bullets per pattern, fenced Wrong and Correct blocks for every CRITICAL and HIGH mistake, Completion items that say what to do on failure, and lists instead of identifier runs; the full remote adapter sketch and a filter translator moved to write-adapter references/remote-engine.md; every fact kept and both fence checkers pass",
+      "head": "0f3117ee538274b390292a11a7ca327264b8eb00",
+      "outcome": "no-change",
+      "reason": "Only the flattenHits JSDoc example and README dropped a useMemo; the skill already flattens in render",
       "evidence": [
-        "Changed: _artifacts/domain_map.yaml, _artifacts/skill_spec.md, _artifacts/skill_tree.yaml, packages/adapters/fuse/skills/fuse-adapter/SKILL.md, packages/adapters/http/skills/http-adapter/SKILL.md, packages/adapters/minisearch/skills/minisearch-adapter/SKILL.md, packages/adapters/orama/skills/orama-adapter/SKILL.md, packages/adapters/typesense/skills/typesense-adapter/SKILL.md, packages/core/skills/build-searches/SKILL.md, packages/core/skills/build-searches/references/errors.md, packages/core/skills/declare-indexes/SKILL.md, packages/core/skills/scout-lifecycle/SKILL.md, packages/core/skills/test-searches/SKILL.md, packages/core/skills/write-adapter/SKILL.md, packages/core/skills/write-adapter/references/remote-engine.md, packages/tanstack-query/skills/query-searches/SKILL.md at 97a3155217b69fe18e32b307b43e8a70c84c4a30"
+        "Changed: packages/tanstack-query/src/flattenHits.ts at 0f3117ee538274b390292a11a7ca327264b8eb00"
       ]
     },
     "source:docs/index.md": {
@@ -405,6 +405,18 @@
       "reason": "Contributor guide and check script only; no skill teaches them",
       "evidence": [
         "Changed: CONTRIBUTING.md at 68e5cac8e3bffc62ac1ff417d401c0c78682c853"
+      ]
+    },
+    "source:packages/tanstack-query/README.md": {
+      "fingerprint": "93dbb81421b23cbcf259e0090be8159f85ce8d1cb6ce62a5b1459f5f2fae9431",
+      "snapshot": {
+        "packages/tanstack-query/README.md": "8059da612f47c69edaaba34635196561548074b32c1f3cf4082bd04cce6d8edd"
+      },
+      "head": "0f3117ee538274b390292a11a7ca327264b8eb00",
+      "outcome": "no-change",
+      "reason": "Only the flattenHits JSDoc example and README dropped a useMemo; the skill already flattens in render",
+      "evidence": [
+        "Changed: packages/tanstack-query/README.md at 0f3117ee538274b390292a11a7ca327264b8eb00"
       ]
     }
   }

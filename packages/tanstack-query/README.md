@@ -35,7 +35,6 @@ request cancels it.
 ## Many pages
 
 ```ts
-import { useMemo } from "react";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import {
   flattenHits,
@@ -48,7 +47,7 @@ const query = useInfiniteQuery({
 });
 
 // One flat list of hits, safe to key on `hit.id`.
-const hits = useMemo(() => flattenHits(query.data), [query.data]);
+const hits = flattenHits(query.data);
 
 const handleEndReached = () => {
   if (query.hasNextPage) {

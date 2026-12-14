@@ -6,7 +6,7 @@
  * @example
  * ```ts
  * const query = useInfiniteQuery(infiniteQueryOptions(products.search(text)));
- * const hits = useMemo(() => flattenHits(query.data), [query.data]);
+ * const hits = flattenHits(query.data);
  * ```
  */
 export const flattenHits = <TPage extends { hits: readonly { id: string }[] }>(
