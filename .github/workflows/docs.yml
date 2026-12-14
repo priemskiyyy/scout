@@ -10,6 +10,10 @@ on:
       - ".github/workflows/docs.yml"
       - "docs/**"
       - "packages/**"
+      - "README.md"
+      - "scripts/verify-snippets.mjs"
+      - "scripts/snippets.*"
+      - "scripts/snippets.app/**"
   push:
     branches:
       - "main"
@@ -21,6 +25,10 @@ on:
       - ".github/workflows/docs.yml"
       - "docs/**"
       - "packages/**"
+      - "README.md"
+      - "scripts/verify-snippets.mjs"
+      - "scripts/snippets.*"
+      - "scripts/snippets.app/**"
 
 permissions:
   contents: read
@@ -47,8 +55,12 @@ jobs:
       - name: Setup workspace
         uses: ./.github/actions/setup
 
+      # The examples are typechecked against the declarations the packages ship.
       - name: Build packages
         run: pnpm build
+
+      - name: Typecheck every documented example
+        run: pnpm verify:snippets
 
       - name: Check documentation types
         run: pnpm lint:docs

@@ -3,9 +3,9 @@
   "baseline": "d4e4ba45418b5e9c29c07c2cb92642c48890f943",
   "items": {
     "skill:packages/adapters/fuse/skills/fuse-adapter/SKILL.md": {
-      "fingerprint": "0a67d3870ebe273120589cd273392b8297c423af00aef038d3084d6dc6d7fd04",
+      "fingerprint": "b85886ef515fac9598f05db4ff21466bbd753bd17e4cf843ecb4a887dae7e8f0",
       "snapshot": {
-        "docs/adapters.md": "b2c8a91d41a45336d40d8c6189d61fd46c616f6fb63931e5434b348b68a51d79",
+        "docs/adapters.md": "3091cce6f8b6f5f26f44963824b5166c35a39986d878a8ace814a0160100035e",
         "packages/adapters/fuse/skills/fuse-adapter/SKILL.md": "e78a6faf1698996050d591724516e6b7a3ea4a1f5af6066405f88889c2bd19a4",
         "packages/adapters/fuse/src/fuse.ts": "ea7efe3e3e02d171155697853495bbfa2d475c3c353dab6efff6b5158dbdfd6b",
         "packages/adapters/fuse/src/types/FuseAdapterOptions.ts": "29b1edc37069e528bc549f16a636ed40e6ac76c77c8bc8f9d924f13d75b7179b",
@@ -14,17 +14,18 @@
         "packages/adapters/fuse/src/utils/getQueryFromRequest.ts": "02abd1e9f0ce3361ee1debd928535f75293fb7937f5173feb017b400141bef0b",
         "packages/adapters/fuse/src/utils/getSortedHits.ts": "d4c8bde08bc1462a9dcb64fb207b26a5de6ed891161209132584f7a7499d2019"
       },
-      "head": "97a3155217b69fe18e32b307b43e8a70c84c4a30",
-      "outcome": "updated",
-      "reason": "Format rewrite: activation descriptions in task language, a Rules list of defaults, one when-sentence and at most four bullets per pattern, fenced Wrong and Correct blocks for every CRITICAL and HIGH mistake, Completion items that say what to do on failure, and lists instead of identifier runs; the full remote adapter sketch and a filter translator moved to write-adapter references/remote-engine.md; every fact kept and both fence checkers pass",
+      "head": "e0e067b0f544907c97a9407cb1cf175da2194743",
+      "outcome": "no-change",
+      "reason": "Only the cited docs pages changed, to make their examples compile under the snippet verifier: missing imports and clients, a function around a top-level return, a declared facet, expect-error on the deliberate compile error and no-check on declaration key fragments; the skill guidance is unaffected",
       "evidence": [
-        "Changed: packages/adapters/fuse/skills/fuse-adapter/SKILL.md at 97a3155217b69fe18e32b307b43e8a70c84c4a30"
+        "Changed: docs/adapters.md",
+        "node scripts/verify-snippets.mjs: 269 snippets compile, 160 of them in skills"
       ]
     },
     "skill:packages/adapters/http/skills/http-adapter/SKILL.md": {
-      "fingerprint": "2142b1eedf38a2dd55f0fa51f2638530675ddd6d15b41b0eb96383c9582a2980",
+      "fingerprint": "4043167e5eb6fc2a9e7f870d6f9e345a28ffc1511a40a4e421b05eed4d6c4c83",
       "snapshot": {
-        "docs/adapters.md": "b2c8a91d41a45336d40d8c6189d61fd46c616f6fb63931e5434b348b68a51d79",
+        "docs/adapters.md": "3091cce6f8b6f5f26f44963824b5166c35a39986d878a8ace814a0160100035e",
         "docs/security.md": "ae8f44e3e81e9425b62a23a276b8d7c330fed5f5c84d4bb76454f08c8a22760a",
         "packages/adapters/http/skills/http-adapter/SKILL.md": "b43c128881c34ad76bb667812774f96bab7167feabeb4adaf7e6376e3e10d16a",
         "packages/adapters/http/src/http.ts": "5aa548a477742002f964d7da760e4dd402aa34259fd8ff733150815fb89675b5",
@@ -34,17 +35,18 @@
         "packages/adapters/http/src/types/ScoutWireResponse.ts": "a04173f6df6386c71bead3660300392ae78a24926696cc6542666145ae9729d3",
         "packages/adapters/http/src/utils/getFacetsFromResponse.ts": "221cb0ab97915468c72162b46438359f30c2e0d9820358c6f5c1b629ca421803"
       },
-      "head": "97a3155217b69fe18e32b307b43e8a70c84c4a30",
-      "outcome": "updated",
-      "reason": "Format rewrite: activation descriptions in task language, a Rules list of defaults, one when-sentence and at most four bullets per pattern, fenced Wrong and Correct blocks for every CRITICAL and HIGH mistake, Completion items that say what to do on failure, and lists instead of identifier runs; the full remote adapter sketch and a filter translator moved to write-adapter references/remote-engine.md; every fact kept and both fence checkers pass",
+      "head": "e0e067b0f544907c97a9407cb1cf175da2194743",
+      "outcome": "no-change",
+      "reason": "Only the cited docs pages changed, to make their examples compile under the snippet verifier: missing imports and clients, a function around a top-level return, a declared facet, expect-error on the deliberate compile error and no-check on declaration key fragments; the skill guidance is unaffected",
       "evidence": [
-        "Changed: packages/adapters/http/skills/http-adapter/SKILL.md at 97a3155217b69fe18e32b307b43e8a70c84c4a30"
+        "Changed: docs/adapters.md",
+        "node scripts/verify-snippets.mjs: 269 snippets compile, 160 of them in skills"
       ]
     },
     "skill:packages/adapters/minisearch/skills/minisearch-adapter/SKILL.md": {
-      "fingerprint": "99a3741737699d7b852c3f208ff34f6c45cae6d0a4854245682718b4a4b2d734",
+      "fingerprint": "e8ce299dfb80993c696f331ca1678b0f763700fe641d05d86a4d0d58a03162ed",
       "snapshot": {
-        "docs/adapters.md": "b2c8a91d41a45336d40d8c6189d61fd46c616f6fb63931e5434b348b68a51d79",
+        "docs/adapters.md": "3091cce6f8b6f5f26f44963824b5166c35a39986d878a8ace814a0160100035e",
         "packages/adapters/minisearch/skills/minisearch-adapter/SKILL.md": "e82f3bc494cc058e5d76f7a1b93a881ab19b3b04c58b5e3d0281491a66122651",
         "packages/adapters/minisearch/src/minisearch.ts": "1f475f4035b8772da91f049c54a8fc0e2606834f0fc3383ec3897a5a42231850",
         "packages/adapters/minisearch/src/types/MiniSearchOptions.ts": "a46394a0608a82b777186f4566bdee60a2137abde59364e4746a6b12833543e3",
@@ -54,17 +56,18 @@
         "packages/adapters/minisearch/src/utils/getResultsFromIndex.ts": "40b038cc4f0178f1b2ff5d0f7bbbbdb85892a5da792b9b5164c3a9a6915b830f",
         "packages/adapters/minisearch/src/utils/getSearchOptions.ts": "59626ecda8feeac496a9c38251583d1f3ac5f83bea4013039c00c27f41edf14e"
       },
-      "head": "97a3155217b69fe18e32b307b43e8a70c84c4a30",
-      "outcome": "updated",
-      "reason": "Format rewrite: activation descriptions in task language, a Rules list of defaults, one when-sentence and at most four bullets per pattern, fenced Wrong and Correct blocks for every CRITICAL and HIGH mistake, Completion items that say what to do on failure, and lists instead of identifier runs; the full remote adapter sketch and a filter translator moved to write-adapter references/remote-engine.md; every fact kept and both fence checkers pass",
+      "head": "e0e067b0f544907c97a9407cb1cf175da2194743",
+      "outcome": "no-change",
+      "reason": "Only the cited docs pages changed, to make their examples compile under the snippet verifier: missing imports and clients, a function around a top-level return, a declared facet, expect-error on the deliberate compile error and no-check on declaration key fragments; the skill guidance is unaffected",
       "evidence": [
-        "Changed: packages/adapters/minisearch/skills/minisearch-adapter/SKILL.md at 97a3155217b69fe18e32b307b43e8a70c84c4a30"
+        "Changed: docs/adapters.md",
+        "node scripts/verify-snippets.mjs: 269 snippets compile, 160 of them in skills"
       ]
     },
     "skill:packages/adapters/orama/skills/orama-adapter/SKILL.md": {
-      "fingerprint": "e44dd885c68c37899712c5c6efcd10076e34f227d483dc482abaa2733628aca3",
+      "fingerprint": "73cd73088f8595ef4e3d6306c3085331d5650ba8e0211a2c2b8eedc57a29dc48",
       "snapshot": {
-        "docs/adapters.md": "b2c8a91d41a45336d40d8c6189d61fd46c616f6fb63931e5434b348b68a51d79",
+        "docs/adapters.md": "3091cce6f8b6f5f26f44963824b5166c35a39986d878a8ace814a0160100035e",
         "packages/adapters/orama/skills/orama-adapter/SKILL.md": "ca5d1960d236100bd0ce6da29227eac62fcc5ce94c6df3f3afc63b00ba93273d",
         "packages/adapters/orama/src/orama.ts": "f1840092877dc53a27f683f5ebf8c88371eaa99ae731b0e89829f69f9bd25d8a",
         "packages/adapters/orama/src/types/OramaSearchAdapterOptions.ts": "6c8f46043d9a12f3e8614a4b65d91294eca9a9b86cc7eaee3a3a7d5a6cfdfd0e",
@@ -74,17 +77,18 @@
         "packages/adapters/orama/src/utils/getSortByFromSort.ts": "f80af341aff0b7bf6a34e9d36a3b6190c05c2c88d583cc18ca442a611382f933",
         "packages/adapters/orama/src/utils/getWhereFromFilter.ts": "17aaa56e65039c323989b21e7fd49fd5b8f0c355131819df32f3d3a6430a0f27"
       },
-      "head": "97a3155217b69fe18e32b307b43e8a70c84c4a30",
-      "outcome": "updated",
-      "reason": "Format rewrite: activation descriptions in task language, a Rules list of defaults, one when-sentence and at most four bullets per pattern, fenced Wrong and Correct blocks for every CRITICAL and HIGH mistake, Completion items that say what to do on failure, and lists instead of identifier runs; the full remote adapter sketch and a filter translator moved to write-adapter references/remote-engine.md; every fact kept and both fence checkers pass",
+      "head": "e0e067b0f544907c97a9407cb1cf175da2194743",
+      "outcome": "no-change",
+      "reason": "Only the cited docs pages changed, to make their examples compile under the snippet verifier: missing imports and clients, a function around a top-level return, a declared facet, expect-error on the deliberate compile error and no-check on declaration key fragments; the skill guidance is unaffected",
       "evidence": [
-        "Changed: packages/adapters/orama/skills/orama-adapter/SKILL.md at 97a3155217b69fe18e32b307b43e8a70c84c4a30"
+        "Changed: docs/adapters.md",
+        "node scripts/verify-snippets.mjs: 269 snippets compile, 160 of them in skills"
       ]
     },
     "skill:packages/adapters/typesense/skills/typesense-adapter/SKILL.md": {
-      "fingerprint": "1662e903c79de588475801aba063ceb353572a7f0912f8df55ef0de35692c615",
+      "fingerprint": "ae9588ba3e7813f14c9d7ac9b3c571b76971e3e20cd867f5eeb849b45be1fce9",
       "snapshot": {
-        "docs/adapters.md": "b2c8a91d41a45336d40d8c6189d61fd46c616f6fb63931e5434b348b68a51d79",
+        "docs/adapters.md": "3091cce6f8b6f5f26f44963824b5166c35a39986d878a8ace814a0160100035e",
         "docs/security.md": "ae8f44e3e81e9425b62a23a276b8d7c330fed5f5c84d4bb76454f08c8a22760a",
         "packages/adapters/typesense/skills/typesense-adapter/SKILL.md": "8be2f1d043898c5f9ab970c70c0c27c1802e39d9d082dcd7efe0cfe033892629",
         "packages/adapters/typesense/src/types/TypesenseAdapterOptions.ts": "2512f8d698200587c5d955d2c234d48967540d451ca0e1dcc97daf6b91c591d6",
@@ -97,24 +101,25 @@
         "packages/adapters/typesense/src/utils/getSearchParameters.ts": "0364510b40544766ea9bf095c22c7e57139b184cf20acfcf6b3c3ad283d852e6",
         "packages/adapters/typesense/src/utils/getTotalEntriesCountFromResponse.ts": "156c6cd884aaeb94f05a2804d2d002919919ab3922f76c6782900418e6b88ed1"
       },
-      "head": "97a3155217b69fe18e32b307b43e8a70c84c4a30",
-      "outcome": "updated",
-      "reason": "Format rewrite: activation descriptions in task language, a Rules list of defaults, one when-sentence and at most four bullets per pattern, fenced Wrong and Correct blocks for every CRITICAL and HIGH mistake, Completion items that say what to do on failure, and lists instead of identifier runs; the full remote adapter sketch and a filter translator moved to write-adapter references/remote-engine.md; every fact kept and both fence checkers pass",
+      "head": "e0e067b0f544907c97a9407cb1cf175da2194743",
+      "outcome": "no-change",
+      "reason": "Only the cited docs pages changed, to make their examples compile under the snippet verifier: missing imports and clients, a function around a top-level return, a declared facet, expect-error on the deliberate compile error and no-check on declaration key fragments; the skill guidance is unaffected",
       "evidence": [
-        "Changed: packages/adapters/typesense/skills/typesense-adapter/SKILL.md at 97a3155217b69fe18e32b307b43e8a70c84c4a30"
+        "Changed: docs/adapters.md",
+        "node scripts/verify-snippets.mjs: 269 snippets compile, 160 of them in skills"
       ]
     },
     "skill:packages/core/skills/build-searches/SKILL.md": {
-      "fingerprint": "302fd949b0112b94bd02dc11d0be77ce4d10c5826108b406464fe77091bbb4ad",
+      "fingerprint": "c0a02699d5bc7834054ea5571dd89965c50a7931a7f145158d31f0ffb3b5e0c9",
       "snapshot": {
         "docs/facets.md": "5fbbd79a23e6bde3036e74154f3a3f9508061697bfa85ffd0514f293ddcebd47",
         "docs/filters.md": "2c98e410da15f4c0f41b9be6bc558a316450dbeb0a1d141dce521269fb023a16",
         "docs/highlights.md": "28243763ce5b26f17a7c031f9ee7f6c31acf6402dac115f86c1704a7e51fc731",
-        "docs/pagination.md": "6e34770ae9547a8ba81b7997d241eb68306a070e48d760aa05e9849277cc6aa4",
-        "docs/search-builder.md": "68c98a4086fda6ed6d6f78cd65ee3d8bf29304d2d90538d1d82d23d9c51378c2",
-        "docs/troubleshooting.md": "a9ed7b0dbe8a901dcf08d5129ef02ed22aab041bd86692808fe4a33ed371aba2",
-        "packages/core/skills/build-searches/SKILL.md": "19046d128c99c95d4d1397a12658a01764e1c0cee4f3750447d69fba4c449a40",
-        "packages/core/skills/build-searches/references/errors.md": "e2abe93df85219180007a14b0280cce8b6a7c06ff316a3090b6e58b2d3072195",
+        "docs/pagination.md": "1fb5107aee4b6bfa2c0f8cdcc92456b3b19ddb06db6abb313ac7cc847b490164",
+        "docs/search-builder.md": "d40f05501b72fb59ebc554353be16f687ad56012bf9155f191898eb28be2f747",
+        "docs/troubleshooting.md": "a780762bdbaf1924ce1e03ea804ed76ba42f21c017be0c383fbdafc993d8097a",
+        "packages/core/skills/build-searches/SKILL.md": "5d75a195cc1c9a9feff5934b6f0bb755bf38315ddf698ccf3b5f34e59cfa01fa",
+        "packages/core/skills/build-searches/references/errors.md": "9e44b60cac76efbfc5364c86cf4a2e50bfca8c05500650afaea0f7be95d366e1",
         "packages/core/src/types/SearchBuilder.ts": "9899833dedd069e6cd8483853f156f091128cdd972e8dfb0f4711ae580e3a1b8",
         "packages/core/src/types/SearchResult.ts": "d0128145f8992f0d93d07d1035a7770304203733a27e50e91a582e392332f6c3",
         "packages/core/src/types/SearchTotal.ts": "dbee8d8d1569f06ea5efc6f3aa10da74f295ac04d7d60fed1a3f1ef7465e2fe0",
@@ -123,19 +128,24 @@
         "packages/core/src/utils/internal/executeSearch.ts": "60bee45154af333530bbf82c33e57b21954671f5402b5eea1c05b5a4713de6fa",
         "packages/core/src/utils/internal/getSearchPage.ts": "0e4ed767f03b8151b39764e45975ca8d9e692ab6506071a15733f29f0299d7dc"
       },
-      "head": "97a3155217b69fe18e32b307b43e8a70c84c4a30",
+      "head": "e0e067b0f544907c97a9407cb1cf175da2194743",
       "outcome": "updated",
-      "reason": "Format rewrite: activation descriptions in task language, a Rules list of defaults, one when-sentence and at most four bullets per pattern, fenced Wrong and Correct blocks for every CRITICAL and HIGH mistake, Completion items that say what to do on failure, and lists instead of identifier runs; the full remote adapter sketch and a filter translator moved to write-adapter references/remote-engine.md; every fact kept and both fence checkers pass",
+      "reason": "Dispatch on closed unions made exhaustive: the results label gives every total accuracy its own branch ending in assertNever, kept no-check for Intent and checked by the snippet verifier through the snippet check marker; the filter translator lookup satisfies a record over every operator but between; the errors reference says the other codes are rethrown on purpose",
       "evidence": [
-        "Changed: packages/core/skills/build-searches/SKILL.md, packages/core/skills/build-searches/references/errors.md at 97a3155217b69fe18e32b307b43e8a70c84c4a30"
+        "Changed: docs/pagination.md",
+        "Changed: docs/search-builder.md",
+        "Changed: docs/troubleshooting.md",
+        "Changed: packages/core/skills/build-searches/SKILL.md",
+        "Changed: packages/core/skills/build-searches/references/errors.md",
+        "node scripts/verify-snippets.mjs: 269 snippets compile, 160 of them in skills"
       ]
     },
     "skill:packages/core/skills/declare-indexes/SKILL.md": {
-      "fingerprint": "00992164d51deaeda682713701a890bf3f2e76fd30c6d00b2fcbd5c6fafbf128",
+      "fingerprint": "a63aff55643d68de09593846fbccd6a7a9e83ebb5bbb62486817d37851a3b0e8",
       "snapshot": {
-        "docs/getting-started.md": "dc19cd01e7067be0a66a46c967a529e84cdf34160fd1c203388d24bad73114db",
-        "docs/indexes.md": "36d034a291cf7982e8051437bbb98744388bf3f2cff44e6d7e5df88a88f033c5",
-        "docs/profiles-and-sorts.md": "82638f51cd9a71a8bd337a16b3b11a63eef795abeb71fb58f9d602a92900f51d",
+        "docs/getting-started.md": "aab6b5430db5702c48f04314dd5285280bc4f377a90e068ceeb71a47f0b3375f",
+        "docs/indexes.md": "b19c098237e150b151eed872a9faeef16934e4297c04747a88f5d29a9798a132",
+        "docs/profiles-and-sorts.md": "417e4ecb8d9933ec203caf54b8726bfb2f439502cf96ed0154126baeaa9ce454",
         "packages/core/skills/declare-indexes/SKILL.md": "6123500870b5efc0deaf44112af99ca75e514e1a644c8a8a3ce3c91ea125855d",
         "packages/core/src/types/FilterField.ts": "4d745132be4b9d24571ea3c7d1e3f7346d72010abfceb2c472a829129631ff50",
         "packages/core/src/types/IndexDefinition.ts": "313176c436cb2574ab13845aa30050bff02d55d017798e4dec09288f657f9731",
@@ -143,18 +153,21 @@
         "packages/core/src/utils/defineIndex.ts": "011830b2a95001a99f0393f467cc892ae9916126d84ee33abd33d18529b3b54d",
         "packages/core/src/utils/internal/validateDocument.ts": "dfd4995e2729a4baec6d8c7b22da66219ad75e2da7c35ba1df8019c41b24c67e"
       },
-      "head": "97a3155217b69fe18e32b307b43e8a70c84c4a30",
-      "outcome": "updated",
-      "reason": "Format rewrite: activation descriptions in task language, a Rules list of defaults, one when-sentence and at most four bullets per pattern, fenced Wrong and Correct blocks for every CRITICAL and HIGH mistake, Completion items that say what to do on failure, and lists instead of identifier runs; the full remote adapter sketch and a filter translator moved to write-adapter references/remote-engine.md; every fact kept and both fence checkers pass",
+      "head": "e0e067b0f544907c97a9407cb1cf175da2194743",
+      "outcome": "no-change",
+      "reason": "Only the cited docs pages changed, to make their examples compile under the snippet verifier: missing imports and clients, a function around a top-level return, a declared facet, expect-error on the deliberate compile error and no-check on declaration key fragments; the skill guidance is unaffected",
       "evidence": [
-        "Changed: packages/core/skills/declare-indexes/SKILL.md at 97a3155217b69fe18e32b307b43e8a70c84c4a30"
+        "Changed: docs/getting-started.md",
+        "Changed: docs/indexes.md",
+        "Changed: docs/profiles-and-sorts.md",
+        "node scripts/verify-snippets.mjs: 269 snippets compile, 160 of them in skills"
       ]
     },
     "skill:packages/core/skills/scout-lifecycle/SKILL.md": {
-      "fingerprint": "8a1c9a73ae660426ba013242c8347fb7c5812984da27a2a6e99eb0f426b4b63e",
+      "fingerprint": "f65ea00376a9f910d5f4a375a59d9da3ab063e39675eafa298ec01b23369cbd4",
       "snapshot": {
-        "docs/adapters.md": "b2c8a91d41a45336d40d8c6189d61fd46c616f6fb63931e5434b348b68a51d79",
-        "docs/internals/query-identity.md": "d4e32ebd50e2b5bb49ddb6c3b1d27642c85e02f2bd7d8f653883fb451fa4e4fc",
+        "docs/adapters.md": "3091cce6f8b6f5f26f44963824b5166c35a39986d878a8ace814a0160100035e",
+        "docs/internals/query-identity.md": "74442e3dd841bc5d7fdffc7a0bde8aa3e95d0bfbdbeba44c6c2183ff251dd90c",
         "docs/native-access.md": "6e41335b0bf8167e1e1766f16632a7590591350667fdfb810f0e3896ada8e7bd",
         "docs/security.md": "ae8f44e3e81e9425b62a23a276b8d7c330fed5f5c84d4bb76454f08c8a22760a",
         "packages/core/skills/scout-lifecycle/SKILL.md": "e376abfac1a4424f55e169180f61598b7c2f5ffb28cee651a699d527b258c4eb",
@@ -162,11 +175,13 @@
         "packages/core/src/utils/Scout.ts": "dd2605014b6c7348f41a1d460378f39e301eebc7a15a777d6e1081078638ff37",
         "packages/core/src/utils/internal/executeSearch.ts": "60bee45154af333530bbf82c33e57b21954671f5402b5eea1c05b5a4713de6fa"
       },
-      "head": "97a3155217b69fe18e32b307b43e8a70c84c4a30",
-      "outcome": "updated",
-      "reason": "Format rewrite: activation descriptions in task language, a Rules list of defaults, one when-sentence and at most four bullets per pattern, fenced Wrong and Correct blocks for every CRITICAL and HIGH mistake, Completion items that say what to do on failure, and lists instead of identifier runs; the full remote adapter sketch and a filter translator moved to write-adapter references/remote-engine.md; every fact kept and both fence checkers pass",
+      "head": "e0e067b0f544907c97a9407cb1cf175da2194743",
+      "outcome": "no-change",
+      "reason": "Only the cited docs pages changed, to make their examples compile under the snippet verifier: missing imports and clients, a function around a top-level return, a declared facet, expect-error on the deliberate compile error and no-check on declaration key fragments; the skill guidance is unaffected",
       "evidence": [
-        "Changed: packages/core/skills/scout-lifecycle/SKILL.md at 97a3155217b69fe18e32b307b43e8a70c84c4a30"
+        "Changed: docs/adapters.md",
+        "Changed: docs/internals/query-identity.md",
+        "node scripts/verify-snippets.mjs: 269 snippets compile, 160 of them in skills"
       ]
     },
     "skill:packages/core/skills/test-searches/SKILL.md": {
@@ -188,12 +203,12 @@
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "1b1bda860b183b7bb0dee8494069be10cbe8a4f7ea3a1b8ed393e411051921c5",
+      "fingerprint": "f1006a861fb235b6f3a9daba174fad77c7c4d06bb4268055d89be9e080449d36",
       "snapshot": {
         "docs/highlights.md": "28243763ce5b26f17a7c031f9ee7f6c31acf6402dac115f86c1704a7e51fc731",
         "docs/writing-an-adapter.md": "64fb894ee58ffc16e0da140a248f5e6f5b8dc9eefc3c2a72347f3d1e8c6ff3f3",
         "packages/core/skills/write-adapter/SKILL.md": "6b339182509cdc47f12c3d7901642391a6b866a9abdc08abefba1d398693ca99",
-        "packages/core/skills/write-adapter/references/remote-engine.md": "b54c952794bd8e4e1be18050cc8cb4e9a75384bec61d56a363edaf853c94ee83",
+        "packages/core/skills/write-adapter/references/remote-engine.md": "bdd33c786533b727e124eafe57d1649287c46529ae64a15c59001d43fd6ef6bd",
         "packages/core/src/testing/testSearchAdapter.ts": "a3e6aafec9eccde1b8bc898c095da5ccf97926cffb61c5ea4d2d624062569406",
         "packages/core/src/types/AdapterSearchRequest.ts": "a4542ca42db79c921f2324bcb91e684c613fa3bac1e02a14c74f420788b5df33",
         "packages/core/src/types/AdapterSearchResponse.ts": "e222facad8ef88a81b525c802cfebb6668775125f66cb31dd5f7eea9b17f3bf7",
@@ -203,55 +218,59 @@
         "packages/core/src/utils/matchesFilter.ts": "01e2ba9e91069dff6be0e16ab67ef487c18fb7254d7f71ef4392391586ac1ee5",
         "packages/core/src/utils/splitHighlight.ts": "05af3cbcdb95272f12fa69e3e7666be1e664ff9180ac9d8f2c9e214b2668ffae"
       },
-      "head": "97a3155217b69fe18e32b307b43e8a70c84c4a30",
+      "head": "e0e067b0f544907c97a9407cb1cf175da2194743",
       "outcome": "updated",
-      "reason": "Format rewrite: activation descriptions in task language, a Rules list of defaults, one when-sentence and at most four bullets per pattern, fenced Wrong and Correct blocks for every CRITICAL and HIGH mistake, Completion items that say what to do on failure, and lists instead of identifier runs; the full remote adapter sketch and a filter translator moved to write-adapter references/remote-engine.md; every fact kept and both fence checkers pass",
+      "reason": "Dispatch on closed unions made exhaustive: the results label gives every total accuracy its own branch ending in assertNever, kept no-check for Intent and checked by the snippet verifier through the snippet check marker; the filter translator lookup satisfies a record over every operator but between; the errors reference says the other codes are rethrown on purpose",
       "evidence": [
-        "Changed: packages/core/skills/write-adapter/SKILL.md, packages/core/skills/write-adapter/references/remote-engine.md at 97a3155217b69fe18e32b307b43e8a70c84c4a30"
+        "Changed: packages/core/skills/write-adapter/references/remote-engine.md",
+        "node scripts/verify-snippets.mjs: 269 snippets compile, 160 of them in skills"
       ]
     },
     "skill:packages/tanstack-query/skills/query-searches/SKILL.md": {
-      "fingerprint": "2738b637f02d24b03623d8c56799b11d727db49bf73c0c6e02f5a3c1c7b1d364",
+      "fingerprint": "b31f949f8b3f1aedf1a68f232daaa0c2f8889e02565909b9718ca42ae503a27f",
       "snapshot": {
-        "docs/internals/query-identity.md": "d4e32ebd50e2b5bb49ddb6c3b1d27642c85e02f2bd7d8f653883fb451fa4e4fc",
-        "docs/pagination.md": "6e34770ae9547a8ba81b7997d241eb68306a070e48d760aa05e9849277cc6aa4",
+        "docs/internals/query-identity.md": "74442e3dd841bc5d7fdffc7a0bde8aa3e95d0bfbdbeba44c6c2183ff251dd90c",
+        "docs/pagination.md": "1fb5107aee4b6bfa2c0f8cdcc92456b3b19ddb06db6abb313ac7cc847b490164",
         "docs/recipes.md": "a873867d230fbc606cb244aeaf7a4e09b7ed275933ae0bb3f718cf3351e8bae6",
-        "docs/tanstack-query.md": "25130be259cfaee50f9d5a76be17ef8f450f40b8f4d04a3255e6680736be1ae9",
+        "docs/tanstack-query.md": "ba7adfb96c09c1714d146c87f000c3da0f3313a6b247cf44038a5f9b5d09e858",
         "packages/tanstack-query/skills/query-searches/SKILL.md": "fd8ca935d560413c4e4ded522f0f5a3e1be2186e6733f8d1dc62663be9e371e9",
         "packages/tanstack-query/skills/query-searches/references/frameworks.md": "3023db7907919aefe202915f571f4dcbc966c2f42753a497db6f2a4e7428d9ab",
         "packages/tanstack-query/src/flattenHits.ts": "807ecf8a1ce141f6855c0be3a64770f6cb54f8aced9c58cd8f9b6e8491c2bcdd",
         "packages/tanstack-query/src/infiniteQueryOptions.ts": "5f1d038498463ae5569a6a02d3348bdb63a49e6f23e36fd069d6bb0bfc5c2114",
         "packages/tanstack-query/src/queryOptions.ts": "18a5f696d7a7061b65d860db355d508587bc23471816cf5993b3ef1bbba83542"
       },
-      "head": "0f3117ee538274b390292a11a7ca327264b8eb00",
+      "head": "e0e067b0f544907c97a9407cb1cf175da2194743",
       "outcome": "no-change",
-      "reason": "Only the flattenHits JSDoc example and README dropped a useMemo; the skill already flattens in render",
+      "reason": "Only the cited docs pages changed, to make their examples compile under the snippet verifier: missing imports and clients, a function around a top-level return, a declared facet, expect-error on the deliberate compile error and no-check on declaration key fragments; the skill guidance is unaffected",
       "evidence": [
-        "Changed: packages/tanstack-query/src/flattenHits.ts at 0f3117ee538274b390292a11a7ca327264b8eb00"
+        "Changed: docs/internals/query-identity.md",
+        "Changed: docs/pagination.md",
+        "Changed: docs/tanstack-query.md",
+        "node scripts/verify-snippets.mjs: 269 snippets compile, 160 of them in skills"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "1836e2f3b06d8bebbccc602e6c7442d75ada0013856083499f42766b669b817a",
+      "fingerprint": "2394dfdd38845dbf30cb14869551937014261720e35dc1249e97f0858a0e8286",
       "snapshot": {
         "_artifacts/domain_map.yaml": "ae2c027856a53a42bd1938d582902b4703b3a3376a71845b6aeafa6d95281510",
         "_artifacts/skill_spec.md": "8e2dc80f66259015ded14c63fa4891f62692c7cc7a09e1bffe5d1a5f6048e7e7",
         "_artifacts/skill_tree.yaml": "6130c84968a05074120d9c8b6dcd6b94f9bee1a674d2fb71d81fb65ea5b43ea4",
-        "docs/adapters.md": "b2c8a91d41a45336d40d8c6189d61fd46c616f6fb63931e5434b348b68a51d79",
+        "docs/adapters.md": "3091cce6f8b6f5f26f44963824b5166c35a39986d878a8ace814a0160100035e",
         "docs/facets.md": "5fbbd79a23e6bde3036e74154f3a3f9508061697bfa85ffd0514f293ddcebd47",
         "docs/filters.md": "2c98e410da15f4c0f41b9be6bc558a316450dbeb0a1d141dce521269fb023a16",
-        "docs/getting-started.md": "dc19cd01e7067be0a66a46c967a529e84cdf34160fd1c203388d24bad73114db",
+        "docs/getting-started.md": "aab6b5430db5702c48f04314dd5285280bc4f377a90e068ceeb71a47f0b3375f",
         "docs/highlights.md": "28243763ce5b26f17a7c031f9ee7f6c31acf6402dac115f86c1704a7e51fc731",
-        "docs/indexes.md": "36d034a291cf7982e8051437bbb98744388bf3f2cff44e6d7e5df88a88f033c5",
+        "docs/indexes.md": "b19c098237e150b151eed872a9faeef16934e4297c04747a88f5d29a9798a132",
         "docs/installation.md": "70a97c694be6b311eca5effd4faf5447a36dc52a9581fe91558759b04382d9d2",
-        "docs/internals/query-identity.md": "d4e32ebd50e2b5bb49ddb6c3b1d27642c85e02f2bd7d8f653883fb451fa4e4fc",
+        "docs/internals/query-identity.md": "74442e3dd841bc5d7fdffc7a0bde8aa3e95d0bfbdbeba44c6c2183ff251dd90c",
         "docs/native-access.md": "6e41335b0bf8167e1e1766f16632a7590591350667fdfb810f0e3896ada8e7bd",
-        "docs/pagination.md": "6e34770ae9547a8ba81b7997d241eb68306a070e48d760aa05e9849277cc6aa4",
-        "docs/profiles-and-sorts.md": "82638f51cd9a71a8bd337a16b3b11a63eef795abeb71fb58f9d602a92900f51d",
+        "docs/pagination.md": "1fb5107aee4b6bfa2c0f8cdcc92456b3b19ddb06db6abb313ac7cc847b490164",
+        "docs/profiles-and-sorts.md": "417e4ecb8d9933ec203caf54b8726bfb2f439502cf96ed0154126baeaa9ce454",
         "docs/recipes.md": "a873867d230fbc606cb244aeaf7a4e09b7ed275933ae0bb3f718cf3351e8bae6",
-        "docs/search-builder.md": "68c98a4086fda6ed6d6f78cd65ee3d8bf29304d2d90538d1d82d23d9c51378c2",
+        "docs/search-builder.md": "d40f05501b72fb59ebc554353be16f687ad56012bf9155f191898eb28be2f747",
         "docs/security.md": "ae8f44e3e81e9425b62a23a276b8d7c330fed5f5c84d4bb76454f08c8a22760a",
-        "docs/tanstack-query.md": "25130be259cfaee50f9d5a76be17ef8f450f40b8f4d04a3255e6680736be1ae9",
-        "docs/troubleshooting.md": "a9ed7b0dbe8a901dcf08d5129ef02ed22aab041bd86692808fe4a33ed371aba2",
+        "docs/tanstack-query.md": "ba7adfb96c09c1714d146c87f000c3da0f3313a6b247cf44038a5f9b5d09e858",
+        "docs/troubleshooting.md": "a780762bdbaf1924ce1e03ea804ed76ba42f21c017be0c383fbdafc993d8097a",
         "docs/writing-an-adapter.md": "64fb894ee58ffc16e0da140a248f5e6f5b8dc9eefc3c2a72347f3d1e8c6ff3f3",
         "packages/adapters/fuse/skills/fuse-adapter/SKILL.md": "e78a6faf1698996050d591724516e6b7a3ea4a1f5af6066405f88889c2bd19a4",
         "packages/adapters/fuse/src/fuse.ts": "ea7efe3e3e02d171155697853495bbfa2d475c3c353dab6efff6b5158dbdfd6b",
@@ -293,13 +312,13 @@
         "packages/adapters/typesense/src/utils/getFilterByFromFilter.ts": "8a440600899dcf81a1fde6127e8d2dda7fb01cb1ae68c9181c38c29b9749a7b2",
         "packages/adapters/typesense/src/utils/getSearchParameters.ts": "0364510b40544766ea9bf095c22c7e57139b184cf20acfcf6b3c3ad283d852e6",
         "packages/adapters/typesense/src/utils/getTotalEntriesCountFromResponse.ts": "156c6cd884aaeb94f05a2804d2d002919919ab3922f76c6782900418e6b88ed1",
-        "packages/core/skills/build-searches/SKILL.md": "19046d128c99c95d4d1397a12658a01764e1c0cee4f3750447d69fba4c449a40",
-        "packages/core/skills/build-searches/references/errors.md": "e2abe93df85219180007a14b0280cce8b6a7c06ff316a3090b6e58b2d3072195",
+        "packages/core/skills/build-searches/SKILL.md": "5d75a195cc1c9a9feff5934b6f0bb755bf38315ddf698ccf3b5f34e59cfa01fa",
+        "packages/core/skills/build-searches/references/errors.md": "9e44b60cac76efbfc5364c86cf4a2e50bfca8c05500650afaea0f7be95d366e1",
         "packages/core/skills/declare-indexes/SKILL.md": "6123500870b5efc0deaf44112af99ca75e514e1a644c8a8a3ce3c91ea125855d",
         "packages/core/skills/scout-lifecycle/SKILL.md": "e376abfac1a4424f55e169180f61598b7c2f5ffb28cee651a699d527b258c4eb",
         "packages/core/skills/test-searches/SKILL.md": "d964b963ee6da3a4e96748268649b74ee4413c202899593e74fc49e07045005b",
         "packages/core/skills/write-adapter/SKILL.md": "6b339182509cdc47f12c3d7901642391a6b866a9abdc08abefba1d398693ca99",
-        "packages/core/skills/write-adapter/references/remote-engine.md": "b54c952794bd8e4e1be18050cc8cb4e9a75384bec61d56a363edaf853c94ee83",
+        "packages/core/skills/write-adapter/references/remote-engine.md": "bdd33c786533b727e124eafe57d1649287c46529ae64a15c59001d43fd6ef6bd",
         "packages/core/src/mock/createMockSearchAdapter.ts": "426649f51bbd4cf067ff96d02b7f0e9299b327e28a6a314633f3873e0d9574e6",
         "packages/core/src/mock/types/MockSearchAdapterOptions.ts": "257a60763f4b4a8d53ac6130d1302b3beb9f51c92ef975e95ad941e3e5210e99",
         "packages/core/src/mock/types/MockSearchRequest.ts": "b6dc8cbb8f6e314f21389929642254d032f250c8143214fc5b3c1d1440b733bf",
@@ -328,11 +347,23 @@
         "packages/tanstack-query/src/infiniteQueryOptions.ts": "5f1d038498463ae5569a6a02d3348bdb63a49e6f23e36fd069d6bb0bfc5c2114",
         "packages/tanstack-query/src/queryOptions.ts": "18a5f696d7a7061b65d860db355d508587bc23471816cf5993b3ef1bbba83542"
       },
-      "head": "0f3117ee538274b390292a11a7ca327264b8eb00",
+      "head": "e0e067b0f544907c97a9407cb1cf175da2194743",
       "outcome": "no-change",
-      "reason": "Only the flattenHits JSDoc example and README dropped a useMemo; the skill already flattens in render",
+      "reason": "Docs examples and two skill examples were corrected without changing what the skills cover, so the planning records still hold",
       "evidence": [
-        "Changed: packages/tanstack-query/src/flattenHits.ts at 0f3117ee538274b390292a11a7ca327264b8eb00"
+        "Changed: docs/adapters.md",
+        "Changed: docs/getting-started.md",
+        "Changed: docs/indexes.md",
+        "Changed: docs/internals/query-identity.md",
+        "Changed: docs/pagination.md",
+        "Changed: docs/profiles-and-sorts.md",
+        "Changed: docs/search-builder.md",
+        "Changed: docs/tanstack-query.md",
+        "Changed: docs/troubleshooting.md",
+        "Changed: packages/core/skills/build-searches/SKILL.md",
+        "Changed: packages/core/skills/build-searches/references/errors.md",
+        "Changed: packages/core/skills/write-adapter/references/remote-engine.md",
+        "node scripts/verify-snippets.mjs: 269 snippets compile, 160 of them in skills"
       ]
     },
     "source:docs/index.md": {
@@ -372,15 +403,16 @@
       ]
     },
     "source:packages/adapters/fuse/README.md": {
-      "fingerprint": "b71fe9a7a888750285d52242ad9c02420a37370e55309690dc9cfcb5ca10cc2b",
+      "fingerprint": "902bf9bf67970263fae48c31172c951eab4b44fb424e297091648155973b2a62",
       "snapshot": {
-        "packages/adapters/fuse/README.md": "e7ae4322b74cd6dfc317972c6ad0084504a384419b1ebae31d2bfd4796abab81"
+        "packages/adapters/fuse/README.md": "6543dd9d91729061ad8b123d999ff7b6212df9e71ff1eb7091e8bf9d61865153"
       },
-      "head": "d4e4ba45418b5e9c29c07c2cb92642c48890f943",
-      "outcome": "updated",
-      "reason": "First batch: 11 skills authored and checked against the package sources",
+      "head": "e0e067b0f544907c97a9407cb1cf175da2194743",
+      "outcome": "no-change",
+      "reason": "README examples fixed to compile under the snippet verifier; no skill guidance depends on them",
       "evidence": [
-        "Changed: packages/adapters/fuse/README.md at d4e4ba45418b5e9c29c07c2cb92642c48890f943"
+        "Changed: packages/adapters/fuse/README.md",
+        "node scripts/verify-snippets.mjs: 269 snippets compile, 160 of them in skills"
       ]
     },
     "source:packages/core/README.md": {
@@ -417,6 +449,188 @@
       "reason": "Only the flattenHits JSDoc example and README dropped a useMemo; the skill already flattens in render",
       "evidence": [
         "Changed: packages/tanstack-query/README.md at 0f3117ee538274b390292a11a7ca327264b8eb00"
+      ]
+    },
+    "source:.github/workflows/docs.yml": {
+      "fingerprint": "d20daa2c567408ec574eff4468364f2c0a2853d96b110ccc824782f83bf81ddf",
+      "snapshot": {
+        ".github/workflows/docs.yml": "6d1e7ce41a0ca218de4821b858193b69518b5f374c484022f95d9ca927cca055"
+      },
+      "head": "e0e067b0f544907c97a9407cb1cf175da2194743",
+      "outcome": "no-change",
+      "reason": "The docs workflow now builds the packages and runs the snippet verifier; CI only, no skill guidance changes",
+      "evidence": [
+        "Changed: .github/workflows/docs.yml",
+        "node scripts/verify-snippets.mjs: 269 snippets compile, 160 of them in skills"
+      ]
+    },
+    "source:packages/adapters/elasticsearch/README.md": {
+      "fingerprint": "739a54a8aa344ddf15b1b8832b636ce981b50f143dd259ded6d9e8efa8ecb98c",
+      "snapshot": {
+        "packages/adapters/elasticsearch/README.md": "84408f2d03e62f199996b1864c78cba9599641b97ef6ad2276bc7dd6acaa5847"
+      },
+      "head": "e0e067b0f544907c97a9407cb1cf175da2194743",
+      "outcome": "no-change",
+      "reason": "README examples fixed to compile under the snippet verifier; no skill guidance depends on them",
+      "evidence": [
+        "Changed: packages/adapters/elasticsearch/README.md",
+        "node scripts/verify-snippets.mjs: 269 snippets compile, 160 of them in skills"
+      ]
+    },
+    "source:packages/adapters/http/README.md": {
+      "fingerprint": "fe11b331ad27601eef95decc9338cd35fb88d18d600014f8c73d953da66d9a2f",
+      "snapshot": {
+        "packages/adapters/http/README.md": "9ac4e849b58e97a0596824e46bc07455d5fb33e4398d56af7c290632dcc60a29"
+      },
+      "head": "e0e067b0f544907c97a9407cb1cf175da2194743",
+      "outcome": "no-change",
+      "reason": "README examples fixed to compile under the snippet verifier; no skill guidance depends on them",
+      "evidence": [
+        "Changed: packages/adapters/http/README.md",
+        "node scripts/verify-snippets.mjs: 269 snippets compile, 160 of them in skills"
+      ]
+    },
+    "source:packages/adapters/mongodb/README.md": {
+      "fingerprint": "8e122e3ccb5811b1bcc450e1761f02376ed99fc4fe80dc20605b4820ab3df53f",
+      "snapshot": {
+        "packages/adapters/mongodb/README.md": "ad51c0253d302aa375e4d87786195475abddcb645ad0be0e6487b9cc7effa40f"
+      },
+      "head": "e0e067b0f544907c97a9407cb1cf175da2194743",
+      "outcome": "no-change",
+      "reason": "README examples fixed to compile under the snippet verifier; no skill guidance depends on them",
+      "evidence": [
+        "Changed: packages/adapters/mongodb/README.md",
+        "node scripts/verify-snippets.mjs: 269 snippets compile, 160 of them in skills"
+      ]
+    },
+    "source:packages/adapters/opensearch/README.md": {
+      "fingerprint": "60245b8221c71d88dd6f148153337846798ca70b5d51544dc4cb70adf8a33a76",
+      "snapshot": {
+        "packages/adapters/opensearch/README.md": "8620180efac51b7f90f554ab9eeefc57facac8f6991c6da4758b1fd40ed3aed6"
+      },
+      "head": "e0e067b0f544907c97a9407cb1cf175da2194743",
+      "outcome": "no-change",
+      "reason": "README examples fixed to compile under the snippet verifier; no skill guidance depends on them",
+      "evidence": [
+        "Changed: packages/adapters/opensearch/README.md",
+        "node scripts/verify-snippets.mjs: 269 snippets compile, 160 of them in skills"
+      ]
+    },
+    "source:packages/adapters/orama/README.md": {
+      "fingerprint": "39a8de84638ccaf0fd96a0a3f4f3b863947e9dd78ba5136605f9191bac6af08d",
+      "snapshot": {
+        "packages/adapters/orama/README.md": "695ad4c4118e93991259bf0616061f947999edb1398bb964963391f8c2eab546"
+      },
+      "head": "e0e067b0f544907c97a9407cb1cf175da2194743",
+      "outcome": "no-change",
+      "reason": "README examples fixed to compile under the snippet verifier; no skill guidance depends on them",
+      "evidence": [
+        "Changed: packages/adapters/orama/README.md",
+        "node scripts/verify-snippets.mjs: 269 snippets compile, 160 of them in skills"
+      ]
+    },
+    "source:scripts/snippets.ambient.d.ts": {
+      "fingerprint": "01de30944a9692b16afa99c854ad79ad492d56e3109c0d90d08fdcc38b6f098b",
+      "snapshot": {
+        "scripts/snippets.ambient.d.ts": "dfa5b7eef845cabb2074344d00fabcb36e47dd74a57b4c3577ddae5ec6bc2226"
+      },
+      "head": "e0e067b0f544907c97a9407cb1cf175da2194743",
+      "outcome": "no-change",
+      "reason": "Snippet verifier and the declarations it compiles examples against; tooling only, no skill guidance changes",
+      "evidence": [
+        "Changed: scripts/snippets.ambient.d.ts",
+        "node scripts/verify-snippets.mjs: 269 snippets compile, 160 of them in skills"
+      ]
+    },
+    "source:scripts/snippets.app/ProductHits.d.ts": {
+      "fingerprint": "c1a78fed816f9769808c17362562eeaeea6bed319083308c83ae85eafcff949d",
+      "snapshot": {
+        "scripts/snippets.app/ProductHits.d.ts": "5e3b3bc4d960dafd462838a0a42cbeea6e6dcda642b819f5526958e341548007"
+      },
+      "head": "e0e067b0f544907c97a9407cb1cf175da2194743",
+      "outcome": "no-change",
+      "reason": "Snippet verifier and the declarations it compiles examples against; tooling only, no skill guidance changes",
+      "evidence": [
+        "Changed: scripts/snippets.app/ProductHits.d.ts",
+        "node scripts/verify-snippets.mjs: 269 snippets compile, 160 of them in skills"
+      ]
+    },
+    "source:scripts/snippets.app/ProductSearch.d.ts": {
+      "fingerprint": "28ec82787d1eb8e7087913ffe6d67564405282c1882103365cf8e8607e243f07",
+      "snapshot": {
+        "scripts/snippets.app/ProductSearch.d.ts": "2b6f078dcd90ce89ecb2bb497f57b46a228d54e49e1ce5292cd1284a0b55f436"
+      },
+      "head": "e0e067b0f544907c97a9407cb1cf175da2194743",
+      "outcome": "no-change",
+      "reason": "Snippet verifier and the declarations it compiles examples against; tooling only, no skill guidance changes",
+      "evidence": [
+        "Changed: scripts/snippets.app/ProductSearch.d.ts",
+        "node scripts/verify-snippets.mjs: 269 snippets compile, 160 of them in skills"
+      ]
+    },
+    "source:scripts/snippets.app/SignInForm.d.ts": {
+      "fingerprint": "b77ad650473af09709120da7d2ba50bbd48894ad34d1b457e99a11254e4be7ac",
+      "snapshot": {
+        "scripts/snippets.app/SignInForm.d.ts": "bfe2c969194775b8931ca342b1d852712102ff7b017464a99e973bd67f25db08"
+      },
+      "head": "e0e067b0f544907c97a9407cb1cf175da2194743",
+      "outcome": "no-change",
+      "reason": "Snippet verifier and the declarations it compiles examples against; tooling only, no skill guidance changes",
+      "evidence": [
+        "Changed: scripts/snippets.app/SignInForm.d.ts",
+        "node scripts/verify-snippets.mjs: 269 snippets compile, 160 of them in skills"
+      ]
+    },
+    "source:scripts/snippets.app/products.d.ts": {
+      "fingerprint": "545847e9955663e7ce4dad9e8125a6c8c1938029545d899de73bd4fa5cd74226",
+      "snapshot": {
+        "scripts/snippets.app/products.d.ts": "5a50d4fbb8f92636cbc908815f8d1c0c5c7f0c0fea5c9cf01c6252e3f2fcce40"
+      },
+      "head": "e0e067b0f544907c97a9407cb1cf175da2194743",
+      "outcome": "no-change",
+      "reason": "Snippet verifier and the declarations it compiles examples against; tooling only, no skill guidance changes",
+      "evidence": [
+        "Changed: scripts/snippets.app/products.d.ts",
+        "node scripts/verify-snippets.mjs: 269 snippets compile, 160 of them in skills"
+      ]
+    },
+    "source:scripts/snippets.app/scout-lifecycle/products.d.ts": {
+      "fingerprint": "905c82b75c70161a34a34c74747e58dc0a3cbf2b3fdef78d6f2709bce6f821f6",
+      "snapshot": {
+        "scripts/snippets.app/scout-lifecycle/products.d.ts": "3a2ac0dd13dc3a32d514c9eb763d25fe2ad4aab14d102923d5124d92a4537b9f"
+      },
+      "head": "e0e067b0f544907c97a9407cb1cf175da2194743",
+      "outcome": "no-change",
+      "reason": "Snippet verifier and the declarations it compiles examples against; tooling only, no skill guidance changes",
+      "evidence": [
+        "Changed: scripts/snippets.app/scout-lifecycle/products.d.ts",
+        "node scripts/verify-snippets.mjs: 269 snippets compile, 160 of them in skills"
+      ]
+    },
+    "source:scripts/snippets.app/search.d.ts": {
+      "fingerprint": "c8c5084777ea0c1e23e9da8ca517a79b98af7aa0a6c8922802b68268fb4fc974",
+      "snapshot": {
+        "scripts/snippets.app/search.d.ts": "3769291bdb1b7d76c61f594b4ea6be41384d827ff1837fe9efec8e105f87db12"
+      },
+      "head": "e0e067b0f544907c97a9407cb1cf175da2194743",
+      "outcome": "no-change",
+      "reason": "Snippet verifier and the declarations it compiles examples against; tooling only, no skill guidance changes",
+      "evidence": [
+        "Changed: scripts/snippets.app/search.d.ts",
+        "node scripts/verify-snippets.mjs: 269 snippets compile, 160 of them in skills"
+      ]
+    },
+    "source:scripts/verify-snippets.mjs": {
+      "fingerprint": "8ed019a1e90cd5fc55703c72874d899cd243f2e0447a19c7e2a91ba63ab64301",
+      "snapshot": {
+        "scripts/verify-snippets.mjs": "bc5c01e3a9da4aaf503e7159eec5b9e0b6b763d121e44bda14861a13efb54e3c"
+      },
+      "head": "e0e067b0f544907c97a9407cb1cf175da2194743",
+      "outcome": "no-change",
+      "reason": "Snippet verifier and the declarations it compiles examples against; tooling only, no skill guidance changes",
+      "evidence": [
+        "Changed: scripts/verify-snippets.mjs",
+        "node scripts/verify-snippets.mjs: 269 snippets compile, 160 of them in skills"
       ]
     }
   }
