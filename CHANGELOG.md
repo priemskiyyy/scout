@@ -59,6 +59,10 @@
 - The index client is injected, so this package imports no SDK at runtime, and the signal reaches it.
 - Requires `@priemskiyyy/scout` 0.1 and `meilisearch` 0.50 or newer.
 
+## @priemskiyyy/scout-mongodb 0.1.1 - 2026-12-25
+
+- Requires `mongodb` 7.8 or newer within 7. Older drivers of that line have a known critical hole: the check of an SRV record can send the traffic of a database outside of the expected domain. If yours is older, update it first with `pnpm add mongodb@7`. The adapter itself behaves as before.
+
 ## @priemskiyyy/scout-mongodb 0.1.0 - 2026-10-30
 
 - First release. One collection behind the portable contract through its MongoDB Search index. Each search is one aggregation pipeline: `$search` first, the query as `text` over the profile's fields, the filter as `compound` clauses that do not score, sorts in the stage's `sort`, and `$skip` and `$limit` pages.
