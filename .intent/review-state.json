@@ -457,15 +457,15 @@
       ]
     },
     "source:packages/adapters/mongodb/README.md": {
-      "fingerprint": "c8402cb68a211de4b9ac441893696d6bf62ff0870ed48c1b4792a9c888e52e4c",
+      "fingerprint": "8460bc573c44e534a51e7f9611c80117c54374af3b936a49bb5201914e44bc49",
       "snapshot": {
-        "packages/adapters/mongodb/README.md": "6fa88deeb15bb10e31a4d78f46cd523b1b854cd3687481b6c1bd3f4384129d3a"
+        "packages/adapters/mongodb/README.md": "a01ff1112721d1e9b06135afa2d7131f043229d23183d705e23a90538c2e524a"
       },
-      "head": "a588992fc7cb4c123d4fcee2b14a774128276a8c",
+      "head": "36cf227c782aa69b4ec455813472b5e518dc97ea",
       "outcome": "no-change",
-      "reason": "Install wording only: the packages install from the default dist-tag",
+      "reason": "Only versions of dependencies changed, and no skill names one of them.",
       "evidence": [
-        "Changed: packages/adapters/mongodb/README.md at a588992fc7cb4c123d4fcee2b14a774128276a8c"
+        "Changed: packages/adapters/mongodb/README.md at 36cf227c782aa69b4ec455813472b5e518dc97ea"
       ]
     },
     "source:packages/adapters/opensearch/README.md": {
@@ -666,6 +666,30 @@
       "reason": "Release tooling: the tag parser strips only a whole version. No skill covers releasing.",
       "evidence": [
         "Changed: scripts/verify-release.mjs at 05270cf088df10e19f250f50b0e84459cd2fa2be"
+      ]
+    },
+    "source:packages/adapters/mongodb/src/mongodb.contracts.ts": {
+      "fingerprint": "a186f74d12b5c6b0ee11e276aa45432e6023472fbd0bc076645aafcfc013da15",
+      "snapshot": {
+        "packages/adapters/mongodb/src/mongodb.contracts.ts": "340cd17a7ac68f0ff6a6b0ee5e207de801e635b5678c6af0f08e3c6b7f242f68"
+      },
+      "head": "36cf227c782aa69b4ec455813472b5e518dc97ea",
+      "outcome": "no-change",
+      "reason": "Only versions of dependencies changed, and no skill names one of them.",
+      "evidence": [
+        "Changed: packages/adapters/mongodb/src/mongodb.contracts.ts at 36cf227c782aa69b4ec455813472b5e518dc97ea"
+      ]
+    },
+    "source:pnpm-workspace.yaml": {
+      "fingerprint": "10edda1be59f5fbfe4b3f09dc55148b5b943ad01ddbaa01830fe35cd0aacc8a6",
+      "snapshot": {
+        "pnpm-workspace.yaml": "f37adf20c928b69389fe84577e20321f6f5a4f6a4eb02ac51914121ce73a882e"
+      },
+      "head": "36cf227c782aa69b4ec455813472b5e518dc97ea",
+      "outcome": "no-change",
+      "reason": "Only versions of dependencies changed, and no skill names one of them.",
+      "evidence": [
+        "Changed: pnpm-workspace.yaml at 36cf227c782aa69b4ec455813472b5e518dc97ea"
       ]
     }
   }
