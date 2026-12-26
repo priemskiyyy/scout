@@ -155,6 +155,9 @@ are:
   however small it is.
 
 A filter by an empty string is refused, because Meilisearch does not index one.
+So is one by a string over 464 bytes, as Meilisearch compares it: trimmed, with
+its characters decomposed (NFKD) and in lower case. It cuts a longer one in the
+index, where `neq` would then find the document it should hide.
 Tell the adapter your index's `maxTotalHits`. It is also the largest page the
 engine can fill. Highlights come from markers made for each search rather than
 from `_matchesPosition`, whose offsets count UTF-8 bytes and not JavaScript
@@ -187,7 +190,8 @@ your own endpoint for a browser.
 **A string compares only on a `token` field.** MongoDB Search's `equals`, `in`,
 facets and sorts read a string only on a field its index maps as `token`, so
 list those fields in `tokens`. A string filter or facet on any other field is
-refused, and so are number and boolean facets. A sort cannot be checked the
+refused, and so are number and boolean facets. So is a filter by a
+string over 8189 characters, because a `token` field cuts it. A sort cannot be checked the
 same way, because the adapter cannot tell a string field from a number, and a
 sort by a string field that is not a `token` comes back in an arbitrary order
 without an error. Map every string field a sort reads as `token`.
@@ -228,6 +232,12 @@ the analysed tokens, so `Nimbus` finds nothing in a field that indexed
 the exact field beside each text field, such as the `.keyword` a dynamic
 mapping adds, and filters, facets and sorts read it. A field not listed must be
 mapped as `keyword`, a number or a boolean.
+
+**A dynamic mapping drops long values.** The `.keyword` field that it adds has
+`ignore_above: 256`, so a longer value is not in it: `eq` never finds the
+document, and `neq` and `notIn` find it although they should hide it. Scout
+cannot see the mapping. Map the field yourself, without `ignore_above`, when a
+filter has to hide something by a value that can be longer.
 
 A total is exact for the relation `eq` and a lower bound for `gte`, which
 Elasticsearch reaches at 10,000 matches unless `trackTotalHits: true` counts

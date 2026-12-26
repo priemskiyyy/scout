@@ -14,6 +14,24 @@ const OPENSEARCH = "packages/adapters/opensearch/src";
 // One mistake each. `find` has to fit exactly one place in `file`, and `describes` says what a user would see.
 export const mutants = [
   {
+    file: `${MONGODB}/utils/constants/limits.ts`,
+    find: "MAX_TOKEN_LENGTH = 8189",
+    replace: "MAX_TOKEN_LENGTH = 8192",
+    describes: "a string that MongoDB cuts compared with a whole one",
+  },
+  {
+    file: `${MEILISEARCH}/utils/constants/limits.ts`,
+    find: "MAX_COMPARED_BYTES = 464",
+    replace: "MAX_COMPARED_BYTES = 468",
+    describes: "a value that Meilisearch cannot tell from a longer one",
+  },
+  {
+    file: `${MEILISEARCH}/utils/getComparedByteLength.ts`,
+    find: '.normalize("NFKD")',
+    replace: "",
+    describes: "a value that Meilisearch cuts after it decomposed it",
+  },
+  {
     file: `${TYPESENSE}/typesense.ts`,
     find: "    if (probes.length > 0) {",
     replace: "    if (probes.length > 1) {",

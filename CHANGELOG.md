@@ -2,7 +2,11 @@
 
 ## Unreleased
 
-### @priemskiyyy/scout
+#### @priemskiyyy/scout-mongodb
+
+- **Security.** A filter by a string longer than 8189 characters is refused with `unsupported-feature`. MongoDB Search cuts a longer one in the index and not in the filter, so `neq` and `notIn` found the document they should hide.
+
+## @priemskiyyy/scout
 
 - **Security.** A filter operand of the wrong type is refused with `configuration`, as the documentation says. From JavaScript, or from a filter built by hand out of a URL, `notIn("")` dropped the filter, `in("Sony")` filtered by its letters, and a string for `gt`, `gte`, `lt`, `lte` or `between` was written into the engine's filter without quotes. `null`, a `Date`, a `bigint` and a `Set` are refused too. Correct TypeScript never passed one.
 - A provider option set to `undefined` is left out, as it is in the identity. It switched off the same option of a profile on Meilisearch, Algolia and MiniSearch, while both searches shared one cache entry.
@@ -17,7 +21,7 @@
 - A negated range finds what the range does not. `not(price.gt(5))` on a list field also found a list with a price above 5, and never found a document without a price.
 - Filtering by an empty string is refused with `unsupported-feature`. Alone it was a `provider` error, and in a set Typesense ignored it in silence.
 - `between` on a list field counts a document once. Typesense counted it for each value inside of the range, and the total was called exact.
-- **Security.** A value of which Typesense keeps no character, such as `---` or an emoji, no longer switches a filter off. Inside of an `and` Typesense drops such a comparison without an error, so `notIn(["---", "b"])` beside another filter found `b` too. The adapter asks Typesense about a value without a plain letter or digit, in one small request beside the search, and refuses the search with `unsupported-feature` when the collection does not keep it.
+- **Security.** A value of which Typesense keeps no character, such as `---`, no longer switches a filter off. Inside of an `and` Typesense drops such a comparison without an error, so `notIn(["---", "b"])` beside another filter found `b` too. The adapter asks Typesense about a value without a plain letter or digit, in one small request beside the search, and refuses the search with `unsupported-feature` when the collection does not keep it.
 
 ### @priemskiyyy/scout-opensearch
 
@@ -31,6 +35,7 @@
 ### @priemskiyyy/scout-meilisearch
 
 - Filtering by an empty string is refused with `unsupported-feature`. Meilisearch does not index one, so `eq` found nothing and `neq` found every document, those with an empty string too.
+- **Security.** A filter by a string longer than 464 bytes is refused with `unsupported-feature`. Meilisearch cuts a longer one in the index and not in the filter, so `neq` and `notIn` found the document they should hide, and `eq` found nothing.
 
 ### @priemskiyyy/scout-minisearch
 
