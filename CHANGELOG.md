@@ -5,6 +5,7 @@
 ##### @priemskiyyy/scout-minisearch
 
 - A stored field named `score`, `terms`, `queryTerms` or `match` stays in the document, and can be filtered and sorted by. It was taken for MiniSearch's own.
+- A sort by a boolean field orders the hits, `false` before `true` when ascending. It was ignored.
 
 ## @priemskiyyy/scout-opensearch
 

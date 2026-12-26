@@ -14,6 +14,12 @@ const OPENSEARCH = "packages/adapters/opensearch/src";
 // One mistake each. `find` has to fit exactly one place in `file`, and `describes` says what a user would see.
 export const mutants = [
   {
+    file: `${MINISEARCH}/utils/getSortedMatches.ts`,
+    find: "return getOrder(Number(left), Number(right));",
+    replace: "return 0;",
+    describes: "a MiniSearch sort by a boolean ignored",
+  },
+  {
     file: `${MINISEARCH}/utils/getStoredFieldsFromResult.ts`,
     find: "      stored[key] = fields[key];\n",
     replace: "",
