@@ -74,7 +74,7 @@
       "evidence": ["docs/adapters.md"]
     },
     "skill:packages/adapters/typesense/skills/typesense-adapter/SKILL.md": {
-      "fingerprint": "dc506ce0b4618e835e44b9ed32d555fe9e4a0730212b4b837773ef25073d9ba9",
+      "fingerprint": "fa91a77751d6e654d3da99517bbd9624be37f298915db03ff5c96948dbdb2623",
       "snapshot": {
         "docs/adapters.md": "65dc7a80f82b1571d1f5fa77bfec98e83b4e74a3bbd9e47968d8f7f353d0737e",
         "docs/security.md": "ae8f44e3e81e9425b62a23a276b8d7c330fed5f5c84d4bb76454f08c8a22760a",
@@ -85,16 +85,15 @@
         "packages/adapters/typesense/src/utils/constants/limits.ts": "e205ea5146b021f1cd0785fa267fcb378ba3de68788abcbc6102f18a657cf1e7",
         "packages/adapters/typesense/src/utils/constants/parameters.ts": "635a4b3e7ade5c941f6bbf486fe23e333fb7b35bf4dcda064446124715e57f07",
         "packages/adapters/typesense/src/utils/getFacetsFromResponse.ts": "8e097a760b849a7a67c7115c552e350d35bde7d46d09a6ebcd09dc6d3f0e9b99",
-        "packages/adapters/typesense/src/utils/getFilterByFromFilter.ts": "3faffd3b6233c17b7935e0babf6694224a9fbdd9376195277c8debc1b9338cca",
+        "packages/adapters/typesense/src/utils/getFilterByFromFilter.ts": "f925fef3e65918777cd54cb3c079855ac5bbf546ce8cdb670f5be34394fddedd",
         "packages/adapters/typesense/src/utils/getSearchParameters.ts": "0364510b40544766ea9bf095c22c7e57139b184cf20acfcf6b3c3ad283d852e6",
         "packages/adapters/typesense/src/utils/getTotalEntriesCountFromResponse.ts": "156c6cd884aaeb94f05a2804d2d002919919ab3922f76c6782900418e6b88ed1"
       },
-      "head": "f2376d909e3d35f32e78f1dbc2d6772e38c66388",
-      "outcome": "updated",
-      "reason": "The skill says that a second request follows when no document has the value.",
+      "head": "59e9dd49b69b77259308a0416f65cb46627bbf31",
+      "outcome": "no-change",
+      "reason": "The skills say that eq is the exact := and quoted, which holds for a set of one. None shows a filter string.",
       "evidence": [
-        "docs/adapters.md",
-        "packages/adapters/typesense/skills/typesense-adapter/SKILL.md"
+        "packages/adapters/typesense/src/utils/getFilterByFromFilter.ts"
       ]
     },
     "skill:packages/core/skills/build-searches/SKILL.md": {
@@ -221,7 +220,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "bd2dded857a4aedac046ee1a1d80bbb5d675d9a484da89f26268fac30b9ac582",
+      "fingerprint": "16fdfd9da438c7aff12943bd3061f27ece9bef92501e9f0e44fecac23061560f",
       "snapshot": {
         "_artifacts/domain_map.yaml": "ae2c027856a53a42bd1938d582902b4703b3a3376a71845b6aeafa6d95281510",
         "_artifacts/skill_spec.md": "8e2dc80f66259015ded14c63fa4891f62692c7cc7a09e1bffe5d1a5f6048e7e7",
@@ -280,7 +279,7 @@
         "packages/adapters/typesense/src/utils/constants/limits.ts": "e205ea5146b021f1cd0785fa267fcb378ba3de68788abcbc6102f18a657cf1e7",
         "packages/adapters/typesense/src/utils/constants/parameters.ts": "635a4b3e7ade5c941f6bbf486fe23e333fb7b35bf4dcda064446124715e57f07",
         "packages/adapters/typesense/src/utils/getFacetsFromResponse.ts": "8e097a760b849a7a67c7115c552e350d35bde7d46d09a6ebcd09dc6d3f0e9b99",
-        "packages/adapters/typesense/src/utils/getFilterByFromFilter.ts": "3faffd3b6233c17b7935e0babf6694224a9fbdd9376195277c8debc1b9338cca",
+        "packages/adapters/typesense/src/utils/getFilterByFromFilter.ts": "f925fef3e65918777cd54cb3c079855ac5bbf546ce8cdb670f5be34394fddedd",
         "packages/adapters/typesense/src/utils/getSearchParameters.ts": "0364510b40544766ea9bf095c22c7e57139b184cf20acfcf6b3c3ad283d852e6",
         "packages/adapters/typesense/src/utils/getTotalEntriesCountFromResponse.ts": "156c6cd884aaeb94f05a2804d2d002919919ab3922f76c6782900418e6b88ed1",
         "packages/core/skills/build-searches/SKILL.md": "85fc55a712058c3a88d3440896f7439038674d595f1f22bfc6cf45eb5d5dbb68",
@@ -318,12 +317,11 @@
         "packages/tanstack-query/src/infiniteQueryOptions.ts": "5f1d038498463ae5569a6a02d3348bdb63a49e6f23e36fd069d6bb0bfc5c2114",
         "packages/tanstack-query/src/queryOptions.ts": "18a5f696d7a7061b65d860db355d508587bc23471816cf5993b3ef1bbba83542"
       },
-      "head": "f2376d909e3d35f32e78f1dbc2d6772e38c66388",
+      "head": "59e9dd49b69b77259308a0416f65cb46627bbf31",
       "outcome": "no-change",
-      "reason": "Read beside the change: it says nothing about these requests, a backtick or what Meilisearch trims.",
+      "reason": "The skills say that eq is the exact := and quoted, which holds for a set of one. None shows a filter string.",
       "evidence": [
-        "docs/adapters.md",
-        "packages/adapters/typesense/skills/typesense-adapter/SKILL.md"
+        "packages/adapters/typesense/src/utils/getFilterByFromFilter.ts"
       ]
     },
     "source:docs/index.md": {
@@ -576,13 +574,13 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "d98ddd1af3f579f7065087dcd45d25b50b8f83dbcd71086b2f9f90d4b2c8c461",
+      "fingerprint": "1434400ee9472dd747052cd3902bbb3b307b15f405728994446066698a3e516b",
       "snapshot": {
-        "CHANGELOG.md": "5d8b2037e3b5016bd052f6b5234ab9aaab2f0fadb5714b54ba0608ca6cc56bf2"
+        "CHANGELOG.md": "807965ea1bee2412264bc92124fef81e53814544fbbfb279978e91ae8bc0d6f5"
       },
-      "head": "f2376d909e3d35f32e78f1dbc2d6772e38c66388",
+      "head": "59e9dd49b69b77259308a0416f65cb46627bbf31",
       "outcome": "no-change",
-      "reason": "Read beside the change: it says nothing about these requests, a backtick or what Meilisearch trims.",
+      "reason": "The skills say that eq is the exact := and quoted, which holds for a set of one. None shows a filter string.",
       "evidence": ["CHANGELOG.md"]
     },
     "source:README.md": {
@@ -618,13 +616,13 @@
       "evidence": ["packages/adapters/minisearch/README.md"]
     },
     "source:packages/adapters/typesense/README.md": {
-      "fingerprint": "5ee86c1898e319dc02b6b6bc48fd9160206b03ce3f292a10b3c35492b4b9c915",
+      "fingerprint": "fe41ae903cda831810463f7f8f23d19fdd35b5798adc6d4f5b5e3957b1c62dfd",
       "snapshot": {
-        "packages/adapters/typesense/README.md": "8ae822e9c157d5d2e51189bce21a48c9b95295f9873d0e5e8d034024a0361233"
+        "packages/adapters/typesense/README.md": "de3ae1d5b771465a1b57a757ce19ee52cc59a80f1d60fa62bc16df23a858ecd9"
       },
-      "head": "f2376d909e3d35f32e78f1dbc2d6772e38c66388",
+      "head": "59e9dd49b69b77259308a0416f65cb46627bbf31",
       "outcome": "no-change",
-      "reason": "Read beside the change: it says nothing about these requests, a backtick or what Meilisearch trims.",
+      "reason": "The skills say that eq is the exact := and quoted, which holds for a set of one. None shows a filter string.",
       "evidence": ["packages/adapters/typesense/README.md"]
     },
     "source:scripts/verify-release.mjs": {
@@ -1042,13 +1040,13 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "6a489ca3948a3d67cac4df63a56a00f4a14ff79df4db915e182610b1ee7c511a",
+      "fingerprint": "3e094909a08ccaf67577062c4e63bb64b50ff24fa549a5a839fb3a61a41e479e",
       "snapshot": {
-        "scripts/mutants.mjs": "62d33c2db57a66a86d096a35536d0ffb17e67ef5fa0305082a8b0768cefb9cfb"
+        "scripts/mutants.mjs": "5ae4bc4eb8ad881766e69c9a002ff2a0d9ed95783268efd6aec0a47e864ee7ba"
       },
-      "head": "f2376d909e3d35f32e78f1dbc2d6772e38c66388",
+      "head": "59e9dd49b69b77259308a0416f65cb46627bbf31",
       "outcome": "no-change",
-      "reason": "Read beside the change: it says nothing about these requests, a backtick or what Meilisearch trims.",
+      "reason": "The skills say that eq is the exact := and quoted, which holds for a set of one. None shows a filter string.",
       "evidence": ["scripts/mutants.mjs"]
     },
     "source:scripts/mutate.config.mjs": {
@@ -1208,13 +1206,13 @@
       "evidence": ["packages/adapters/typesense/src/edges.backend.test.ts"]
     },
     "source:packages/adapters/typesense/src/utils/getFilterByFromFilter.test.ts": {
-      "fingerprint": "0033a4028b1e589b2bfd188823a70fcd015b9fc5a48457a00728274ad12223ba",
+      "fingerprint": "646ff1033d23d149c379e6b611fef26b1c765f5bdcdd14178b1813dfd29e3709",
       "snapshot": {
-        "packages/adapters/typesense/src/utils/getFilterByFromFilter.test.ts": "2c1587412e959eba170b0bb9c92b7f23325c1d6e20d02af2ffd6c0ad491c22a2"
+        "packages/adapters/typesense/src/utils/getFilterByFromFilter.test.ts": "f74bf62c608a69a0bb60c9a0806fb5a884a2f5d674591b99fa40ceec5408c8a6"
       },
-      "head": "f2376d909e3d35f32e78f1dbc2d6772e38c66388",
+      "head": "59e9dd49b69b77259308a0416f65cb46627bbf31",
       "outcome": "no-change",
-      "reason": "Read beside the change: it says nothing about these requests, a backtick or what Meilisearch trims.",
+      "reason": "The skills say that eq is the exact := and quoted, which holds for a set of one. None shows a filter string.",
       "evidence": [
         "packages/adapters/typesense/src/utils/getFilterByFromFilter.test.ts"
       ]
@@ -1600,13 +1598,13 @@
       ]
     },
     "source:packages/adapters/typesense/src/kept.backend.test.ts": {
-      "fingerprint": "511076c9a4172420b1b8fe6b0910cb631098155e7d5a9858fcc55b9c95b283b0",
+      "fingerprint": "f852805eebbdcf61918946a8a6d91f495c21301a38972c2197ab0e8e3fc61c20",
       "snapshot": {
-        "packages/adapters/typesense/src/kept.backend.test.ts": "0028387a2416a8270c993d1ca619276113a49f4d5a2feb514950bbf5ba40c34c"
+        "packages/adapters/typesense/src/kept.backend.test.ts": "a0f198a4097165c8091276790886018f53b081c2f4f01dd974ac9d33f316f287"
       },
-      "head": "f2376d909e3d35f32e78f1dbc2d6772e38c66388",
+      "head": "59e9dd49b69b77259308a0416f65cb46627bbf31",
       "outcome": "no-change",
-      "reason": "Read beside the change: it says nothing about these requests, a backtick or what Meilisearch trims.",
+      "reason": "The skills say that eq is the exact := and quoted, which holds for a set of one. None shows a filter string.",
       "evidence": ["packages/adapters/typesense/src/kept.backend.test.ts"]
     },
     "source:packages/adapters/typesense/src/typesense.test.ts": {
@@ -1894,13 +1892,13 @@
       "evidence": ["packages/internal/oracle/src/index.ts"]
     },
     "source:packages/internal/oracle/src/testAgainstTruth.ts": {
-      "fingerprint": "e4d2181a4818e17969bbfffd47862e33621792df767e12734155f8b0ee68728f",
+      "fingerprint": "4b56967641f0ea0b637bc9c2493c57f3f15bb6b33f3275a03bf9db9423fc5972",
       "snapshot": {
-        "packages/internal/oracle/src/testAgainstTruth.ts": "80fbed8e99623aa1ceae3713663cab69d2fdbe6c351d9b2aec3b21563b5daf7f"
+        "packages/internal/oracle/src/testAgainstTruth.ts": "06951a7cfca3ffb3d9d55c883e5c6be3418efda604bcd845c6d78e4371ca2ab0"
       },
-      "head": "cf2e1544af44a31f09cec2a8c88cd2328dace669",
+      "head": "59e9dd49b69b77259308a0416f65cb46627bbf31",
       "outcome": "no-change",
-      "reason": "Tests, the nightly run and the eval only. No package behaves otherwise, so what the skills say still holds.",
+      "reason": "The skills say that eq is the exact := and quoted, which holds for a set of one. None shows a filter string.",
       "evidence": ["packages/internal/oracle/src/testAgainstTruth.ts"]
     },
     "source:packages/internal/oracle/src/types/OracleDocument.ts": {
@@ -2002,6 +2000,48 @@
       "outcome": "no-change",
       "reason": "Tests, the nightly run and the eval only. No package behaves otherwise, so what the skills say still holds.",
       "evidence": ["packages/tanstack-query/src/laws.test.ts"]
+    },
+    "source:packages/adapters/typesense/src/typesense.fixture.ts": {
+      "fingerprint": "15c6c6025f77b533c5638a669650f180a93f4be39d7d2dae47b8d4796ee53e2c",
+      "snapshot": {
+        "packages/adapters/typesense/src/typesense.fixture.ts": "f1798146d3b8fe0b144488ac802e5120393930323ce214e47d0fe93aa006aba4"
+      },
+      "head": "59e9dd49b69b77259308a0416f65cb46627bbf31",
+      "outcome": "no-change",
+      "reason": "The skills say that eq is the exact := and quoted, which holds for a set of one. None shows a filter string.",
+      "evidence": ["packages/adapters/typesense/src/typesense.fixture.ts"]
+    },
+    "source:packages/adapters/typesense/src/utils/getSearchParameters.test.ts": {
+      "fingerprint": "79b356eccc7d93b0fba9b1b1bd2466037349fb95c6a2ad22b619c9f574bb25c2",
+      "snapshot": {
+        "packages/adapters/typesense/src/utils/getSearchParameters.test.ts": "ef9c025d63cca342d66b9f61cba4739426fbdaaa333dbd918b2d520782b54c0f"
+      },
+      "head": "59e9dd49b69b77259308a0416f65cb46627bbf31",
+      "outcome": "no-change",
+      "reason": "The skills say that eq is the exact := and quoted, which holds for a set of one. None shows a filter string.",
+      "evidence": [
+        "packages/adapters/typesense/src/utils/getSearchParameters.test.ts"
+      ]
+    },
+    "source:examples/outpost.spec.ts": {
+      "fingerprint": "fa7bbb88be38783c99aceff99e9aa795b8c978cb01865d896a7c82a960ff80ed",
+      "snapshot": {
+        "examples/outpost.spec.ts": "1ff7e03c200780f300e8d32a62e0a3a4a24db48d560c801c4b2e19c4226ba342"
+      },
+      "head": "3973a08a817b9e0d52bc9384adb2fed3af7409bd",
+      "outcome": "no-change",
+      "reason": "A test of an example that names the filter string. No skill shows one.",
+      "evidence": ["examples/outpost.spec.ts"]
+    },
+    "source:examples/shared/outpost/dialects/translateSearch.test.ts": {
+      "fingerprint": "f98ddbd4c453f25290f4f0e8aeeb545e71b05aade49b64e757b29f66ac3bfa06",
+      "snapshot": {
+        "examples/shared/outpost/dialects/translateSearch.test.ts": "281c395fe95d60be8d4f73f0fd67d70d9c2b8a15bfe0f03957d6883b33e44ff7"
+      },
+      "head": "3973a08a817b9e0d52bc9384adb2fed3af7409bd",
+      "outcome": "no-change",
+      "reason": "A test of an example that names the filter string. No skill shows one.",
+      "evidence": ["examples/shared/outpost/dialects/translateSearch.test.ts"]
     }
   }
 }
