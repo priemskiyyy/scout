@@ -73,7 +73,7 @@ scout.index("products").search("shoe").provider({ num_typos: 1 });
   empty query browses, sent as Typesense's `*`.
 - **Filters.** The normalised filter becomes one `filter_by` string. Equality
   is exact `:=`, never the token matching `:`, so a filter on `red` cannot also
-  return `dark red`. One value is sent as a set, `:=[...]`, because a field in
+  return `dark red`. A string is sent as a set, `:=[...]`, also alone, because a field in
   Japanese compares some values differently alone. Typesense still ignores letter case, accents and
   punctuation in it, so `C++` also finds `C` unless the collection lists the
   character in `symbols_to_index`. String values are backtick quoted, and nothing in
@@ -82,8 +82,10 @@ scout.index("products").search("shoe").provider({ num_typos: 1 });
   group. A backtick in a value is sent as a tab, which divides a word just where
   Typesense does: nowhere, or at the backtick when the field has a `locale`. A
   collection that lists the backtick in `symbols_to_index` cannot be filtered by
-  one. On Typesense 27.1 a negated `gte` with the lowest number of an `int32`
-  field finds every document. 30.2 answers it right.
+  one. Up to version 28,
+  Typesense takes a set or a range of numbers that excludes every document for no
+  filter at all, so the adapter writes such an exclusion twice, and both booleans
+  one by one.
 - **Sorts.** A sort becomes `sort_by`, such as `price:asc,name:desc`, and
   relevance sends none. Typesense sorts a string field only when the collection
   schema marks it `sort: true`.
@@ -141,7 +143,7 @@ page but not `filter_by` or `sort_by`, so the suite checks those translate and
 the adapter's own tests pin the strings they translate to.
 `src/typesense.contracts.ts` pins the fake and the structural client to the
 real `typesense` 3.0.6 types. `src/typesense.backend.test.ts` runs the same
-suite against a real Typesense 30.2 server started from its official image,
+suite against real Typesense 27.1 and 30.2 servers started from its official image,
 where filters, sorts and pages are checked on the documents it returned. Run it
 with `pnpm test:backends typesense`, which needs Docker.
 

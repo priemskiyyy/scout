@@ -51,9 +51,22 @@ export const mutants = [
   },
   {
     file: `${TYPESENSE}/utils/getFilterByFromFilter.ts`,
-    find: "${EQUALITY[sense]}${getSetTerm(field, [comparison.value])}",
-    replace: "${EQUALITY[sense]}${getValue(field, comparison.value)}",
+    find: "return `${field}:=${getSet(field, values)}`;",
+    replace:
+      "return `${field}:=${values.length === 1 ? values.map((value) => getValue(field, value)).join() : getSet(field, values)}`;",
     describes: "a Typesense filter comparing otherwise than its question",
+  },
+  {
+    file: `${TYPESENSE}/utils/getFilterByFromFilter.ts`,
+    find: "`(${field}:!=${set} && ${field}:!=${set})`",
+    replace: "`${field}:!=${set}`",
+    describes: "an old Typesense finding all of the numbers it should hide",
+  },
+  {
+    file: `${TYPESENSE}/utils/getFilterByFromFilter.ts`,
+    find: ' || typeof values[0] === "boolean"',
+    replace: "",
+    describes: "an old Typesense finding both booleans it should hide",
   },
   {
     file: `${TYPESENSE}/utils/getProbesFromFilter.ts`,
@@ -463,7 +476,7 @@ export const mutants = [
   },
   {
     file: `${TYPESENSE}/utils/getFilterByFromFilter.ts`,
-    find: "return `${field}${EQUALITY.excludes}[${range}]`;",
+    find: "return getExclusionOfNumbers(field, `[${range}]`);",
     replace: "return `${field}:[${range}]`;",
     describes: "a negated Typesense range that finds what the range finds",
   },

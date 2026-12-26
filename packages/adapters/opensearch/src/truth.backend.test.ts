@@ -3,23 +3,21 @@ import { testAgainstTruth } from "@priemskiyyy/scout-oracle";
 import { opensearch } from "src/opensearch";
 import { afterAll } from "vitest";
 
-const INDEX = "oracle";
-
 const client = new Client({
   node: process.env["OPENSEARCH_URL"] ?? "http://localhost:9201",
 });
 
 afterAll(async () => {
-  await client.indices.delete({ index: INDEX });
   await client.close();
 });
 
 testAgainstTruth({
   name: "opensearch",
   facets: ["str", "strs", "num", "flag"],
-  createAdapter: async (documents) => {
+  removeCollection: (index) => client.indices.delete({ index }),
+  createAdapter: async (documents, index) => {
     await client.indices.create({
-      index: INDEX,
+      index,
       body: {
         mappings: {
           dynamic: "strict",
@@ -38,7 +36,7 @@ testAgainstTruth({
     });
 
     await client.bulk({
-      index: INDEX,
+      index,
       refresh: true,
       body: documents.flatMap((document) => [
         { index: { _id: document.id } },
@@ -46,6 +44,6 @@ testAgainstTruth({
       ]),
     });
 
-    return opensearch({ client, index: INDEX });
+    return opensearch({ client, index });
   },
 });

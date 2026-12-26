@@ -90,7 +90,7 @@
       ]
     },
     "skill:packages/adapters/typesense/skills/typesense-adapter/SKILL.md": {
-      "fingerprint": "aff86971390c621bbd5225acb97a3f18f11064509b35967a807e1f1b7fdf006e",
+      "fingerprint": "0ae6589d6277f9d062731bb694beeff8ea0cdb926e033bd2288d168e2041d311",
       "snapshot": {
         "docs/adapters.md": "65dc7a80f82b1571d1f5fa77bfec98e83b4e74a3bbd9e47968d8f7f353d0737e",
         "docs/security.md": "ae8f44e3e81e9425b62a23a276b8d7c330fed5f5c84d4bb76454f08c8a22760a",
@@ -101,16 +101,14 @@
         "packages/adapters/typesense/src/utils/constants/limits.ts": "e205ea5146b021f1cd0785fa267fcb378ba3de68788abcbc6102f18a657cf1e7",
         "packages/adapters/typesense/src/utils/constants/parameters.ts": "635a4b3e7ade5c941f6bbf486fe23e333fb7b35bf4dcda064446124715e57f07",
         "packages/adapters/typesense/src/utils/getFacetsFromResponse.ts": "d774f9c3e48032bb397c264b8ec74c717a6803d22f4bcc0e80e6b2b86430124c",
-        "packages/adapters/typesense/src/utils/getFilterByFromFilter.ts": "9756b9e13ecb4e7b7a5769451336dbf7c60749d109b4a10662096a0d726b34f3",
+        "packages/adapters/typesense/src/utils/getFilterByFromFilter.ts": "c2acb30b38ee9f7567221c952b001e8ce2d6b47534003dc5812ccfbfb487efeb",
         "packages/adapters/typesense/src/utils/getSearchParameters.ts": "3e46ef524cfa9d37d15dc9b157dfbcf785c54c48c32b3f617dedc2a2628ec08b",
         "packages/adapters/typesense/src/utils/getTotalEntriesCountFromResponse.ts": "0573b3998e9f9e3b835bfdc747d58849ec593da58fcf760e88e70b4eb74fba3e"
       },
-      "head": "1ba144c912a90862dcdfdb1002fbc29cc04c47f1",
+      "head": "d5cbec2f4745dad0ff9d16e59e889f401421f57d",
       "outcome": "no-change",
-      "reason": "Import order, the spelling of array types and three small rewrites. No package answers otherwise, so what the skills say still holds.",
+      "reason": "The skill says that a negation is pushed down and that a negated range finds what the range does not, which is true on more versions now.",
       "evidence": [
-        "packages/adapters/typesense/src/typesense.ts",
-        "packages/adapters/typesense/src/utils/getFacetsFromResponse.ts",
         "packages/adapters/typesense/src/utils/getFilterByFromFilter.ts"
       ]
     },
@@ -237,7 +235,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "9dade2222c43ad6af0aae8597635f432c94c576f018750e4a87b6663ceb9d298",
+      "fingerprint": "51358df2e9d29ae473df037f71330ec1527a2f5335fd597fadf240aa9f4beb21",
       "snapshot": {
         "_artifacts/domain_map.yaml": "ae2c027856a53a42bd1938d582902b4703b3a3376a71845b6aeafa6d95281510",
         "_artifacts/skill_spec.md": "8e2dc80f66259015ded14c63fa4891f62692c7cc7a09e1bffe5d1a5f6048e7e7",
@@ -296,7 +294,7 @@
         "packages/adapters/typesense/src/utils/constants/limits.ts": "e205ea5146b021f1cd0785fa267fcb378ba3de68788abcbc6102f18a657cf1e7",
         "packages/adapters/typesense/src/utils/constants/parameters.ts": "635a4b3e7ade5c941f6bbf486fe23e333fb7b35bf4dcda064446124715e57f07",
         "packages/adapters/typesense/src/utils/getFacetsFromResponse.ts": "d774f9c3e48032bb397c264b8ec74c717a6803d22f4bcc0e80e6b2b86430124c",
-        "packages/adapters/typesense/src/utils/getFilterByFromFilter.ts": "9756b9e13ecb4e7b7a5769451336dbf7c60749d109b4a10662096a0d726b34f3",
+        "packages/adapters/typesense/src/utils/getFilterByFromFilter.ts": "c2acb30b38ee9f7567221c952b001e8ce2d6b47534003dc5812ccfbfb487efeb",
         "packages/adapters/typesense/src/utils/getSearchParameters.ts": "3e46ef524cfa9d37d15dc9b157dfbcf785c54c48c32b3f617dedc2a2628ec08b",
         "packages/adapters/typesense/src/utils/getTotalEntriesCountFromResponse.ts": "0573b3998e9f9e3b835bfdc747d58849ec593da58fcf760e88e70b4eb74fba3e",
         "packages/core/skills/build-searches/SKILL.md": "85fc55a712058c3a88d3440896f7439038674d595f1f22bfc6cf45eb5d5dbb68",
@@ -334,13 +332,11 @@
         "packages/tanstack-query/src/infiniteQueryOptions.ts": "5f1d038498463ae5569a6a02d3348bdb63a49e6f23e36fd069d6bb0bfc5c2114",
         "packages/tanstack-query/src/queryOptions.ts": "18a5f696d7a7061b65d860db355d508587bc23471816cf5993b3ef1bbba83542"
       },
-      "head": "1ba144c912a90862dcdfdb1002fbc29cc04c47f1",
+      "head": "d5cbec2f4745dad0ff9d16e59e889f401421f57d",
       "outcome": "no-change",
-      "reason": "Import order, the spelling of array types and three small rewrites. No package answers otherwise, so what the skills say still holds.",
+      "reason": "The skill says that a negation is pushed down and that a negated range finds what the range does not, which is true on more versions now.",
       "evidence": [
-        "packages/adapters/fuse/src/fuse.ts",
-        "packages/adapters/fuse/src/utils/getHighlightsFromHit.ts",
-        "packages/adapters/fuse/src/utils/getQueryFromRequest.ts"
+        "packages/adapters/typesense/src/utils/getFilterByFromFilter.ts"
       ]
     },
     "source:docs/index.md": {
@@ -368,13 +364,13 @@
       ]
     },
     "source:docs/verification.md": {
-      "fingerprint": "228680e2fccf11b6a6fd36ad3ab6384c41db27ddc44984481eb7e6f338446940",
+      "fingerprint": "2ddeeeb8d9e58b24102565b0cf992aca291cb839a47807796052c68b33b1621b",
       "snapshot": {
-        "docs/verification.md": "d76be916793798f8062bfee89fd5fdbe3d6c2b2ca4c098490a204369df6a2b7e"
+        "docs/verification.md": "642deeae42fdaa6101ffd9eba675885a21709b36e93239133593da1d2f0c8894"
       },
-      "head": "cf2e1544af44a31f09cec2a8c88cd2328dace669",
+      "head": "d5cbec2f4745dad0ff9d16e59e889f401421f57d",
       "outcome": "no-change",
-      "reason": "Tests, the nightly run and the eval only. No package behaves otherwise, so what the skills say still holds.",
+      "reason": "The skill says that a negation is pushed down and that a negated range finds what the range does not, which is true on more versions now.",
       "evidence": ["docs/verification.md"]
     },
     "source:packages/adapters/fuse/README.md": {
@@ -593,13 +589,13 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "1434400ee9472dd747052cd3902bbb3b307b15f405728994446066698a3e516b",
+      "fingerprint": "d687cbd99059f670a4c6667df5f9b404ba4d7216b97be2be4ba113d795a02906",
       "snapshot": {
-        "CHANGELOG.md": "807965ea1bee2412264bc92124fef81e53814544fbbfb279978e91ae8bc0d6f5"
+        "CHANGELOG.md": "9a2407d8336a9ceb32a84daf66826996c591219a58e63b727d263971f85893ee"
       },
-      "head": "59e9dd49b69b77259308a0416f65cb46627bbf31",
+      "head": "d5cbec2f4745dad0ff9d16e59e889f401421f57d",
       "outcome": "no-change",
-      "reason": "The skills say that eq is the exact := and quoted, which holds for a set of one. None shows a filter string.",
+      "reason": "The skill says that a negation is pushed down and that a negated range finds what the range does not, which is true on more versions now.",
       "evidence": ["CHANGELOG.md"]
     },
     "source:README.md": {
@@ -635,13 +631,13 @@
       "evidence": ["packages/adapters/minisearch/README.md"]
     },
     "source:packages/adapters/typesense/README.md": {
-      "fingerprint": "fe41ae903cda831810463f7f8f23d19fdd35b5798adc6d4f5b5e3957b1c62dfd",
+      "fingerprint": "224c1797a7c633c80ef756df6a6430f409b268b8b78f34adc72a5975739fe843",
       "snapshot": {
-        "packages/adapters/typesense/README.md": "de3ae1d5b771465a1b57a757ce19ee52cc59a80f1d60fa62bc16df23a858ecd9"
+        "packages/adapters/typesense/README.md": "4a27c8c33062487819b3b8ed401f0eab4f68c3fbbb2193700c809049c7ad35e2"
       },
-      "head": "59e9dd49b69b77259308a0416f65cb46627bbf31",
+      "head": "d5cbec2f4745dad0ff9d16e59e889f401421f57d",
       "outcome": "no-change",
-      "reason": "The skills say that eq is the exact := and quoted, which holds for a set of one. None shows a filter string.",
+      "reason": "The skill says that a negation is pushed down and that a negated range finds what the range does not, which is true on more versions now.",
       "evidence": ["packages/adapters/typesense/README.md"]
     },
     "source:scripts/verify-release.mjs": {
@@ -1055,13 +1051,13 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "3e094909a08ccaf67577062c4e63bb64b50ff24fa549a5a839fb3a61a41e479e",
+      "fingerprint": "ae64783c8dffeba9a46212c8db8abd3ea7dcd775150fedc79eab55210b8ef1bb",
       "snapshot": {
-        "scripts/mutants.mjs": "5ae4bc4eb8ad881766e69c9a002ff2a0d9ed95783268efd6aec0a47e864ee7ba"
+        "scripts/mutants.mjs": "893911b76ebc95c7cd10f31c4a286ba4354029591694206a9764a773d1200c0e"
       },
-      "head": "59e9dd49b69b77259308a0416f65cb46627bbf31",
+      "head": "d5cbec2f4745dad0ff9d16e59e889f401421f57d",
       "outcome": "no-change",
-      "reason": "The skills say that eq is the exact := and quoted, which holds for a set of one. None shows a filter string.",
+      "reason": "The skill says that a negation is pushed down and that a negated range finds what the range does not, which is true on more versions now.",
       "evidence": ["scripts/mutants.mjs"]
     },
     "source:scripts/mutate.config.mjs": {
@@ -1221,13 +1217,13 @@
       "evidence": ["packages/adapters/typesense/src/edges.backend.test.ts"]
     },
     "source:packages/adapters/typesense/src/utils/getFilterByFromFilter.test.ts": {
-      "fingerprint": "7badf1c4f72520b358ca980c4181c2735a201b89fedf7d25cf70983eb95fee45",
+      "fingerprint": "457a60390d1041b1b730ad1f27f2fba754b210396c807b22ebe9b04e0f0188a7",
       "snapshot": {
-        "packages/adapters/typesense/src/utils/getFilterByFromFilter.test.ts": "d1cd14fe379fc856d778c4c5fd42d533499426faa297a8f3650d782da571a279"
+        "packages/adapters/typesense/src/utils/getFilterByFromFilter.test.ts": "2526c56dbf968121c9714bef261576fb0d31f408cb02757f7dc154e4f9d84fb7"
       },
-      "head": "1ba144c912a90862dcdfdb1002fbc29cc04c47f1",
+      "head": "d5cbec2f4745dad0ff9d16e59e889f401421f57d",
       "outcome": "no-change",
-      "reason": "Import order, the spelling of array types and three small rewrites. No package answers otherwise, so what the skills say still holds.",
+      "reason": "The skill says that a negation is pushed down and that a negated range finds what the range does not, which is true on more versions now.",
       "evidence": [
         "packages/adapters/typesense/src/utils/getFilterByFromFilter.test.ts"
       ]
@@ -1797,13 +1793,13 @@
       "evidence": ["evals/solution/src/quarryAdapter.ts"]
     },
     "source:packages/adapters/elasticsearch/src/truth.backend.test.ts": {
-      "fingerprint": "8d1c009d2818b4432aa471bd01f9dc1825ab5659ebed2ece7cafe5b40a098205",
+      "fingerprint": "648d341f8df1a959b521300a744e98db39d1d5eb2dd1bc705c50cb10a5db87df",
       "snapshot": {
-        "packages/adapters/elasticsearch/src/truth.backend.test.ts": "ccc53c05dfc28f5cbabed1a5e063fbd94de27e8e9adc36c04fce6841cd61834f"
+        "packages/adapters/elasticsearch/src/truth.backend.test.ts": "ebb4f654f8cb521a9eb6555037100769199c185985dca590cc56be75e2d325de"
       },
-      "head": "1ba144c912a90862dcdfdb1002fbc29cc04c47f1",
+      "head": "d5cbec2f4745dad0ff9d16e59e889f401421f57d",
       "outcome": "no-change",
-      "reason": "Import order, the spelling of array types and three small rewrites. No package answers otherwise, so what the skills say still holds.",
+      "reason": "The skill says that a negation is pushed down and that a negated range finds what the range does not, which is true on more versions now.",
       "evidence": ["packages/adapters/elasticsearch/src/truth.backend.test.ts"]
     },
     "source:packages/adapters/fuse/src/truth.oracle.test.ts": {
@@ -1817,13 +1813,13 @@
       "evidence": ["packages/adapters/fuse/src/truth.oracle.test.ts"]
     },
     "source:packages/adapters/meilisearch/src/truth.backend.test.ts": {
-      "fingerprint": "7dbe49ec291794b0132df9c35e353d53bc953b34f3046de0f0dbb7e92fb0811c",
+      "fingerprint": "3fc293b3d8a87ad3f9c4a55c066865ff534cca7f4265d7060bc36aaf100118a6",
       "snapshot": {
-        "packages/adapters/meilisearch/src/truth.backend.test.ts": "6632357bc7f1df2305440b031e679a990d08aeff02db1b5076bbb62cc71865e7"
+        "packages/adapters/meilisearch/src/truth.backend.test.ts": "e97d8d2e04a266059743125f3fdfd3eef0ef4944909d5d37da19187c624c3f65"
       },
-      "head": "1ba144c912a90862dcdfdb1002fbc29cc04c47f1",
+      "head": "d5cbec2f4745dad0ff9d16e59e889f401421f57d",
       "outcome": "no-change",
-      "reason": "Import order, the spelling of array types and three small rewrites. No package answers otherwise, so what the skills say still holds.",
+      "reason": "The skill says that a negation is pushed down and that a negated range finds what the range does not, which is true on more versions now.",
       "evidence": ["packages/adapters/meilisearch/src/truth.backend.test.ts"]
     },
     "source:packages/adapters/minisearch/src/truth.oracle.test.ts": {
@@ -1837,23 +1833,23 @@
       "evidence": ["packages/adapters/minisearch/src/truth.oracle.test.ts"]
     },
     "source:packages/adapters/mongodb/src/truth.backend.test.ts": {
-      "fingerprint": "0b83ef0454c33efd4e4ad43c9c363742a123b2449f3e334a48b2527f6e486cd5",
+      "fingerprint": "03094344cedf878f69cc200023c396fc13549c46340280c063634661274e8daa",
       "snapshot": {
-        "packages/adapters/mongodb/src/truth.backend.test.ts": "9d6fefcb22508c92fcddf7fecc09846d7e6d64e736acba87924636b68e3a6951"
+        "packages/adapters/mongodb/src/truth.backend.test.ts": "badea4580f2bc5adbde17db05d8e8fe03cecfdd395625dd59bb04d94b4a19026"
       },
-      "head": "1ba144c912a90862dcdfdb1002fbc29cc04c47f1",
+      "head": "d5cbec2f4745dad0ff9d16e59e889f401421f57d",
       "outcome": "no-change",
-      "reason": "Import order, the spelling of array types and three small rewrites. No package answers otherwise, so what the skills say still holds.",
+      "reason": "The skill says that a negation is pushed down and that a negated range finds what the range does not, which is true on more versions now.",
       "evidence": ["packages/adapters/mongodb/src/truth.backend.test.ts"]
     },
     "source:packages/adapters/opensearch/src/truth.backend.test.ts": {
-      "fingerprint": "9482f69ee9b813676774902fe2c5cce1dc05e2c7b2b74a6d2d0b1b69bf18e2e5",
+      "fingerprint": "21a7ad43ab12cfbeb5cc70516af9fdc930d608ffc2b96ae49364342abeab72f6",
       "snapshot": {
-        "packages/adapters/opensearch/src/truth.backend.test.ts": "fae5a3c8994d474722777e0d36ebeaad4112c3e0b021280ac15ac74104ddd96e"
+        "packages/adapters/opensearch/src/truth.backend.test.ts": "d8bf3567fcef22bf61c93eecad9cb1dcc2ef45605d4eb453b04846aa5621016e"
       },
-      "head": "1ba144c912a90862dcdfdb1002fbc29cc04c47f1",
+      "head": "d5cbec2f4745dad0ff9d16e59e889f401421f57d",
       "outcome": "no-change",
-      "reason": "Import order, the spelling of array types and three small rewrites. No package answers otherwise, so what the skills say still holds.",
+      "reason": "The skill says that a negation is pushed down and that a negated range finds what the range does not, which is true on more versions now.",
       "evidence": ["packages/adapters/opensearch/src/truth.backend.test.ts"]
     },
     "source:packages/adapters/orama/src/truth.oracle.test.ts": {
@@ -1867,13 +1863,13 @@
       "evidence": ["packages/adapters/orama/src/truth.oracle.test.ts"]
     },
     "source:packages/adapters/typesense/src/truth.backend.test.ts": {
-      "fingerprint": "a3c2b6ae493ee6e0cbd76fcf555b618467bba7ce35d147d275769d9a50240e1e",
+      "fingerprint": "2baeb86e1dc4810974596d7ba88b65de5f984adf11b60ea9c57fa4ccfa07301f",
       "snapshot": {
-        "packages/adapters/typesense/src/truth.backend.test.ts": "b3927d1f577f2cef732252c7467e9bcc217ee7c67a51660229e80eb6dd215c4e"
+        "packages/adapters/typesense/src/truth.backend.test.ts": "263f67c81c8c5afc789a77664d0bbe9faff19f6f6c435ffceda9746b4d30af37"
       },
-      "head": "1ba144c912a90862dcdfdb1002fbc29cc04c47f1",
+      "head": "d5cbec2f4745dad0ff9d16e59e889f401421f57d",
       "outcome": "no-change",
-      "reason": "Import order, the spelling of array types and three small rewrites. No package answers otherwise, so what the skills say still holds.",
+      "reason": "The skill says that a negation is pushed down and that a negated range finds what the range does not, which is true on more versions now.",
       "evidence": ["packages/adapters/typesense/src/truth.backend.test.ts"]
     },
     "source:packages/core/src/laws/identity.property.test.ts": {
@@ -1907,13 +1903,13 @@
       "evidence": ["packages/internal/oracle/src/index.ts"]
     },
     "source:packages/internal/oracle/src/testAgainstTruth.ts": {
-      "fingerprint": "005feed8950ca7e97f5189f472cd37adde1a06d1046b871ccf7908f0ebf4558b",
+      "fingerprint": "6dcd869b075c30fb31e353eed092c30d7624fb3d552fd6051c7620ee8f829b5d",
       "snapshot": {
-        "packages/internal/oracle/src/testAgainstTruth.ts": "0c957e386584c8c294cae828cde420f4c44edb56638d01ded103086ab5e76793"
+        "packages/internal/oracle/src/testAgainstTruth.ts": "c9e7bb62cb64da4b5c8962564e761227cf32b4800293ded50ef029650a63a1be"
       },
-      "head": "1ba144c912a90862dcdfdb1002fbc29cc04c47f1",
+      "head": "d5cbec2f4745dad0ff9d16e59e889f401421f57d",
       "outcome": "no-change",
-      "reason": "Import order, the spelling of array types and three small rewrites. No package answers otherwise, so what the skills say still holds.",
+      "reason": "The skill says that a negation is pushed down and that a negated range finds what the range does not, which is true on more versions now.",
       "evidence": ["packages/internal/oracle/src/testAgainstTruth.ts"]
     },
     "source:packages/internal/oracle/src/types/OracleDocument.ts": {
@@ -1937,13 +1933,13 @@
       "evidence": ["packages/internal/oracle/src/types/OracleField.ts"]
     },
     "source:packages/internal/oracle/src/types/OracleOptions.ts": {
-      "fingerprint": "d353b29b3eb7e04bec2e3460ee111b238161dc348fe9ae387d928b6035c79b18",
+      "fingerprint": "84587042b909c4b7f8451b65bfb6cf1974ab64bef8d76a8c61bffb754e31ed4c",
       "snapshot": {
-        "packages/internal/oracle/src/types/OracleOptions.ts": "6c8bb6d415762111dac04c9f171c7a89831c8d5fa32c76a541902a9bc38d67cb"
+        "packages/internal/oracle/src/types/OracleOptions.ts": "3a1a41eeef83f65f0ca4361b130eb8aa2202545b8e1ac0eb13a990ca0b78c789"
       },
-      "head": "1ba144c912a90862dcdfdb1002fbc29cc04c47f1",
+      "head": "d5cbec2f4745dad0ff9d16e59e889f401421f57d",
       "outcome": "no-change",
-      "reason": "Import order, the spelling of array types and three small rewrites. No package answers otherwise, so what the skills say still holds.",
+      "reason": "The skill says that a negation is pushed down and that a negated range finds what the range does not, which is true on more versions now.",
       "evidence": ["packages/internal/oracle/src/types/OracleOptions.ts"]
     },
     "source:packages/internal/oracle/src/utils/foldStrings.ts": {
@@ -5557,6 +5553,36 @@
       "outcome": "no-change",
       "reason": "Import order, the spelling of array types and three small rewrites. No package answers otherwise, so what the skills say still holds.",
       "evidence": ["vitest.config.ts"]
+    },
+    "source:packages/adapters/typesense/src/every.backend.test.ts": {
+      "fingerprint": "15021726b6a9eb9c7c12d9326a215eecc76d005158cae86826a2ade354756cfe",
+      "snapshot": {
+        "packages/adapters/typesense/src/every.backend.test.ts": "beb2baebd7b44eaa126ff8c113bcc211c352f5ae34c0cf4717dcff19d5a2b912"
+      },
+      "head": "d5cbec2f4745dad0ff9d16e59e889f401421f57d",
+      "outcome": "no-change",
+      "reason": "The skill says that a negation is pushed down and that a negated range finds what the range does not, which is true on more versions now.",
+      "evidence": ["packages/adapters/typesense/src/every.backend.test.ts"]
+    },
+    "source:scripts/backends/compose.yaml": {
+      "fingerprint": "a6294d882646427b26d46d2aa0f277a358790e5eeec91bbc3045ebfe28a052aa",
+      "snapshot": {
+        "scripts/backends/compose.yaml": "e95a44b213745d7a41c988395cbc7db70a9cdbfe6eadb3a879fc17cf9103a62e"
+      },
+      "head": "d5cbec2f4745dad0ff9d16e59e889f401421f57d",
+      "outcome": "no-change",
+      "reason": "The skill says that a negation is pushed down and that a negated range finds what the range does not, which is true on more versions now.",
+      "evidence": ["scripts/backends/compose.yaml"]
+    },
+    "source:scripts/test-backends.mjs": {
+      "fingerprint": "8a566ddb933dec138a1b0e7d0395c85d42ff387a1e7d1371487e31fb42280d22",
+      "snapshot": {
+        "scripts/test-backends.mjs": "e78fe82ad2804c04d52330ef5beab92339c99b90dc011a1af0d015000f1dc882"
+      },
+      "head": "d5cbec2f4745dad0ff9d16e59e889f401421f57d",
+      "outcome": "no-change",
+      "reason": "The skill says that a negation is pushed down and that a negated range finds what the range does not, which is true on more versions now.",
+      "evidence": ["scripts/test-backends.mjs"]
     }
   }
 }

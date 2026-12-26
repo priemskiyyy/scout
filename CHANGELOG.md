@@ -2,11 +2,7 @@
 
 ## Unreleased
 
-#### @priemskiyyy/scout-mongodb
-
-- **Security.** A filter by a string longer than 8189 characters is refused with `unsupported-feature`. MongoDB Search cuts a longer one in the index and not in the filter, so `neq` and `notIn` found the document they should hide.
-
-## @priemskiyyy/scout
+### @priemskiyyy/scout
 
 - **Security.** A filter operand of the wrong type is refused with `configuration`, as the documentation says. From JavaScript, or from a filter built by hand out of a URL, `notIn("")` dropped the filter, `in("Sony")` filtered by its letters, and a string for `gt`, `gte`, `lt`, `lte` or `between` was written into the engine's filter without quotes. `null`, a `Date`, a `bigint` and a `Set` are refused too. Correct TypeScript never passed one.
 - A provider option set to `undefined` is left out, as it is in the identity. It switched off the same option of a profile on Meilisearch, Algolia and MiniSearch, while both searches shared one cache entry.
@@ -24,6 +20,7 @@
 - **Security.** A value of which Typesense keeps no character, such as `---`, no longer switches a filter off. Inside of an `and` Typesense drops such a comparison without an error, so `notIn(["---", "b"])` beside another filter found `b` too. The adapter asks Typesense about a value without a plain letter or digit, in one small request beside the search and a second one when no document has the value, and refuses the search with `unsupported-feature` when the collection does not keep it.
 - **Security.** A backtick inside a word is compared as the document has it on a field with a `locale`. Typesense divides the word there and the filter joined it, so `eq` did not find the document, and `neq` and `notIn` found what they should hide.
 - **Security.** `eq` and `neq` send their value as a set. On a field with the `locale` `ja`, Typesense divides some values differently alone, such as `한국½`, so `eq` missed the document and `neq` showed it.
+- **Security.** On Typesense 27 and 28, `notIn` with numbers or with both booleans, and a negated range, hide what they should where every document of the collection matches. Those versions took such an exclusion for no filter at all, and found every document.
 
 ### @priemskiyyy/scout-opensearch
 
@@ -38,6 +35,10 @@
 
 - Filtering by an empty string is refused with `unsupported-feature`. Meilisearch does not index one, so `eq` found nothing and `neq` found every document, those with an empty string too.
 - **Security.** A filter by a string longer than 464 bytes is refused with `unsupported-feature`. Meilisearch cuts a longer one in the index and not in the filter, so `neq` and `notIn` found the document they should hide, and `eq` found nothing. The character U+FEFF at either end counts too, which JavaScript trims and Meilisearch does not.
+
+### @priemskiyyy/scout-mongodb
+
+- **Security.** A filter by a string longer than 8189 characters is refused with `unsupported-feature`. MongoDB Search cuts a longer one in the index and not in the filter, so `neq` and `notIn` found the document they should hide.
 
 ### @priemskiyyy/scout-minisearch
 

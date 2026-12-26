@@ -100,7 +100,7 @@ against the real engine, started from its official image by
 on the documents a real server returned, and breaking a translation on purpose,
 such as a negation or an `or`, turns it red. Their unit tests still assert the
 exact request sent to a fake, which is what pins the translation between runs.
-The pinned images are Typesense 30.2, Meilisearch 1.54.0, MongoDB Atlas Local
+The pinned images are Typesense 27.1 and 30.2, Meilisearch 1.54.0, MongoDB Atlas Local
 8.3.11, Elasticsearch 9.5.3 and OpenSearch 3.8.0.
 
 Algolia is hosted only. There is no local Algolia to run against, so it cannot

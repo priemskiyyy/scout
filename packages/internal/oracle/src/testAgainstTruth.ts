@@ -9,7 +9,7 @@ import { foldDocument, foldFilter } from "src/utils/foldStrings";
 import { getFilterArbitrary } from "src/utils/getFilterArbitrary";
 import { getOracleDocuments } from "src/utils/getOracleDocuments";
 import { STRINGS } from "src/utils/oracleValues";
-import { beforeAll, expect, test } from "vitest";
+import { afterAll, beforeAll, describe, expect, test } from "vitest";
 
 const ALL_FIELDS: readonly OracleField[] = [
   "str",
@@ -30,6 +30,17 @@ const isOracleDocument = (value: unknown): value is OracleDocument =>
   value !== null &&
   "id" in value &&
   typeof value.id === "string";
+
+const SAME_DOCUMENTS: readonly OracleDocument[] = ["1", "2", "3"].map((id) => ({
+  id,
+  name: "shoe",
+  str: "red",
+  strs: ["red"],
+  num: 1,
+  nums: [1, 2],
+  flag: true,
+  flags: [true],
+}));
 
 const OracleSchema: StandardSchema<OracleDocument> = {
   "~standard": {
@@ -94,128 +105,150 @@ const countValues = (
 export const testAgainstTruth = ({
   name,
   createAdapter,
+  removeCollection,
   fields = ALL_FIELDS,
   facets = [],
   without = [],
   fold = (text) => text,
 }: OracleOptions) => {
   const strings = STRINGS.filter((value) => !without.includes(value));
-  const documents = getOracleDocuments(strings, SEED);
 
-  const getProducts = async () => {
-    const scout = new Scout({
-      indexes: { oracle: oracleIndex },
-      adapters: { oracle: await createAdapter(documents) },
+  describe.each([
+    {
+      world: "documents that differ",
+      collection: "oracle",
+      documents: getOracleDocuments(strings, SEED),
+    },
+    // Engines go wrong where a filter leaves all of them or none.
+    {
+      world: "documents that are all the same",
+      collection: "oracle_same",
+      documents: SAME_DOCUMENTS,
+    },
+  ])("$world", ({ documents, collection }) => {
+    const getProducts = async () => {
+      const scout = new Scout({
+        indexes: { oracle: oracleIndex },
+        adapters: { oracle: await createAdapter(documents, collection) },
+      });
+
+      return scout.index("oracle");
+    };
+
+    const holder: { products?: Awaited<ReturnType<typeof getProducts>> } = {};
+
+    beforeAll(async () => {
+      holder.products = await getProducts();
     });
 
-    return scout.index("oracle");
-  };
+    afterAll(async () => {
+      await removeCollection?.(collection);
+    });
 
-  const holder: { products?: Awaited<ReturnType<typeof getProducts>> } = {};
+    const findTruth = (filter: FilterExpression) => {
+      const folded = foldFilter(filter, fold);
 
-  beforeAll(async () => {
-    holder.products = await getProducts();
-  });
-
-  const findTruth = (filter: FilterExpression) => {
-    const folded = foldFilter(filter, fold);
-
-    return documents.filter((document) =>
-      matchesFilter(folded, foldDocument(document, fold)),
-    );
-  };
-
-  const checkLaws = async (
-    filter: FilterExpression,
-    size: number,
-    sort: "relevance" | "up" | "down",
-  ) => {
-    const { products } = holder;
-
-    if (products === undefined) {
-      throw new Error("The engine was not filled.");
-    }
-
-    const truth = findTruth(filter);
-
-    const search = products
-      .search("")
-      .where(() => filter)
-      .sort(sort)
-      .facets(...facets)
-      .page({ size });
-
-    const found: OracleDocument[] = [];
-    let current = 1;
-
-    for (;;) {
-      const result = await search.page({ current }).execute();
-
-      found.push(...result.hits.map((hit) => hit.document));
-
-      if (result.total.accuracy === "exact") {
-        expect(result.total.value).toBe(truth.length);
-      }
-
-      for (const field of facets) {
-        const counts = countValues(truth, field);
-
-        const { values, exhaustive } = result.facets[field];
-
-        for (const { value, count } of values) {
-          expect({ field, value, count }).toEqual({
-            field,
-            value,
-            count: counts.get(value) ?? 0,
-          });
-        }
-
-        // An engine that says it listed every value has left none out.
-        if (exhaustive === true) {
-          expect({
-            field,
-            listed: values.filter(({ count }) => count > 0).length,
-          }).toEqual({ field, listed: counts.size });
-        }
-      }
-
-      if (result.page.next === null) {
-        break;
-      }
-
-      current += 1;
-      // Each page before the last one is full, so this ends.
-      expect(current).toBeLessThanOrEqual(documents.length + 1);
-    }
-
-    const ids = found.map((document) => document.id);
-
-    expect([...ids].sort()).toEqual(truth.map(({ id }) => id).sort());
-
-    const numbers = found.flatMap((document) => document.num ?? []);
-
-    if (sort === "up") {
-      expect(numbers).toEqual([...numbers].sort((left, right) => left - right));
-    }
-
-    if (sort === "down") {
-      expect(numbers).toEqual([...numbers].sort((left, right) => right - left));
-    }
-  };
-
-  test(
-    `${name} finds what matchesFilter finds, on every page and in every order (seed ${SEED})`,
-    async () => {
-      await fc.assert(
-        fc.asyncProperty(
-          getFilterArbitrary(fields, strings),
-          fc.constantFrom(7, 20, 100),
-          fc.constantFrom("relevance", "up", "down"),
-          checkLaws,
-        ),
-        { seed: SEED, numRuns: RUNS },
+      return documents.filter((document) =>
+        matchesFilter(folded, foldDocument(document, fold)),
       );
-    },
-    TIMEOUT,
-  );
+    };
+
+    const checkLaws = async (
+      filter: FilterExpression,
+      size: number,
+      sort: "relevance" | "up" | "down",
+    ) => {
+      const { products } = holder;
+
+      if (products === undefined) {
+        throw new Error("The engine was not filled.");
+      }
+
+      const truth = findTruth(filter);
+
+      const search = products
+        .search("")
+        .where(() => filter)
+        .sort(sort)
+        .facets(...facets)
+        .page({ size });
+
+      const found: OracleDocument[] = [];
+      let current = 1;
+
+      for (;;) {
+        const result = await search.page({ current }).execute();
+
+        found.push(...result.hits.map((hit) => hit.document));
+
+        if (result.total.accuracy === "exact") {
+          expect(result.total.value).toBe(truth.length);
+        }
+
+        for (const field of facets) {
+          const counts = countValues(truth, field);
+
+          const { values, exhaustive } = result.facets[field];
+
+          for (const { value, count } of values) {
+            expect({ field, value, count }).toEqual({
+              field,
+              value,
+              count: counts.get(value) ?? 0,
+            });
+          }
+
+          // An engine that says it listed every value has left none out.
+          if (exhaustive === true) {
+            expect({
+              field,
+              listed: values.filter(({ count }) => count > 0).length,
+            }).toEqual({ field, listed: counts.size });
+          }
+        }
+
+        if (result.page.next === null) {
+          break;
+        }
+
+        current += 1;
+        // Each page before the last one is full, so this ends.
+        expect(current).toBeLessThanOrEqual(documents.length + 1);
+      }
+
+      const ids = found.map((document) => document.id);
+
+      expect([...ids].sort()).toEqual(truth.map(({ id }) => id).sort());
+
+      const numbers = found.flatMap((document) => document.num ?? []);
+
+      if (sort === "up") {
+        expect(numbers).toEqual(
+          [...numbers].sort((left, right) => left - right),
+        );
+      }
+
+      if (sort === "down") {
+        expect(numbers).toEqual(
+          [...numbers].sort((left, right) => right - left),
+        );
+      }
+    };
+
+    test(
+      `${name} finds what matchesFilter finds, on every page and in every order (seed ${SEED})`,
+      async () => {
+        await fc.assert(
+          fc.asyncProperty(
+            getFilterArbitrary(fields, strings),
+            fc.constantFrom(7, 20, 100),
+            fc.constantFrom("relevance", "up", "down"),
+            checkLaws,
+          ),
+          { seed: SEED, numRuns: RUNS },
+        );
+      },
+      TIMEOUT,
+    );
+  });
 };

@@ -125,14 +125,33 @@ test("a doubled negation is the expression itself again", () => {
 // `price:<=5` is no negation of `price:>5`: a list that holds 1 and 10 is in
 // both, and a document without a price in neither.
 test.each([
-  [getRange("price", "gt", 5), "price:!=[>5]"],
-  [getRange("price", "gte", 5), "price:!=[>=5]"],
-  [getRange("price", "lt", 5), "price:!=[<5]"],
-  [getRange("price", "lte", 5), "price:!=[<=5]"],
-  [getBetween("price", -5, 5), "price:!=[-5..5]"],
+  [getRange("price", "gt", 5), "(price:!=[>5] && price:!=[>5])"],
+  [getRange("price", "gte", 5), "(price:!=[>=5] && price:!=[>=5])"],
+  [getRange("price", "lt", 5), "(price:!=[<5] && price:!=[<5])"],
+  [getRange("price", "lte", 5), "(price:!=[<=5] && price:!=[<=5])"],
+  [getBetween("price", -5, 5), "(price:!=[-5..5] && price:!=[-5..5])"],
 ])("a negated range excludes what the range finds", (expression, filterBy) => {
   expect(getFilterByFromFilter({ type: "not", expression })).toBe(filterBy);
 });
+
+// Up to version 28 Typesense reads a set of numbers, or both booleans, as no
+// filter where every document has one of them.
+test.each([
+  [getSet("price", "not-in", [1, 2]), "(price:!=[1,2] && price:!=[1,2])"],
+  [getSet("price", "not-in", [1]), "price:!=1"],
+  [getEquality("price", "neq", 1), "price:!=1"],
+  [
+    getSet("inStock", "not-in", [true, false]),
+    "(inStock:!=true && inStock:!=false)",
+  ],
+  [getEquality("inStock", "neq", true), "inStock:!=true"],
+  [getSet("price", "in", [1, 2]), "price:=[1,2]"],
+])(
+  "numbers and booleans are excluded as older servers read them",
+  (filter, filterBy) => {
+    expect(getFilterByFromFilter(filter)).toBe(filterBy);
+  },
+);
 
 // A backtick would end the quoted value early, and a tab divides a word where
 // it does. The rest stays untouched.

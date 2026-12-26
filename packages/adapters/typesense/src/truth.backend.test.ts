@@ -1,9 +1,7 @@
 import { testAgainstTruth } from "@priemskiyyy/scout-oracle";
 import { typesense } from "src/typesense";
 import { Client } from "typesense";
-import { afterAll } from "vitest";
 
-const COLLECTION = "oracle";
 const url = new URL(process.env["TYPESENSE_URL"] ?? "http://localhost:8108");
 
 const client = new Client({
@@ -16,10 +14,6 @@ const client = new Client({
   ],
   apiKey: "scout-backend-test",
   connectionTimeoutSeconds: 10,
-});
-
-afterAll(async () => {
-  await client.collections(COLLECTION).delete();
 });
 
 testAgainstTruth({
@@ -37,9 +31,10 @@ testAgainstTruth({
       .join(" "),
   // A facet lists the spelling of one document for all that compare equal.
   facets: ["flag"],
-  createAdapter: async (documents) => {
+  removeCollection: (collection) => client.collections(collection).delete(),
+  createAdapter: async (documents, collection) => {
     await client.collections().create({
-      name: COLLECTION,
+      name: collection,
       fields: [
         { name: "name", type: "string" },
         { name: "str", type: "string", optional: true },
@@ -52,10 +47,10 @@ testAgainstTruth({
     });
 
     await client
-      .collections(COLLECTION)
+      .collections(collection)
       .documents()
       .import([...documents], { action: "create" });
 
-    return typesense({ client, collection: COLLECTION });
+    return typesense({ client, collection });
   },
 });
