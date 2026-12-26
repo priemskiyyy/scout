@@ -14,6 +14,18 @@ const OPENSEARCH = "packages/adapters/opensearch/src";
 // One mistake each. `find` has to fit exactly one place in `file`, and `describes` says what a user would see.
 export const mutants = [
   {
+    file: `${CORE}/utils/internal/assertOperandFitsOperator.ts`,
+    find: 'return { what: "a number", isValid: isNumber };',
+    replace: 'return { what: "a number", isValid: isFilterValue };',
+    describes: "a string for a range reaching the filter of an engine",
+  },
+  {
+    file: `${CORE}/utils/internal/assertOperandFitsOperator.ts`,
+    find: "Array.isArray(value) && Array.from(value).every(isFilterValue),",
+    replace: "Array.from(value ?? []).every(isFilterValue),",
+    describes: "a text taken for a list of its letters",
+  },
+  {
     file: `${CORE}/utils/internal/normalizeFilter.ts`,
     find: 'return expression.operator === "not-in";',
     replace: 'return expression.operator === "in";',

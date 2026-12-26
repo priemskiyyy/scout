@@ -1,6 +1,7 @@
 import type { FilterExpression } from "src/types/FilterExpression";
 import type { FilterValue } from "src/types/FilterValue";
 import { assertUnreachable } from "src/utils/internal/assertUnreachable";
+import { assertOperandFitsOperator } from "src/utils/internal/assertOperandFitsOperator";
 import { canonicalize } from "src/utils/internal/canonicalize";
 
 // The order of the canonical keys, which is the default string order.
@@ -55,8 +56,10 @@ export const normalizeFilter = (
   expression: FilterExpression,
 ): FilterExpression | boolean => {
   if (expression.type === "comparison") {
+    assertOperandFitsOperator(expression);
+
     if (expression.operator !== "in" && expression.operator !== "not-in") {
-      // Reject operands that cannot participate in query identity.
+      // NaN and an infinite number are numbers without an identity.
       canonicalize(expression.value, expression.field);
 
       return expression;

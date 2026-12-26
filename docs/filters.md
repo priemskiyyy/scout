@@ -117,8 +117,8 @@ for itself.
 Set values are sorted and de-duplicated by their canonical form rather than by
 the value, so `1` and `1` collapse while `"1"` and `1` do not, and a mixed list
 stays deterministic. Both membership operators require an array. A malformed
-operand is a `"configuration"` error; it is never treated as an empty set, and
-every operand is checked, even one after a member that already decided the
+operand, such as a string for `gt` or `null` for `eq`, is a `"configuration"`
+error; it is never treated as an empty set, and every operand is checked, even one after a member that already decided the
 group.
 
 Nothing beyond this is rearranged. Deciding a group is not clever Boolean
@@ -146,8 +146,8 @@ nothing and one that restricts nothing never share a cache entry.
 Each comparison carries the value its operator compares with: a string, a
 number or a boolean for `eq` and `neq`, a list of them for `in` and `notIn`,
 a number for a range, and a `[min, max]` pair for `between`. A filter built by
-hand with the wrong value does not compile, and the core refuses `NaN` and an
-infinite number before any adapter sees them, so no adapter checks an operand's
+hand with the wrong value does not compile, and the core refuses it before any
+adapter sees it, together with `NaN` and an infinite number, so no adapter checks an operand's
 type. Encoding the value is the adapter's business, because only the adapter
 knows the wire format:
 
