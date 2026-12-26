@@ -21,7 +21,8 @@
 - A negated range finds what the range does not. `not(price.gt(5))` on a list field also found a list with a price above 5, and never found a document without a price.
 - Filtering by an empty string is refused with `unsupported-feature`. Alone it was a `provider` error, and in a set Typesense ignored it in silence.
 - `between` on a list field counts a document once. Typesense counted it for each value inside of the range, and the total was called exact.
-- **Security.** A value of which Typesense keeps no character, such as `---`, no longer switches a filter off. Inside of an `and` Typesense drops such a comparison without an error, so `notIn(["---", "b"])` beside another filter found `b` too. The adapter asks Typesense about a value without a plain letter or digit, in one small request beside the search, and refuses the search with `unsupported-feature` when the collection does not keep it.
+- **Security.** A value of which Typesense keeps no character, such as `---`, no longer switches a filter off. Inside of an `and` Typesense drops such a comparison without an error, so `notIn(["---", "b"])` beside another filter found `b` too. The adapter asks Typesense about a value without a plain letter or digit, in one small request beside the search and a second one when no document has the value, and refuses the search with `unsupported-feature` when the collection does not keep it.
+- **Security.** A backtick inside a word is compared as the document has it on a field with a `locale`. Typesense divides the word there and the filter joined it, so `eq` did not find the document, and `neq` and `notIn` found what they should hide.
 
 ### @priemskiyyy/scout-opensearch
 
@@ -35,7 +36,7 @@
 ### @priemskiyyy/scout-meilisearch
 
 - Filtering by an empty string is refused with `unsupported-feature`. Meilisearch does not index one, so `eq` found nothing and `neq` found every document, those with an empty string too.
-- **Security.** A filter by a string longer than 464 bytes is refused with `unsupported-feature`. Meilisearch cuts a longer one in the index and not in the filter, so `neq` and `notIn` found the document they should hide, and `eq` found nothing.
+- **Security.** A filter by a string longer than 464 bytes is refused with `unsupported-feature`. Meilisearch cuts a longer one in the index and not in the filter, so `neq` and `notIn` found the document they should hide, and `eq` found nothing. The character U+FEFF at either end counts too, which JavaScript trims and Meilisearch does not.
 
 ### @priemskiyyy/scout-minisearch
 
