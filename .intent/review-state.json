@@ -3,9 +3,9 @@
   "baseline": "d4e4ba45418b5e9c29c07c2cb92642c48890f943",
   "items": {
     "skill:packages/adapters/fuse/skills/fuse-adapter/SKILL.md": {
-      "fingerprint": "3612d4848dee60343877bf9e6bb9f08289dc81b27cc5446617c12be41b600e62",
+      "fingerprint": "e3b20232d3b59cef2b3025124a4c154e6424cec95eaaeecc533570c83b2f8b11",
       "snapshot": {
-        "docs/adapters.md": "65dc7a80f82b1571d1f5fa77bfec98e83b4e74a3bbd9e47968d8f7f353d0737e",
+        "docs/adapters.md": "8d58e8089618890074d1c2c513d87c0bb6dded17d89e05d0d3f18fbb1abf41a2",
         "packages/adapters/fuse/skills/fuse-adapter/SKILL.md": "814cfc07b86ca68fd7caa53d6b7d4a01c010191e1d48d57d3320d3ec11c9d0af",
         "packages/adapters/fuse/src/fuse.ts": "18eb7d418db6a089c853350d1153ed1c3e462352a1a2155ae94f90bcac866ef9",
         "packages/adapters/fuse/src/types/FuseAdapterOptions.ts": "29b1edc37069e528bc549f16a636ed40e6ac76c77c8bc8f9d924f13d75b7179b",
@@ -14,19 +14,15 @@
         "packages/adapters/fuse/src/utils/getQueryFromRequest.ts": "1f40d0a5dcf5079e6f1a15f31df8ae963d77fc049a778f6ef05e7c4d7b0db5e0",
         "packages/adapters/fuse/src/utils/getSortedHits.ts": "19ad33f00a35a7c72761ca31b191cfcad0dbd631a32962fe2f94b4b4d3c62cfb"
       },
-      "head": "1ba144c912a90862dcdfdb1002fbc29cc04c47f1",
+      "head": "c433c7e495c26a917ee4cd00fa613b981b3a5bb6",
       "outcome": "no-change",
-      "reason": "Import order, the spelling of array types and three small rewrites. No package answers otherwise, so what the skills say still holds.",
-      "evidence": [
-        "packages/adapters/fuse/src/fuse.ts",
-        "packages/adapters/fuse/src/utils/getHighlightsFromHit.ts",
-        "packages/adapters/fuse/src/utils/getQueryFromRequest.ts"
-      ]
+      "reason": "Read beside the change: exhaustive can be unknown, which the skills say already, and Elasticsearch and OpenSearch have no skill.",
+      "evidence": ["docs/adapters.md"]
     },
     "skill:packages/adapters/http/skills/http-adapter/SKILL.md": {
-      "fingerprint": "cdd6053559e2367ad7b6455d13f17ff6f7213f015ffb90262a3b7a926d66e068",
+      "fingerprint": "bc2f8cef4869bfb1ec50e2610608f6c7ce2128c5cb517974bf86d42f52b157ff",
       "snapshot": {
-        "docs/adapters.md": "65dc7a80f82b1571d1f5fa77bfec98e83b4e74a3bbd9e47968d8f7f353d0737e",
+        "docs/adapters.md": "8d58e8089618890074d1c2c513d87c0bb6dded17d89e05d0d3f18fbb1abf41a2",
         "docs/security.md": "ae8f44e3e81e9425b62a23a276b8d7c330fed5f5c84d4bb76454f08c8a22760a",
         "packages/adapters/http/skills/http-adapter/SKILL.md": "ca4e06bdd0878b80df1834264fa18c5c996e455fa70c80c32598dbaa38f60588",
         "packages/adapters/http/src/http.ts": "979283d0e18d6d16606b7d9fce998aa2a5fa0a7b46e186eb1006b6364e8bc0ad",
@@ -36,19 +32,15 @@
         "packages/adapters/http/src/types/ScoutWireResponse.ts": "932999ac81b3ed1f761be883fce6726e23efd528aea523a24e12a4a1e374b284",
         "packages/adapters/http/src/utils/getFacetsFromResponse.ts": "13bf69f578a385a14d1fed0ceccc318c8f57597153a39b90d9e8b9b13075a440"
       },
-      "head": "1ba144c912a90862dcdfdb1002fbc29cc04c47f1",
+      "head": "c433c7e495c26a917ee4cd00fa613b981b3a5bb6",
       "outcome": "no-change",
-      "reason": "Import order, the spelling of array types and three small rewrites. No package answers otherwise, so what the skills say still holds.",
-      "evidence": [
-        "packages/adapters/http/src/http.ts",
-        "packages/adapters/http/src/types/ScoutWireResponse.ts",
-        "packages/adapters/http/src/utils/getFacetsFromResponse.ts"
-      ]
+      "reason": "Read beside the change: exhaustive can be unknown, which the skills say already, and Elasticsearch and OpenSearch have no skill.",
+      "evidence": ["docs/adapters.md"]
     },
     "skill:packages/adapters/minisearch/skills/minisearch-adapter/SKILL.md": {
-      "fingerprint": "ab65810e1c622736bdb7d3ac59a0b3d384abb29a7ce9ed27a75cd8de32e1a570",
+      "fingerprint": "087974af2c968eaa47668521100b8a7f26e6cf8682ffa5d8eacf338baeab1ac7",
       "snapshot": {
-        "docs/adapters.md": "65dc7a80f82b1571d1f5fa77bfec98e83b4e74a3bbd9e47968d8f7f353d0737e",
+        "docs/adapters.md": "8d58e8089618890074d1c2c513d87c0bb6dded17d89e05d0d3f18fbb1abf41a2",
         "packages/adapters/minisearch/skills/minisearch-adapter/SKILL.md": "17c3d796c27c31960c76e1d22005a25d1797040e1b1498f89519bd083dc977b9",
         "packages/adapters/minisearch/src/minisearch.ts": "18c32d589707604ecad11dd1e2d960c9d9d19d5640fba9412226715c285df1bc",
         "packages/adapters/minisearch/src/types/MiniSearchOptions.ts": "a46394a0608a82b777186f4566bdee60a2137abde59364e4746a6b12833543e3",
@@ -58,19 +50,15 @@
         "packages/adapters/minisearch/src/utils/getResultsFromIndex.ts": "12fa2faf621d571840a0a30705955b5764a0b29c131f5f714c79312757ba3fae",
         "packages/adapters/minisearch/src/utils/getSearchOptions.ts": "3ce30a4cb6e7a302a0a8fbe6b7b8d6d80c84c5d3cbed8324ee63c4700a21d0a5"
       },
-      "head": "1ba144c912a90862dcdfdb1002fbc29cc04c47f1",
+      "head": "c433c7e495c26a917ee4cd00fa613b981b3a5bb6",
       "outcome": "no-change",
-      "reason": "Import order, the spelling of array types and three small rewrites. No package answers otherwise, so what the skills say still holds.",
-      "evidence": [
-        "packages/adapters/minisearch/src/minisearch.ts",
-        "packages/adapters/minisearch/src/utils/getDocumentFromResult.ts",
-        "packages/adapters/minisearch/src/utils/getResultsFromIndex.ts"
-      ]
+      "reason": "Read beside the change: exhaustive can be unknown, which the skills say already, and Elasticsearch and OpenSearch have no skill.",
+      "evidence": ["docs/adapters.md"]
     },
     "skill:packages/adapters/orama/skills/orama-adapter/SKILL.md": {
-      "fingerprint": "f37546da0dae126e871b65f2dfd5e6beb0490d082a7e1a0084fca4551c53fe6a",
+      "fingerprint": "c3ed07d08c7ede62388bef3f71f984af791a03c34f6591de8b714e543e341214",
       "snapshot": {
-        "docs/adapters.md": "65dc7a80f82b1571d1f5fa77bfec98e83b4e74a3bbd9e47968d8f7f353d0737e",
+        "docs/adapters.md": "8d58e8089618890074d1c2c513d87c0bb6dded17d89e05d0d3f18fbb1abf41a2",
         "packages/adapters/orama/skills/orama-adapter/SKILL.md": "4ccd126b151bf430535420fce5c40ead66ea2c18809e1fed02281c14f39ac502",
         "packages/adapters/orama/src/orama.ts": "39b733ca45ffa1d7518790656e5c0a71c92d9709bab203bddc3b2d63be424c60",
         "packages/adapters/orama/src/types/OramaSearchAdapterOptions.ts": "6c8f46043d9a12f3e8614a4b65d91294eca9a9b86cc7eaee3a3a7d5a6cfdfd0e",
@@ -80,42 +68,40 @@
         "packages/adapters/orama/src/utils/getSortByFromSort.ts": "b0b737cfe428510bba4d0f45378c38797d3d00fee5627a470d31a306dd6a33b6",
         "packages/adapters/orama/src/utils/getWhereFromFilter.ts": "12e5a54c20d8d1907a4e425ee905f82698d880dd7d3f03521bb1d107929b994e"
       },
-      "head": "1ba144c912a90862dcdfdb1002fbc29cc04c47f1",
+      "head": "c433c7e495c26a917ee4cd00fa613b981b3a5bb6",
       "outcome": "no-change",
-      "reason": "Import order, the spelling of array types and three small rewrites. No package answers otherwise, so what the skills say still holds.",
-      "evidence": [
-        "packages/adapters/orama/src/orama.ts",
-        "packages/adapters/orama/src/utils/getFacetDefinitionsFromFields.ts",
-        "packages/adapters/orama/src/utils/getSearchParameters.ts"
-      ]
+      "reason": "Read beside the change: exhaustive can be unknown, which the skills say already, and Elasticsearch and OpenSearch have no skill.",
+      "evidence": ["docs/adapters.md"]
     },
     "skill:packages/adapters/typesense/skills/typesense-adapter/SKILL.md": {
-      "fingerprint": "0ae6589d6277f9d062731bb694beeff8ea0cdb926e033bd2288d168e2041d311",
+      "fingerprint": "4fef8698abc66af018042fd16cad63950e4a455c0b60ec5ba3e08f3702f54bf3",
       "snapshot": {
-        "docs/adapters.md": "65dc7a80f82b1571d1f5fa77bfec98e83b4e74a3bbd9e47968d8f7f353d0737e",
+        "docs/adapters.md": "8d58e8089618890074d1c2c513d87c0bb6dded17d89e05d0d3f18fbb1abf41a2",
         "docs/security.md": "ae8f44e3e81e9425b62a23a276b8d7c330fed5f5c84d4bb76454f08c8a22760a",
-        "packages/adapters/typesense/skills/typesense-adapter/SKILL.md": "c7293439ec8eb5f701e8bcb94f4c25850c397dcd6967499183ff20a068b3f31f",
+        "packages/adapters/typesense/skills/typesense-adapter/SKILL.md": "10909767cb2d85be33286d9479efec3a3da7d34aef510fbfd1095dfdb5357edb",
         "packages/adapters/typesense/src/types/TypesenseAdapterOptions.ts": "2512f8d698200587c5d955d2c234d48967540d451ca0e1dcc97daf6b91c591d6",
         "packages/adapters/typesense/src/types/TypesenseSearchOptions.ts": "b5f11fc71dcafb551834e47cf7f89755635eb4e098983d9cd38a019531022fa0",
-        "packages/adapters/typesense/src/typesense.ts": "52b648fca73e094e30a21c97dae077abc14032378a70d21f800520d87ac1caac",
+        "packages/adapters/typesense/src/typesense.ts": "28c3bc962704b0315e0f09da3b7786a6f9554a1d96979410d4a89a672062bac7",
         "packages/adapters/typesense/src/utils/constants/limits.ts": "e205ea5146b021f1cd0785fa267fcb378ba3de68788abcbc6102f18a657cf1e7",
         "packages/adapters/typesense/src/utils/constants/parameters.ts": "635a4b3e7ade5c941f6bbf486fe23e333fb7b35bf4dcda064446124715e57f07",
-        "packages/adapters/typesense/src/utils/getFacetsFromResponse.ts": "d774f9c3e48032bb397c264b8ec74c717a6803d22f4bcc0e80e6b2b86430124c",
+        "packages/adapters/typesense/src/utils/getFacetsFromResponse.ts": "9e4d23d056c6cb91f98655bef1b784b06a632a44e3a7bc639260ea5870e08cae",
         "packages/adapters/typesense/src/utils/getFilterByFromFilter.ts": "c2acb30b38ee9f7567221c952b001e8ce2d6b47534003dc5812ccfbfb487efeb",
         "packages/adapters/typesense/src/utils/getSearchParameters.ts": "3e46ef524cfa9d37d15dc9b157dfbcf785c54c48c32b3f617dedc2a2628ec08b",
         "packages/adapters/typesense/src/utils/getTotalEntriesCountFromResponse.ts": "0573b3998e9f9e3b835bfdc747d58849ec593da58fcf760e88e70b4eb74fba3e"
       },
-      "head": "d5cbec2f4745dad0ff9d16e59e889f401421f57d",
-      "outcome": "no-change",
-      "reason": "The skill says that a negation is pushed down and that a negated range finds what the range does not, which is true on more versions now.",
+      "head": "c433c7e495c26a917ee4cd00fa613b981b3a5bb6",
+      "outcome": "updated",
+      "reason": "The skill says when a facet list is complete, may be cut, or was cut.",
       "evidence": [
-        "packages/adapters/typesense/src/utils/getFilterByFromFilter.ts"
+        "docs/adapters.md",
+        "packages/adapters/typesense/skills/typesense-adapter/SKILL.md",
+        "packages/adapters/typesense/src/typesense.ts"
       ]
     },
     "skill:packages/core/skills/build-searches/SKILL.md": {
-      "fingerprint": "43701b61ace66264467ab6b3a0418307a6428eae5a9c817c80fe4852046cd7b2",
+      "fingerprint": "bca48e36617203578696b06d129973ffed91c69c0a632f9abee3cab7d813506f",
       "snapshot": {
-        "docs/facets.md": "5fbbd79a23e6bde3036e74154f3a3f9508061697bfa85ffd0514f293ddcebd47",
+        "docs/facets.md": "04b25c0250fa666df783f1b65beeea50c1f45e15ce585d0b988d39228d0c9176",
         "docs/filters.md": "f2bd629880a8b06c813b7804ec45f6ebed64f411f06372a52eea88d28686f17c",
         "docs/highlights.md": "28243763ce5b26f17a7c031f9ee7f6c31acf6402dac115f86c1704a7e51fc731",
         "docs/pagination.md": "1fb5107aee4b6bfa2c0f8cdcc92456b3b19ddb06db6abb313ac7cc847b490164",
@@ -131,10 +117,10 @@
         "packages/core/src/utils/internal/executeSearch.ts": "cb89be3baac34765b084870bd223b52a4a3ef82e76cfae15411eba2fa919445c",
         "packages/core/src/utils/internal/getSearchPage.ts": "0e4ed767f03b8151b39764e45975ca8d9e692ab6506071a15733f29f0299d7dc"
       },
-      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
+      "head": "c433c7e495c26a917ee4cd00fa613b981b3a5bb6",
       "outcome": "no-change",
-      "reason": "Read beside the change: what it says about its own engine or topic still holds.",
-      "evidence": ["docs/filters.md"]
+      "reason": "Read beside the change: exhaustive can be unknown, which the skills say already, and Elasticsearch and OpenSearch have no skill.",
+      "evidence": ["docs/facets.md"]
     },
     "skill:packages/core/skills/declare-indexes/SKILL.md": {
       "fingerprint": "13a4b280291002592f497e50a9a7a6459e5cbd79f1542a35e103e46a688f6801",
@@ -158,9 +144,9 @@
       ]
     },
     "skill:packages/core/skills/scout-lifecycle/SKILL.md": {
-      "fingerprint": "311073ebcf9270854d04e1f3115db1da54d0f9e40fcb7d075a8b9a4094b8c0f2",
+      "fingerprint": "890402effe4e190a96cfad0166acfea4083b8edd3f69382c9c4b8098a047768e",
       "snapshot": {
-        "docs/adapters.md": "65dc7a80f82b1571d1f5fa77bfec98e83b4e74a3bbd9e47968d8f7f353d0737e",
+        "docs/adapters.md": "8d58e8089618890074d1c2c513d87c0bb6dded17d89e05d0d3f18fbb1abf41a2",
         "docs/internals/query-identity.md": "74442e3dd841bc5d7fdffc7a0bde8aa3e95d0bfbdbeba44c6c2183ff251dd90c",
         "docs/native-access.md": "6e41335b0bf8167e1e1766f16632a7590591350667fdfb810f0e3896ada8e7bd",
         "docs/security.md": "ae8f44e3e81e9425b62a23a276b8d7c330fed5f5c84d4bb76454f08c8a22760a",
@@ -169,10 +155,10 @@
         "packages/core/src/utils/Scout.ts": "42defe73211ba5d549be154e0751bbb56766e50889efed3c4c3a5b9cefcf952c",
         "packages/core/src/utils/internal/executeSearch.ts": "cb89be3baac34765b084870bd223b52a4a3ef82e76cfae15411eba2fa919445c"
       },
-      "head": "1ba144c912a90862dcdfdb1002fbc29cc04c47f1",
+      "head": "c433c7e495c26a917ee4cd00fa613b981b3a5bb6",
       "outcome": "no-change",
-      "reason": "Import order, the spelling of array types and three small rewrites. No package answers otherwise, so what the skills say still holds.",
-      "evidence": ["packages/core/src/utils/Scout.ts"]
+      "reason": "Read beside the change: exhaustive can be unknown, which the skills say already, and Elasticsearch and OpenSearch have no skill.",
+      "evidence": ["docs/adapters.md"]
     },
     "skill:packages/core/skills/test-searches/SKILL.md": {
       "fingerprint": "9b30759fd17b4fd2811c4de652e0479d69edb4f451e895a06f2d4bb8962ad3e8",
@@ -235,13 +221,13 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "51358df2e9d29ae473df037f71330ec1527a2f5335fd597fadf240aa9f4beb21",
+      "fingerprint": "f626c36938254a85a1423b4e9d395f80023597e51b3a31f7d25aba5f5721a0a9",
       "snapshot": {
         "_artifacts/domain_map.yaml": "ae2c027856a53a42bd1938d582902b4703b3a3376a71845b6aeafa6d95281510",
         "_artifacts/skill_spec.md": "8e2dc80f66259015ded14c63fa4891f62692c7cc7a09e1bffe5d1a5f6048e7e7",
         "_artifacts/skill_tree.yaml": "6130c84968a05074120d9c8b6dcd6b94f9bee1a674d2fb71d81fb65ea5b43ea4",
-        "docs/adapters.md": "65dc7a80f82b1571d1f5fa77bfec98e83b4e74a3bbd9e47968d8f7f353d0737e",
-        "docs/facets.md": "5fbbd79a23e6bde3036e74154f3a3f9508061697bfa85ffd0514f293ddcebd47",
+        "docs/adapters.md": "8d58e8089618890074d1c2c513d87c0bb6dded17d89e05d0d3f18fbb1abf41a2",
+        "docs/facets.md": "04b25c0250fa666df783f1b65beeea50c1f45e15ce585d0b988d39228d0c9176",
         "docs/filters.md": "f2bd629880a8b06c813b7804ec45f6ebed64f411f06372a52eea88d28686f17c",
         "docs/getting-started.md": "3eff12aa437c84a6a76d864e0baa7171444a219fca0f058926d7efa66b952fab",
         "docs/highlights.md": "28243763ce5b26f17a7c031f9ee7f6c31acf6402dac115f86c1704a7e51fc731",
@@ -287,13 +273,13 @@
         "packages/adapters/orama/src/utils/getSearchParameters.ts": "3143b1a248d3884a1cf403c8631724cce71f8a320a29fbb3066cb2f61fcefa17",
         "packages/adapters/orama/src/utils/getSortByFromSort.ts": "b0b737cfe428510bba4d0f45378c38797d3d00fee5627a470d31a306dd6a33b6",
         "packages/adapters/orama/src/utils/getWhereFromFilter.ts": "12e5a54c20d8d1907a4e425ee905f82698d880dd7d3f03521bb1d107929b994e",
-        "packages/adapters/typesense/skills/typesense-adapter/SKILL.md": "c7293439ec8eb5f701e8bcb94f4c25850c397dcd6967499183ff20a068b3f31f",
+        "packages/adapters/typesense/skills/typesense-adapter/SKILL.md": "10909767cb2d85be33286d9479efec3a3da7d34aef510fbfd1095dfdb5357edb",
         "packages/adapters/typesense/src/types/TypesenseAdapterOptions.ts": "2512f8d698200587c5d955d2c234d48967540d451ca0e1dcc97daf6b91c591d6",
         "packages/adapters/typesense/src/types/TypesenseSearchOptions.ts": "b5f11fc71dcafb551834e47cf7f89755635eb4e098983d9cd38a019531022fa0",
-        "packages/adapters/typesense/src/typesense.ts": "52b648fca73e094e30a21c97dae077abc14032378a70d21f800520d87ac1caac",
+        "packages/adapters/typesense/src/typesense.ts": "28c3bc962704b0315e0f09da3b7786a6f9554a1d96979410d4a89a672062bac7",
         "packages/adapters/typesense/src/utils/constants/limits.ts": "e205ea5146b021f1cd0785fa267fcb378ba3de68788abcbc6102f18a657cf1e7",
         "packages/adapters/typesense/src/utils/constants/parameters.ts": "635a4b3e7ade5c941f6bbf486fe23e333fb7b35bf4dcda064446124715e57f07",
-        "packages/adapters/typesense/src/utils/getFacetsFromResponse.ts": "d774f9c3e48032bb397c264b8ec74c717a6803d22f4bcc0e80e6b2b86430124c",
+        "packages/adapters/typesense/src/utils/getFacetsFromResponse.ts": "9e4d23d056c6cb91f98655bef1b784b06a632a44e3a7bc639260ea5870e08cae",
         "packages/adapters/typesense/src/utils/getFilterByFromFilter.ts": "c2acb30b38ee9f7567221c952b001e8ce2d6b47534003dc5812ccfbfb487efeb",
         "packages/adapters/typesense/src/utils/getSearchParameters.ts": "3e46ef524cfa9d37d15dc9b157dfbcf785c54c48c32b3f617dedc2a2628ec08b",
         "packages/adapters/typesense/src/utils/getTotalEntriesCountFromResponse.ts": "0573b3998e9f9e3b835bfdc747d58849ec593da58fcf760e88e70b4eb74fba3e",
@@ -332,11 +318,13 @@
         "packages/tanstack-query/src/infiniteQueryOptions.ts": "5f1d038498463ae5569a6a02d3348bdb63a49e6f23e36fd069d6bb0bfc5c2114",
         "packages/tanstack-query/src/queryOptions.ts": "18a5f696d7a7061b65d860db355d508587bc23471816cf5993b3ef1bbba83542"
       },
-      "head": "d5cbec2f4745dad0ff9d16e59e889f401421f57d",
+      "head": "c433c7e495c26a917ee4cd00fa613b981b3a5bb6",
       "outcome": "no-change",
-      "reason": "The skill says that a negation is pushed down and that a negated range finds what the range does not, which is true on more versions now.",
+      "reason": "Read beside the change: exhaustive can be unknown, which the skills say already, and Elasticsearch and OpenSearch have no skill.",
       "evidence": [
-        "packages/adapters/typesense/src/utils/getFilterByFromFilter.ts"
+        "docs/adapters.md",
+        "docs/facets.md",
+        "packages/adapters/typesense/skills/typesense-adapter/SKILL.md"
       ]
     },
     "source:docs/index.md": {
@@ -432,14 +420,16 @@
       ]
     },
     "source:packages/adapters/elasticsearch/README.md": {
-      "fingerprint": "7ff6923de63869c04ed82aa1b034d723fe8a5c829a07caa95cc6616b90bdf3d3",
+      "fingerprint": "d3f548e5696899f2cca1e84e51daa17bc5c64d027833ef97c6692a6e9161e2c6",
       "snapshot": {
-        "packages/adapters/elasticsearch/README.md": "8e73fb6997570a6ce42f70be8c08b13dd188433223b47c115da251af8faac018"
+        "packages/adapters/elasticsearch/README.md": "22761b54b05f50a840d3019154df189a3d9d041335da92be7637af103102a265"
       },
-      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
+      "head": "7763a9d4fe2d4de77f10afcf5d507bacaf16cb91",
       "outcome": "no-change",
-      "reason": "Read beside the change: what it says about its own engine or topic still holds.",
-      "evidence": ["packages/adapters/elasticsearch/README.md"]
+      "reason": "Imports of two README examples and the cleanup of a test.",
+      "evidence": [
+        "Changed: packages/adapters/elasticsearch/README.md at 7763a9d4fe2d4de77f10afcf5d507bacaf16cb91"
+      ]
     },
     "source:packages/adapters/http/README.md": {
       "fingerprint": "88e04e601fd545eeb4b60b2194c7f683058424772d664ee93fc1c834db8dda8c",
@@ -464,14 +454,16 @@
       "evidence": ["packages/adapters/mongodb/README.md"]
     },
     "source:packages/adapters/opensearch/README.md": {
-      "fingerprint": "71506676f9d4ef100eff9dc7cbbe4a4a754d4e2b6344dcddb109abcf993a8123",
+      "fingerprint": "9f9b846f42174f9805af43e5e5c38f649dde3d3bb4b10ca6a005dacf0c6e4b89",
       "snapshot": {
-        "packages/adapters/opensearch/README.md": "3308c12a5d9684e910c305dbb6e4c9d6514bb5e257285c47e7343c043e93b4c1"
+        "packages/adapters/opensearch/README.md": "e5604b64995f7a7ed414caa40ed63c051e45d3ea9f2a87d11970f0c86a2b23c1"
       },
-      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
+      "head": "7763a9d4fe2d4de77f10afcf5d507bacaf16cb91",
       "outcome": "no-change",
-      "reason": "Read beside the change: what it says about its own engine or topic still holds.",
-      "evidence": ["packages/adapters/opensearch/README.md"]
+      "reason": "Imports of two README examples and the cleanup of a test.",
+      "evidence": [
+        "Changed: packages/adapters/opensearch/README.md at 7763a9d4fe2d4de77f10afcf5d507bacaf16cb91"
+      ]
     },
     "source:packages/adapters/orama/README.md": {
       "fingerprint": "f782fcb233e15b5c320da73402f2f5a9c08ee7c1e22ac7c4c495b74626f5793a",
@@ -589,13 +581,13 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "d687cbd99059f670a4c6667df5f9b404ba4d7216b97be2be4ba113d795a02906",
+      "fingerprint": "736f8ca38561b7f234880898166c4a27cbcc2ef5387b82868ca03df70c97440c",
       "snapshot": {
-        "CHANGELOG.md": "9a2407d8336a9ceb32a84daf66826996c591219a58e63b727d263971f85893ee"
+        "CHANGELOG.md": "b8b083c3cb3c69597f33a26be31bac5630a5af32872b7084692f864b7640c0ea"
       },
-      "head": "d5cbec2f4745dad0ff9d16e59e889f401421f57d",
+      "head": "c433c7e495c26a917ee4cd00fa613b981b3a5bb6",
       "outcome": "no-change",
-      "reason": "The skill says that a negation is pushed down and that a negated range finds what the range does not, which is true on more versions now.",
+      "reason": "Read beside the change: exhaustive can be unknown, which the skills say already, and Elasticsearch and OpenSearch have no skill.",
       "evidence": ["CHANGELOG.md"]
     },
     "source:README.md": {
@@ -631,13 +623,13 @@
       "evidence": ["packages/adapters/minisearch/README.md"]
     },
     "source:packages/adapters/typesense/README.md": {
-      "fingerprint": "224c1797a7c633c80ef756df6a6430f409b268b8b78f34adc72a5975739fe843",
+      "fingerprint": "f902f679878f8ff6e5eee04422f553df7b3cfc1a1e9a9fda2ebcc15d15ebcf9b",
       "snapshot": {
-        "packages/adapters/typesense/README.md": "4a27c8c33062487819b3b8ed401f0eab4f68c3fbbb2193700c809049c7ad35e2"
+        "packages/adapters/typesense/README.md": "c4e41be097593876680461050eeacd1cc0b86e619ac510dd6e24119e09cbf801"
       },
-      "head": "d5cbec2f4745dad0ff9d16e59e889f401421f57d",
+      "head": "c433c7e495c26a917ee4cd00fa613b981b3a5bb6",
       "outcome": "no-change",
-      "reason": "The skill says that a negation is pushed down and that a negated range finds what the range does not, which is true on more versions now.",
+      "reason": "Read beside the change: exhaustive can be unknown, which the skills say already, and Elasticsearch and OpenSearch have no skill.",
       "evidence": ["packages/adapters/typesense/README.md"]
     },
     "source:scripts/verify-release.mjs": {
@@ -1051,13 +1043,13 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "ae64783c8dffeba9a46212c8db8abd3ea7dcd775150fedc79eab55210b8ef1bb",
+      "fingerprint": "c6054c598c5ace34a0aa720641ecdbc4d76ce2525ce6a082b592960afd9afac9",
       "snapshot": {
-        "scripts/mutants.mjs": "893911b76ebc95c7cd10f31c4a286ba4354029591694206a9764a773d1200c0e"
+        "scripts/mutants.mjs": "ec473efdf757e69063ba22e49a85e743972ad94473e596e8d6b6a685521020bf"
       },
-      "head": "d5cbec2f4745dad0ff9d16e59e889f401421f57d",
+      "head": "c433c7e495c26a917ee4cd00fa613b981b3a5bb6",
       "outcome": "no-change",
-      "reason": "The skill says that a negation is pushed down and that a negated range finds what the range does not, which is true on more versions now.",
+      "reason": "Read beside the change: exhaustive can be unknown, which the skills say already, and Elasticsearch and OpenSearch have no skill.",
       "evidence": ["scripts/mutants.mjs"]
     },
     "source:scripts/mutate.config.mjs": {
@@ -5055,13 +5047,13 @@
       "evidence": ["packages/adapters/typesense/src/typesense.backend.test.ts"]
     },
     "source:packages/adapters/typesense/src/utils/getFacetsFromResponse.test.ts": {
-      "fingerprint": "99a02dc686456b4066555e4c7636c0915260c523fe116412820c07da63a48650",
+      "fingerprint": "ce0db2a963042745dc331fc8b1e747ab15b2e8e1fdca595e6a1e18de0cf8d946",
       "snapshot": {
-        "packages/adapters/typesense/src/utils/getFacetsFromResponse.test.ts": "e2c6a4c4ca69e29e24683e6cf3845e756357d59ec0ebc03a84043a2c58059a3c"
+        "packages/adapters/typesense/src/utils/getFacetsFromResponse.test.ts": "538af85308b433fa093eb0203b9c0ee0bf459ac631b6ae2c22c4b13d68165054"
       },
-      "head": "1ba144c912a90862dcdfdb1002fbc29cc04c47f1",
+      "head": "c433c7e495c26a917ee4cd00fa613b981b3a5bb6",
       "outcome": "no-change",
-      "reason": "Import order, the spelling of array types and three small rewrites. No package answers otherwise, so what the skills say still holds.",
+      "reason": "Read beside the change: exhaustive can be unknown, which the skills say already, and Elasticsearch and OpenSearch have no skill.",
       "evidence": [
         "packages/adapters/typesense/src/utils/getFacetsFromResponse.test.ts"
       ]
@@ -5437,25 +5429,25 @@
       ]
     },
     "source:packages/internal/elastic-dsl/src/utils/getSearchBody.test.ts": {
-      "fingerprint": "969086cd4ce25a02a439cbff2758e74c3ec29016c69a9abf3c2a9b21da254303",
+      "fingerprint": "f77272582a683e8d6809f3f2e2d6e1e5d9e1697e8d296c40a3066b3bd64eb77c",
       "snapshot": {
-        "packages/internal/elastic-dsl/src/utils/getSearchBody.test.ts": "71d8a931ce17824982cdef6496278d7677f45fe92c5a99b0f0a680ee85315ed6"
+        "packages/internal/elastic-dsl/src/utils/getSearchBody.test.ts": "a5c78a096e9b60d1211c9bec1fe7ad1f37d9cbff1f3e5b65f7354507bbf58273"
       },
-      "head": "1ba144c912a90862dcdfdb1002fbc29cc04c47f1",
+      "head": "c433c7e495c26a917ee4cd00fa613b981b3a5bb6",
       "outcome": "no-change",
-      "reason": "Import order, the spelling of array types and three small rewrites. No package answers otherwise, so what the skills say still holds.",
+      "reason": "Read beside the change: exhaustive can be unknown, which the skills say already, and Elasticsearch and OpenSearch have no skill.",
       "evidence": [
         "packages/internal/elastic-dsl/src/utils/getSearchBody.test.ts"
       ]
     },
     "source:packages/internal/elastic-dsl/src/utils/getSearchBody.ts": {
-      "fingerprint": "78d67d27736565d231711da42603cf689c47bfcab7400e3495f9c0c899f89df5",
+      "fingerprint": "ad32ac86d44d7e0c0a45838ec78c0301e32bd6f6d238e565124bd270cf5d4cc6",
       "snapshot": {
-        "packages/internal/elastic-dsl/src/utils/getSearchBody.ts": "793947007d6f6de1312492c0f717c1b73d47e22a85e83f53fc9bf7fca6d32541"
+        "packages/internal/elastic-dsl/src/utils/getSearchBody.ts": "807d86ad4a7656887f0fd02bda895c1bfe86b8a90c1f5257421fcf7bb3281f0c"
       },
-      "head": "1ba144c912a90862dcdfdb1002fbc29cc04c47f1",
+      "head": "c433c7e495c26a917ee4cd00fa613b981b3a5bb6",
       "outcome": "no-change",
-      "reason": "Import order, the spelling of array types and three small rewrites. No package answers otherwise, so what the skills say still holds.",
+      "reason": "Read beside the change: exhaustive can be unknown, which the skills say already, and Elasticsearch and OpenSearch have no skill.",
       "evidence": ["packages/internal/elastic-dsl/src/utils/getSearchBody.ts"]
     },
     "source:packages/internal/elastic-dsl/src/utils/getTotalEntriesCountFromResponse.test.ts": {
@@ -5555,14 +5547,16 @@
       "evidence": ["vitest.config.ts"]
     },
     "source:packages/adapters/typesense/src/every.backend.test.ts": {
-      "fingerprint": "15021726b6a9eb9c7c12d9326a215eecc76d005158cae86826a2ade354756cfe",
+      "fingerprint": "9e6ef03ff8dad57c9d0763ad4b57f7e90f8fb05ebfe590a4bd4d73e44cc6a808",
       "snapshot": {
-        "packages/adapters/typesense/src/every.backend.test.ts": "beb2baebd7b44eaa126ff8c113bcc211c352f5ae34c0cf4717dcff19d5a2b912"
+        "packages/adapters/typesense/src/every.backend.test.ts": "cf1e7e41df538aaeb6d50c06ba9491a68b11c56258dee646d38778df24f61737"
       },
-      "head": "d5cbec2f4745dad0ff9d16e59e889f401421f57d",
+      "head": "7763a9d4fe2d4de77f10afcf5d507bacaf16cb91",
       "outcome": "no-change",
-      "reason": "The skill says that a negation is pushed down and that a negated range finds what the range does not, which is true on more versions now.",
-      "evidence": ["packages/adapters/typesense/src/every.backend.test.ts"]
+      "reason": "Imports of two README examples and the cleanup of a test.",
+      "evidence": [
+        "Changed: packages/adapters/typesense/src/every.backend.test.ts at 7763a9d4fe2d4de77f10afcf5d507bacaf16cb91"
+      ]
     },
     "source:scripts/backends/compose.yaml": {
       "fingerprint": "a6294d882646427b26d46d2aa0f277a358790e5eeec91bbc3045ebfe28a052aa",
@@ -5583,6 +5577,76 @@
       "outcome": "no-change",
       "reason": "The skill says that a negation is pushed down and that a negated range finds what the range does not, which is true on more versions now.",
       "evidence": ["scripts/test-backends.mjs"]
+    },
+    "source:packages/adapters/elasticsearch/src/ignored.backend.test.ts": {
+      "fingerprint": "fcb4be9101392cc0a4eca20d898fe099b4f2bf6833f24a80088a973c65ccd5bc",
+      "snapshot": {
+        "packages/adapters/elasticsearch/src/ignored.backend.test.ts": "f32fc2a51fb67df70e4b009eca077bf38395c30ae6d7518d51e2dc3fb4bc5614"
+      },
+      "head": "c433c7e495c26a917ee4cd00fa613b981b3a5bb6",
+      "outcome": "no-change",
+      "reason": "Read beside the change: exhaustive can be unknown, which the skills say already, and Elasticsearch and OpenSearch have no skill.",
+      "evidence": [
+        "packages/adapters/elasticsearch/src/ignored.backend.test.ts"
+      ]
+    },
+    "source:packages/adapters/opensearch/src/ignored.backend.test.ts": {
+      "fingerprint": "b22e4001b61dd4bbd6c44a3eb5b885f95e25f810c7c5d4cb32545664fbbd6c24",
+      "snapshot": {
+        "packages/adapters/opensearch/src/ignored.backend.test.ts": "bf9523e5c42a8280d5c998d156c5284fa3515fc36a570afa7e0de24a16e6e108"
+      },
+      "head": "c433c7e495c26a917ee4cd00fa613b981b3a5bb6",
+      "outcome": "no-change",
+      "reason": "Read beside the change: exhaustive can be unknown, which the skills say already, and Elasticsearch and OpenSearch have no skill.",
+      "evidence": ["packages/adapters/opensearch/src/ignored.backend.test.ts"]
+    },
+    "source:packages/adapters/typesense/src/types/TypesenseFacetCounts.ts": {
+      "fingerprint": "1eda32178ab659ee47cc6df779e9f17b9a75e3786aae61d7ea02b213fdc13711",
+      "snapshot": {
+        "packages/adapters/typesense/src/types/TypesenseFacetCounts.ts": "8db65df56a7aa6e5f8fc9dc42ec560457cc662c5a5e92dbdb77376b5e3faec70"
+      },
+      "head": "c433c7e495c26a917ee4cd00fa613b981b3a5bb6",
+      "outcome": "no-change",
+      "reason": "Read beside the change: exhaustive can be unknown, which the skills say already, and Elasticsearch and OpenSearch have no skill.",
+      "evidence": [
+        "packages/adapters/typesense/src/types/TypesenseFacetCounts.ts"
+      ]
+    },
+    "source:packages/internal/elastic-dsl/src/types/ElasticSearchSettings.ts": {
+      "fingerprint": "6608ad42c50fe50c28417d1c6c803b8ad5862c1e8ee4ca2deb597b0a13e11ecc",
+      "snapshot": {
+        "packages/internal/elastic-dsl/src/types/ElasticSearchSettings.ts": "25a502b4123c17c771a06c7d87185de1728e66834af218f2d5ad19b4d6f0d736"
+      },
+      "head": "c433c7e495c26a917ee4cd00fa613b981b3a5bb6",
+      "outcome": "no-change",
+      "reason": "Read beside the change: exhaustive can be unknown, which the skills say already, and Elasticsearch and OpenSearch have no skill.",
+      "evidence": [
+        "packages/internal/elastic-dsl/src/types/ElasticSearchSettings.ts"
+      ]
+    },
+    "source:packages/internal/elastic-dsl/src/utils/assertValuesAreIndexed.test.ts": {
+      "fingerprint": "cb29cf6db84a7b4e708a73b5035dfe2b8453589b8567fa92659c9520271faa77",
+      "snapshot": {
+        "packages/internal/elastic-dsl/src/utils/assertValuesAreIndexed.test.ts": "b5265e010f414911f61c95d6bef77335b7aaf97d4991d17eed7d7f7ba10c130d"
+      },
+      "head": "c433c7e495c26a917ee4cd00fa613b981b3a5bb6",
+      "outcome": "no-change",
+      "reason": "Read beside the change: exhaustive can be unknown, which the skills say already, and Elasticsearch and OpenSearch have no skill.",
+      "evidence": [
+        "packages/internal/elastic-dsl/src/utils/assertValuesAreIndexed.test.ts"
+      ]
+    },
+    "source:packages/internal/elastic-dsl/src/utils/assertValuesAreIndexed.ts": {
+      "fingerprint": "d887c5c6b892b0e059264b736f914980c15962cada24520963f69d41d3aa7228",
+      "snapshot": {
+        "packages/internal/elastic-dsl/src/utils/assertValuesAreIndexed.ts": "c86b6c7a98b2417663fbd9f05a6a14a42d2d530f79f719c7390d07cb31f2498e"
+      },
+      "head": "c433c7e495c26a917ee4cd00fa613b981b3a5bb6",
+      "outcome": "no-change",
+      "reason": "Read beside the change: exhaustive can be unknown, which the skills say already, and Elasticsearch and OpenSearch have no skill.",
+      "evidence": [
+        "packages/internal/elastic-dsl/src/utils/assertValuesAreIndexed.ts"
+      ]
     }
   }
 }
