@@ -22,6 +22,7 @@
     "verify:docs": "node scripts/verify-docs.mjs",
     "lint:docs": "vue-tsc --noEmit -p docs/tsconfig.json",
     "check": "node scripts/check.mjs",
+    "test:laws": "vitest run laws oracle.test",
     "test:mutation": "node scripts/mutate.mjs",
     "attack": "node scripts/attack.mjs",
     "test:any": "node scripts/verify-no-any.mjs",

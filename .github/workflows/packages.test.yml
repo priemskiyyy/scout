@@ -79,5 +79,8 @@ jobs:
       - name: Setup workspace
         uses: ./.github/actions/setup
 
+      # The real engines have a workflow of their own, and the night plays more.
       - name: Attack Scout
-        run: pnpm attack
+        run: pnpm attack laws mistakes
+        env:
+          SCOUT_RUNS: "1000"

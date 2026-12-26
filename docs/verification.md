@@ -45,6 +45,18 @@ unfiltered, such an assertion would pass for an adapter that dropped the filter
 entirely, so those checks are skipped instead. The suites for Orama, MiniSearch,
 Fuse.js, HTTP, MongoDB Search, Elasticsearch and OpenSearch evaluate.
 
+**Laws** say what is true for every story, and random stories look for one that
+breaks them. In the core: the adapter gets a filter that means what was written,
+two ways to write a filter share an identity and two meanings never do, and
+every short order of answers, failures, aborts and disposal ends as documented.
+In the TanStack package: an answer to an old search never shows up. For the
+adapters, random filters over every shape of field, lists, empty lists and
+missing values, are compared with `matchesFilter` over a plain list, together
+with the pages, the exact totals, the facet counts and a numeric sort. That runs
+in process for Orama, MiniSearch and Fuse.js, and against the real servers of
+Typesense, Meilisearch, MongoDB Search, Elasticsearch and OpenSearch. A failure
+prints its seed. Algolia and the HTTP adapter have no such run.
+
 **Adapter tests** are each engine's own: the filter strings it emits, escaping
 against values built to break out, page translation, accuracy mapping, every
 refusal and highlight construction.
@@ -151,8 +163,10 @@ is either in process or faked in process.
 pnpm attack
 ```
 
-`pnpm attack` runs what takes minutes: the mutation run. CI runs it for every
-pull request too.
+`pnpm attack` runs what takes minutes: thousands of random stories, the mutation
+run, and the same stories against the real servers, which needs Docker.
+`pnpm attack laws mistakes` leaves the servers out. CI plays fewer stories for
+every pull request and all of them each night.
 
 ```sh
 pnpm build

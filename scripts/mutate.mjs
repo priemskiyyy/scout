@@ -75,7 +75,7 @@ const run = (project, number, patience = PATIENCE) =>
         report,
         // What a random story notices today, it can miss tomorrow. A mistake counts only when a fixed test sees it.
         "--exclude",
-        "**/*.oracle.property.test.ts",
+        "**/*.{property,oracle}.test.ts",
         "--maxWorkers",
         "1",
         "--no-isolate",

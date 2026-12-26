@@ -21,7 +21,7 @@ const ALL_FIELDS: readonly OracleField[] = [
   "flags",
 ];
 
-// `SCOUT_SEED=7 SCOUT_RUNS=5000` plays more, and the same again.
+// `SCOUT_SEED=7 SCOUT_RUNS=5000 pnpm test:laws` plays more, and the same again.
 const RUNS = Number(process.env["SCOUT_RUNS"] ?? 60);
 const SEED = Number(process.env["SCOUT_SEED"] ?? Date.now() % 1_000_000_000);
 const TIMEOUT = 60_000 + RUNS * 250;
