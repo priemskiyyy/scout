@@ -128,7 +128,12 @@ is not in it, so `eq` never finds the document, and `neq` and `notIn` find it
 although they should hide it. The adapter cannot see the mapping, so tell it:
 
 ```ts
-opensearch({
+import { Client } from "@opensearch-project/opensearch";
+import { opensearch } from "@priemskiyyy/scout-opensearch";
+
+const client = new Client({ node: "http://localhost:9200" });
+
+export const adapter = opensearch({
   client,
   index: "products",
   keywords: { brand: "brand.keyword" },

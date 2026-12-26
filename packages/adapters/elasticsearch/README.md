@@ -126,7 +126,12 @@ is not in it, so `eq` never finds the document, and `neq` and `notIn` find it
 although they should hide it. The adapter cannot see the mapping, so tell it:
 
 ```ts
-elasticsearch({
+import { Client } from "@elastic/elasticsearch";
+import { elasticsearch } from "@priemskiyyy/scout-elasticsearch";
+
+const client = new Client({ node: "http://localhost:9200" });
+
+export const adapter = elasticsearch({
   client,
   index: "products",
   keywords: { brand: "brand.keyword" },

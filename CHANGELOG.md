@@ -21,6 +21,7 @@
 - **Security.** A backtick inside a word is compared as the document has it on a field with a `locale`. Typesense divides the word there and the filter joined it, so `eq` did not find the document, and `neq` and `notIn` found what they should hide.
 - **Security.** `eq` and `neq` send their value as a set. On a field with the `locale` `ja`, Typesense divides some values differently alone, such as `한국½`, so `eq` missed the document and `neq` showed it.
 - **Security.** On Typesense 27 and 28, `notIn` with numbers or with both booleans, and a negated range, hide what they should where every document of the collection matches. Those versions took such an exclusion for no filter at all, and found every document.
+- A facet list as long as `max_facet_values`, 10 unless you raise it, says `exhaustive: "unknown"`, and `false` when Typesense counted more values. It said `true`, also for a list that was cut.
 
 ### @priemskiyyy/scout-opensearch
 
@@ -28,6 +29,7 @@
 
 ### @priemskiyyy/scout-elasticsearch and @priemskiyyy/scout-opensearch
 
+- `ignoreAbove: { brand: 256 }` tells the adapter which values the index leaves out, and a filter by a longer one is refused with `unsupported-feature`. Without it `neq` shows what it should hide.
 - `page.next` never names a page that the adapter refuses. With pages of 30, page 333 offered page 334, which ends past the default window of 10,000, so an infinite list ended in an error.
 - A highlight says `truncated: false` only when it carries the whole value. OpenSearch cuts the spaces around one, which is `"unknown"` now.
 

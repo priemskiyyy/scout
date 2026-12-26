@@ -144,6 +144,24 @@ export const mutants = [
     describes: "an aborted OpenSearch search ending the Node process",
   },
   {
+    file: `${ELASTIC_DSL}/utils/getSearchBody.ts`,
+    find: "    assertValuesAreIndexed(request.filter, settings.ignoreAbove ?? {});\n",
+    replace: "",
+    describes: "a value that Elasticsearch leaves out of the index filtered by",
+  },
+  {
+    file: `${ELASTIC_DSL}/utils/assertValuesAreIndexed.ts`,
+    find: "value.length > limit",
+    replace: "[...value].length > limit",
+    describes: "ignore_above counted in characters and not in units",
+  },
+  {
+    file: `${TYPESENSE}/utils/getFacetsFromResponse.ts`,
+    find: "counts.length >= limit",
+    replace: "counts.length > limit",
+    describes: "a Typesense facet cut at its limit calling itself complete",
+  },
+  {
     file: `${ELASTIC_DSL}/utils/getRetrievableFromWindow.ts`,
     find: "window - (window % size)",
     replace: "window",
@@ -384,8 +402,8 @@ export const mutants = [
   },
   {
     file: `${TYPESENSE}/utils/getFacetsFromResponse.ts`,
-    find: "exhaustive: !counts.sampled,",
-    replace: "exhaustive: true,",
+    find: "if (sampled || ",
+    replace: "if (",
     describes: "a sampled Typesense facet presented as counted in full",
   },
   {

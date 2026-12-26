@@ -29,6 +29,7 @@ const ItemSchema: StandardSchema<Item> = {
 };
 
 const COLLECTION = "every";
+const FACETS = "facets";
 const url = new URL(process.env["TYPESENSE_URL"] ?? "http://localhost:8108");
 
 const client = new Client({
@@ -111,6 +112,7 @@ beforeAll(async () => {
 
 afterAll(async () => {
   await client.collections(COLLECTION).delete();
+  await client.collections(FACETS).delete();
 });
 
 const NOTHING = { value: 0, accuracy: "exact", scope: "matches" };
@@ -194,10 +196,8 @@ test("one value that every document has is excluded, and one that half have hide
 });
 
 test("a facet that Typesense may have cut does not call itself complete", async () => {
-  const name = "facets";
-
   await client.collections().create({
-    name,
+    name: FACETS,
     fields: [
       { name: "name", type: "string" },
       { name: "text", type: "string", facet: true },
@@ -205,7 +205,7 @@ test("a facet that Typesense may have cut does not call itself complete", async 
   });
 
   await client
-    .collections(name)
+    .collections(FACETS)
     .documents()
     .import(
       Array.from({ length: 24 }, (_, position) => ({
@@ -225,7 +225,7 @@ test("a facet that Typesense may have cut does not call itself complete", async 
         facetable: { text: "string" },
       }),
     },
-    adapters: { items: typesense({ client, collection: name }) },
+    adapters: { items: typesense({ client, collection: FACETS }) },
   })
     .index("items")
     .search("")
@@ -233,8 +233,6 @@ test("a facet that Typesense may have cut does not call itself complete", async 
 
   const cut = await facets.execute();
   const complete = await facets.provider({ max_facet_values: 50 }).execute();
-
-  await client.collections(name).delete();
 
   expect(cut.facets.text.values).toHaveLength(10);
   expect(cut.facets.text.exhaustive).not.toBe(true);
