@@ -78,7 +78,8 @@ scout.index("products").search("shoe").provider({ num_typos: 1 });
   character in `symbols_to_index`. String values are backtick quoted, and nothing in
   a value can end its quotes. Every group is parenthesised, and a negation is
   pushed down to the fields, because Typesense negates a field and never a
-  group.
+  group. On Typesense 27.1 a negated `gte` with the lowest number of an `int32`
+  field finds every document. 30.2 answers it right.
 - **Sorts.** A sort becomes `sort_by`, such as `price:asc,name:desc`, and
   relevance sends none. Typesense sorts a string field only when the collection
   schema marks it `sort: true`.

@@ -93,10 +93,10 @@ honest:
 - The filter runs as MiniSearch's `filter` predicate, over every match before
   anything is returned, so the total is the filtered count and page two is the
   real page two.
-- A sort orders every match before the page is cut. Numbers and strings order
-  by value, strings by code unit so the order is the same on every runtime. A
-  missing value sorts last in either direction. `relevance` keeps MiniSearch's
-  score order.
+- A sort orders every match before the page is cut. Numbers, strings and
+  booleans order by value: `false` before `true`, and strings by code unit so
+  the order is the same on every runtime. A missing value sorts last in either
+  direction. `relevance` keeps MiniSearch's score order.
 - The total is exact, and a page is a one based slice of the whole array.
 - `took` is `null`, because MiniSearch reports no timing of its own.
 
