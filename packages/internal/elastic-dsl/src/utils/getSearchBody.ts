@@ -6,6 +6,7 @@ import type { ElasticBoolQuery } from "src/types/ElasticBoolQuery";
 import type { ElasticSearchBody } from "src/types/ElasticSearchBody";
 import type { ElasticSearchOptions } from "src/types/ElasticSearchOptions";
 import type { ElasticSearchSettings } from "src/types/ElasticSearchSettings";
+import { assertValuesAreIndexed } from "src/utils/assertValuesAreIndexed";
 import { getExactFieldFromKeywords } from "src/utils/getExactFieldFromKeywords";
 import { getQueryFromFilter } from "src/utils/getQueryFromFilter";
 
@@ -46,6 +47,7 @@ export const getSearchBody = (
   // In `filter` rather than `post_filter`, so the aggregations count the
   // documents the hits come from.
   if (request.filter !== null) {
+    assertValuesAreIndexed(request.filter, settings.ignoreAbove ?? {});
     bool.filter = [getQueryFromFilter(request.filter, keywords)];
   }
 

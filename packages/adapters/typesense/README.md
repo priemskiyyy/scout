@@ -92,8 +92,9 @@ scout.index("products").search("shoe").provider({ num_typos: 1 });
 - **Pages.** Typesense pages are one based like Scout's, so nothing is shifted.
 - **Totals.** `found` is exact, or estimated when `search_cutoff` says the
   engine stopped early. Paging reaches every match, so the scope is `matches`.
-- **Facets.** `facet_by` asks for them, and `facet_counts[].sampled` becomes
-  the facet's exhaustiveness. Typesense reports every value as a string, and
+- **Facets.** `facet_by` asks for them, and a list that was sampled or cut
+  is not exhaustive. One as long as `max_facet_values`, 10 unless you raise it,
+  is `"unknown"`, because Typesense may have cut it without saying so. Typesense reports every value as a string, and
   Scout reads it back as the type the index declared.
 - **Highlights.** Typesense wraps a match in markers, and the adapter makes new
   ones for every search, so no document can be written to contain them. The

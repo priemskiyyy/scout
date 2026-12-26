@@ -112,7 +112,10 @@ export const typesense = ({
     return {
       hits: getHitsFromResponse(response, request.highlights, markers),
       total: getTotalEntriesCountFromResponse(response),
-      facets: getFacetsFromResponse(response),
+      facets: getFacetsFromResponse(
+        response,
+        request.provider?.max_facet_values,
+      ),
       took: response.search_time_ms ?? null,
       native: response,
     };

@@ -29,6 +29,7 @@ const ItemSchema: StandardSchema<Item> = {
 };
 
 const COLLECTION = "every";
+const FACETS = "facets";
 const url = new URL(process.env["TYPESENSE_URL"] ?? "http://localhost:8108");
 
 const client = new Client({
@@ -111,6 +112,7 @@ beforeAll(async () => {
 
 afterAll(async () => {
   await client.collections(COLLECTION).delete();
+  await client.collections(FACETS).delete();
 });
 
 const NOTHING = { value: 0, accuracy: "exact", scope: "matches" };
@@ -191,4 +193,49 @@ test("one value that every document has is excluded, and one that half have hide
   expect(everybody.total).toEqual(NOTHING);
   expect(half.total).toEqual({ ...NOTHING, value: 15 });
   expect(flags.total).toEqual({ ...NOTHING, value: 15 });
+});
+
+test("a facet that Typesense may have cut does not call itself complete", async () => {
+  await client.collections().create({
+    name: FACETS,
+    fields: [
+      { name: "name", type: "string" },
+      { name: "text", type: "string", facet: true },
+    ],
+  });
+
+  await client
+    .collections(FACETS)
+    .documents()
+    .import(
+      Array.from({ length: 24 }, (_, position) => ({
+        id: String(position),
+        name: "shoe",
+        text: `value ${position % 12}`,
+      })),
+      { action: "create" },
+    );
+
+  const facets = new Scout({
+    indexes: {
+      items: index({
+        schema: ItemSchema,
+        id: ({ id }) => id,
+        searchable: ["name"],
+        facetable: { text: "string" },
+      }),
+    },
+    adapters: { items: typesense({ client, collection: FACETS }) },
+  })
+    .index("items")
+    .search("")
+    .facets("text");
+
+  const cut = await facets.execute();
+  const complete = await facets.provider({ max_facet_values: 50 }).execute();
+
+  expect(cut.facets.text.values).toHaveLength(10);
+  expect(cut.facets.text.exhaustive).not.toBe(true);
+  expect(complete.facets.text.values).toHaveLength(12);
+  expect(complete.facets.text.exhaustive).toBe(true);
 });

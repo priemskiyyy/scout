@@ -167,7 +167,7 @@ const search = scout
   - `page` and `per_page`
   - `highlight_fields`, `highlight_start_tag` and `highlight_end_tag`
 - Typesense lists only the top 10 values of a facet unless `max_facet_values` says more.
-- `exhaustive` reports whether counts were sampled, not whether every value was listed.
+- `exhaustive` is `true` when the list is shorter than `max_facet_values`, `"unknown"` when it is as long, because Typesense may have cut it, and `false` when Typesense counted more values or only a sample.
 - `search_cutoff_ms` lets Typesense stop early, which turns the total into `"estimated"`.
 
 ### Scope the key per tenant on the server
@@ -322,7 +322,7 @@ Anyone can read a browser key from the bundle, so the browser holds a search-onl
 
 ### MEDIUM: Assuming every facet value is listed
 
-A brand filter rendered from `result.facets.brand.values` shows 10 brands by default, even when `exhaustive` is `true`. Pass `max_facet_values` through `.provider()` when the screen lists every value. Source: src/utils/getFacetsFromResponse.ts.
+A brand filter rendered from `result.facets.brand.values` shows 10 brands by default, with `exhaustive: "unknown"` or `false`. Pass `max_facet_values` through `.provider()` when the screen lists every value. Source: src/utils/getFacetsFromResponse.ts.
 
 ### MEDIUM: Pages above 250 or sorts over more than three fields
 

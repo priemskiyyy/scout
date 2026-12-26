@@ -1,4 +1,7 @@
-import type { AdapterSearchRequest } from "@priemskiyyy/scout";
+import type {
+  AdapterSearchRequest,
+  FilterExpression,
+} from "@priemskiyyy/scout";
 import type { ElasticSearchOptions } from "src/types/ElasticSearchOptions";
 import { getSearchBody } from "src/utils/getSearchBody";
 import { expect, test } from "vitest";
@@ -126,4 +129,24 @@ test("provider options reach the body beside what Scout writes", () => {
       MARKERS,
     ),
   ).toMatchObject({ min_score: 1.5, timeout: "2s", from: 10, size: 5 });
+});
+
+test("a filter by a value over the ignore_above of its field is refused", () => {
+  const filter = {
+    type: "comparison",
+    field: "brand",
+    operator: "neq",
+    value: "Apple",
+  } satisfies FilterExpression;
+
+  expect(() =>
+    getSearchBody(
+      getRequest({ filter }),
+      { ...SETTINGS, ignoreAbove: { brand: 4 } },
+      MARKERS,
+    ),
+  ).toThrow(expect.objectContaining({ code: "unsupported-feature" }));
+  expect(
+    getSearchBody(getRequest({ filter }), SETTINGS, MARKERS),
+  ).toBeDefined();
 });

@@ -236,8 +236,8 @@ mapped as `keyword`, a number or a boolean.
 **A dynamic mapping drops long values.** The `.keyword` field that it adds has
 `ignore_above: 256`, so a longer value is not in it: `eq` never finds the
 document, and `neq` and `notIn` find it although they should hide it. Scout
-cannot see the mapping. Map the field yourself, without `ignore_above`, when a
-filter has to hide something by a value that can be longer.
+cannot see the mapping. Say `ignoreAbove: { brand: 256 }`, and a filter by a
+longer value is refused, or map the field yourself without `ignore_above`.
 
 A total is exact for the relation `eq` and a lower bound for `gte`, which
 Elasticsearch reaches at 10,000 matches unless `trackTotalHits: true` counts

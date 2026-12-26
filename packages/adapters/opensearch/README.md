@@ -63,6 +63,9 @@ OpenSearch does it:
   in `nimbus`, and OpenSearch refuses to aggregate or sort one. A field not
   named here is used as it is named, and has to be mapped as `keyword`, a
   number or a boolean. The query itself always searches the fields as named.
+- `ignoreAbove` names the `ignore_above` of those fields, such as 256 for the
+  `.keyword` of a dynamic mapping. See
+  [long values](#long-values-and-ignore_above).
 - `trackTotalHits: true` counts every match rather than stopping at 10,000, at
   a cost in speed.
 - `maxResultWindow` is the index's `max_result_window`, 10,000 unless you
@@ -122,8 +125,24 @@ headers and `meta` are left out, because they describe the connection.
 
 The `.keyword` field of a dynamic mapping has `ignore_above: 256`. A longer value
 is not in it, so `eq` never finds the document, and `neq` and `notIn` find it
-although they should hide it. The adapter cannot see the mapping. Map the field
-without `ignore_above` when a filter has to hide something by such a value.
+although they should hide it. The adapter cannot see the mapping, so tell it:
+
+```ts
+import { Client } from "@opensearch-project/opensearch";
+import { opensearch } from "@priemskiyyy/scout-opensearch";
+
+const client = new Client({ node: "http://localhost:9200" });
+
+export const adapter = opensearch({
+  client,
+  index: "products",
+  keywords: { brand: "brand.keyword" },
+  ignoreAbove: { brand: 256 },
+});
+```
+
+A filter by a longer value is then refused with `unsupported-feature`. Or map the
+field without `ignore_above`, and nothing is left out.
 
 ## What it refuses
 

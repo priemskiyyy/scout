@@ -71,8 +71,8 @@ returned no buckets for that field, which is usually because nothing matched.
 
 `exhaustive` says whether the facet is complete. It is `"unknown"` when the
 engine said nothing, and what incomplete means is the engine's. Typesense
-reports `sampled` on each facet, so a sampled facet is `false` and any other is
-`true`; Orama counts every match but lists only some values, so a truncated
+reports `sampled` on each facet, so a sampled facet is `false`, and a list as
+long as `max_facet_values` is `"unknown"`, because it may have been cut; Orama counts every match but lists only some values, so a truncated
 list is `false`. [Adapters](adapters.md) says what the others report.
 
 A filter that can match nothing is answered by the core without the engine,

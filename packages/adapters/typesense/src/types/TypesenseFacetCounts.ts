@@ -19,5 +19,7 @@ export type TypesenseFacetCounts = {
   readonly field_name: PropertyKey;
   /** `true` when Typesense counted a sample rather than every match. */
   readonly sampled: boolean;
+  /** `total_values` counts the distinct values, as far as Typesense looked. */
+  readonly stats?: { readonly total_values?: number };
   readonly counts: readonly TypesenseFacetCount[];
 };
