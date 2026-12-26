@@ -5,9 +5,27 @@ import { workspace } from "./packages.mjs";
 // What takes minutes and tries to break Scout. `pnpm check` asks whether it is right, and this looks for what nobody thought of.
 const ATTACKS = [
   {
+    name: "laws",
+    says: "random filters against a plain list, and every short order",
+    script: "test:laws",
+    env: { SCOUT_RUNS: "5000", SCOUT_DEPTH: "5" },
+  },
+  {
     name: "mistakes",
     says: "mistakes in the code that a test has to notice",
     script: "test:mutation",
+    env: {},
+  },
+  {
+    name: "servers",
+    says: "the same random filters against the real engines, in Docker",
+    script: "test:backends",
+    env: { SCOUT_RUNS: "1000" },
+  },
+  {
+    name: "evals",
+    says: "the ticket for agents can be solved, and is not solved already",
+    script: "test:evals",
     env: {},
   },
 ];

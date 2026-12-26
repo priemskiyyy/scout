@@ -39,6 +39,9 @@ the file you touch.
   in `scripts/mutants.mjs`, which a test has to notice.
 - After an upgrade, look for a second copy of React, Vue, Svelte or Vitest in
   `pnpm-lock.yaml`. The React of the Expo example is one on purpose.
+- The laws in `packages/core/src/laws` and `packages/internal/oracle` say what is
+  true for every story. A new engine gets a truth test beside its conformance
+  test. A law is written from the docs, and never from the code.
 - What never ran stays on `docs/verification.md` until it really ran.
 - A change to behavior that a skill describes updates the skill in the same
   commit, and records it as `CONTRIBUTING.md` says.

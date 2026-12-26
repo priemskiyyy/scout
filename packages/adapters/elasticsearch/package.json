@@ -55,6 +55,7 @@
   },
   "devDependencies": {
     "@priemskiyyy/scout": "workspace:*",
-    "@priemskiyyy/scout-elastic-dsl": "workspace:*"
+    "@priemskiyyy/scout-elastic-dsl": "workspace:*",
+    "@priemskiyyy/scout-oracle": "workspace:*"
   }
 }

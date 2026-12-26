@@ -55,6 +55,7 @@
     "typesense": ">=3 <4"
   },
   "devDependencies": {
-    "@priemskiyyy/scout": "workspace:*"
+    "@priemskiyyy/scout": "workspace:*",
+    "@priemskiyyy/scout-oracle": "workspace:*"
   }
 }
