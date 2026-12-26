@@ -224,5 +224,5 @@ This grammar is made up: map each node onto the engine's own syntax and escaping
 - The filter is `null` when nothing is filtered out, and never reaches the adapter when it can match nothing.
 - Every group has at least two members and none of its own kind. Set operands are sorted and de-duplicated, and each comparison carries its operator's value type, so a translator reads operands and never checks them. The AST spells the set negation `"not-in"`.
 - `OPERATORS` satisfies a record over every operator but `between`, so an operator Scout adds later fails the build until the translator maps it.
-- Escape every string value, because the conformance suite sends `a"b\c:d`. Map `eq` to the engine's exact equality, never a token match, and push a negation down where the engine cannot negate a group.
+- Escape every string value, because the conformance suite sends `a"b\c:d`. Map `eq` to the engine's exact equality, never a token match, and push a negation down where the engine cannot negate a group. The opposite range is not a negation: lists and missing fields fall on both sides or on neither. Send a value that ends in a backslash to the real engine, right before another value.
 - Refuse a tree or a field the engine cannot express with `unsupported-feature`, and a value it cannot encode with `configuration`.

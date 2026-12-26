@@ -42,6 +42,13 @@ return `dark red`. `between` is inclusive at both ends, and one with its bounds
 the wrong way round is refused as you build it, because every engine answers it
 with nothing and no error.
 
+Two engines fold a string before they compare it, in every string filter, and
+no adapter can switch that off. Meilisearch ignores letter case and the spaces
+around a value, so `eq("Red")` also finds `red`. Typesense ignores letter case,
+accents and punctuation, so `eq("C++")` also finds `C`, unless the collection
+keeps a character through `symbols_to_index`. Do not tell two ids apart on them
+by letter case or punctuation alone.
+
 A field the index did not declare filterable is not on the object at all, so
 `product.name.eq("x")` is a compile error when `name` was left out of
 `filterable`.

@@ -127,7 +127,8 @@ const search = scout
   );
 ```
 
-- `eq` is exact, never a partial or analysed match.
+- `eq` is exact, never a partial or analysed match. Two engines fold a string first: Meilisearch ignores letter case and surrounding spaces, Typesense ignores letter case, accents and punctuation. Do not tell two ids apart on them by those alone.
+- A malformed operand, such as a string for `gt`, a string instead of an array for `in`, or `null`, is refused with `configuration` by `key()` and `execute()`. Parse what comes from a URL into the field's type first.
 - `between` is inclusive, and reversed bounds throw a `configuration` error as you build it.
 - `in([])` matches nothing, so the core answers with an empty page, an exact total of 0 and `result.native === null` without calling the engine. `notIn([])` restricts nothing.
 - An engine whose filter grammar cannot hold a tree refuses it with `unsupported-feature` rather than sending something else.

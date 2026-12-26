@@ -71,7 +71,8 @@ they win over the profile's.
   `field NOT IN [a, b]`, `field min TO max`, and `AND`, `OR` and `NOT` with
   every member parenthesised. String values are
   double quoted with backslashes and quotes escaped, so a value cannot end its
-  clause and start another.
+  clause and start another. Meilisearch ignores letter case and the spaces
+  around a value when it compares strings.
 - **Sorts.** A sort's fields become the `sort` array, such as
   `["price:asc", "title:desc"]`, and relevance sends none. Each field has to be
   sortable in the index settings.
