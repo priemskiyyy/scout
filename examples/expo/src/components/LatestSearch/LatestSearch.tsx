@@ -1,7 +1,3 @@
-import type React from "react";
-import type { ReactNode } from "react";
-import { StyleSheet, Text, View } from "react-native";
-
 import {
   ACCURACY_LABELS,
   ACCURACY_MEANINGS,
@@ -19,6 +15,9 @@ import {
   ACCURACY_TONES,
   STATUS_TONES,
 } from "examples/shared/ui/constants/tones";
+import type { ReactNode } from "react";
+import type React from "react";
+import { StyleSheet, Text, View } from "react-native";
 import { Badge } from "src/components/Badge/Badge";
 import { Card } from "src/components/Card/Card";
 import { SearchCode } from "src/components/SearchCode/SearchCode";

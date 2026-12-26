@@ -2,7 +2,6 @@ import type {
   AdapterSearchRequest,
   HighlightMarkers,
 } from "@priemskiyyy/scout";
-
 import type { AlgoliaSearchOptions } from "src/types/AlgoliaSearchOptions";
 import type { AlgoliaSearchParams } from "src/types/AlgoliaSearchParams";
 import { getFiltersFromFilter } from "src/utils/getFiltersFromFilter";

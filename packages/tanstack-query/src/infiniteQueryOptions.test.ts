@@ -1,11 +1,10 @@
 import type { SearchTotal } from "@priemskiyyy/scout";
 import { QueryClient } from "@tanstack/query-core";
-import { expect, test } from "vitest";
-
 import { infiniteQueryOptions } from "src/infiniteQueryOptions";
 import { products } from "src/products.fixture";
 import type { Product } from "src/products.fixture";
 import { queryOptions } from "src/queryOptions";
+import { expect, test } from "vitest";
 
 const product = (id: string): Product => ({
   id,

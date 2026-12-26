@@ -1,5 +1,4 @@
 import { infiniteQueryOptions } from "@priemskiyyy/scout-tanstack-query";
-
 import type { StoreSearch } from "examples/shared/outpost/types/StoreSearch";
 import { getEitherSignal } from "examples/shared/outpost/utils/getEitherSignal";
 

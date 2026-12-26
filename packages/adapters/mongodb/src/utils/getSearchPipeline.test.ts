@@ -1,8 +1,7 @@
 import type { AdapterSearchRequest } from "@priemskiyyy/scout";
-import { expect, test } from "vitest";
-
 import type { MongoSearchOptions } from "src/types/MongoSearchOptions";
 import { getSearchPipeline } from "src/utils/getSearchPipeline";
+import { expect, test } from "vitest";
 
 const OPTIONS = {
   index: "default",

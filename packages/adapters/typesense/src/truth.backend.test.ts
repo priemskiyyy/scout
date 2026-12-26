@@ -1,8 +1,7 @@
 import { testAgainstTruth } from "@priemskiyyy/scout-oracle";
+import { typesense } from "src/typesense";
 import { Client } from "typesense";
 import { afterAll } from "vitest";
-
-import { typesense } from "src/typesense";
 
 const COLLECTION = "oracle";
 const url = new URL(process.env["TYPESENSE_URL"] ?? "http://localhost:8108");

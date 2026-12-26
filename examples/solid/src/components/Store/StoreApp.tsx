@@ -1,7 +1,4 @@
 import clsx from "clsx";
-import { createSignal, createUniqueId, Show } from "solid-js";
-import type { Component } from "solid-js";
-
 import { ENGINE_OPTIONS } from "examples/shared/outpost/constants/engineOptions";
 import { ENGINE_GUIDES } from "examples/shared/outpost/constants/engines";
 import type { SearchStatus } from "examples/shared/outpost/types/SearchStatus";
@@ -12,6 +9,8 @@ import { getLatestPage } from "examples/shared/outpost/utils/getLatestPage";
 import { ICONS } from "examples/shared/ui/constants/icons";
 import { buttonStyles } from "examples/shared/ui/styles/buttonStyles";
 import { CARD_CLASS_NAME } from "examples/shared/ui/styles/cardStyles";
+import type { Component } from "solid-js";
+import { createSignal, createUniqueId, Show } from "solid-js";
 import { BaseIcon } from "src/components/BaseIcon/BaseIcon";
 import { IconTile } from "src/components/IconTile/IconTile";
 import { SegmentedControl } from "src/components/SegmentedControl/SegmentedControl";

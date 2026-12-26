@@ -1,6 +1,5 @@
 import { ScoutError } from "@priemskiyyy/scout";
 import { createHighlightMarkers } from "@priemskiyyy/scout/adapter";
-
 import type { TypesenseAdapterOptions } from "src/types/TypesenseAdapterOptions";
 import type { TypesenseSearchAdapter } from "src/types/TypesenseSearchAdapter";
 import { assertValuesAreKept } from "src/utils/assertValuesAreKept";
@@ -77,7 +76,9 @@ export const typesense = ({
     // They run beside the search, so that nobody waits longer for it. When one
     // refuses it, the answer is dropped, and so is its failure.
     if (probes.length > 0) {
-      answering.catch(() => undefined);
+      answering.catch(() => {
+        // Whoever awaits it below is told. A refused search never gets there.
+      });
 
       await Promise.all(
         probes.map((probe) =>

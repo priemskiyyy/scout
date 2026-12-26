@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import type { MongoSearchMeta } from "src/types/MongoSearchMeta";
 import { getTotalEntriesCountFromRows } from "src/utils/getTotalEntriesCountFromRows";
+import { expect, test } from "vitest";
 
 const getRows = (meta: MongoSearchMeta) => [
   { _id: "p1", __scout: { meta, score: 1 } },

@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import type { FacetValueType } from "src/types/FacetValueType";
 import { decodeFacetValue } from "src/utils/internal/decodeFacetValue";
+import { expect, test } from "vitest";
 
 const decode = (type: FacetValueType, value: unknown) =>
   decodeFacetValue({ adapter: "engine", field: "field", type, value });

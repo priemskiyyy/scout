@@ -4,7 +4,6 @@ import type {
   FilterExpression,
   FilterValue,
 } from "@priemskiyyy/scout";
-
 import type { MongoSearchOperator } from "src/types/MongoSearchOperator";
 import { assertUnreachable } from "src/utils/assertUnreachable";
 import { MAX_TOKEN_LENGTH } from "src/utils/constants/limits";

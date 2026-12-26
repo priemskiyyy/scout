@@ -1,11 +1,11 @@
-import { expect, test } from "vitest";
-
+import type { ScoutErrorCode } from "src/types/ScoutErrorCode";
 import { product } from "src/utils/internal/testSchema.fixture";
 import {
   createTestScout,
   getAnswer,
 } from "src/utils/internal/testScout.fixture";
 import { ScoutError } from "src/utils/ScoutError";
+import { expect, test } from "vitest";
 
 // Two searches run at once on an engine that ignores every signal, and each
 // short story of what can happen to them is played. `SCOUT_DEPTH=6` plays
@@ -30,7 +30,7 @@ const STEPS: readonly Step[] = [
   "wait",
 ];
 
-type Outcome = "result" | "provider" | "aborted" | "disposed" | "open";
+type Outcome = ScoutErrorCode | "result" | "open";
 
 const getStories = (depth: number): readonly (readonly Step[])[] => {
   if (depth === 0) {
@@ -108,12 +108,7 @@ const play = async (story: readonly Step[]) => {
           settle("result");
         },
         (error: unknown) => {
-          if (
-            error instanceof ScoutError &&
-            (error.code === "aborted" ||
-              error.code === "disposed" ||
-              error.code === "provider")
-          ) {
+          if (error instanceof ScoutError) {
             settle(error.code);
           }
         },

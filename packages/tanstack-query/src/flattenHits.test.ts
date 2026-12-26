@@ -1,9 +1,8 @@
-import { expect, test } from "vitest";
-
 import { flattenHits } from "src/flattenHits";
 import { infiniteQueryOptions } from "src/infiniteQueryOptions";
 import { products } from "src/products.fixture";
 import type { Product } from "src/products.fixture";
+import { expect, test } from "vitest";
 
 const PAGE_SIZE = 3;
 

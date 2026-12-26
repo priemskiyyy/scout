@@ -1,12 +1,11 @@
-import type React from "react";
-import type { Dispatch } from "react";
-import { StyleSheet, View } from "react-native";
-
 import { ENGINE_OPTIONS } from "examples/shared/outpost/constants/engineOptions";
 import type { SearchStatus } from "examples/shared/outpost/types/SearchStatus";
 import type { StoreAction } from "examples/shared/outpost/types/StoreAction";
 import type { StoreResult } from "examples/shared/outpost/types/StoreResult";
 import type { StoreState } from "examples/shared/outpost/types/StoreState";
+import type { Dispatch } from "react";
+import type React from "react";
+import { StyleSheet, View } from "react-native";
 import { Card } from "src/components/Card/Card";
 import { FilterChips } from "src/components/FilterChips/FilterChips";
 import { Header } from "src/components/Header/Header";

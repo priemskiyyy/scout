@@ -1,6 +1,5 @@
 import { ScoutError } from "@priemskiyyy/scout";
 import type { AdapterSort } from "@priemskiyyy/scout";
-
 import { getDeclaredKind } from "src/utils/getDeclaredKind";
 
 /**

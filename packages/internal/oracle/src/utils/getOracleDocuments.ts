@@ -1,5 +1,4 @@
 import fc from "fast-check";
-
 import type { OracleDocument } from "src/types/OracleDocument";
 import { NUMBERS } from "src/utils/oracleValues";
 

@@ -1,6 +1,5 @@
 import { ScoutError } from "@priemskiyyy/scout";
 import type { AdapterSearchRequest } from "@priemskiyyy/scout";
-
 import type { MongoSearchCompound } from "src/types/MongoSearchCompound";
 import type { MongoSearchExtrasExpression } from "src/types/MongoSearchExtrasExpression";
 import type { MongoSearchOperator } from "src/types/MongoSearchOperator";

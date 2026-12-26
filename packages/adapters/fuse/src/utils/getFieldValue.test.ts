@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getFieldValue } from "src/utils/getFieldValue";
+import { expect, test } from "vitest";
 
 test("a field is read from the document's own properties", () => {
   expect(getFieldValue({ price: 90 }, "price")).toBe(90);

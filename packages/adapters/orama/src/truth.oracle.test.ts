@@ -1,6 +1,5 @@
 import { create, insert, search } from "@orama/orama";
 import { testAgainstTruth } from "@priemskiyyy/scout-oracle";
-
 import { orama } from "src/orama";
 
 testAgainstTruth({

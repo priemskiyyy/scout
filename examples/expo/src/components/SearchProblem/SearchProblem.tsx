@@ -1,8 +1,7 @@
+import type { Tone } from "examples/shared/ui/types/Tone";
 import type React from "react";
 import type { ReactNode } from "react";
 import { StyleSheet, Text, View } from "react-native";
-
-import type { Tone } from "examples/shared/ui/types/Tone";
 import { Badge } from "src/components/Badge/Badge";
 import { COLORS } from "src/utils/constants/colors";
 

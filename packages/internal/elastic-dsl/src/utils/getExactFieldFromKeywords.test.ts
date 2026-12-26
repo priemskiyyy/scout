@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getExactFieldFromKeywords } from "src/utils/getExactFieldFromKeywords";
+import { expect, test } from "vitest";
 
 test("a field keywords names reads its exact field", () => {
   expect(getExactFieldFromKeywords("brand", { brand: "brand.keyword" })).toBe(

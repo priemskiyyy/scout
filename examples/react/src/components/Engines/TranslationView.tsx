@@ -1,12 +1,11 @@
 import { Prohibit, WarningCircle } from "@phosphor-icons/react";
 import clsx from "clsx";
-import type React from "react";
-
-import { EmptyState } from "src/components/EmptyState/EmptyState";
 import { formatJson } from "examples/shared/outpost/formatting/formatJson";
-import { CODE_BLOCK_CLASS_NAME } from "examples/shared/ui/styles/codeStyles";
 import type { DialectGuide } from "examples/shared/outpost/types/DialectGuide";
 import type { Translation } from "examples/shared/outpost/types/Translation";
+import { CODE_BLOCK_CLASS_NAME } from "examples/shared/ui/styles/codeStyles";
+import type React from "react";
+import { EmptyState } from "src/components/EmptyState/EmptyState";
 
 type TranslationViewProps = { guide: DialectGuide; translation: Translation };
 

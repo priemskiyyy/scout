@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { createProductIndex } from "src/minisearch.fixture";
 import { getTotalEntriesCountFromResults } from "src/utils/getTotalEntriesCountFromResults";
+import { expect, test } from "vitest";
 
 test("the total counts every result, exactly", () => {
   expect(

@@ -1,5 +1,4 @@
 import type { AdapterSearchRequest } from "@priemskiyyy/scout";
-
 import type { MeilisearchSearchParams } from "src/types/MeilisearchSearchParams";
 
 /**

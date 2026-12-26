@@ -1,5 +1,4 @@
 import type { SearchTotal } from "@priemskiyyy/scout";
-
 import type { EngineId } from "examples/shared/outpost/types/EngineId";
 import type { ValidationMode } from "examples/shared/outpost/types/ValidationMode";
 

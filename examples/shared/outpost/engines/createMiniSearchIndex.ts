@@ -1,7 +1,6 @@
-import MiniSearch from "minisearch";
-
 import { PRODUCTS } from "examples/shared/outpost/constants/products";
 import type { Product } from "examples/shared/outpost/types/Product";
+import MiniSearch from "minisearch";
 
 /**
  * The catalogue as a MiniSearch index. Every schema field is stored, because

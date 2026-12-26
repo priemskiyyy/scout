@@ -1,10 +1,10 @@
+import { ENGINE_GUIDES } from "examples/shared/outpost/constants/engines";
 import { formatDuration } from "examples/shared/outpost/formatting/formatDuration";
 import { formatTotal } from "examples/shared/outpost/formatting/formatTotal";
 import type { TimelineDescription } from "examples/shared/outpost/types/TimelineDescription";
 import type { TimelineEntry } from "examples/shared/outpost/types/TimelineEntry";
 import type { ValidationMode } from "examples/shared/outpost/types/ValidationMode";
 import { assertUnreachable } from "examples/shared/outpost/utils/assertUnreachable";
-import { ENGINE_GUIDES } from "examples/shared/outpost/constants/engines";
 
 const VALIDATION_WORDS: Record<ValidationMode, string> = {
   error: "an invalid document failing its search",

@@ -1,9 +1,17 @@
 import { Compass, SlidersHorizontal } from "@phosphor-icons/react";
 import clsx from "clsx";
+import { ENGINE_OPTIONS } from "examples/shared/outpost/constants/engineOptions";
+import { ENGINE_GUIDES } from "examples/shared/outpost/constants/engines";
+import type { SearchStatus } from "examples/shared/outpost/types/SearchStatus";
+import type { StoreAction } from "examples/shared/outpost/types/StoreAction";
+import type { StoreState } from "examples/shared/outpost/types/StoreState";
+import { getActiveFilters } from "examples/shared/outpost/utils/getActiveFilters";
+import { getLatestPage } from "examples/shared/outpost/utils/getLatestPage";
+import { buttonStyles } from "examples/shared/ui/styles/buttonStyles";
+import { CARD_CLASS_NAME } from "examples/shared/ui/styles/cardStyles";
 import type React from "react";
 import type { Dispatch } from "react";
 import { useId, useState } from "react";
-
 import { IconTile } from "src/components/IconTile/IconTile";
 import { SegmentedControl } from "src/components/SegmentedControl/SegmentedControl";
 import { ActiveFilters } from "src/components/Store/ActiveFilters";
@@ -13,16 +21,7 @@ import { SearchPresets } from "src/components/Store/SearchPresets";
 import { StoreResults } from "src/components/Store/StoreResults";
 import { StoreStatusBar } from "src/components/Store/StoreStatusBar";
 import { StoreToolbar } from "src/components/Store/StoreToolbar";
-import { buttonStyles } from "examples/shared/ui/styles/buttonStyles";
-import { CARD_CLASS_NAME } from "examples/shared/ui/styles/cardStyles";
-import type { SearchStatus } from "examples/shared/outpost/types/SearchStatus";
-import type { StoreAction } from "examples/shared/outpost/types/StoreAction";
 import type { StoreQuery } from "src/types/StoreQuery";
-import type { StoreState } from "examples/shared/outpost/types/StoreState";
-import { ENGINE_OPTIONS } from "examples/shared/outpost/constants/engineOptions";
-import { ENGINE_GUIDES } from "examples/shared/outpost/constants/engines";
-import { getActiveFilters } from "examples/shared/outpost/utils/getActiveFilters";
-import { getLatestPage } from "examples/shared/outpost/utils/getLatestPage";
 
 type StoreAppProps = {
   state: StoreState;

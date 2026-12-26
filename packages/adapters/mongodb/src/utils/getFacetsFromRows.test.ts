@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getFacetsFromRows } from "src/utils/getFacetsFromRows";
+import { expect, test } from "vitest";
 
 test("each facet's buckets become its values, not known to be exhaustive", () => {
   const brand = {

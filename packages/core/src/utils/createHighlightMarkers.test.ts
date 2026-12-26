@@ -1,5 +1,5 @@
-import { afterEach, expect, test, vi } from "vitest";
 import { createHighlightMarkers } from "src/utils/createHighlightMarkers";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   vi.unstubAllGlobals();

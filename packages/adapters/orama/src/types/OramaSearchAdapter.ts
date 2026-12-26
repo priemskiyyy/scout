@@ -1,5 +1,4 @@
 import type { SearchAdapter } from "@priemskiyyy/scout";
-
 import type { OramaDatabase } from "src/types/OramaDatabase";
 import type { OramaHit } from "src/types/OramaHit";
 import type { OramaResponse } from "src/types/OramaResponse";

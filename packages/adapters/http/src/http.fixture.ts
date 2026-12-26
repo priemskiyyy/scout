@@ -6,7 +6,6 @@ import type {
   StandardSchema,
 } from "@priemskiyyy/scout";
 import { matchesFilter } from "@priemskiyyy/scout/adapter";
-
 import type { HttpRequest } from "src/types/HttpRequest";
 import type { ScoutWireRefusal } from "src/types/ScoutWireRefusal";
 import type { ScoutWireResponse } from "src/types/ScoutWireResponse";

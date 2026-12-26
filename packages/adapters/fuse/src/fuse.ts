@@ -1,6 +1,5 @@
 import { ScoutError } from "@priemskiyyy/scout";
 import { matchesFilter } from "@priemskiyyy/scout/adapter";
-
 import type { FuseAdapterOptions } from "src/types/FuseAdapterOptions";
 import type { FuseSearchAdapter } from "src/types/FuseSearchAdapter";
 import { getHitsFromMatches } from "src/utils/getHitsFromMatches";

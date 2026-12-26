@@ -1,6 +1,4 @@
 import clsx from "clsx";
-import type { Component } from "solid-js";
-
 import { ICONS } from "examples/shared/ui/constants/icons";
 import { CODE_BLOCK_CLASS_NAME } from "examples/shared/ui/styles/codeStyles";
 import {
@@ -8,6 +6,7 @@ import {
   detailsStyles,
   summaryStyles,
 } from "examples/shared/ui/styles/detailsStyles";
+import type { Component } from "solid-js";
 import { BaseIcon } from "src/components/BaseIcon/BaseIcon";
 
 type CodeDetailsProps = {

@@ -1,9 +1,8 @@
 import { useIsFetching } from "@tanstack/react-query";
-import type React from "react";
-import { StyleSheet, Text, View } from "react-native";
-
 import { ENGINE_GUIDES } from "examples/shared/outpost/constants/engines";
 import type { EngineId } from "examples/shared/outpost/types/EngineId";
+import type React from "react";
+import { StyleSheet, Text, View } from "react-native";
 import { COLORS } from "src/utils/constants/colors";
 
 type SessionFooterProps = { engine: EngineId };

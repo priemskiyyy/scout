@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getHitsFromMatches } from "src/utils/getHitsFromMatches";
+import { expect, test } from "vitest";
 
 const MATCHES = ["p1", "p2", "p3"].map((id, refIndex) => ({
   item: { id, title: `Shoe ${id}` },

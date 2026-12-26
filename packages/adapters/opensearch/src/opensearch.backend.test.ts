@@ -1,10 +1,9 @@
+import { setTimeout } from "node:timers/promises";
 import { Client } from "@opensearch-project/opensearch";
 import { testSearchAdapter } from "@priemskiyyy/scout/testing";
-import { setTimeout } from "node:timers/promises";
-import { afterAll, beforeAll, expect, test, vi } from "vitest";
-
 import { opensearch } from "src/opensearch";
 import { createOpenSearchFake, productIndex } from "src/opensearch.fixture";
+import { afterAll, beforeAll, expect, test, vi } from "vitest";
 
 // The index is seeded with the fake's own corpus and mapped the way the fake
 // maps it, so the conformance suite checks the same documents here that the

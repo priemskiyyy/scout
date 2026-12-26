@@ -1,5 +1,4 @@
 import type { SearchIndex } from "@priemskiyyy/scout";
-
 import type { EngineId } from "examples/shared/outpost/types/EngineId";
 import type { EventLog } from "examples/shared/outpost/types/EventLog";
 import type { StoreShape } from "examples/shared/outpost/types/StoreShape";

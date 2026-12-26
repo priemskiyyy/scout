@@ -1,7 +1,6 @@
 import type { FilterComparison } from "@priemskiyyy/scout";
-import { expect, test } from "vitest";
-
 import { getQueryFromFilter } from "src/utils/getQueryFromFilter";
+import { expect, test } from "vitest";
 
 const KEYWORDS = { brand: "brand.keyword" };
 

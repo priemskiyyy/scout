@@ -7,12 +7,11 @@ import {
   waitFor,
   within,
 } from "@testing-library/react";
-import { afterEach, beforeEach, expect, test, vi } from "vitest";
-
 import { QUERY_DEFAULTS } from "examples/shared/outpost/constants/queryDefaults";
-import { startOutpost } from "examples/shared/outpost/utils/startOutpost";
 import type { OutpostRuntime } from "examples/shared/outpost/types/OutpostRuntime";
+import { startOutpost } from "examples/shared/outpost/utils/startOutpost";
 import { Application } from "src/Application";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 class IntersectionObserverStub {
   observe() {}

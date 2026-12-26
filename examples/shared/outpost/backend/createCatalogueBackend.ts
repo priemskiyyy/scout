@@ -1,5 +1,4 @@
 import type { HttpRequest } from "@priemskiyyy/scout-http";
-
 import { answerSearch } from "examples/shared/outpost/backend/answerSearch";
 import {
   HOSTILE_PRODUCT,

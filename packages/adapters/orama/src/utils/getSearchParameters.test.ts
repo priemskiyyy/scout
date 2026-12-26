@@ -1,8 +1,7 @@
 import type { AdapterSearchRequest } from "@priemskiyyy/scout";
-import { expect, test } from "vitest";
-
 import { createProductDatabase } from "src/orama.fixture";
 import { getSearchParameters } from "src/utils/getSearchParameters";
+import { expect, test } from "vitest";
 
 const { schema } = createProductDatabase();
 

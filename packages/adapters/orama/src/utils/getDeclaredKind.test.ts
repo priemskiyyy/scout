@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getDeclaredKind } from "src/utils/getDeclaredKind";
+import { expect, test } from "vitest";
 
 const SCHEMA = { brand: "enum", meta: { rating: "number" } };
 

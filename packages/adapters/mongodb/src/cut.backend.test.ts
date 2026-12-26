@@ -1,10 +1,9 @@
+import { setTimeout } from "node:timers/promises";
 import { index, Scout } from "@priemskiyyy/scout";
 import type { StandardSchema } from "@priemskiyyy/scout";
 import { MongoClient } from "mongodb";
-import { setTimeout } from "node:timers/promises";
-import { afterAll, beforeAll, expect, test } from "vitest";
-
 import { mongodb } from "src/mongodb";
+import { afterAll, beforeAll, expect, test } from "vitest";
 
 type Label = { id: string; label: string };
 

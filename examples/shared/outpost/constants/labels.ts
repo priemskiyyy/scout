@@ -1,5 +1,4 @@
 import type { ScoutErrorCode, SearchTotal } from "@priemskiyyy/scout";
-
 import type { Category } from "examples/shared/outpost/types/Category";
 import type { FacetCountsNote } from "examples/shared/outpost/types/FacetCountsNote";
 import type { RequestOutcome } from "examples/shared/outpost/types/RequestOutcome";

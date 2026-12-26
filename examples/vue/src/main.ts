@@ -1,9 +1,8 @@
 import { QueryClient, VueQueryPlugin } from "@tanstack/vue-query";
-import { createApp } from "vue";
-
 import { QUERY_DEFAULTS } from "examples/shared/outpost/constants/queryDefaults";
 import { startOutpost } from "examples/shared/outpost/utils/startOutpost";
 import Application from "src/Application.vue";
+import { createApp } from "vue";
 import "src/style.css";
 
 const { outpost, runtime } = startOutpost({ latency: 400 });

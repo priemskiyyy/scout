@@ -1,6 +1,5 @@
-import type { ParentComponent } from "solid-js";
-
 import type { Tone } from "examples/shared/ui/types/Tone";
+import type { ParentComponent } from "solid-js";
 import { Badge } from "src/components/Badge/Badge";
 import { BaseIcon } from "src/components/BaseIcon/BaseIcon";
 

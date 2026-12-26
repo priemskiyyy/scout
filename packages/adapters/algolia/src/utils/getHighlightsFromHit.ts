@@ -1,5 +1,4 @@
 import type { HighlightFragment, HighlightMarkers } from "@priemskiyyy/scout";
-
 import type { AlgoliaHit } from "src/types/AlgoliaHit";
 import { getHighlightFragmentsFromResult } from "src/utils/getHighlightFragmentsFromResult";
 

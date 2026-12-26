@@ -1,6 +1,3 @@
-import type React from "react";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
-
 import { ACCURACY_LABELS } from "examples/shared/outpost/constants/labels";
 import {
   PROFILE_OPTIONS,
@@ -13,6 +10,8 @@ import type { SortName } from "examples/shared/outpost/types/SortName";
 import type { StoreResult } from "examples/shared/outpost/types/StoreResult";
 import type { StoreState } from "examples/shared/outpost/types/StoreState";
 import { ACCURACY_TONES } from "examples/shared/ui/constants/tones";
+import type React from "react";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { Badge } from "src/components/Badge/Badge";
 import { Chip } from "src/components/Chip/Chip";
 import { SegmentedControl } from "src/components/SegmentedControl/SegmentedControl";

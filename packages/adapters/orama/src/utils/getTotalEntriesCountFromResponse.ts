@@ -1,5 +1,4 @@
 import type { SearchTotal } from "@priemskiyyy/scout";
-
 import type { OramaResponse } from "src/types/OramaResponse";
 
 /**

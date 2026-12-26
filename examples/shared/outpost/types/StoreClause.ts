@@ -1,5 +1,4 @@
 import type { FilterExpression, FilterFields } from "@priemskiyyy/scout";
-
 import type { StoreShape } from "examples/shared/outpost/types/StoreShape";
 
 /**

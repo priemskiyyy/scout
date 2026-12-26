@@ -1,6 +1,5 @@
 import type React from "react";
 import { StyleSheet, TextInput, View } from "react-native";
-
 import { Button } from "src/components/Button/Button";
 import { COLORS } from "src/utils/constants/colors";
 

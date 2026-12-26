@@ -4,14 +4,13 @@ import type {
   AdapterSort,
   FilterExpression,
 } from "@priemskiyyy/scout";
-import { expect, test } from "vitest";
-
 import { algolia } from "src/algolia";
 import { createAlgoliaFake, productIndex } from "src/algolia.fixture";
 import type { AlgoliaFakeOptions } from "src/algolia.fixture";
 import type { AlgoliaAdapterOptions } from "src/types/AlgoliaAdapterOptions";
 import type { AlgoliaSearchClient } from "src/types/AlgoliaSearchClient";
 import type { AlgoliaSearchOptions } from "src/types/AlgoliaSearchOptions";
+import { expect, test } from "vitest";
 
 type AdapterOverrides = Partial<
   Pick<AlgoliaAdapterOptions, "cache" | "paginationLimitedTo">

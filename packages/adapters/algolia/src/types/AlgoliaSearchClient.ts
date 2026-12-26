@@ -1,5 +1,5 @@
-import type { AlgoliaSearchProps } from "src/types/AlgoliaSearchProps";
 import type { AlgoliaRequestOptions } from "src/types/AlgoliaRequestOptions";
+import type { AlgoliaSearchProps } from "src/types/AlgoliaSearchProps";
 import type { AlgoliaSearchResponse } from "src/types/AlgoliaSearchResponse";
 
 /**

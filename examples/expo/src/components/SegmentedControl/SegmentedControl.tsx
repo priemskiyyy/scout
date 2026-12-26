@@ -1,6 +1,5 @@
-import { Pressable, StyleSheet, Text, View } from "react-native";
-
 import type { Option } from "examples/shared/outpost/types/Option";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 import { COLORS } from "src/utils/constants/colors";
 
 type SegmentedControlProps<T extends string | number> = {

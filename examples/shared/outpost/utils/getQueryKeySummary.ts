@@ -1,5 +1,4 @@
 import type { QueryKey } from "@tanstack/react-query";
-
 import type { QueryKeySummary } from "examples/shared/outpost/types/QueryKeySummary";
 
 /**

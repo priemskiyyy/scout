@@ -1,5 +1,4 @@
 import type { HighlightPart } from "@priemskiyyy/scout";
-
 import type { FuseMatch } from "src/types/FuseMatch";
 
 // Fuse reports UTF-16 offsets, so a range edge between the two halves of a

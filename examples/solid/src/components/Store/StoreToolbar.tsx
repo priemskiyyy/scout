@@ -1,6 +1,3 @@
-import { For, Show } from "solid-js";
-import type { Component } from "solid-js";
-
 import { ACCURACY_LABELS } from "examples/shared/outpost/constants/labels";
 import {
   PROFILE_OPTIONS,
@@ -15,6 +12,8 @@ import { ICONS } from "examples/shared/ui/constants/icons";
 import { ACCURACY_TONES } from "examples/shared/ui/constants/tones";
 import { buttonStyles } from "examples/shared/ui/styles/buttonStyles";
 import { FIELD_CLASS_NAME } from "examples/shared/ui/styles/fieldStyles";
+import type { Component } from "solid-js";
+import { For, Show } from "solid-js";
 import { Badge } from "src/components/Badge/Badge";
 import { BaseIcon } from "src/components/BaseIcon/BaseIcon";
 import { SegmentedControl } from "src/components/SegmentedControl/SegmentedControl";

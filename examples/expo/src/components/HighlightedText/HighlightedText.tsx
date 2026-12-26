@@ -2,7 +2,6 @@ import type { HighlightFragment } from "@priemskiyyy/scout";
 import type React from "react";
 import type { StyleProp, TextStyle } from "react-native";
 import { StyleSheet, Text } from "react-native";
-
 import { COLORS } from "src/utils/constants/colors";
 
 type HighlightedTextProps = {

@@ -1,8 +1,8 @@
-import { ScoutError } from "src/utils/ScoutError";
 import type { FilterExpression } from "src/types/FilterExpression";
 import type { FilterFields } from "src/types/FilterFields";
 import type { FilterValue } from "src/types/FilterValue";
 import type { IndexShape } from "src/types/IndexShape";
+import { ScoutError } from "src/utils/ScoutError";
 
 // Every operator exists at runtime; the type of `FilterFields` is what decides
 // which ones a given field offers. Each takes the widest value any field could

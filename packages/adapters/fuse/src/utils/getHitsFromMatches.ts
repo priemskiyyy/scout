@@ -2,7 +2,6 @@ import type {
   AdapterSearchHit,
   AdapterSearchRequest,
 } from "@priemskiyyy/scout";
-
 import type { FuseHit } from "src/types/FuseHit";
 import { getHighlightsFromHit } from "src/utils/getHighlightsFromHit";
 

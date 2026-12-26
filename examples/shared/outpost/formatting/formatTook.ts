@@ -1,5 +1,4 @@
 import type { SearchResult } from "@priemskiyyy/scout";
-
 import { formatDuration } from "examples/shared/outpost/formatting/formatDuration";
 
 /** How long a search took, and who measured it. */

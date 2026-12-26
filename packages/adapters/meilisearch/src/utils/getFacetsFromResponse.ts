@@ -1,5 +1,4 @@
 import type { AdapterFacet } from "@priemskiyyy/scout";
-
 import type { MeilisearchSearchResponse } from "src/types/MeilisearchSearchResponse";
 
 /**

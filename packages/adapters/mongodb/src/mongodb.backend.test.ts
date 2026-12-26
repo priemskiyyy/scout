@@ -1,11 +1,10 @@
+import { setTimeout } from "node:timers/promises";
 import { testSearchAdapter } from "@priemskiyyy/scout/testing";
 import { MongoClient } from "mongodb";
-import { setTimeout } from "node:timers/promises";
-import { afterAll, beforeAll } from "vitest";
-
 import { mongodb } from "src/mongodb";
 import { createMongoFake, productIndex } from "src/mongodb.fixture";
 import type { MongoFakeProduct } from "src/mongodb.fixture";
+import { afterAll, beforeAll } from "vitest";
 
 // The collection is seeded with the fake's own corpus, so the conformance
 // suite checks the same documents here that the fake answers with elsewhere.

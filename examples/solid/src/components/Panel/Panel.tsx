@@ -1,7 +1,6 @@
 import clsx from "clsx";
-import type { JSX, ParentComponent } from "solid-js";
-
 import { CARD_CLASS_NAME } from "examples/shared/ui/styles/cardStyles";
+import type { JSX, ParentComponent } from "solid-js";
 import { IconTile } from "src/components/IconTile/IconTile";
 
 type PanelProps = {

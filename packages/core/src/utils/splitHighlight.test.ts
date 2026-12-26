@@ -1,5 +1,5 @@
-import { expect, test } from "vitest";
 import { splitHighlight } from "src/utils/splitHighlight";
+import { expect, test } from "vitest";
 
 const MARKERS = { open: "[o]", close: "[c]" };
 

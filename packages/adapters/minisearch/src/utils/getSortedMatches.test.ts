@@ -1,8 +1,7 @@
 import type { AdapterSort } from "@priemskiyyy/scout";
-import { expect, test } from "vitest";
-
 import { PRODUCTS } from "src/minisearch.fixture";
 import { getSortedMatches } from "src/utils/getSortedMatches";
+import { expect, test } from "vitest";
 
 type Match = { readonly id: string; readonly document: unknown };
 

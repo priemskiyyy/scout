@@ -1,5 +1,4 @@
 import type { SearchAdapter } from "@priemskiyyy/scout";
-
 import type { AlgoliaHit } from "src/types/AlgoliaHit";
 import type { AlgoliaSearchClient } from "src/types/AlgoliaSearchClient";
 import type { AlgoliaSearchOptions } from "src/types/AlgoliaSearchOptions";

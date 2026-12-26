@@ -1,10 +1,9 @@
 import { Scout, ScoutError } from "@priemskiyyy/scout";
 import type { AdapterSearchRequest } from "@priemskiyyy/scout";
-import { expect, test } from "vitest";
-
 import { http } from "src/http";
 import { createSearchBackend, productIndex } from "src/http.fixture";
 import type { FixtureBackendOptions } from "src/http.fixture";
+import { expect, test } from "vitest";
 
 const getRequest = (
   overrides: Partial<AdapterSearchRequest<unknown>> = {},

@@ -1,5 +1,4 @@
 import type { SearchTotal } from "@priemskiyyy/scout";
-
 import type { ElasticSearchResponseBody } from "src/types/ElasticSearchResponseBody";
 import { isPartialResponse } from "src/utils/isPartialResponse";
 

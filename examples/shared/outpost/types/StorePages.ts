@@ -1,5 +1,4 @@
 import type { InfiniteData } from "@tanstack/query-core";
-
 import type { StoreResult } from "examples/shared/outpost/types/StoreResult";
 
 /**

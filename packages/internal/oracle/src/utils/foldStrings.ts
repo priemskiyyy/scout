@@ -1,5 +1,4 @@
 import type { FilterExpression, FilterValue } from "@priemskiyyy/scout";
-
 import type { OracleDocument } from "src/types/OracleDocument";
 
 type Fold = (text: string) => string;

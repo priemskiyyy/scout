@@ -3,11 +3,10 @@ import type {
   FilterExpression,
 } from "@priemskiyyy/scout";
 import MiniSearch from "minisearch";
-import { expect, test } from "vitest";
-
 import { createProductIndex } from "src/minisearch.fixture";
 import type { MiniSearchProfile } from "src/types/MiniSearchProfile";
 import { getSearchOptions } from "src/utils/getSearchOptions";
+import { expect, test } from "vitest";
 
 const getRequest = (
   overrides: Partial<AdapterSearchRequest<MiniSearchProfile>> = {},

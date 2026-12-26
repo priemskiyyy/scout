@@ -1,11 +1,10 @@
 import { flattenHits } from "@priemskiyyy/scout-tanstack-query";
-import { For, Show } from "solid-js";
-import type { Component } from "solid-js";
-
 import type { SearchStatus } from "examples/shared/outpost/types/SearchStatus";
 import type { StoreState } from "examples/shared/outpost/types/StoreState";
 import { ICONS } from "examples/shared/ui/constants/icons";
 import { buttonStyles } from "examples/shared/ui/styles/buttonStyles";
+import type { Component } from "solid-js";
+import { For, Show } from "solid-js";
 import { EmptyState } from "src/components/EmptyState/EmptyState";
 import { LoadMore } from "src/components/Store/LoadMore";
 import { ResultCard } from "src/components/Store/ResultCard";

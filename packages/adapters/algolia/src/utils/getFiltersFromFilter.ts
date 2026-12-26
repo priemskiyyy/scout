@@ -4,7 +4,6 @@ import type {
   FilterExpression,
   FilterValue,
 } from "@priemskiyyy/scout";
-
 import { assertUnreachable } from "src/utils/assertUnreachable";
 import { BARE_ATTRIBUTE, TAGS_ATTRIBUTE } from "src/utils/constants/filters";
 

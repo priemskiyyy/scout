@@ -8,9 +8,8 @@ import { meilisearch } from "@priemskiyyy/scout-meilisearch";
 import { mongodb } from "@priemskiyyy/scout-mongodb";
 import { opensearch } from "@priemskiyyy/scout-opensearch";
 import { typesense } from "@priemskiyyy/scout-typesense";
-
+import { HOSTILE_BRAND } from "examples/shared/outpost/constants/dialects";
 import { formatError } from "examples/shared/outpost/formatting/formatError";
-import { createProductIndex } from "examples/shared/outpost/utils/createProductIndex";
 import type { DialectId } from "examples/shared/outpost/types/DialectId";
 import type { StoreSearch } from "examples/shared/outpost/types/StoreSearch";
 import type { StoreShape } from "examples/shared/outpost/types/StoreShape";
@@ -19,7 +18,7 @@ import type { Translation } from "examples/shared/outpost/types/Translation";
 import type { TranslationVariant } from "examples/shared/outpost/types/TranslationVariant";
 import { assertUnreachable } from "examples/shared/outpost/utils/assertUnreachable";
 import { buildStoreSearch } from "examples/shared/outpost/utils/buildStoreSearch";
-import { HOSTILE_BRAND } from "examples/shared/outpost/constants/dialects";
+import { createProductIndex } from "examples/shared/outpost/utils/createProductIndex";
 
 // An empty answer in each engine's own shape, so the adapter can finish.
 const EMPTY_ELASTIC_BODY: ElasticsearchSearchResponse = {

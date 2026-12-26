@@ -2,7 +2,6 @@ import type {
   AdapterSearchHit,
   AdapterSearchRequest,
 } from "@priemskiyyy/scout";
-
 import type { MiniSearchResult } from "src/types/MiniSearchResult";
 
 /**

@@ -3,13 +3,12 @@ import type {
   AdapterSearchRequest,
   FilterExpression,
 } from "@priemskiyyy/scout";
-import { expect, test } from "vitest";
-
 import type { TypesenseSearchClient } from "src/types/TypesenseSearchClient";
 import type { TypesenseSearchOptions } from "src/types/TypesenseSearchOptions";
 import { typesense } from "src/typesense";
 import { createTypesenseFake, productIndex } from "src/typesense.fixture";
 import type { TypesenseFakeOptions } from "src/typesense.fixture";
+import { expect, test } from "vitest";
 
 const setup = (options: TypesenseFakeOptions = {}) => {
   const fake = createTypesenseFake(options);

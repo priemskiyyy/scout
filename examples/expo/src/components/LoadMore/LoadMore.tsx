@@ -1,8 +1,7 @@
-import type React from "react";
-import { StyleSheet, Text, View } from "react-native";
-
 import { formatShown } from "examples/shared/outpost/formatting/formatShown";
 import type { StoreResult } from "examples/shared/outpost/types/StoreResult";
+import type React from "react";
+import { StyleSheet, Text, View } from "react-native";
 import { Button } from "src/components/Button/Button";
 import { COLORS } from "src/utils/constants/colors";
 

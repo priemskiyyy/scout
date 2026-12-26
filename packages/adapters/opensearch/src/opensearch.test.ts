@@ -1,13 +1,12 @@
 import { Scout } from "@priemskiyyy/scout";
 import type { AdapterSearchRequest } from "@priemskiyyy/scout";
 import type { ElasticSearchOptions } from "@priemskiyyy/scout-elastic-dsl";
-import { expect, test, vi } from "vitest";
-
 import { opensearch } from "src/opensearch";
 import { createOpenSearchFake, productIndex } from "src/opensearch.fixture";
 import type { OpenSearchFakeOptions } from "src/opensearch.fixture";
 import type { OpenSearchAdapterOptions } from "src/types/OpenSearchAdapterOptions";
 import type { OpenSearchSearchClient } from "src/types/OpenSearchSearchClient";
+import { expect, test, vi } from "vitest";
 
 type Settings = Omit<OpenSearchAdapterOptions, "client" | "index">;
 

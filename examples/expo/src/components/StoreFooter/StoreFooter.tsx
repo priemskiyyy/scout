@@ -1,10 +1,9 @@
-import type React from "react";
-import { StyleSheet, View } from "react-native";
-
 import type { CatalogueBackend } from "examples/shared/outpost/types/CatalogueBackend";
 import type { SearchStatus } from "examples/shared/outpost/types/SearchStatus";
 import type { StoreResult } from "examples/shared/outpost/types/StoreResult";
 import type { StoreState } from "examples/shared/outpost/types/StoreState";
+import type React from "react";
+import { StyleSheet, View } from "react-native";
 import { Lab } from "src/components/Lab/Lab";
 import { LatestSearch } from "src/components/LatestSearch/LatestSearch";
 import { LoadMore } from "src/components/LoadMore/LoadMore";

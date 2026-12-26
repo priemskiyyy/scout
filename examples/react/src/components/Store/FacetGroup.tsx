@@ -1,10 +1,9 @@
 import type { SearchFacet } from "@priemskiyyy/scout";
-import type React from "react";
-
 import { formatFacetCount } from "examples/shared/outpost/formatting/formatFacetCount";
+import type { FacetOption } from "examples/shared/outpost/types/FacetOption";
 import { checkStyles } from "examples/shared/ui/styles/checkStyles";
 import { LEGEND_CLASS_NAME } from "examples/shared/ui/styles/legendStyles";
-import type { FacetOption } from "examples/shared/outpost/types/FacetOption";
+import type React from "react";
 
 type FacetGroupProps = {
   title: string;

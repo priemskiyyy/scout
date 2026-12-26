@@ -1,8 +1,7 @@
-import type React from "react";
-import { StyleSheet, Text, View } from "react-native";
-
 import type { SearchStatus } from "examples/shared/outpost/types/SearchStatus";
 import type { StoreState } from "examples/shared/outpost/types/StoreState";
+import type React from "react";
+import { StyleSheet, Text, View } from "react-native";
 import { Button } from "src/components/Button/Button";
 import { EmptyState } from "src/components/EmptyState/EmptyState";
 import { StoreProblem } from "src/components/StoreProblem/StoreProblem";

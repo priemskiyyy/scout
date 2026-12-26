@@ -1,9 +1,8 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-
 import { QUERY_DEFAULTS } from "examples/shared/outpost/constants/queryDefaults";
 import { startOutpost } from "examples/shared/outpost/utils/startOutpost";
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
 import { Application } from "src/Application";
 import "src/styles.css";
 

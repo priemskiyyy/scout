@@ -1,18 +1,17 @@
 import { queryOptions } from "@priemskiyyy/scout-tanstack-query";
 import { useQuery } from "@tanstack/react-query";
+import { ENGINE_GUIDES } from "examples/shared/outpost/constants/engines";
+import type { EngineId } from "examples/shared/outpost/types/EngineId";
+import type { StoreSearch } from "examples/shared/outpost/types/StoreSearch";
+import { getEngineOutcome } from "examples/shared/outpost/utils/getEngineOutcome";
+import { buttonStyles } from "examples/shared/ui/styles/buttonStyles";
+import { chipStyles } from "examples/shared/ui/styles/chipStyles";
 import type React from "react";
-
 import { Badge } from "src/components/Badge/Badge";
 import { EngineOutcomeView } from "src/components/Engines/EngineOutcomeView";
 import { IconTile } from "src/components/IconTile/IconTile";
-import { buttonStyles } from "examples/shared/ui/styles/buttonStyles";
-import { chipStyles } from "examples/shared/ui/styles/chipStyles";
-import type { EngineId } from "examples/shared/outpost/types/EngineId";
 import type { StoreQuery } from "src/types/StoreQuery";
-import type { StoreSearch } from "examples/shared/outpost/types/StoreSearch";
-import { ENGINE_GUIDES } from "examples/shared/outpost/constants/engines";
 import { ENGINE_ICONS } from "src/utils/constants/icons";
-import { getEngineOutcome } from "examples/shared/outpost/utils/getEngineOutcome";
 
 type EngineCardProps = {
   engine: EngineId;

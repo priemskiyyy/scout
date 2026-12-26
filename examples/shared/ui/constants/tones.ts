@@ -1,11 +1,10 @@
 import type { ScoutErrorCode, SearchTotal } from "@priemskiyyy/scout";
-
 import type { FacetCountsNote } from "examples/shared/outpost/types/FacetCountsNote";
 import type { RequestOutcome } from "examples/shared/outpost/types/RequestOutcome";
 import type { SearchProblemCode } from "examples/shared/outpost/types/SearchProblemCode";
 import type { SearchStatus } from "examples/shared/outpost/types/SearchStatus";
-import type { Tone } from "examples/shared/ui/types/Tone";
 import type { Translation } from "examples/shared/outpost/types/Translation";
+import type { Tone } from "examples/shared/ui/types/Tone";
 
 export const ACCURACY_TONES: Record<SearchTotal["accuracy"], Tone> = {
   exact: "positive",

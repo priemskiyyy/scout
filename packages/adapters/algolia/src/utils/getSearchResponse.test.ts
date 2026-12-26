@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import type { AlgoliaSearchClient } from "src/types/AlgoliaSearchClient";
 import { getSearchResponse } from "src/utils/getSearchResponse";
+import { expect, test } from "vitest";
 
 const getClient = (calls: string[]): AlgoliaSearchClient => ({
   searchSingleIndex: async () => {

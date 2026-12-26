@@ -35,6 +35,9 @@ the file you touch.
   to be accepted.
 - TypeScript 6 and 7 both have to accept the code, and no type may be `any`, also
   when nobody wrote it: `pnpm test:any` finds what TypeScript inferred.
+- `ASSAY_CANON=<checkout> pnpm lint:canon` runs Canon, the ESLint preset of the
+  owner. A rule that does not fit is switched off in `scripts/lint-canon.mjs`
+  with its reason.
 - A new test is watched failing before it is trusted. A new guard gets a mistake
   in `scripts/mutants.mjs`, which a test has to notice.
 - After an upgrade, look for a second copy of React, Vue, Svelte or Vitest in

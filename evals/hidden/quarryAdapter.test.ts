@@ -1,8 +1,7 @@
 import type { FilterExpression } from "@priemskiyyy/scout";
 import { matchesFilter } from "@priemskiyyy/scout/adapter";
-import { expect, test } from "vitest";
-
 import { findIds, open, RECORDS } from "hidden/world";
+import { expect, test } from "vitest";
 
 const VALUES: Readonly<Record<string, readonly (string | number | boolean)[]>> =
   {

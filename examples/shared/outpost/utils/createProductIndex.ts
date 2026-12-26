@@ -1,5 +1,4 @@
 import { index } from "@priemskiyyy/scout";
-
 import { ProductSchema } from "examples/shared/outpost/constants/productSchema";
 import type { ValidationMode } from "examples/shared/outpost/types/ValidationMode";
 

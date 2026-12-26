@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getFacetsFromResponse } from "src/utils/getFacetsFromResponse";
+import { expect, test } from "vitest";
 
 const BRAND = { acme: 2, bolt: 1 };
 

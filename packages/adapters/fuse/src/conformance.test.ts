@@ -1,5 +1,4 @@
 import { testSearchAdapter } from "@priemskiyyy/scout/testing";
-
 import { fuse } from "src/fuse";
 import { createProductIndex, productIndex } from "src/fuse.fixture";
 

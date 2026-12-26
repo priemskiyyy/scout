@@ -1,5 +1,4 @@
 import { ScoutError } from "@priemskiyyy/scout";
-
 import type { OramaDatabase } from "src/types/OramaDatabase";
 import type { OramaSearchAdapter } from "src/types/OramaSearchAdapter";
 import type { OramaSearchAdapterOptions } from "src/types/OramaSearchAdapterOptions";

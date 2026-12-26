@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { createProductIndex } from "src/minisearch.fixture";
 import { getPageHitsFromMatches } from "src/utils/getPageHitsFromMatches";
+import { expect, test } from "vitest";
 
 const MATCHES = createProductIndex()
   .search("shoe")

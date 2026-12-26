@@ -9,7 +9,6 @@ import {
   getSearchBody,
   getTotalEntriesCountFromResponse,
 } from "@priemskiyyy/scout-elastic-dsl";
-
 import type { ElasticsearchAdapterOptions } from "src/types/ElasticsearchAdapterOptions";
 import type { ElasticsearchSearchAdapter } from "src/types/ElasticsearchSearchAdapter";
 

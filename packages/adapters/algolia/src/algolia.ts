@@ -1,6 +1,5 @@
 import { ScoutError } from "@priemskiyyy/scout";
 import { createHighlightMarkers } from "@priemskiyyy/scout/adapter";
-
 import type { AlgoliaAdapterOptions } from "src/types/AlgoliaAdapterOptions";
 import type { AlgoliaSearchAdapter } from "src/types/AlgoliaSearchAdapter";
 import { assertProfilesOmitReservedOptions } from "src/utils/assertProfilesOmitReservedOptions";

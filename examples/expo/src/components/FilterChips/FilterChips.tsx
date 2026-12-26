@@ -1,7 +1,3 @@
-import type React from "react";
-import type { ReactNode } from "react";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
-
 import {
   BRAND_OPTIONS,
   CATEGORY_OPTIONS,
@@ -17,6 +13,9 @@ import type { StoreState } from "examples/shared/outpost/types/StoreState";
 import { getActiveFilters } from "examples/shared/outpost/utils/getActiveFilters";
 import { getFacetCountsNote } from "examples/shared/outpost/utils/getFacetCountsNote";
 import { getRequestedFacet } from "examples/shared/outpost/utils/getRequestedFacet";
+import type { ReactNode } from "react";
+import type React from "react";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { Chip } from "src/components/Chip/Chip";
 import { COLORS } from "src/utils/constants/colors";
 

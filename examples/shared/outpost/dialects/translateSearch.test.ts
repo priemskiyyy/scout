@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { translateSearch } from "examples/shared/outpost/dialects/translateSearch";
 import { initialStoreState } from "examples/shared/outpost/state/storeReducer";
+import { expect, test } from "vitest";
 
 test("the store's search reaches every dialect, and MongoDB refuses a boolean facet", async () => {
   const translations = await translateSearch(initialStoreState, "store");

@@ -1,14 +1,13 @@
 import { CaretRight } from "@phosphor-icons/react";
 import clsx from "clsx";
-import type React from "react";
-import type { ReactNode } from "react";
-
 import { CODE_BLOCK_CLASS_NAME } from "examples/shared/ui/styles/codeStyles";
 import {
   codeBlockStyles,
   detailsStyles,
   summaryStyles,
 } from "examples/shared/ui/styles/detailsStyles";
+import type React from "react";
+import type { ReactNode } from "react";
 
 type CodeDetailsProps = {
   summary: string;

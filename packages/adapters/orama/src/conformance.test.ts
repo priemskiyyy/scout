@@ -1,6 +1,5 @@
 import { search } from "@orama/orama";
 import { testSearchAdapter } from "@priemskiyyy/scout/testing";
-
 import { orama } from "src/orama";
 import {
   createProductDatabase,

@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getPaginationParameters } from "src/utils/getPaginationParameters";
+import { expect, test } from "vitest";
 
 test("page mode asks for a page by its number and size", () => {
   expect(getPaginationParameters({ current: 2, size: 20 }, "page")).toEqual({

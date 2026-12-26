@@ -1,6 +1,5 @@
 import type { AdapterSearchRequest } from "@priemskiyyy/scout";
 import { matchesFilter } from "@priemskiyyy/scout/adapter";
-
 import type { MiniSearchOptions } from "src/types/MiniSearchOptions";
 import type { MiniSearchProfile } from "src/types/MiniSearchProfile";
 import type { MiniSearchSearchOptions } from "src/types/MiniSearchSearchOptions";

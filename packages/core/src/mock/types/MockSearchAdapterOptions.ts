@@ -1,5 +1,5 @@
-import type { AdapterSearchRequest } from "src/types/AdapterSearchRequest";
 import type { MockSearchResponse } from "src/mock/types/MockSearchResponse";
+import type { AdapterSearchRequest } from "src/types/AdapterSearchRequest";
 
 /**
  * Configures the mock's answers and its deliberate misbehavior.

@@ -1,19 +1,4 @@
 import { Scales } from "@phosphor-icons/react";
-import type React from "react";
-
-import { Badge } from "src/components/Badge/Badge";
-import { LabField } from "src/components/Lab/LabField";
-import { ClaimCard } from "src/components/Numbers/ClaimCard";
-import { ClaimLegend } from "src/components/Numbers/ClaimLegend";
-import { Panel } from "src/components/Panel/Panel";
-import { SegmentedControl } from "src/components/SegmentedControl/SegmentedControl";
-import { formatNextPage } from "examples/shared/outpost/formatting/formatNextPage";
-import { formatTotal } from "examples/shared/outpost/formatting/formatTotal";
-import { useValueStore } from "src/hooks/useValueStore";
-import { buttonStyles } from "examples/shared/ui/styles/buttonStyles";
-import type { CatalogueBackend } from "examples/shared/outpost/types/CatalogueBackend";
-import type { EngineId } from "examples/shared/outpost/types/EngineId";
-import type { StoreResult } from "examples/shared/outpost/types/StoreResult";
 import {
   ACCURACY_LABELS,
   ACCURACY_MEANINGS,
@@ -30,9 +15,23 @@ import {
   NEXT_PAGE_ORDER,
   PAGING_OPTIONS,
 } from "examples/shared/outpost/constants/numbers";
+import { formatNextPage } from "examples/shared/outpost/formatting/formatNextPage";
+import { formatTotal } from "examples/shared/outpost/formatting/formatTotal";
+import type { CatalogueBackend } from "examples/shared/outpost/types/CatalogueBackend";
+import type { EngineId } from "examples/shared/outpost/types/EngineId";
+import type { StoreResult } from "examples/shared/outpost/types/StoreResult";
 import { getFacetClaim } from "examples/shared/outpost/utils/getFacetClaim";
 import { getNextPageKind } from "examples/shared/outpost/utils/getNextPageKind";
 import { getRequestedFacet } from "examples/shared/outpost/utils/getRequestedFacet";
+import { buttonStyles } from "examples/shared/ui/styles/buttonStyles";
+import type React from "react";
+import { Badge } from "src/components/Badge/Badge";
+import { LabField } from "src/components/Lab/LabField";
+import { ClaimCard } from "src/components/Numbers/ClaimCard";
+import { ClaimLegend } from "src/components/Numbers/ClaimLegend";
+import { Panel } from "src/components/Panel/Panel";
+import { SegmentedControl } from "src/components/SegmentedControl/SegmentedControl";
+import { useValueStore } from "src/hooks/useValueStore";
 
 type NumbersPanelProps = {
   backend: CatalogueBackend;

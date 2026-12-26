@@ -1,7 +1,6 @@
+import { SEARCH_PRESETS } from "examples/shared/outpost/constants/store";
 import type React from "react";
 import { ScrollView, StyleSheet } from "react-native";
-
-import { SEARCH_PRESETS } from "examples/shared/outpost/constants/store";
 import { Chip } from "src/components/Chip/Chip";
 
 type SearchPresetsProps = {

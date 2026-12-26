@@ -1,6 +1,5 @@
 import { index } from "@priemskiyyy/scout";
 import type { StandardSchema } from "@priemskiyyy/scout";
-
 import type { MongoSearchCollection } from "src/types/MongoSearchCollection";
 import type { MongoSearchCompound } from "src/types/MongoSearchCompound";
 import type { MongoSearchExtras } from "src/types/MongoSearchExtras";

@@ -1,10 +1,9 @@
-import { For, Show } from "solid-js";
-import type { Component } from "solid-js";
-
 import type { StoreAction } from "examples/shared/outpost/types/StoreAction";
 import type { StoreState } from "examples/shared/outpost/types/StoreState";
 import { getActiveFilters } from "examples/shared/outpost/utils/getActiveFilters";
 import { ICONS } from "examples/shared/ui/constants/icons";
+import type { Component } from "solid-js";
+import { For, Show } from "solid-js";
 import { BaseIcon } from "src/components/BaseIcon/BaseIcon";
 
 type ActiveFiltersProps = {

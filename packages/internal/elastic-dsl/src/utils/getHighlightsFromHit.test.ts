@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getHighlightsFromHit } from "src/utils/getHighlightsFromHit";
+import { expect, test } from "vitest";
 
 const MARKERS = { open: "[open]", close: "[close]" };
 

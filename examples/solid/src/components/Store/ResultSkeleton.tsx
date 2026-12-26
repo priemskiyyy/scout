@@ -1,8 +1,7 @@
 import clsx from "clsx";
+import { CARD_CLASS_NAME } from "examples/shared/ui/styles/cardStyles";
 import { For } from "solid-js";
 import type { Component } from "solid-js";
-
-import { CARD_CLASS_NAME } from "examples/shared/ui/styles/cardStyles";
 
 const PLACEHOLDERS = [1, 2, 3, 4];
 

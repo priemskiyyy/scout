@@ -1,7 +1,4 @@
 import clsx from "clsx";
-import { Show } from "solid-js";
-import type { Component } from "solid-js";
-
 import { CATEGORY_LABELS } from "examples/shared/outpost/constants/labels";
 import { formatJson } from "examples/shared/outpost/formatting/formatJson";
 import { formatPrice } from "examples/shared/outpost/formatting/formatPrice";
@@ -10,6 +7,8 @@ import type { StoreHit } from "examples/shared/outpost/types/StoreHit";
 import { getRequestedHighlight } from "examples/shared/outpost/utils/getRequestedHighlight";
 import { CATEGORY_ICONS, ICONS } from "examples/shared/ui/constants/icons";
 import { CARD_CLASS_NAME } from "examples/shared/ui/styles/cardStyles";
+import type { Component } from "solid-js";
+import { Show } from "solid-js";
 import { Badge } from "src/components/Badge/Badge";
 import { BaseIcon } from "src/components/BaseIcon/BaseIcon";
 import { CodeDetails } from "src/components/Code/CodeDetails";

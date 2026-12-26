@@ -1,5 +1,5 @@
-import type { AlgoliaHit } from "src/types/AlgoliaHit";
 import type { AlgoliaExhaustive } from "src/types/AlgoliaExhaustive";
+import type { AlgoliaHit } from "src/types/AlgoliaHit";
 
 /**
  * The part of an Algolia search response this adapter reads. Every field is

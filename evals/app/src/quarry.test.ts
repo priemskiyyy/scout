@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { createQuarry } from "src/quarry";
+import { expect, test } from "vitest";
 
 test("Quarry finds what its language says", async () => {
   const quarry = createQuarry({

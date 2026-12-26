@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import type { SearchTotal } from "src/types/SearchTotal";
 import { getSearchPage } from "src/utils/internal/getSearchPage";
+import { expect, test } from "vitest";
 
 const exact = (value: number): SearchTotal => ({
   value,

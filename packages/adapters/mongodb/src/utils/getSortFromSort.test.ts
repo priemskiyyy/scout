@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getSortFromSort } from "src/utils/getSortFromSort";
+import { expect, test } from "vitest";
 
 test("each field sorts 1 ascending and -1 descending, in priority order", () => {
   const sort = getSortFromSort({

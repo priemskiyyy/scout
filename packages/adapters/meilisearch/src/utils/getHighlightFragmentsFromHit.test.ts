@@ -1,7 +1,6 @@
 import { createHighlightMarkers } from "@priemskiyyy/scout/adapter";
-import { expect, test } from "vitest";
-
 import { getHighlightFragmentsFromHit } from "src/utils/getHighlightFragmentsFromHit";
+import { expect, test } from "vitest";
 
 const MARKERS = createHighlightMarkers();
 const { open, close } = MARKERS;

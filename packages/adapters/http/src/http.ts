@@ -1,5 +1,4 @@
 import { ScoutError } from "@priemskiyyy/scout";
-
 import type { HttpAdapter } from "src/types/HttpAdapter";
 import type { HttpAdapterOptions } from "src/types/HttpAdapterOptions";
 import { getFacetsFromResponse } from "src/utils/getFacetsFromResponse";

@@ -1,5 +1,4 @@
 import type { FilterValue } from "@priemskiyyy/scout";
-
 import type { MongoSearchCompound } from "src/types/MongoSearchCompound";
 
 /**

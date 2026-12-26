@@ -1,9 +1,8 @@
 import { index, Scout } from "@priemskiyyy/scout";
 import type { FilterExpression, StandardSchema } from "@priemskiyyy/scout";
+import { typesense } from "src/typesense";
 import { Client } from "typesense";
 import { afterAll, beforeAll, expect, test } from "vitest";
-
-import { typesense } from "src/typesense";
 
 // What the conformance corpus does not hold: values that Typesense's own
 // quoting trips over, and documents whose fields are lists or missing.

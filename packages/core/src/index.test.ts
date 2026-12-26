@@ -1,11 +1,10 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { expect, test } from "vitest";
-
 import * as adapter from "src/adapter";
 import * as root from "src/index";
 import * as mock from "src/mock";
 import * as testing from "src/testing";
+import { expect, test } from "vitest";
 
 // The published surface, pinned. Adding a line here is a deliberate act; an
 // export appearing without one is an accident that would otherwise ship.

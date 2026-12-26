@@ -1,16 +1,4 @@
 import { Eraser } from "@phosphor-icons/react";
-import type React from "react";
-
-import { FacetGroup } from "src/components/Store/FacetGroup";
-import { formatFacetCount } from "examples/shared/outpost/formatting/formatFacetCount";
-import { checkStyles } from "examples/shared/ui/styles/checkStyles";
-import { LEGEND_CLASS_NAME } from "examples/shared/ui/styles/legendStyles";
-import { dotStyles } from "examples/shared/ui/styles/dotStyles";
-import type { Brand } from "examples/shared/outpost/types/Brand";
-import type { Category } from "examples/shared/outpost/types/Category";
-import type { PriceBand } from "examples/shared/outpost/types/PriceBand";
-import type { StoreResult } from "examples/shared/outpost/types/StoreResult";
-import type { StoreState } from "examples/shared/outpost/types/StoreState";
 import {
   BRAND_OPTIONS,
   CATEGORY_OPTIONS,
@@ -18,9 +6,20 @@ import {
 } from "examples/shared/outpost/constants/filters";
 import { FACET_NOTES } from "examples/shared/outpost/constants/labels";
 import { PRICE_BAND_OPTIONS } from "examples/shared/outpost/constants/store";
-import { FACET_NOTE_TONES } from "examples/shared/ui/constants/tones";
+import { formatFacetCount } from "examples/shared/outpost/formatting/formatFacetCount";
+import type { Brand } from "examples/shared/outpost/types/Brand";
+import type { Category } from "examples/shared/outpost/types/Category";
+import type { PriceBand } from "examples/shared/outpost/types/PriceBand";
+import type { StoreResult } from "examples/shared/outpost/types/StoreResult";
+import type { StoreState } from "examples/shared/outpost/types/StoreState";
 import { getFacetCountsNote } from "examples/shared/outpost/utils/getFacetCountsNote";
 import { getRequestedFacet } from "examples/shared/outpost/utils/getRequestedFacet";
+import { FACET_NOTE_TONES } from "examples/shared/ui/constants/tones";
+import { checkStyles } from "examples/shared/ui/styles/checkStyles";
+import { dotStyles } from "examples/shared/ui/styles/dotStyles";
+import { LEGEND_CLASS_NAME } from "examples/shared/ui/styles/legendStyles";
+import type React from "react";
+import { FacetGroup } from "src/components/Store/FacetGroup";
 
 type FilterPanelProps = {
   state: StoreState;

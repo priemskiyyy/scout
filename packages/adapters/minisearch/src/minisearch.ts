@@ -1,5 +1,4 @@
 import { ScoutError } from "@priemskiyyy/scout";
-
 import type { MiniSearchAdapter } from "src/types/MiniSearchAdapter";
 import type { MiniSearchOptions } from "src/types/MiniSearchOptions";
 import { RESERVED_OPTIONS } from "src/utils/constants/parameters";

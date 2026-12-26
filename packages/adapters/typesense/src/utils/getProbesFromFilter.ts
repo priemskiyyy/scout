@@ -1,5 +1,4 @@
 import type { FilterExpression } from "@priemskiyyy/scout";
-
 import type { TypesenseProbe } from "src/types/TypesenseProbe";
 import { assertUnreachable } from "src/utils/assertUnreachable";
 import { getQuotedValue } from "src/utils/getQuotedValue";

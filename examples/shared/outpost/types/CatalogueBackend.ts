@@ -3,7 +3,6 @@ import type {
   ScoutWireRefusal,
   ScoutWireResponse,
 } from "@priemskiyyy/scout-http";
-
 import type { BackendState } from "examples/shared/outpost/types/BackendState";
 import type { EventLog } from "examples/shared/outpost/types/EventLog";
 import type { NetworkRequest } from "examples/shared/outpost/types/NetworkRequest";

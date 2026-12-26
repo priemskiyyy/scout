@@ -1,5 +1,4 @@
 import type { AdapterSearchHit, HighlightMarkers } from "@priemskiyyy/scout";
-
 import type { TypesenseHit } from "src/types/TypesenseHit";
 import type { TypesenseSearchResponse } from "src/types/TypesenseSearchResponse";
 import { getHighlightsFromHit } from "src/utils/getHighlightsFromHit";

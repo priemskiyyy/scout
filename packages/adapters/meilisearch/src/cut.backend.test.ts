@@ -1,9 +1,8 @@
 import { index, Scout } from "@priemskiyyy/scout";
 import type { StandardSchema } from "@priemskiyyy/scout";
 import { Meilisearch } from "meilisearch";
-import { afterAll, beforeAll, expect, test } from "vitest";
-
 import { meilisearch } from "src/meilisearch";
+import { afterAll, beforeAll, expect, test } from "vitest";
 
 type Label = { id: string; label: string };
 

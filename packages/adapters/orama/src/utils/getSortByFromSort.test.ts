@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { createProductDatabase, searchProducts } from "src/orama.fixture";
 import { getSortByFromSort } from "src/utils/getSortByFromSort";
+import { expect, test } from "vitest";
 
 const db = createProductDatabase();
 

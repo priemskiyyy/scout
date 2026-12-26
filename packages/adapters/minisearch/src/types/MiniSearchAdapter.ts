@@ -1,5 +1,4 @@
 import type { SearchAdapter } from "@priemskiyyy/scout";
-
 import type { MiniSearchIndex } from "src/types/MiniSearchIndex";
 import type { MiniSearchProfile } from "src/types/MiniSearchProfile";
 import type { MiniSearchResult } from "src/types/MiniSearchResult";

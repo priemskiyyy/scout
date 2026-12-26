@@ -1,6 +1,5 @@
-import Fuse from "fuse.js";
-
 import { PRODUCTS } from "examples/shared/outpost/constants/products";
+import Fuse from "fuse.js";
 
 /**
  * The catalogue as a Fuse.js index. `includeMatches` is what lets the adapter

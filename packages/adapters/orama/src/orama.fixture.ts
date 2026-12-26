@@ -1,7 +1,6 @@
 import { create, insert, search } from "@orama/orama";
 import { index } from "@priemskiyyy/scout";
 import type { StandardSchema } from "@priemskiyyy/scout";
-
 import type { OramaResponse } from "src/types/OramaResponse";
 import type { OramaSearchParams } from "src/types/OramaSearchParams";
 import type { OramaSearchProfile } from "src/types/OramaSearchProfile";

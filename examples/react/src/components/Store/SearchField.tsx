@@ -1,8 +1,7 @@
 import { MagnifyingGlass, Stop, X } from "@phosphor-icons/react";
 import clsx from "clsx";
-import type React from "react";
-
 import { buttonStyles } from "examples/shared/ui/styles/buttonStyles";
+import type React from "react";
 
 type SearchFieldProps = {
   value: string;

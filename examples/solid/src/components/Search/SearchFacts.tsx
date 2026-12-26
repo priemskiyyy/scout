@@ -1,5 +1,3 @@
-import type { Component } from "solid-js";
-
 import {
   ACCURACY_LABELS,
   ACCURACY_MEANINGS,
@@ -12,6 +10,7 @@ import { formatTotal } from "examples/shared/outpost/formatting/formatTotal";
 import type { FacetCountsNote } from "examples/shared/outpost/types/FacetCountsNote";
 import type { StoreResult } from "examples/shared/outpost/types/StoreResult";
 import { ACCURACY_TONES } from "examples/shared/ui/constants/tones";
+import type { Component } from "solid-js";
 import { Badge } from "src/components/Badge/Badge";
 
 type SearchFactsProps = { latest: StoreResult; note: FacetCountsNote };

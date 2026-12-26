@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getTotalEntriesCountFromResponse } from "src/utils/getTotalEntriesCountFromResponse";
+import { expect, test } from "vitest";
 
 test("a count Typesense finished is exact", () => {
   expect(getTotalEntriesCountFromResponse({ found: 3, page: 1 })).toEqual({

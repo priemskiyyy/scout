@@ -1,11 +1,10 @@
-import { expect, test } from "vitest";
-
 import { createMockSearchAdapter } from "src/mock/createMockSearchAdapter";
 import type { MockSearchResponse } from "src/mock/types/MockSearchResponse";
 import { testSearchAdapter } from "src/testing/testSearchAdapter";
 import type { AdapterSearchRequest } from "src/types/AdapterSearchRequest";
 import { product } from "src/utils/internal/testSchema.fixture";
 import { productIndex } from "src/utils/internal/testScout.fixture";
+import { expect, test } from "vitest";
 
 const REQUEST: AdapterSearchRequest<Readonly<Record<string, unknown>>> = {
   index: "products",

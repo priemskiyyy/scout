@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { index } from "src/utils/defineIndex";
 import { ProductSchema } from "src/utils/internal/testSchema.fixture";
+import { expect, test } from "vitest";
 
 test("the built-in sort and profile come first, and declared ones resolve to their fields", () => {
   const products = index({

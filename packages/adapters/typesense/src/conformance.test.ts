@@ -1,5 +1,4 @@
 import { testSearchAdapter } from "@priemskiyyy/scout/testing";
-
 import { typesense } from "src/typesense";
 import { createTypesenseFake, productIndex } from "src/typesense.fixture";
 

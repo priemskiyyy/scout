@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { isPartialResponse } from "src/utils/isPartialResponse";
+import { expect, test } from "vitest";
 
 const BODY = {
   took: 1,

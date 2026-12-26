@@ -1,7 +1,7 @@
+import { FACET_FIELDS } from "examples/shared/outpost/constants/store";
 import type { FacetCountsNote } from "examples/shared/outpost/types/FacetCountsNote";
 import type { StoreResult } from "examples/shared/outpost/types/StoreResult";
 import type { StoreState } from "examples/shared/outpost/types/StoreState";
-import { FACET_FIELDS } from "examples/shared/outpost/constants/store";
 import { getRequestedFacet } from "examples/shared/outpost/utils/getRequestedFacet";
 
 /**

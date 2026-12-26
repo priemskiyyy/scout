@@ -1,8 +1,7 @@
-import { expect, test } from "vitest";
-
 import type { ElasticSearchResponseBody } from "src/types/ElasticSearchResponseBody";
 import type { ElasticTermsAggregate } from "src/types/ElasticTermsAggregate";
 import { getFacetsFromResponse } from "src/utils/getFacetsFromResponse";
+import { expect, test } from "vitest";
 
 const BRAND = {
   sum_other_doc_count: 0,

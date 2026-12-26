@@ -1,11 +1,10 @@
 import { ArrowCounterClockwise, Compass } from "@phosphor-icons/react";
+import type { SearchStatus } from "examples/shared/outpost/types/SearchStatus";
+import { buttonStyles } from "examples/shared/ui/styles/buttonStyles";
 import type React from "react";
-
 import { EngineBadge } from "src/components/Header/EngineBadge";
 import { IconTile } from "src/components/IconTile/IconTile";
 import { SectionNav } from "src/components/Section/SectionNav";
-import { buttonStyles } from "examples/shared/ui/styles/buttonStyles";
-import type { SearchStatus } from "examples/shared/outpost/types/SearchStatus";
 
 type HeaderProps = { status: SearchStatus };
 

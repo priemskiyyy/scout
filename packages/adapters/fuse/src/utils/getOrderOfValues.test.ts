@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getOrderOfValues } from "src/utils/getOrderOfValues";
+import { expect, test } from "vitest";
 
 test("numbers order by value", () => {
   expect(getOrderOfValues(90, 140)).toBeLessThan(0);

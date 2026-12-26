@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getComparedByteLength } from "src/utils/getComparedByteLength";
+import { expect, test } from "vitest";
 
 test.each([
   ["", 0],

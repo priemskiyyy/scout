@@ -1,9 +1,8 @@
 import { QueryClient } from "@tanstack/svelte-query";
-import { mount } from "svelte";
-
 import { QUERY_DEFAULTS } from "examples/shared/outpost/constants/queryDefaults";
 import { startOutpost } from "examples/shared/outpost/utils/startOutpost";
 import Application from "src/Application.svelte";
+import { mount } from "svelte";
 import "src/style.css";
 
 const target = document.getElementById("root");

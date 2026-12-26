@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { createTestScout } from "src/utils/internal/testScout.fixture";
+import { expect, test } from "vitest";
 
 test("the builder is immutable, so a stored search never changes", async () => {
   const { mock, products } = createTestScout();

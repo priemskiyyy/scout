@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getHighlightsFromHit } from "src/utils/getHighlightsFromHit";
+import { expect, test } from "vitest";
 
 test("every requested field is present, and nothing else", () => {
   const highlights = getHighlightsFromHit(

@@ -1,9 +1,8 @@
 import type { Icon } from "@phosphor-icons/react";
+import type { Tone } from "examples/shared/ui/types/Tone";
 import type React from "react";
 import type { ReactNode } from "react";
-
 import { Badge } from "src/components/Badge/Badge";
-import type { Tone } from "examples/shared/ui/types/Tone";
 
 type SearchProblemProps = {
   icon: Icon;

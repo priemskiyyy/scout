@@ -1,8 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/solid-query";
-import { render } from "solid-js/web";
-
 import { QUERY_DEFAULTS } from "examples/shared/outpost/constants/queryDefaults";
 import { startOutpost } from "examples/shared/outpost/utils/startOutpost";
+import { render } from "solid-js/web";
 import { Application } from "src/Application";
 import "src/style.css";
 

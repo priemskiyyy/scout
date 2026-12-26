@@ -1,9 +1,8 @@
 import { index, Scout, ScoutError } from "@priemskiyyy/scout";
 import type { FilterExpression, StandardSchema } from "@priemskiyyy/scout";
+import { typesense } from "src/typesense";
 import { Client } from "typesense";
 import { afterAll, beforeAll, expect, test } from "vitest";
-
-import { typesense } from "src/typesense";
 
 // Of some values Typesense keeps no character, and then a comparison is empty.
 // Which ones depends on the collection and on the field's locale.

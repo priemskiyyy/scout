@@ -1,5 +1,3 @@
-import { expect, test } from "vitest";
-
 import { createMockSearchAdapter } from "src/mock/createMockSearchAdapter";
 import { index } from "src/utils/defineIndex";
 import { ProductSchema, product } from "src/utils/internal/testSchema.fixture";
@@ -10,6 +8,7 @@ import {
 } from "src/utils/internal/testScout.fixture";
 import { Scout } from "src/utils/Scout";
 import { ScoutError } from "src/utils/ScoutError";
+import { expect, test } from "vitest";
 
 const getConstructionError = (build: () => unknown) => {
   try {

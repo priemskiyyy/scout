@@ -1,5 +1,4 @@
 import type { HighlightFragment } from "@priemskiyyy/scout";
-
 import type { FuseHit } from "src/types/FuseHit";
 import { getHighlightFragmentsFromHit } from "src/utils/getHighlightFragmentsFromHit";
 

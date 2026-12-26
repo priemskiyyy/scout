@@ -32,7 +32,7 @@ const getSortBy = (
 const getSorts = (
   sorts: Readonly<Record<string, Readonly<Record<string, SortDirection>>>>,
 ): Readonly<Record<string, AdapterSort | null>> => {
-  const resolved: Array<[string, AdapterSort | null]> = [["relevance", null]];
+  const resolved: [string, AdapterSort | null][] = [["relevance", null]];
 
   for (const [name, definition] of Object.entries(sorts)) {
     resolved.push([
@@ -51,9 +51,7 @@ const getProfiles = (
     Record<string, { readonly searchable: readonly string[] }>
   >,
 ): Readonly<Record<string, readonly string[]>> => {
-  const resolved: Array<[string, readonly string[]]> = [
-    ["default", searchable],
-  ];
+  const resolved: [string, readonly string[]][] = [["default", searchable]];
 
   for (const [name, definition] of Object.entries(profiles)) {
     resolved.push([name, Object.freeze([...definition.searchable])]);

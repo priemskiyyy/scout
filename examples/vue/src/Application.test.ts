@@ -1,11 +1,10 @@
-import { fireEvent, waitFor, within } from "@testing-library/dom";
 import { QueryClient, VueQueryPlugin } from "@tanstack/vue-query";
+import { fireEvent, waitFor, within } from "@testing-library/dom";
 import { mount } from "@vue/test-utils";
-import { afterEach, expect, test } from "vitest";
-
 import { QUERY_DEFAULTS } from "examples/shared/outpost/constants/queryDefaults";
 import { startOutpost } from "examples/shared/outpost/utils/startOutpost";
 import Application from "src/Application.vue";
+import { afterEach, expect, test } from "vitest";
 
 const disposals: (() => void)[] = [];
 

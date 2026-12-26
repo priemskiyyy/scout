@@ -1,14 +1,13 @@
-import type React from "react";
-
-import { Badge } from "src/components/Badge/Badge";
-import { CodeDetails } from "src/components/Code/CodeDetails";
+import { SEARCH_ENDPOINT } from "examples/shared/outpost/constants/backend";
+import { REQUEST_LABELS } from "examples/shared/outpost/constants/labels";
 import { formatDuration } from "examples/shared/outpost/formatting/formatDuration";
 import { formatJson } from "examples/shared/outpost/formatting/formatJson";
 import { formatRequestSummary } from "examples/shared/outpost/formatting/formatRequestSummary";
-import { SEARCH_ENDPOINT } from "examples/shared/outpost/constants/backend";
 import type { NetworkRequest } from "examples/shared/outpost/types/NetworkRequest";
-import { REQUEST_LABELS } from "examples/shared/outpost/constants/labels";
 import { REQUEST_TONES } from "examples/shared/ui/constants/tones";
+import type React from "react";
+import { Badge } from "src/components/Badge/Badge";
+import { CodeDetails } from "src/components/Code/CodeDetails";
 
 type NetworkRowProps = { request: NetworkRequest };
 

@@ -1,9 +1,8 @@
 import { ArrowDown, CircleNotch } from "@phosphor-icons/react";
-import type React from "react";
-
 import { formatShown } from "examples/shared/outpost/formatting/formatShown";
-import { buttonStyles } from "examples/shared/ui/styles/buttonStyles";
 import type { StoreResult } from "examples/shared/outpost/types/StoreResult";
+import { buttonStyles } from "examples/shared/ui/styles/buttonStyles";
+import type React from "react";
 
 type LoadMoreProps = {
   shown: number;

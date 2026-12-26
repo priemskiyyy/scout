@@ -1,5 +1,4 @@
 import { create, insert } from "@orama/orama";
-
 import { PRODUCTS } from "examples/shared/outpost/constants/products";
 
 /**

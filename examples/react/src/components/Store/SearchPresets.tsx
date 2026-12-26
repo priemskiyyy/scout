@@ -1,6 +1,5 @@
-import type React from "react";
-
 import { SEARCH_PRESETS } from "examples/shared/outpost/constants/store";
+import type React from "react";
 
 type SearchPresetsProps = {
   query: string;

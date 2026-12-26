@@ -1,5 +1,4 @@
 import { ScoutError } from "@priemskiyyy/scout";
-
 import { formatError } from "examples/shared/outpost/formatting/formatError";
 import type { SearchProblem } from "examples/shared/outpost/types/SearchProblem";
 

@@ -1,9 +1,8 @@
 import { X } from "@phosphor-icons/react";
-import type React from "react";
-
 import type { StoreAction } from "examples/shared/outpost/types/StoreAction";
 import type { StoreState } from "examples/shared/outpost/types/StoreState";
 import { getActiveFilters } from "examples/shared/outpost/utils/getActiveFilters";
+import type React from "react";
 
 type ActiveFiltersProps = {
   state: StoreState;

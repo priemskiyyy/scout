@@ -1,8 +1,7 @@
 import { Client } from "@opensearch-project/opensearch";
 import { testAgainstTruth } from "@priemskiyyy/scout-oracle";
-import { afterAll } from "vitest";
-
 import { opensearch } from "src/opensearch";
+import { afterAll } from "vitest";
 
 const INDEX = "oracle";
 

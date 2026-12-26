@@ -9,7 +9,6 @@ import {
   getSearchBody,
   getTotalEntriesCountFromResponse,
 } from "@priemskiyyy/scout-elastic-dsl";
-
 import type { OpenSearchAdapterOptions } from "src/types/OpenSearchAdapterOptions";
 import type { OpenSearchSearchAdapter } from "src/types/OpenSearchSearchAdapter";
 

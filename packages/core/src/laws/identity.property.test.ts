@@ -1,12 +1,11 @@
 import fc from "fast-check";
-import { expect, test } from "vitest";
-
+import { createMockSearchAdapter } from "src/mock/createMockSearchAdapter";
 import type { FilterExpression } from "src/types/FilterExpression";
 import { index } from "src/utils/defineIndex";
-import { createMockSearchAdapter } from "src/mock/createMockSearchAdapter";
 import { ProductSchema } from "src/utils/internal/testSchema.fixture";
 import { matchesFilter } from "src/utils/matchesFilter";
 import { Scout } from "src/utils/Scout";
+import { expect, test } from "vitest";
 
 // `SCOUT_SEED=7 SCOUT_RUNS=5000` plays more, and the same again.
 const RUNS = Number(process.env["SCOUT_RUNS"] ?? 300);
