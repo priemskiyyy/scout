@@ -17,6 +17,13 @@ export type ElasticSearchSettings = {
    * boolean.
    */
   keywords?: Readonly<Record<string, string>>;
+  /**
+   * The `ignore_above` of a field's exact field, keyed by the field, such as
+   * 256 for the `.keyword` that a dynamic mapping adds. The index leaves out a
+   * longer value, so a filter by one is refused rather than showing what it
+   * should hide.
+   */
+  ignoreAbove?: Readonly<Record<string, number>>;
   /** Counts every match, rather than stopping at 10,000, at a cost in speed. */
   trackTotalHits?: boolean;
   /** The index's `max_result_window`, 10,000 unless it was changed. */
