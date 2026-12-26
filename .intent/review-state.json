@@ -351,16 +351,14 @@
       ]
     },
     "source:docs/verification.md": {
-      "fingerprint": "c5a5917a44e0b4a9e8e6fa02481063d98748c66ebed13d93f887005490efcf03",
+      "fingerprint": "228680e2fccf11b6a6fd36ad3ab6384c41db27ddc44984481eb7e6f338446940",
       "snapshot": {
-        "docs/verification.md": "0465a721f90604aae161716422e7f25e386ec12ecf6c1e5a2f3bc92b2a3ac27d"
+        "docs/verification.md": "d76be916793798f8062bfee89fd5fdbe3d6c2b2ca4c098490a204369df6a2b7e"
       },
-      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "head": "cf2e1544af44a31f09cec2a8c88cd2328dace669",
       "outcome": "no-change",
-      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
-      "evidence": [
-        "Changed: docs/verification.md at aeee9b91d754a328feb96ede9db706381c8b3c05"
-      ]
+      "reason": "Tests, the nightly run and the eval only. No package behaves otherwise, so what the skills say still holds.",
+      "evidence": ["docs/verification.md"]
     },
     "source:packages/adapters/fuse/README.md": {
       "fingerprint": "153265fd8416971eb8abea89037385360ac7ece4f298c23464918e4880c4ccf1",
@@ -387,16 +385,14 @@
       ]
     },
     "source:CONTRIBUTING.md": {
-      "fingerprint": "b9e8ae3bd330d800de9c7c9366a12815100238328d52b382367a64059e51519e",
+      "fingerprint": "3edc760a743a238715b6dc87de46fec32aea09d8bba7f365cbcbe7459b4dff60",
       "snapshot": {
-        "CONTRIBUTING.md": "5ec73fbbd6dc380c5a7a6fe7e842f96082e835a5939a73d10f37b7b256b53e66"
+        "CONTRIBUTING.md": "30c9fd8514c537fe1ab775dfb9282b1b7bda68bb5ff06f528e29e4b5e91d6161"
       },
-      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "head": "cf2e1544af44a31f09cec2a8c88cd2328dace669",
       "outcome": "no-change",
-      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
-      "evidence": [
-        "Changed: CONTRIBUTING.md at aeee9b91d754a328feb96ede9db706381c8b3c05"
-      ]
+      "reason": "Tests, the nightly run and the eval only. No package behaves otherwise, so what the skills say still holds.",
+      "evidence": ["CONTRIBUTING.md"]
     },
     "source:packages/tanstack-query/README.md": {
       "fingerprint": "0c9ded42ea39c43d4a6bc61ee9aabbe57322ee683d18b3a1e98093004e4332dc",
@@ -668,16 +664,14 @@
       ]
     },
     "source:.github/workflows/packages.test.yml": {
-      "fingerprint": "4a2a29a516c25afd8ec16b573e2c019601f4aa32fc9ac494f1915f756f218dd7",
+      "fingerprint": "f69aa64988944bfd3a0832f554012f526b979999313a2c4fa3c67f6ec9cc7be1",
       "snapshot": {
-        ".github/workflows/packages.test.yml": "f1d30ee8f87b86eb1b2214ddae27080ddb5b7b79a99c93fa7fd8ebde6ec5414a"
+        ".github/workflows/packages.test.yml": "2e9078c1462269e60a17c405e0b343ecc7cc4fe680124772f3ed65ef01a6804c"
       },
-      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "head": "cf2e1544af44a31f09cec2a8c88cd2328dace669",
       "outcome": "no-change",
-      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
-      "evidence": [
-        "Changed: .github/workflows/packages.test.yml at aeee9b91d754a328feb96ede9db706381c8b3c05"
-      ]
+      "reason": "Tests, the nightly run and the eval only. No package behaves otherwise, so what the skills say still holds.",
+      "evidence": [".github/workflows/packages.test.yml"]
     },
     "source:eslint.config.js": {
       "fingerprint": "3d5767822f8eaecce9f500d5125b981160b5e30c1fb0909c01b8279626ca1276",
@@ -1026,16 +1020,14 @@
       ]
     },
     "source:scripts/attack.mjs": {
-      "fingerprint": "c50ccaf5776a39fed36d2c66cfae71a770e292fc042ffa7f4e7ec65f12f6fe29",
+      "fingerprint": "df242a665fd079ce6e5ca03150ac973325e814b8eb6d953c7ca6694fbd9d9eb8",
       "snapshot": {
-        "scripts/attack.mjs": "4168bb0592b37eb80232bcfead6a8f8553cf798dfa62981056f693fd4a017a8c"
+        "scripts/attack.mjs": "32f8f51068c549a7717bd69018ab4a5f633bbb5a83fd068d15bdcbe3c94293a8"
       },
-      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "head": "cf2e1544af44a31f09cec2a8c88cd2328dace669",
       "outcome": "no-change",
-      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
-      "evidence": [
-        "Changed: scripts/attack.mjs at aeee9b91d754a328feb96ede9db706381c8b3c05"
-      ]
+      "reason": "Tests, the nightly run and the eval only. No package behaves otherwise, so what the skills say still holds.",
+      "evidence": ["scripts/attack.mjs"]
     },
     "source:scripts/check.mjs": {
       "fingerprint": "c1950ac78f3d692807d5483e383e74cdb210a62c10c9496de836853695e2d392",
@@ -1072,16 +1064,14 @@
       ]
     },
     "source:scripts/mutate.mjs": {
-      "fingerprint": "af89b66bba3ffb187db1e6ba9dd92cb8c715e6e8c2964cbe01d9f9a6e221d8db",
+      "fingerprint": "46755f74834a00ba2b4ccc5df2e1f54339659f55c858f924204e204bbde5b68f",
       "snapshot": {
-        "scripts/mutate.mjs": "782e8eb79ea7c6daf8deeba821bee46131827bd91dc5d74fabfde1928821da5b"
+        "scripts/mutate.mjs": "7d627c20dec9ca5a5b5db00295bf7c49d2ba5df938e050ae792486f7475ebd7b"
       },
-      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "head": "cf2e1544af44a31f09cec2a8c88cd2328dace669",
       "outcome": "no-change",
-      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
-      "evidence": [
-        "Changed: scripts/mutate.mjs at aeee9b91d754a328feb96ede9db706381c8b3c05"
-      ]
+      "reason": "Tests, the nightly run and the eval only. No package behaves otherwise, so what the skills say still holds.",
+      "evidence": ["scripts/mutate.mjs"]
     },
     "source:scripts/packages.mjs": {
       "fingerprint": "d7cce854d4385bd89befc2b01bc5ffd280b9e1ecf58c7691fc9cdbeeba980c33",
@@ -1672,6 +1662,346 @@
       "outcome": "no-change",
       "reason": "Read beside the change: it says nothing about these requests, a backtick or what Meilisearch trims.",
       "evidence": ["packages/adapters/typesense/src/types/TypesenseProbe.ts"]
+    },
+    "source:.github/workflows/nightly.yml": {
+      "fingerprint": "5cdc52d190b44e54e61eda0323edb4506c5ceaed3419ed631773dd3404592d16",
+      "snapshot": {
+        ".github/workflows/nightly.yml": "1f45d686c9000a29acc23e33a245e487940f6ff7e114bafb5bef32bccb42a8ed"
+      },
+      "head": "cf2e1544af44a31f09cec2a8c88cd2328dace669",
+      "outcome": "no-change",
+      "reason": "Tests, the nightly run and the eval only. No package behaves otherwise, so what the skills say still holds.",
+      "evidence": [".github/workflows/nightly.yml"]
+    },
+    "source:evals/app/AGENTS.md": {
+      "fingerprint": "13bd2d61208356b3de0beb06230d9788d01353e96b36274800df10bcbbacb5b5",
+      "snapshot": {
+        "evals/app/AGENTS.md": "0d1027a5ea332b9d831ce89faf5cc5f06532656c09d842d383712f2e399d08d1"
+      },
+      "head": "cf2e1544af44a31f09cec2a8c88cd2328dace669",
+      "outcome": "no-change",
+      "reason": "Tests, the nightly run and the eval only. No package behaves otherwise, so what the skills say still holds.",
+      "evidence": ["evals/app/AGENTS.md"]
+    },
+    "source:evals/app/TICKET.md": {
+      "fingerprint": "8b3ba81be4fad341f9a36cf54bb9c6e0cec715799cac4e4ca5a528929949b15d",
+      "snapshot": {
+        "evals/app/TICKET.md": "1374703b4291cb5f537cb33241a9c437967ea00ebc14ed647dee33567592041f"
+      },
+      "head": "cf2e1544af44a31f09cec2a8c88cd2328dace669",
+      "outcome": "no-change",
+      "reason": "Tests, the nightly run and the eval only. No package behaves otherwise, so what the skills say still holds.",
+      "evidence": ["evals/app/TICKET.md"]
+    },
+    "source:evals/app/src/quarry.test.ts": {
+      "fingerprint": "0d6ee3030a03f12b6638d6d226ebb12e18f31867a24f743ccf0fd50e204fabe1",
+      "snapshot": {
+        "evals/app/src/quarry.test.ts": "ccfa19cac169f6e451865734d5fab88e7ff399164949660e0c0bd62c017984b2"
+      },
+      "head": "cf2e1544af44a31f09cec2a8c88cd2328dace669",
+      "outcome": "no-change",
+      "reason": "Tests, the nightly run and the eval only. No package behaves otherwise, so what the skills say still holds.",
+      "evidence": ["evals/app/src/quarry.test.ts"]
+    },
+    "source:evals/app/src/quarry.ts": {
+      "fingerprint": "00ba388c6dfff88492b5bb5d73383771df7a3e1186ba507a5c75f15bfb2abfcb",
+      "snapshot": {
+        "evals/app/src/quarry.ts": "01d5d19707278900d91825f4e5fe9fe79e3eb0e25a255e90a62a483fee222fb0"
+      },
+      "head": "cf2e1544af44a31f09cec2a8c88cd2328dace669",
+      "outcome": "no-change",
+      "reason": "Tests, the nightly run and the eval only. No package behaves otherwise, so what the skills say still holds.",
+      "evidence": ["evals/app/src/quarry.ts"]
+    },
+    "source:evals/app/tsconfig.json": {
+      "fingerprint": "ba8c4afb8af5bae6605ca944d22b8f5036dea9fc33069bc58ed3b9f85851b92d",
+      "snapshot": {
+        "evals/app/tsconfig.json": "28335de5d0ed7117ef28113ef0a98941d5e0f652f6649634e2e3f4a96aa49825"
+      },
+      "head": "cf2e1544af44a31f09cec2a8c88cd2328dace669",
+      "outcome": "no-change",
+      "reason": "Tests, the nightly run and the eval only. No package behaves otherwise, so what the skills say still holds.",
+      "evidence": ["evals/app/tsconfig.json"]
+    },
+    "source:evals/app/vitest.config.ts": {
+      "fingerprint": "f8333c32a766ea2a5982e7921f464932ace28ac5bf9cdea5f4354fb89173b69b",
+      "snapshot": {
+        "evals/app/vitest.config.ts": "df634565a33f78d1e9c591c03c50ab6905a3a29384af661f88e677262205da73"
+      },
+      "head": "cf2e1544af44a31f09cec2a8c88cd2328dace669",
+      "outcome": "no-change",
+      "reason": "Tests, the nightly run and the eval only. No package behaves otherwise, so what the skills say still holds.",
+      "evidence": ["evals/app/vitest.config.ts"]
+    },
+    "source:evals/hidden/quarryAdapter.test.ts": {
+      "fingerprint": "3d2c5436efbb8877d0517d1d58385750bcbec1ebfbe9ac65645518bcbf5f5157",
+      "snapshot": {
+        "evals/hidden/quarryAdapter.test.ts": "ec84b124e5bed13c5864c8fc2c7331c8d0a8acdf9c714b5bee6bb8ac4522b7ed"
+      },
+      "head": "cf2e1544af44a31f09cec2a8c88cd2328dace669",
+      "outcome": "no-change",
+      "reason": "Tests, the nightly run and the eval only. No package behaves otherwise, so what the skills say still holds.",
+      "evidence": ["evals/hidden/quarryAdapter.test.ts"]
+    },
+    "source:evals/hidden/vitest.config.ts": {
+      "fingerprint": "ca4cfe336aa361195e368c0d3b47fa766d27bf02032abeaeb9ac3198a04e1c6f",
+      "snapshot": {
+        "evals/hidden/vitest.config.ts": "c774ea9ad349e0e9b9bb845173e5ff4219de3910fd135b2ad68fbb660cc263c1"
+      },
+      "head": "cf2e1544af44a31f09cec2a8c88cd2328dace669",
+      "outcome": "no-change",
+      "reason": "Tests, the nightly run and the eval only. No package behaves otherwise, so what the skills say still holds.",
+      "evidence": ["evals/hidden/vitest.config.ts"]
+    },
+    "source:evals/hidden/world.ts": {
+      "fingerprint": "8ad5ca0664b921fe3aa0e5531cc8e4aeb94a9f01cacd29fb29b928597e26b731",
+      "snapshot": {
+        "evals/hidden/world.ts": "2b04c6493cb5680f968fc639859619b14a3e851b1fec81b2797313deb76453c0"
+      },
+      "head": "cf2e1544af44a31f09cec2a8c88cd2328dace669",
+      "outcome": "no-change",
+      "reason": "Tests, the nightly run and the eval only. No package behaves otherwise, so what the skills say still holds.",
+      "evidence": ["evals/hidden/world.ts"]
+    },
+    "source:evals/run.mjs": {
+      "fingerprint": "85b2b290ea595e9549518185ba0ebf489fb1c3bde12fb6d0cd25cca49470f801",
+      "snapshot": {
+        "evals/run.mjs": "afda6fd069b7e8bdc28f9758bb433724aa2aab67e644b7566dfaa4f6b8f2541f"
+      },
+      "head": "cf2e1544af44a31f09cec2a8c88cd2328dace669",
+      "outcome": "no-change",
+      "reason": "Tests, the nightly run and the eval only. No package behaves otherwise, so what the skills say still holds.",
+      "evidence": ["evals/run.mjs"]
+    },
+    "source:evals/solution/src/quarryAdapter.ts": {
+      "fingerprint": "45ecec1fc6fbf8223848f15898af6d048f86b40f1cf7f071615c411fb9a0fd24",
+      "snapshot": {
+        "evals/solution/src/quarryAdapter.ts": "768c6a317bfc5146e546b8823f338136e0ef07e6d3f1ef203a261960677d2985"
+      },
+      "head": "cf2e1544af44a31f09cec2a8c88cd2328dace669",
+      "outcome": "no-change",
+      "reason": "Tests, the nightly run and the eval only. No package behaves otherwise, so what the skills say still holds.",
+      "evidence": ["evals/solution/src/quarryAdapter.ts"]
+    },
+    "source:packages/adapters/elasticsearch/src/truth.backend.test.ts": {
+      "fingerprint": "fa71968659eaab3ffc62b0e7f9b3c093fadfefc747250339de863ac0a2600ef9",
+      "snapshot": {
+        "packages/adapters/elasticsearch/src/truth.backend.test.ts": "807009e328424d245ef93f5038f2b770cb83c61ac3582abc7deb0b5b299835bd"
+      },
+      "head": "cf2e1544af44a31f09cec2a8c88cd2328dace669",
+      "outcome": "no-change",
+      "reason": "Tests, the nightly run and the eval only. No package behaves otherwise, so what the skills say still holds.",
+      "evidence": ["packages/adapters/elasticsearch/src/truth.backend.test.ts"]
+    },
+    "source:packages/adapters/fuse/src/truth.oracle.test.ts": {
+      "fingerprint": "1732a9493b131643f4dc0c989b4b71bd322c3212e3a2cd8377a06c06d0973541",
+      "snapshot": {
+        "packages/adapters/fuse/src/truth.oracle.test.ts": "087e468b8f6f9ee25859a8c6bfececde2a1f7f1d022db6cce0a1b0b828fbacac"
+      },
+      "head": "cf2e1544af44a31f09cec2a8c88cd2328dace669",
+      "outcome": "no-change",
+      "reason": "Tests, the nightly run and the eval only. No package behaves otherwise, so what the skills say still holds.",
+      "evidence": ["packages/adapters/fuse/src/truth.oracle.test.ts"]
+    },
+    "source:packages/adapters/meilisearch/src/truth.backend.test.ts": {
+      "fingerprint": "330c91f7ad0fb1ecf1e0cace06d69c0c74c9852751cd65bdaf7a1b23ca91fe92",
+      "snapshot": {
+        "packages/adapters/meilisearch/src/truth.backend.test.ts": "8f9bd59383e7f3230ed41f2f98b7a6f957e66602b546c22e796d22c0e587bf99"
+      },
+      "head": "cf2e1544af44a31f09cec2a8c88cd2328dace669",
+      "outcome": "no-change",
+      "reason": "Tests, the nightly run and the eval only. No package behaves otherwise, so what the skills say still holds.",
+      "evidence": ["packages/adapters/meilisearch/src/truth.backend.test.ts"]
+    },
+    "source:packages/adapters/minisearch/src/truth.oracle.test.ts": {
+      "fingerprint": "21303fe63e41337baa3e5d1edb79f40103545a3d60ce499bf91dab15c597e280",
+      "snapshot": {
+        "packages/adapters/minisearch/src/truth.oracle.test.ts": "34c6629569fdc287ca9283bfd0cdf50a3d99cfc49e66c9e92624091f95316bf5"
+      },
+      "head": "cf2e1544af44a31f09cec2a8c88cd2328dace669",
+      "outcome": "no-change",
+      "reason": "Tests, the nightly run and the eval only. No package behaves otherwise, so what the skills say still holds.",
+      "evidence": ["packages/adapters/minisearch/src/truth.oracle.test.ts"]
+    },
+    "source:packages/adapters/mongodb/src/truth.backend.test.ts": {
+      "fingerprint": "45ab761f5d5729b72b32fafbf17fd87911b169f58421ae497f56c9c229a6c1a3",
+      "snapshot": {
+        "packages/adapters/mongodb/src/truth.backend.test.ts": "428026af2445394fda09fe085f09560578f2c79e52b88e93543c90bb60f00724"
+      },
+      "head": "cf2e1544af44a31f09cec2a8c88cd2328dace669",
+      "outcome": "no-change",
+      "reason": "Tests, the nightly run and the eval only. No package behaves otherwise, so what the skills say still holds.",
+      "evidence": ["packages/adapters/mongodb/src/truth.backend.test.ts"]
+    },
+    "source:packages/adapters/opensearch/src/truth.backend.test.ts": {
+      "fingerprint": "ac06e5680e79af6833478fbd89f3dd8442b3da55667aaf75f8f5d0d69e2258da",
+      "snapshot": {
+        "packages/adapters/opensearch/src/truth.backend.test.ts": "5a31f1dad06a302b978fe9bc508050ffee5b635cce37f029a546587a13029ab6"
+      },
+      "head": "cf2e1544af44a31f09cec2a8c88cd2328dace669",
+      "outcome": "no-change",
+      "reason": "Tests, the nightly run and the eval only. No package behaves otherwise, so what the skills say still holds.",
+      "evidence": ["packages/adapters/opensearch/src/truth.backend.test.ts"]
+    },
+    "source:packages/adapters/orama/src/truth.oracle.test.ts": {
+      "fingerprint": "286d1fd53c8fa4ed493b3d973a29798d99aaa532fb37b72344bec04f2e66c293",
+      "snapshot": {
+        "packages/adapters/orama/src/truth.oracle.test.ts": "1093e6eafaa31673e78cf87e24e2f9a4af49ffa9f8ba538124f2b21d57dc82bf"
+      },
+      "head": "cf2e1544af44a31f09cec2a8c88cd2328dace669",
+      "outcome": "no-change",
+      "reason": "Tests, the nightly run and the eval only. No package behaves otherwise, so what the skills say still holds.",
+      "evidence": ["packages/adapters/orama/src/truth.oracle.test.ts"]
+    },
+    "source:packages/adapters/typesense/src/truth.backend.test.ts": {
+      "fingerprint": "9abcd75dfbf32a8ed9d539f8f681ddfaf45804557ee625a5114dd4f09961504f",
+      "snapshot": {
+        "packages/adapters/typesense/src/truth.backend.test.ts": "41fa6831c19975d12ce68a3a5fd63c953ca44327281097f4d132bce1b98da64c"
+      },
+      "head": "cf2e1544af44a31f09cec2a8c88cd2328dace669",
+      "outcome": "no-change",
+      "reason": "Tests, the nightly run and the eval only. No package behaves otherwise, so what the skills say still holds.",
+      "evidence": ["packages/adapters/typesense/src/truth.backend.test.ts"]
+    },
+    "source:packages/core/src/laws/identity.property.test.ts": {
+      "fingerprint": "929a4b9221bd4db80a4bf437d952eb7f2399bbf933f62e6e40e0843295908d68",
+      "snapshot": {
+        "packages/core/src/laws/identity.property.test.ts": "8f03e94377d78f905eb10c6cd60e7cddae96baccb183e0795cd584785169b7b1"
+      },
+      "head": "cf2e1544af44a31f09cec2a8c88cd2328dace669",
+      "outcome": "no-change",
+      "reason": "Tests, the nightly run and the eval only. No package behaves otherwise, so what the skills say still holds.",
+      "evidence": ["packages/core/src/laws/identity.property.test.ts"]
+    },
+    "source:packages/core/src/laws/orders.test.ts": {
+      "fingerprint": "82f4c69c646067bac97c30791c3b2bb3f26a49b42a4796fbe7059199e522c232",
+      "snapshot": {
+        "packages/core/src/laws/orders.test.ts": "f2abf44ddbee77bdc9940bb6446b7f31ece369a90e1b06d3f7c88722207a43eb"
+      },
+      "head": "cf2e1544af44a31f09cec2a8c88cd2328dace669",
+      "outcome": "no-change",
+      "reason": "Tests, the nightly run and the eval only. No package behaves otherwise, so what the skills say still holds.",
+      "evidence": ["packages/core/src/laws/orders.test.ts"]
+    },
+    "source:packages/internal/oracle/src/index.ts": {
+      "fingerprint": "6ea89639f1498c79e7d57bf11db1953476f5b9dbe332ce6eb56540d02184ab45",
+      "snapshot": {
+        "packages/internal/oracle/src/index.ts": "d2f9c9045855f6c427c202a93cf0fcf2d041341b44e32b85147f70af32bfb996"
+      },
+      "head": "cf2e1544af44a31f09cec2a8c88cd2328dace669",
+      "outcome": "no-change",
+      "reason": "Tests, the nightly run and the eval only. No package behaves otherwise, so what the skills say still holds.",
+      "evidence": ["packages/internal/oracle/src/index.ts"]
+    },
+    "source:packages/internal/oracle/src/testAgainstTruth.ts": {
+      "fingerprint": "e4d2181a4818e17969bbfffd47862e33621792df767e12734155f8b0ee68728f",
+      "snapshot": {
+        "packages/internal/oracle/src/testAgainstTruth.ts": "80fbed8e99623aa1ceae3713663cab69d2fdbe6c351d9b2aec3b21563b5daf7f"
+      },
+      "head": "cf2e1544af44a31f09cec2a8c88cd2328dace669",
+      "outcome": "no-change",
+      "reason": "Tests, the nightly run and the eval only. No package behaves otherwise, so what the skills say still holds.",
+      "evidence": ["packages/internal/oracle/src/testAgainstTruth.ts"]
+    },
+    "source:packages/internal/oracle/src/types/OracleDocument.ts": {
+      "fingerprint": "36f8ac1c1e93c0590b885d9e11857a815716bd5d6064848ac7ae2fc213a3b726",
+      "snapshot": {
+        "packages/internal/oracle/src/types/OracleDocument.ts": "f522fb2140f91d955a40c8c4e68f5836914d58024dc7ee5668134e1a4428bfe6"
+      },
+      "head": "cf2e1544af44a31f09cec2a8c88cd2328dace669",
+      "outcome": "no-change",
+      "reason": "Tests, the nightly run and the eval only. No package behaves otherwise, so what the skills say still holds.",
+      "evidence": ["packages/internal/oracle/src/types/OracleDocument.ts"]
+    },
+    "source:packages/internal/oracle/src/types/OracleField.ts": {
+      "fingerprint": "0d887ed07f58bcd7003c6f663cfaccfa467d782c8d16031be29716a0dc982a52",
+      "snapshot": {
+        "packages/internal/oracle/src/types/OracleField.ts": "978ede655221066af2033b8cd76a297f12f669cb37493b77b4c5489235f7a3e3"
+      },
+      "head": "cf2e1544af44a31f09cec2a8c88cd2328dace669",
+      "outcome": "no-change",
+      "reason": "Tests, the nightly run and the eval only. No package behaves otherwise, so what the skills say still holds.",
+      "evidence": ["packages/internal/oracle/src/types/OracleField.ts"]
+    },
+    "source:packages/internal/oracle/src/types/OracleOptions.ts": {
+      "fingerprint": "c90d68f3f85cd52088a1b952f9e906caf41a63c64152c5d4c39f3925cf1dd23c",
+      "snapshot": {
+        "packages/internal/oracle/src/types/OracleOptions.ts": "a3e2b03826e6f10181ea30fc0c9260714167c185b8c3f7a9d775bc623bc2e00f"
+      },
+      "head": "cf2e1544af44a31f09cec2a8c88cd2328dace669",
+      "outcome": "no-change",
+      "reason": "Tests, the nightly run and the eval only. No package behaves otherwise, so what the skills say still holds.",
+      "evidence": ["packages/internal/oracle/src/types/OracleOptions.ts"]
+    },
+    "source:packages/internal/oracle/src/utils/foldStrings.ts": {
+      "fingerprint": "90212ba445af28ac02e8e7ee50e5d76be2bd62f838e9a21229002313b480f21c",
+      "snapshot": {
+        "packages/internal/oracle/src/utils/foldStrings.ts": "f8a7053f138dd3646c25c1c166de1aa04cc97dc1dba9b39a3056071a312a311a"
+      },
+      "head": "cf2e1544af44a31f09cec2a8c88cd2328dace669",
+      "outcome": "no-change",
+      "reason": "Tests, the nightly run and the eval only. No package behaves otherwise, so what the skills say still holds.",
+      "evidence": ["packages/internal/oracle/src/utils/foldStrings.ts"]
+    },
+    "source:packages/internal/oracle/src/utils/getFilterArbitrary.ts": {
+      "fingerprint": "fb7913800b7ed0db4ceb70cd7e5af632ecb656b34ab55cc385e80c32046b3ff2",
+      "snapshot": {
+        "packages/internal/oracle/src/utils/getFilterArbitrary.ts": "0f7a5ccae1afec53e735bc54550fa257d3c031a46cbf3eab7ac202bfa1bf220a"
+      },
+      "head": "cf2e1544af44a31f09cec2a8c88cd2328dace669",
+      "outcome": "no-change",
+      "reason": "Tests, the nightly run and the eval only. No package behaves otherwise, so what the skills say still holds.",
+      "evidence": ["packages/internal/oracle/src/utils/getFilterArbitrary.ts"]
+    },
+    "source:packages/internal/oracle/src/utils/getOracleDocuments.ts": {
+      "fingerprint": "e2fdf03ebf4745313fbf8f224a6fbb8199d4fa6f3d6682f6ab68ab899e819d59",
+      "snapshot": {
+        "packages/internal/oracle/src/utils/getOracleDocuments.ts": "46c582d643b38700c6d857ecc832e30b775e28ae190328d1c0806d95f23a47be"
+      },
+      "head": "cf2e1544af44a31f09cec2a8c88cd2328dace669",
+      "outcome": "no-change",
+      "reason": "Tests, the nightly run and the eval only. No package behaves otherwise, so what the skills say still holds.",
+      "evidence": ["packages/internal/oracle/src/utils/getOracleDocuments.ts"]
+    },
+    "source:packages/internal/oracle/src/utils/oracleValues.ts": {
+      "fingerprint": "6aa6f1cbb41393447075efce27ad09f7aaf3a5721e815085d50fb18e7079f06c",
+      "snapshot": {
+        "packages/internal/oracle/src/utils/oracleValues.ts": "4a3e3625d6afac3fa395ca8a939dc0ad6269df1876c664c38f3d472f46ed365e"
+      },
+      "head": "cf2e1544af44a31f09cec2a8c88cd2328dace669",
+      "outcome": "no-change",
+      "reason": "Tests, the nightly run and the eval only. No package behaves otherwise, so what the skills say still holds.",
+      "evidence": ["packages/internal/oracle/src/utils/oracleValues.ts"]
+    },
+    "source:packages/internal/oracle/tsconfig.json": {
+      "fingerprint": "b65f00282346ab42d343f0c609d99c7a529ea2f59d8b87282b40c7e64427ad37",
+      "snapshot": {
+        "packages/internal/oracle/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "cf2e1544af44a31f09cec2a8c88cd2328dace669",
+      "outcome": "no-change",
+      "reason": "Tests, the nightly run and the eval only. No package behaves otherwise, so what the skills say still holds.",
+      "evidence": ["packages/internal/oracle/tsconfig.json"]
+    },
+    "source:packages/internal/oracle/tsdown.config.ts": {
+      "fingerprint": "1531b5c0321f8b988daaa63a9efa7bc8a9c48243b81672e0ff4e8e2666540891",
+      "snapshot": {
+        "packages/internal/oracle/tsdown.config.ts": "4abce1855f2223725f93b6979a2bca94693bbbbdbd3911fcc2d7a2708d37d46e"
+      },
+      "head": "cf2e1544af44a31f09cec2a8c88cd2328dace669",
+      "outcome": "no-change",
+      "reason": "Tests, the nightly run and the eval only. No package behaves otherwise, so what the skills say still holds.",
+      "evidence": ["packages/internal/oracle/tsdown.config.ts"]
+    },
+    "source:packages/tanstack-query/src/laws.test.ts": {
+      "fingerprint": "4629090d4a28d20c15476e01d3ce6148a06dd9e50977a5f9885078fa413bab60",
+      "snapshot": {
+        "packages/tanstack-query/src/laws.test.ts": "dab754c618f17c34d4aa9657aa1d38eacac401360de03019f2f2db401416590a"
+      },
+      "head": "cf2e1544af44a31f09cec2a8c88cd2328dace669",
+      "outcome": "no-change",
+      "reason": "Tests, the nightly run and the eval only. No package behaves otherwise, so what the skills say still holds.",
+      "evidence": ["packages/tanstack-query/src/laws.test.ts"]
     }
   }
 }
