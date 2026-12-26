@@ -14,6 +14,12 @@ const OPENSEARCH = "packages/adapters/opensearch/src";
 // One mistake each. `find` has to fit exactly one place in `file`, and `describes` says what a user would see.
 export const mutants = [
   {
+    file: `${CORE}/utils/internal/mapSearchResponse.ts`,
+    find: '      code: "validation",\n      message: `The schema or',
+    replace: '      code: "provider",\n      message: `The schema or',
+    describes: "a schema that throws blamed on the engine",
+  },
+  {
     file: `${CORE}/utils/Scout.ts`,
     find: "of new Set(Object.values(this.#adapters))",
     replace: "of Object.values(this.#adapters)",

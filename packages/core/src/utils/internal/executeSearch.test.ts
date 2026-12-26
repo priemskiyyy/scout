@@ -1,7 +1,7 @@
 import { expect, onTestFinished, test, vi } from "vitest";
 
 import { createMockSearchAdapter } from "src/mock/createMockSearchAdapter";
-import { product } from "src/utils/internal/testSchema.fixture";
+import { ProductSchema, product } from "src/utils/internal/testSchema.fixture";
 import {
   createTestScout,
   getAnswer,
@@ -384,4 +384,46 @@ test("an adapter that aborts its own search and throws leaves no rejection behin
   await new Promise((resolve) => setTimeout(resolve, 0));
 
   expect(unhandled).not.toHaveBeenCalled();
+});
+
+test("a schema or an id that throws is a validation error that keeps the cause", async () => {
+  const failure = new TypeError("Cannot read properties of undefined");
+
+  const throwing = () => {
+    throw failure;
+  };
+
+  for (const declaration of [
+    { ...productIndex, id: throwing },
+    {
+      ...productIndex,
+      schema: {
+        "~standard": { ...ProductSchema["~standard"], validate: throwing },
+      },
+    },
+  ]) {
+    const scout = new Scout({
+      indexes: { products: declaration },
+      adapters: {
+        products: createMockSearchAdapter({ response: getAnswer([product()]) })
+          .adapter,
+      },
+    });
+
+    await expect(
+      scout.index("products").search("shoe").execute(),
+    ).rejects.toMatchObject({ code: "validation", cause: failure });
+  }
+});
+
+test("an answer that is not one is a provider error", async () => {
+  const answer = getAnswer([product()])();
+
+  const { products } = createTestScout({
+    response: () => ({ ...answer, facets: JSON.parse('{ "brand": {} }') }),
+  });
+
+  await expect(
+    products.search("shoe").facets("brand").execute(),
+  ).rejects.toMatchObject({ code: "provider" });
 });

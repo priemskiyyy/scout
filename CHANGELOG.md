@@ -7,6 +7,7 @@
 - A provider option set to `undefined` is left out, as it is in the identity. It switched off the same option of a profile on Meilisearch, Algolia and MiniSearch, while both searches shared one cache entry.
 - An adapter that serves several indexes is disposed once.
 - A `Scout` that is disposed in the moment between an engine's answer and the caller's result refuses that result too.
+- A schema or an `id` that throws rejects the search with a `validation` error, and an answer of the wrong shape with a `provider` error, each with the original as `cause`. They came out as they were thrown.
 
 ## @priemskiyyy/scout-algolia
 

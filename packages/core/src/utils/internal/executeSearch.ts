@@ -94,6 +94,26 @@ const callAdapter = async (
   }
 };
 
+// An answer of the wrong shape is a failure of the engine like any other.
+const getResult = (
+  runtime: IndexRuntime,
+  answer: Omit<Parameters<typeof mapSearchResponse>[0], "runtime">,
+) => {
+  try {
+    return mapSearchResponse({ runtime, ...answer });
+  } catch (error) {
+    if (error instanceof ScoutError) {
+      throw error;
+    }
+
+    throw new ScoutError({
+      code: "provider",
+      message: `The ${runtime.adapter.name} answer for ${runtime.name} could not be read.`,
+      cause: error,
+    });
+  }
+};
+
 /**
  * Resolves a search, answers a contradiction without the engine, and
  * otherwise dispatches it and maps the answer.
@@ -117,8 +137,7 @@ export const executeSearch = async (
 
   const response = await callAdapter(runtime, request, caller);
 
-  const result = mapSearchResponse({
-    runtime,
+  const result = getResult(runtime, {
     request,
     response,
     elapsed: performance.now() - startedAt,

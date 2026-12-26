@@ -63,6 +63,29 @@ const getFacets = (
     }),
   );
 
+// The schema and `id` are the application's, and a document can surprise them.
+// It is not skipped for that: a schema that throws has not refused it.
+const readDocument = (
+  { declaration, name }: IndexRuntime,
+  document: unknown,
+) => {
+  try {
+    const checked = validateDocument(declaration.schema, document);
+
+    if (checked.issues !== undefined) {
+      return { issues: checked.issues };
+    }
+
+    return { value: checked.value, id: declaration.id(checked.value) };
+  } catch (error) {
+    throw new ScoutError({
+      code: "validation",
+      message: `The schema or the id of ${name} threw on a document instead of answering.`,
+      cause: error,
+    });
+  }
+};
+
 /**
  * Turns one adapter response into the result an application reads: documents
  * validated and identified, requested highlights and facets always present,
@@ -85,7 +108,7 @@ export const mapSearchResponse = ({
   let skipped = 0;
 
   for (const raw of response.hits) {
-    const checked = validateDocument(declaration.schema, raw.document);
+    const checked = readDocument(runtime, raw.document);
 
     if (checked.issues !== undefined) {
       if (declaration.validate === "skip") {
@@ -114,7 +137,7 @@ export const mapSearchResponse = ({
     );
 
     hits.push({
-      id: declaration.id(checked.value),
+      id: checked.id,
       document: checked.value,
       highlights,
       native: raw.native,
