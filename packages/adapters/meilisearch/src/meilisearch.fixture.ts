@@ -109,7 +109,9 @@ const textOf = (value: unknown): readonly string[] => {
   }
 
   if (Array.isArray(value)) {
-    return value.flatMap((entry) => (typeof entry === "string" ? [entry] : []));
+    return value.flatMap((entry: unknown) =>
+      typeof entry === "string" ? [entry] : [],
+    );
   }
 
   return [];
@@ -181,7 +183,9 @@ const formatValue = (
   }
 
   if (Array.isArray(value)) {
-    return value.map((entry) => formatValue(entry, query, open, close));
+    return value.map((entry: unknown) =>
+      formatValue(entry, query, open, close),
+    );
   }
 
   return value;
@@ -220,7 +224,7 @@ const countValues = (
 
   for (const document of documents) {
     const value = document[field];
-    const entries = Array.isArray(value) ? value : [value];
+    const entries: readonly unknown[] = Array.isArray(value) ? value : [value];
 
     for (const entry of entries) {
       if (entry === null || entry === undefined) {

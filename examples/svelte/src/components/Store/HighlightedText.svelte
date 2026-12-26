@@ -16,8 +16,9 @@
     {#if part.matched}
       <mark
         class="rounded bg-amber-200/80 px-0.5 text-inherit dark:bg-amber-500/30"
-        >{part.text}</mark
       >
+        {part.text}
+      </mark>
     {:else}
       {part.text}
     {/if}

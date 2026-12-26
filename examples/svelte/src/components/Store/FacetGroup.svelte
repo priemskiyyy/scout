@@ -19,8 +19,8 @@
 <fieldset class="flex flex-col gap-0.5">
   <legend class={LEGEND_CLASS_NAME}>{title}</legend>
   {#each options as option (option.value)}
-    {@const checked = selected.includes(option.value)}
-    {@const count = formatFacetCount(facet, option.value)}
+    {const checked = $derived(selected.includes(option.value))}
+    {const count = $derived(formatFacetCount(facet, option.value))}
     <label class={checkStyles({ checked })}>
       <input
         type="checkbox"

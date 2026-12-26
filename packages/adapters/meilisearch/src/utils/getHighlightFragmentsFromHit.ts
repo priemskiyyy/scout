@@ -25,7 +25,7 @@ export const getHighlightFragmentsFromHit = (
     return [];
   }
 
-  const value = formatted[field];
+  const value: unknown = formatted[field];
 
   if (typeof value === "string") {
     return [
@@ -39,7 +39,9 @@ export const getHighlightFragmentsFromHit = (
 
   const fragments: HighlightFragment[] = [];
 
-  for (const [position, entry] of value.entries()) {
+  const entries: readonly unknown[] = value;
+
+  for (const [position, entry] of entries.entries()) {
     if (typeof entry !== "string") {
       continue;
     }
