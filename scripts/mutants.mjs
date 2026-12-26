@@ -14,6 +14,20 @@ const OPENSEARCH = "packages/adapters/opensearch/src";
 // One mistake each. `find` has to fit exactly one place in `file`, and `describes` says what a user would see.
 export const mutants = [
   {
+    file: `${CORE}/testing/customAdapter.test.ts`,
+    find: '      total: { value: matches.length, accuracy: "exact", scope: "matches" },',
+    replace:
+      '      total: { value: documents.length, accuracy: "exact", scope: "matches" },',
+    describes:
+      "the conformance suite passing an adapter that counts without the filter",
+  },
+  {
+    file: `${CORE}/testing/customAdapter.test.ts`,
+    find: "        highlights: getHighlights(document, request.highlights, words),",
+    replace: "        highlights: {},",
+    describes: "the conformance suite passing an adapter that drops highlights",
+  },
+  {
     file: `${CORE}/utils/internal/mapSearchResponse.ts`,
     find: '      code: "validation",\n      message: `The schema or',
     replace: '      code: "provider",\n      message: `The schema or',

@@ -158,6 +158,15 @@ export const testSearchAdapter = <TIndex extends IndexDeclaration>({
         for (const hit of result.hits) {
           expect(matchesFilter(filter, hit.document)).toBe(true);
         }
+
+        // A first page that is not full holds every match, so an exact total
+        // that says more has counted without the filter.
+        if (
+          result.total.accuracy === "exact" &&
+          result.hits.length < result.page.size
+        ) {
+          expect(result.total.value).toBe(result.hits.length);
+        }
       }),
     );
 
@@ -227,7 +236,13 @@ export const testSearchAdapter = <TIndex extends IndexDeclaration>({
 
     test("an empty query browses the index", () =>
       withIndex(async (products) => {
-        const result = await products.search("").page({ size: 10 }).execute();
+        const result = await getResultUnlessRefused(
+          products.search("").page({ size: 10 }),
+        );
+
+        if (result === null) {
+          return;
+        }
 
         expect(result.hits.length).toBeGreaterThan(0);
       }));
@@ -321,6 +336,30 @@ export const testSearchAdapter = <TIndex extends IndexDeclaration>({
 
         if (result === null) {
           return;
+        }
+
+        const isMarkable = result.hits.some((hit) =>
+          fields.some((field) => {
+            const value = getFieldValue(hit.document, field);
+
+            return (
+              declaration.profiles["default"]?.includes(field) === true &&
+              typeof value === "string" &&
+              value.toLowerCase().includes(fixtures.query.toLowerCase())
+            );
+          }),
+        );
+
+        const isMarked = result.hits.some((hit) =>
+          Object.values(hit.highlights)
+            .flat()
+            .some((fragment) => fragment.parts.some((part) => part.matched)),
+        );
+
+        // The query stands in a field that was searched and asked for, so an
+        // adapter that marks nothing has dropped the highlight.
+        if (evaluates && isMarkable) {
+          expect(isMarked).toBe(true);
         }
 
         for (const hit of result.hits) {
