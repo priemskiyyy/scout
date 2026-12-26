@@ -104,6 +104,8 @@ With `unsupported-feature`, before anything is sent:
 
 - A page larger than 250, which Typesense rejects.
 - A sort by more than three fields, which is Typesense's limit.
+- A filter by an empty string, which Typesense cannot parse alone and leaves out
+  of a set in silence.
 - A grouped search. `group_by` answers with `grouped_hits`, a result shape
   Scout does not map, and a preset that turns grouping on is refused when the
   answer arrives. Ask for one through the native client.

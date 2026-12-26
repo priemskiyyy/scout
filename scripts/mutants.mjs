@@ -296,6 +296,12 @@ export const mutants = [
     describes: "a negated Typesense range that finds what the range finds",
   },
   {
+    file: `${TYPESENSE}/utils/getFilterByFromFilter.ts`,
+    find: 'if (inert === "") {',
+    replace: 'if (inert === " ") {',
+    describes: "an empty string left out of a Typesense set in silence",
+  },
+  {
     file: `${CORE}/utils/internal/resolveSearch.ts`,
     find: "assertProviderOptionsAreNotReserved(\n    runtime.adapter.reservedOptions ?? [],\n    state.provider,\n  );",
     replace: "",

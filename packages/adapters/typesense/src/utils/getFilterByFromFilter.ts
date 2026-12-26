@@ -1,3 +1,4 @@
+import { ScoutError } from "@priemskiyyy/scout";
 import type {
   FilterComparison,
   FilterExpression,
@@ -13,8 +14,16 @@ import { FILTER_JOINERS } from "src/utils/constants/filters";
 // out. A backslash right before the closing backtick would keep the value open,
 // and what follows would be read as a filter, so a space goes between them. It
 // is not part of any token.
-const getQuoted = (value: string): string => {
+const getQuoted = (field: string, value: string): string => {
   const inert = value.replaceAll("`", "");
+
+  // Alone it does not parse, and in a set Typesense leaves it out in silence.
+  if (inert === "") {
+    throw new ScoutError({
+      code: "unsupported-feature",
+      message: `Typesense cannot filter ${field} by an empty string. Filter by a value that stands for one instead.`,
+    });
+  }
 
   if (inert.endsWith("\\")) {
     return `\`${inert} \``;
@@ -23,9 +32,9 @@ const getQuoted = (value: string): string => {
   return `\`${inert}\``;
 };
 
-const getValue = (value: FilterValue): string => {
+const getValue = (field: string, value: FilterValue): string => {
   if (typeof value === "string") {
-    return getQuoted(value);
+    return getQuoted(field, value);
   }
 
   return String(value);
@@ -45,8 +54,8 @@ const OPPOSITE: Readonly<Record<Sense, Sense>> = {
   excludes: "finds",
 };
 
-const getSetTerm = (values: readonly FilterValue[]) =>
-  `[${values.map(getValue).join(",")}]`;
+const getSetTerm = (field: string, values: readonly FilterValue[]) =>
+  `[${values.map((value) => getValue(field, value)).join(",")}]`;
 
 // The opposite range would be no negation. A list that holds 1 and 10 has a
 // value on both sides of 5, and a document without the field on neither.
@@ -62,19 +71,19 @@ const getComparison = (comparison: FilterComparison, sense: Sense): string => {
   const { field } = comparison;
 
   if (comparison.operator === "eq") {
-    return `${field}${EQUALITY[sense]}${getValue(comparison.value)}`;
+    return `${field}${EQUALITY[sense]}${getValue(field, comparison.value)}`;
   }
 
   if (comparison.operator === "neq") {
-    return `${field}${EQUALITY[OPPOSITE[sense]]}${getValue(comparison.value)}`;
+    return `${field}${EQUALITY[OPPOSITE[sense]]}${getValue(field, comparison.value)}`;
   }
 
   if (comparison.operator === "in") {
-    return `${field}${EQUALITY[sense]}${getSetTerm(comparison.value)}`;
+    return `${field}${EQUALITY[sense]}${getSetTerm(field, comparison.value)}`;
   }
 
   if (comparison.operator === "not-in") {
-    return `${field}${EQUALITY[OPPOSITE[sense]]}${getSetTerm(comparison.value)}`;
+    return `${field}${EQUALITY[OPPOSITE[sense]]}${getSetTerm(field, comparison.value)}`;
   }
 
   if (comparison.operator === "gt") {

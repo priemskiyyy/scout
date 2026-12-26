@@ -1,3 +1,4 @@
+import { ScoutError } from "@priemskiyyy/scout";
 import type { FilterExpression, FilterValue } from "@priemskiyyy/scout";
 import { expect, test } from "vitest";
 
@@ -161,3 +162,24 @@ test("a value that ends in a backslash cannot reach its closing backtick", () =>
     "brand:=`a\\ `",
   );
 });
+
+// Alone it is a parse error for Typesense, and in a set it is left out without
+// one, so notIn would find the documents it was asked to hide.
+test.each([
+  getEquality("brand", "eq", ""),
+  getEquality("brand", "neq", ""),
+  getSet("brand", "in", ["", "A"]),
+  getSet("brand", "not-in", ["", "A"]),
+  getEquality("brand", "eq", "`"),
+])(
+  "an empty string is refused, because Typesense cannot filter by one",
+  (filter) => {
+    expect(() => getFilterByFromFilter(filter)).toThrow(
+      new ScoutError({
+        code: "unsupported-feature",
+        message:
+          "Typesense cannot filter brand by an empty string. Filter by a value that stands for one instead.",
+      }),
+    );
+  },
+);
