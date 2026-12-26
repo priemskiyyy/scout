@@ -1,5 +1,4 @@
 import type { ElasticSearchSettings } from "@priemskiyyy/scout-elastic-dsl";
-
 import type { ElasticsearchSearchClient } from "src/types/ElasticsearchSearchClient";
 
 /**

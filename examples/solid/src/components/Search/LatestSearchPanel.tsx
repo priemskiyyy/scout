@@ -1,7 +1,4 @@
 import type { QueryKey } from "@tanstack/solid-query";
-import { Show } from "solid-js";
-import type { Component } from "solid-js";
-
 import { STATUS_LABELS } from "examples/shared/outpost/constants/labels";
 import { formatJson } from "examples/shared/outpost/formatting/formatJson";
 import { formatSearchCode } from "examples/shared/outpost/formatting/formatSearchCode";
@@ -11,6 +8,8 @@ import { getFacetCountsNote } from "examples/shared/outpost/utils/getFacetCounts
 import { getLatestPage } from "examples/shared/outpost/utils/getLatestPage";
 import { ICONS } from "examples/shared/ui/constants/icons";
 import { STATUS_TONES } from "examples/shared/ui/constants/tones";
+import type { Component } from "solid-js";
+import { Show } from "solid-js";
 import { Badge } from "src/components/Badge/Badge";
 import { CodeDetails } from "src/components/Code/CodeDetails";
 import { Panel } from "src/components/Panel/Panel";

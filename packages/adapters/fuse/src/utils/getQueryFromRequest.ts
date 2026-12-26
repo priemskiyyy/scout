@@ -1,6 +1,5 @@
 import { ScoutError } from "@priemskiyyy/scout";
 import type { AdapterSearchRequest } from "@priemskiyyy/scout";
-
 import type { FuseIndex } from "src/types/FuseIndex";
 
 /**

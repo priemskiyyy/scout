@@ -1,18 +1,17 @@
-import type React from "react";
-
-import { Badge } from "src/components/Badge/Badge";
+import {
+  ACCURACY_LABELS,
+  ACCURACY_MEANINGS,
+  FACET_NOTES,
+} from "examples/shared/outpost/constants/labels";
 import { formatCount } from "examples/shared/outpost/formatting/formatCount";
 import { formatNextPage } from "examples/shared/outpost/formatting/formatNextPage";
 import { formatTook } from "examples/shared/outpost/formatting/formatTook";
 import { formatTotal } from "examples/shared/outpost/formatting/formatTotal";
 import type { FacetCountsNote } from "examples/shared/outpost/types/FacetCountsNote";
 import type { StoreResult } from "examples/shared/outpost/types/StoreResult";
-import {
-  ACCURACY_LABELS,
-  ACCURACY_MEANINGS,
-  FACET_NOTES,
-} from "examples/shared/outpost/constants/labels";
 import { ACCURACY_TONES } from "examples/shared/ui/constants/tones";
+import type React from "react";
+import { Badge } from "src/components/Badge/Badge";
 
 type SearchFactsProps = { latest: StoreResult; note: FacetCountsNote };
 

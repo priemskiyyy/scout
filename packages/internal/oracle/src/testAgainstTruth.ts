@@ -2,8 +2,6 @@ import { index, Scout } from "@priemskiyyy/scout";
 import type { FilterExpression, StandardSchema } from "@priemskiyyy/scout";
 import { matchesFilter } from "@priemskiyyy/scout/adapter";
 import fc from "fast-check";
-import { beforeAll, expect, test } from "vitest";
-
 import type { OracleDocument } from "src/types/OracleDocument";
 import type { OracleField } from "src/types/OracleField";
 import type { OracleOptions } from "src/types/OracleOptions";
@@ -11,6 +9,7 @@ import { foldDocument, foldFilter } from "src/utils/foldStrings";
 import { getFilterArbitrary } from "src/utils/getFilterArbitrary";
 import { getOracleDocuments } from "src/utils/getOracleDocuments";
 import { STRINGS } from "src/utils/oracleValues";
+import { beforeAll, expect, test } from "vitest";
 
 const ALL_FIELDS: readonly OracleField[] = [
   "str",

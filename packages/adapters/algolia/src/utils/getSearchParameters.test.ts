@@ -1,8 +1,7 @@
 import type { AdapterSearchRequest } from "@priemskiyyy/scout";
-import { expect, test } from "vitest";
-
 import type { AlgoliaSearchOptions } from "src/types/AlgoliaSearchOptions";
 import { getSearchParameters } from "src/utils/getSearchParameters";
+import { expect, test } from "vitest";
 
 const MARKERS = { open: "[open]", close: "[close]" };
 

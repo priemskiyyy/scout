@@ -1,8 +1,7 @@
 import clsx from "clsx";
+import { CARD_CLASS_NAME } from "examples/shared/ui/styles/cardStyles";
 import type React from "react";
 import type { ReactNode } from "react";
-
-import { CARD_CLASS_NAME } from "examples/shared/ui/styles/cardStyles";
 
 type ClaimCardProps = {
   title: string;

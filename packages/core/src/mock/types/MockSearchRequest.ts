@@ -1,5 +1,5 @@
-import type { AdapterSearchRequest } from "src/types/AdapterSearchRequest";
 import type { MockSearchResponse } from "src/mock/types/MockSearchResponse";
+import type { AdapterSearchRequest } from "src/types/AdapterSearchRequest";
 
 /**
  * A recorded search and the controls a test uses to settle or reject it.

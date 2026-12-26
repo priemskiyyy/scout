@@ -1,5 +1,4 @@
 import type { AdapterSearchRequest } from "@priemskiyyy/scout";
-
 import type { OramaSearchParams } from "src/types/OramaSearchParams";
 import type { OramaSearchProfile } from "src/types/OramaSearchProfile";
 import { getFacetDefinitionsFromFields } from "src/utils/getFacetDefinitionsFromFields";

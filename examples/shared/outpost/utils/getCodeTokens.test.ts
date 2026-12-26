@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getCodeTokens } from "examples/shared/outpost/utils/getCodeTokens";
+import { expect, test } from "vitest";
 
 test("strings and calls are told apart, and nothing is lost", () => {
   const code = 'scout.index("api")\n  .search("tent (2)")';

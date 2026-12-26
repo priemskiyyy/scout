@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getHitsFromResponse } from "src/utils/getHitsFromResponse";
+import { expect, test } from "vitest";
 
 const MARKERS = { open: "[open]", close: "[close]" };
 

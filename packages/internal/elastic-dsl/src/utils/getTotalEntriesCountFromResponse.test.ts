@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import type { ElasticSearchResponseBody } from "src/types/ElasticSearchResponseBody";
 import { getTotalEntriesCountFromResponse } from "src/utils/getTotalEntriesCountFromResponse";
+import { expect, test } from "vitest";
 
 const getBody = (
   total: ElasticSearchResponseBody["hits"]["total"],

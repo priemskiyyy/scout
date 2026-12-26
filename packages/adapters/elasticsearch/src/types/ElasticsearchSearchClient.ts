@@ -1,5 +1,4 @@
 import type { ElasticSearchResponseBody } from "@priemskiyyy/scout-elastic-dsl";
-
 import type { ElasticsearchSearchRequest } from "src/types/ElasticsearchSearchRequest";
 
 /**

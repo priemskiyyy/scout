@@ -1,5 +1,4 @@
 import type { HighlightFragment } from "@priemskiyyy/scout";
-
 import type { MongoSearchRow } from "src/types/MongoSearchRow";
 
 /**

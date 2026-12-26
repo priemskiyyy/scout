@@ -1,5 +1,5 @@
-import { expect, test } from "vitest";
 import { assertUnreachable } from "src/utils/internal/assertUnreachable";
+import { expect, test } from "vitest";
 
 type Node = { type: "a" } | { type: "b"; value: number };
 

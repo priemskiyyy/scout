@@ -1,9 +1,9 @@
 import type { AdaptersFor } from "src/types/AdaptersFor";
 import type { AnySearchAdapter } from "src/types/AnySearchAdapter";
-import type { CheckedAdapters } from "src/utils/internal/CheckedAdapters";
 import type { IndexDeclaration } from "src/types/IndexDeclaration";
 import type { IndexShapeOf } from "src/types/IndexShapeOf";
 import type { SearchIndex } from "src/types/SearchIndex";
+import type { CheckedAdapters } from "src/utils/internal/CheckedAdapters";
 import { createFilterFields } from "src/utils/internal/createFilterFields";
 import { createSearchBuilder } from "src/utils/internal/createSearchBuilder";
 import { getOwnValue } from "src/utils/internal/getOwnValue";

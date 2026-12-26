@@ -1,5 +1,4 @@
 import type { AdapterSearchHit, HighlightMarkers } from "@priemskiyyy/scout";
-
 import type { AlgoliaHit } from "src/types/AlgoliaHit";
 import type { AlgoliaSearchResponse } from "src/types/AlgoliaSearchResponse";
 import { HIT_METADATA_KEYS } from "src/utils/constants/hits";

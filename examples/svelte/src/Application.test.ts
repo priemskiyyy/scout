@@ -1,12 +1,11 @@
-import { fireEvent, waitFor, within } from "@testing-library/dom";
 import { QueryClient } from "@tanstack/svelte-query";
-import { flushSync, mount, unmount } from "svelte";
-import { afterEach, expect, test } from "vitest";
-
-import { QUERY_DEFAULTS } from "examples/shared/outpost/constants/queryDefaults";
+import { fireEvent, waitFor, within } from "@testing-library/dom";
 import { PRODUCTS } from "examples/shared/outpost/constants/products";
+import { QUERY_DEFAULTS } from "examples/shared/outpost/constants/queryDefaults";
 import { startOutpost } from "examples/shared/outpost/utils/startOutpost";
 import Application from "src/Application.svelte";
+import { flushSync, mount, unmount } from "svelte";
+import { afterEach, expect, test } from "vitest";
 
 const disposals: (() => Promise<void>)[] = [];
 

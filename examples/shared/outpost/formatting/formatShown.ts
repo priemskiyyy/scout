@@ -1,5 +1,4 @@
 import type { SearchTotal } from "@priemskiyyy/scout";
-
 import { assertUnreachable } from "examples/shared/outpost/utils/assertUnreachable";
 
 /**

@@ -1,5 +1,4 @@
 import type { AdapterSearchHit, HighlightMarkers } from "@priemskiyyy/scout";
-
 import type { ElasticHit } from "src/types/ElasticHit";
 import type { ElasticSearchResponseBody } from "src/types/ElasticSearchResponseBody";
 import { getHighlightsFromHit } from "src/utils/getHighlightsFromHit";

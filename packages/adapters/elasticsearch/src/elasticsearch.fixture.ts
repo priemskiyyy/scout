@@ -10,7 +10,6 @@ import type {
   ElasticFakeProduct,
   ElasticFakeResponseBody,
 } from "@priemskiyyy/scout-elastic-dsl/testing";
-
 import type { ElasticsearchSearchClient } from "src/types/ElasticsearchSearchClient";
 import type { ElasticsearchSearchRequest } from "src/types/ElasticsearchSearchRequest";
 

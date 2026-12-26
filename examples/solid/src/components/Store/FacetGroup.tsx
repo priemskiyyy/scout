@@ -1,11 +1,10 @@
 import type { SearchFacet } from "@priemskiyyy/scout";
-import { For, Show } from "solid-js";
-import type { Component } from "solid-js";
-
 import { formatFacetCount } from "examples/shared/outpost/formatting/formatFacetCount";
 import type { FacetOption } from "examples/shared/outpost/types/FacetOption";
 import { checkStyles } from "examples/shared/ui/styles/checkStyles";
 import { LEGEND_CLASS_NAME } from "examples/shared/ui/styles/legendStyles";
+import type { Component } from "solid-js";
+import { For, Show } from "solid-js";
 
 type FacetGroupProps = {
   title: string;

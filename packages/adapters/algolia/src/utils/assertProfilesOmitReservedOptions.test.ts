@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { assertProfilesOmitReservedOptions } from "src/utils/assertProfilesOmitReservedOptions";
+import { expect, test } from "vitest";
 
 test.each([
   "filters",

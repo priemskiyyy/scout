@@ -1,7 +1,6 @@
 import clsx from "clsx";
-import type React from "react";
-
 import { CARD_CLASS_NAME } from "examples/shared/ui/styles/cardStyles";
+import type React from "react";
 
 const PLACEHOLDERS = [1, 2, 3, 4];
 

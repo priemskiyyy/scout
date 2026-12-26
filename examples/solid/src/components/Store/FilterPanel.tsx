@@ -1,6 +1,3 @@
-import { For, Show } from "solid-js";
-import type { Component } from "solid-js";
-
 import {
   BRAND_OPTIONS,
   CATEGORY_OPTIONS,
@@ -21,6 +18,8 @@ import { FACET_NOTE_TONES } from "examples/shared/ui/constants/tones";
 import { checkStyles } from "examples/shared/ui/styles/checkStyles";
 import { dotStyles } from "examples/shared/ui/styles/dotStyles";
 import { LEGEND_CLASS_NAME } from "examples/shared/ui/styles/legendStyles";
+import type { Component } from "solid-js";
+import { For, Show } from "solid-js";
 import { BaseIcon } from "src/components/BaseIcon/BaseIcon";
 import { FacetGroup } from "src/components/Store/FacetGroup";
 

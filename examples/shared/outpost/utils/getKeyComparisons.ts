@@ -1,5 +1,5 @@
-import type { OutpostRuntime } from "examples/shared/outpost/types/OutpostRuntime";
 import type { KeyComparison } from "examples/shared/outpost/types/KeyComparison";
+import type { OutpostRuntime } from "examples/shared/outpost/types/OutpostRuntime";
 
 /**
  * Pairs of searches written two ways, keyed by the real builders, so the

@@ -1,10 +1,9 @@
 import { ScoutError } from "@priemskiyyy/scout";
-import type React from "react";
-
-import { Badge } from "src/components/Badge/Badge";
-import { formatError } from "examples/shared/outpost/formatting/formatError";
 import { ERROR_MEANINGS } from "examples/shared/outpost/constants/labels";
+import { formatError } from "examples/shared/outpost/formatting/formatError";
 import { ERROR_TONES } from "examples/shared/ui/constants/tones";
+import type React from "react";
+import { Badge } from "src/components/Badge/Badge";
 
 type SearchFailureProps = { error: Error };
 

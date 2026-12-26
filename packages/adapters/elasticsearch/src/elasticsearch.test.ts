@@ -1,8 +1,6 @@
 import { Scout } from "@priemskiyyy/scout";
 import type { AdapterSearchRequest } from "@priemskiyyy/scout";
 import type { ElasticSearchOptions } from "@priemskiyyy/scout-elastic-dsl";
-import { expect, test } from "vitest";
-
 import { elasticsearch } from "src/elasticsearch";
 import {
   createElasticsearchFake,
@@ -11,6 +9,7 @@ import {
 import type { ElasticsearchFakeOptions } from "src/elasticsearch.fixture";
 import type { ElasticsearchAdapterOptions } from "src/types/ElasticsearchAdapterOptions";
 import type { ElasticsearchSearchClient } from "src/types/ElasticsearchSearchClient";
+import { expect, test } from "vitest";
 
 type Settings = Omit<ElasticsearchAdapterOptions, "client" | "index">;
 

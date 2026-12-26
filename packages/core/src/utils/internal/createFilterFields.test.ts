@@ -1,6 +1,6 @@
-import { expect, test } from "vitest";
 import type { IndexShape } from "src/types/IndexShape";
 import { createFilterFields } from "src/utils/internal/createFilterFields";
+import { expect, test } from "vitest";
 
 test("prototype-named filter fields are ordinary own properties", () => {
   const fields = createFilterFields<

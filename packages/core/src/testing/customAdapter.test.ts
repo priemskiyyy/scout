@@ -1,5 +1,3 @@
-import { expect, test } from "vitest";
-
 // The adapter is written on public exports only, which catches a gap in the
 // authoring API before an adapter author does.
 import {
@@ -18,6 +16,7 @@ import {
 } from "src/index";
 import { testSearchAdapter } from "src/testing/testSearchAdapter";
 import { ProductSchema, product } from "src/utils/internal/testSchema.fixture";
+import { expect, test } from "vitest";
 
 const MAX_PAGE_SIZE = 100;
 

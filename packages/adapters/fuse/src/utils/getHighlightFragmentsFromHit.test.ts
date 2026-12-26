@@ -1,7 +1,6 @@
 import Fuse from "fuse.js";
-import { expect, test } from "vitest";
-
 import { getHighlightFragmentsFromHit } from "src/utils/getHighlightFragmentsFromHit";
+import { expect, test } from "vitest";
 
 const getHit = <TDocument>(documents: readonly TDocument[], keys: string[]) => {
   const [hit] = new Fuse(documents, {

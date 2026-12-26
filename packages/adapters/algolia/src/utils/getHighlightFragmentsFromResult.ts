@@ -1,10 +1,9 @@
-import { splitHighlight } from "@priemskiyyy/scout/adapter";
 import type {
   HighlightFragment,
   HighlightMarkers,
   HighlightPart,
 } from "@priemskiyyy/scout";
-
+import { splitHighlight } from "@priemskiyyy/scout/adapter";
 import type { AlgoliaHighlightResult } from "src/types/AlgoliaHighlightResult";
 import type { AlgoliaHighlightResultOption } from "src/types/AlgoliaHighlightResultOption";
 
@@ -35,8 +34,17 @@ const getTruncated = (
   source: unknown,
   parts: readonly HighlightPart[],
 ): false | "unknown" => {
+  if (source === undefined) {
+    return false;
+  }
+
+  const isReadable =
+    typeof source === "string" ||
+    typeof source === "number" ||
+    typeof source === "boolean";
+
   if (
-    source === undefined ||
+    isReadable &&
     String(source) === parts.map((part) => part.text).join("")
   ) {
     return false;

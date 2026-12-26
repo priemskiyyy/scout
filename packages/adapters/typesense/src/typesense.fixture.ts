@@ -1,6 +1,5 @@
 import { index } from "@priemskiyyy/scout";
 import type { StandardSchema } from "@priemskiyyy/scout";
-
 import type { TypesenseSearchClient } from "src/types/TypesenseSearchClient";
 import type { TypesenseSearchParameters } from "src/types/TypesenseSearchParameters";
 

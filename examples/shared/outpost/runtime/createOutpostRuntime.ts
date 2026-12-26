@@ -4,15 +4,14 @@ import { fuse } from "@priemskiyyy/scout-fuse";
 import { http } from "@priemskiyyy/scout-http";
 import { minisearch } from "@priemskiyyy/scout-minisearch";
 import { orama } from "@priemskiyyy/scout-orama";
-import MiniSearch from "minisearch";
-
 import { API_FINGERPRINT } from "examples/shared/outpost/constants/backend";
 import { CATALOGUE_REVISION } from "examples/shared/outpost/constants/catalogue";
 import { traceAdapter } from "examples/shared/outpost/runtime/traceAdapter";
-import { createProductIndex } from "examples/shared/outpost/utils/createProductIndex";
 import type { Outpost } from "examples/shared/outpost/types/Outpost";
 import type { OutpostRuntime } from "examples/shared/outpost/types/OutpostRuntime";
 import type { ValidationMode } from "examples/shared/outpost/types/ValidationMode";
+import { createProductIndex } from "examples/shared/outpost/utils/createProductIndex";
+import MiniSearch from "minisearch";
 
 type OutpostRuntimeOptions = Outpost & { validate: ValidationMode };
 

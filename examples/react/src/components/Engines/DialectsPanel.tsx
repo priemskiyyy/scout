@@ -1,26 +1,25 @@
 import { Translate } from "@phosphor-icons/react";
-import type React from "react";
-import { useId, useState } from "react";
-
-import { Badge } from "src/components/Badge/Badge";
-import { TranslationView } from "src/components/Engines/TranslationView";
-import { Panel } from "src/components/Panel/Panel";
-import { SegmentedControl } from "src/components/SegmentedControl/SegmentedControl";
-import { useTranslations } from "src/hooks/useTranslations";
-import { dotStyles } from "examples/shared/ui/styles/dotStyles";
-import { navLinkStyles } from "examples/shared/ui/styles/navLinkStyles";
-import type { DialectId } from "examples/shared/outpost/types/DialectId";
-import type { StoreState } from "examples/shared/outpost/types/StoreState";
-import type { TranslationVariant } from "examples/shared/outpost/types/TranslationVariant";
 import {
   DIALECT_GUIDES,
   DIALECT_IDS,
   VARIANT_GUIDES,
   VARIANT_OPTIONS,
 } from "examples/shared/outpost/constants/dialects";
-import { DIALECT_ICONS } from "src/utils/constants/icons";
 import { TRANSLATION_LABELS } from "examples/shared/outpost/constants/labels";
+import type { DialectId } from "examples/shared/outpost/types/DialectId";
+import type { StoreState } from "examples/shared/outpost/types/StoreState";
+import type { TranslationVariant } from "examples/shared/outpost/types/TranslationVariant";
 import { TRANSLATION_TONES } from "examples/shared/ui/constants/tones";
+import { dotStyles } from "examples/shared/ui/styles/dotStyles";
+import { navLinkStyles } from "examples/shared/ui/styles/navLinkStyles";
+import type React from "react";
+import { useId, useState } from "react";
+import { Badge } from "src/components/Badge/Badge";
+import { TranslationView } from "src/components/Engines/TranslationView";
+import { Panel } from "src/components/Panel/Panel";
+import { SegmentedControl } from "src/components/SegmentedControl/SegmentedControl";
+import { useTranslations } from "src/hooks/useTranslations";
+import { DIALECT_ICONS } from "src/utils/constants/icons";
 
 type DialectsPanelProps = { state: StoreState };
 

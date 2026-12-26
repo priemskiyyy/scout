@@ -1,7 +1,6 @@
+import { SEARCH_PRESETS } from "examples/shared/outpost/constants/store";
 import { For } from "solid-js";
 import type { Component } from "solid-js";
-
-import { SEARCH_PRESETS } from "examples/shared/outpost/constants/store";
 
 type SearchPresetsProps = {
   query: string;

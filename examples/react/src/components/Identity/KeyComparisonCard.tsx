@@ -1,13 +1,12 @@
 import { Equals, NotEquals } from "@phosphor-icons/react";
 import clsx from "clsx";
-import type React from "react";
-
-import { Badge } from "src/components/Badge/Badge";
-import { CodeDetails } from "src/components/Code/CodeDetails";
 import { formatJson } from "examples/shared/outpost/formatting/formatJson";
+import type { KeyComparison } from "examples/shared/outpost/types/KeyComparison";
 import { CARD_CLASS_NAME } from "examples/shared/ui/styles/cardStyles";
 import { CODE_BLOCK_CLASS_NAME } from "examples/shared/ui/styles/codeStyles";
-import type { KeyComparison } from "examples/shared/outpost/types/KeyComparison";
+import type React from "react";
+import { Badge } from "src/components/Badge/Badge";
+import { CodeDetails } from "src/components/Code/CodeDetails";
 
 type KeyComparisonCardProps = { comparison: KeyComparison };
 

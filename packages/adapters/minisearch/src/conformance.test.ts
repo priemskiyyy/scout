@@ -1,6 +1,5 @@
 import { testSearchAdapter } from "@priemskiyyy/scout/testing";
 import MiniSearch from "minisearch";
-
 import { minisearch } from "src/minisearch";
 import { createProductIndex, productIndex } from "src/minisearch.fixture";
 

@@ -1,5 +1,4 @@
 import type { AdapterSearchHit } from "@priemskiyyy/scout";
-
 import type { MongoSearchRow } from "src/types/MongoSearchRow";
 import { getHighlightsFromRow } from "src/utils/getHighlightsFromRow";
 

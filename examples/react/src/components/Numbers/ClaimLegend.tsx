@@ -1,6 +1,5 @@
-import type React from "react";
-
 import { claimStyles } from "examples/shared/ui/styles/claimStyles";
+import type React from "react";
 
 type ClaimLegendProps<TClaim extends string> = {
   order: readonly TClaim[];

@@ -1,8 +1,7 @@
 import type { AdapterSearchRequest } from "@priemskiyyy/scout";
-import { expect, test } from "vitest";
-
 import { createProductIndex } from "src/fuse.fixture";
 import { getQueryFromRequest } from "src/utils/getQueryFromRequest";
+import { expect, test } from "vitest";
 
 const getRequest = (
   overrides: Partial<AdapterSearchRequest> = {},

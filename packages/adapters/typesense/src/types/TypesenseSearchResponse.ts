@@ -1,5 +1,5 @@
-import type { TypesenseHit } from "src/types/TypesenseHit";
 import type { TypesenseFacetCounts } from "src/types/TypesenseFacetCounts";
+import type { TypesenseHit } from "src/types/TypesenseHit";
 
 /**
  * One Typesense search response, kept whole on `result.native`.

@@ -2,7 +2,6 @@ import type {
   AdapterSearchRequest,
   HighlightMarkers,
 } from "@priemskiyyy/scout";
-
 import type { MeilisearchSearchOptions } from "src/types/MeilisearchSearchOptions";
 import type { MeilisearchSearchParams } from "src/types/MeilisearchSearchParams";
 import { getFilterFromFilter } from "src/utils/getFilterFromFilter";

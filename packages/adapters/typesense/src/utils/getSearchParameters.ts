@@ -2,7 +2,6 @@ import type {
   AdapterSearchRequest,
   HighlightMarkers,
 } from "@priemskiyyy/scout";
-
 import type { TypesenseProfile } from "src/types/TypesenseProfile";
 import type { TypesenseSearchOptions } from "src/types/TypesenseSearchOptions";
 import type { TypesenseSearchParameters } from "src/types/TypesenseSearchParameters";

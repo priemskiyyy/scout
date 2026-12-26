@@ -1,13 +1,12 @@
 import { Scout } from "@priemskiyyy/scout";
 import type { AdapterSearchRequest } from "@priemskiyyy/scout";
-import { expect, test } from "vitest";
-
 import { meilisearch } from "src/meilisearch";
 import { createMeilisearchFake, productIndex } from "src/meilisearch.fixture";
 import type { MeilisearchFakeOptions } from "src/meilisearch.fixture";
 import type { MeilisearchAdapterOptions } from "src/types/MeilisearchAdapterOptions";
 import type { MeilisearchIndexClient } from "src/types/MeilisearchIndexClient";
 import type { MeilisearchSearchOptions } from "src/types/MeilisearchSearchOptions";
+import { expect, test } from "vitest";
 
 type SetupOptions = {
   fake?: MeilisearchFakeOptions;

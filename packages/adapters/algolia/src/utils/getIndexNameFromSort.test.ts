@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getIndexNameFromSort } from "src/utils/getIndexNameFromSort";
+import { expect, test } from "vitest";
 
 const REPLICAS = { priceAsc: "products_price_asc" };
 

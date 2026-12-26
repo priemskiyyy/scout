@@ -1,9 +1,8 @@
 import clsx from "clsx";
-import { Show } from "solid-js";
-import type { Component } from "solid-js";
-
 import { ICONS } from "examples/shared/ui/constants/icons";
 import { buttonStyles } from "examples/shared/ui/styles/buttonStyles";
+import { Show } from "solid-js";
+import type { Component } from "solid-js";
 import { BaseIcon } from "src/components/BaseIcon/BaseIcon";
 
 type SearchFieldProps = {

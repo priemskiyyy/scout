@@ -32,7 +32,6 @@ import warningCircle from "@phosphor-icons/core/duotone/warning-circle-duotone.s
 import wifiSlash from "@phosphor-icons/core/duotone/wifi-slash-duotone.svg?url";
 import star from "@phosphor-icons/core/fill/star-fill.svg?url";
 import stop from "@phosphor-icons/core/fill/stop-fill.svg?url";
-
 import type { Category } from "examples/shared/outpost/types/Category";
 import type { EngineId } from "examples/shared/outpost/types/EngineId";
 import type { SearchProblemCode } from "examples/shared/outpost/types/SearchProblemCode";

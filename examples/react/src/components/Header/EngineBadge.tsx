@@ -1,10 +1,9 @@
-import type React from "react";
-
-import { Badge } from "src/components/Badge/Badge";
-import { dotStyles } from "examples/shared/ui/styles/dotStyles";
-import type { SearchStatus } from "examples/shared/outpost/types/SearchStatus";
 import { STATUS_LABELS } from "examples/shared/outpost/constants/labels";
+import type { SearchStatus } from "examples/shared/outpost/types/SearchStatus";
 import { STATUS_TONES } from "examples/shared/ui/constants/tones";
+import { dotStyles } from "examples/shared/ui/styles/dotStyles";
+import type React from "react";
+import { Badge } from "src/components/Badge/Badge";
 
 type EngineBadgeProps = { status: SearchStatus };
 

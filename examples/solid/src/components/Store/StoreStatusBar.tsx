@@ -1,9 +1,8 @@
 import { useIsFetching, useQueryClient } from "@tanstack/solid-query";
-import type { Component } from "solid-js";
-
 import { ENGINE_GUIDES } from "examples/shared/outpost/constants/engines";
 import { formatCount } from "examples/shared/outpost/formatting/formatCount";
 import type { EngineId } from "examples/shared/outpost/types/EngineId";
+import type { Component } from "solid-js";
 import { useExternalStore } from "src/primitives/useExternalStore";
 
 type StoreStatusBarProps = { engine: EngineId };

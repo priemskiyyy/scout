@@ -1,9 +1,8 @@
 import type { MockSearchResponse } from "@priemskiyyy/scout/mock";
 import { QueryClient, QueryObserver } from "@tanstack/query-core";
-import { expect, test } from "vitest";
-
 import { products } from "src/products.fixture";
 import { queryOptions } from "src/queryOptions";
+import { expect, test } from "vitest";
 
 // Somebody types while an engine that is slow, and in no order, still answers.
 // The last text is the first one again, which must not show the old answer

@@ -1,8 +1,7 @@
-import { afterEach, expect, test } from "vitest";
-
-import { startOutpost } from "examples/shared/outpost/utils/startOutpost";
 import type { EngineId } from "examples/shared/outpost/types/EngineId";
 import type { OutpostRuntime } from "examples/shared/outpost/types/OutpostRuntime";
+import { startOutpost } from "examples/shared/outpost/utils/startOutpost";
+import { afterEach, expect, test } from "vitest";
 
 const runtimes: OutpostRuntime[] = [];
 

@@ -1,5 +1,4 @@
 import { testSearchAdapter } from "@priemskiyyy/scout/testing";
-
 import { mongodb } from "src/mongodb";
 import { createMongoFake, productIndex } from "src/mongodb.fixture";
 

@@ -4,8 +4,6 @@ import type {
   AdapterSearchRequest,
   AnySearchAdapter,
 } from "@priemskiyyy/scout";
-import { expect, test } from "vitest";
-
 import { orama } from "src/orama";
 import {
   createProductDatabase,
@@ -15,6 +13,7 @@ import {
 } from "src/orama.fixture";
 import type { Product } from "src/orama.fixture";
 import type { OramaSearchParams } from "src/types/OramaSearchParams";
+import { expect, test } from "vitest";
 
 const setup = (
   db: ReturnType<typeof createProductDatabase> = createProductDatabase(),

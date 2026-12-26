@@ -1,12 +1,11 @@
 import { Scout } from "@priemskiyyy/scout";
 import type { AdapterSearchRequest } from "@priemskiyyy/scout";
 import MiniSearch from "minisearch";
-import { expect, test } from "vitest";
-
 import { minisearch } from "src/minisearch";
 import { createProductIndex, productIndex } from "src/minisearch.fixture";
 import type { MiniSearchIndex } from "src/types/MiniSearchIndex";
 import type { MiniSearchProfile } from "src/types/MiniSearchProfile";
+import { expect, test } from "vitest";
 
 type Wildcard = typeof MiniSearch.wildcard;
 

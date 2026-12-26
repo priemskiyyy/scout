@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import type { FilterExpression } from "src/types/FilterExpression";
 import { createTestScout } from "src/utils/internal/testScout.fixture";
+import { expect, test } from "vitest";
 
 test("a search reaches the adapter resolved against its index", async () => {
   const { mock, products } = createTestScout();

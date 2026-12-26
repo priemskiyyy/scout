@@ -4,11 +4,10 @@ import type {
   FilterExpression,
   FilterValue,
 } from "@priemskiyyy/scout";
-
 import { assertUnreachable } from "src/utils/assertUnreachable";
+import { FIELD_PATTERN, RANGE_SYMBOLS } from "src/utils/constants/filters";
 import { MAX_COMPARED_BYTES } from "src/utils/constants/limits";
 import { getComparedByteLength } from "src/utils/getComparedByteLength";
-import { FIELD_PATTERN, RANGE_SYMBOLS } from "src/utils/constants/filters";
 
 // Meilisearch reads a double quoted string with backslash escapes. The
 // backslashes go first, or the one added for a quote would be doubled.

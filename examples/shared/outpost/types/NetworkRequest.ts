@@ -1,5 +1,4 @@
 import type { AdapterSearchRequest } from "@priemskiyyy/scout";
-
 import type { RequestOutcome } from "examples/shared/outpost/types/RequestOutcome";
 
 /** One request your API received, and how it ended. */

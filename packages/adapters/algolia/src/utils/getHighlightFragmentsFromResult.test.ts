@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import type { AlgoliaHighlightResultOption } from "src/types/AlgoliaHighlightResultOption";
 import { getHighlightFragmentsFromResult } from "src/utils/getHighlightFragmentsFromResult";
+import { expect, test } from "vitest";
 
 const MARKERS = { open: "[open]", close: "[close]" };
 
@@ -110,4 +109,19 @@ test("an attribute Algolia did not highlight has no fragments", () => {
   expect(
     getHighlightFragmentsFromResult(undefined, ["title"], MARKERS, undefined),
   ).toEqual([]);
+});
+
+test.each([
+  ["Acme", "Acme"],
+  [42, "42"],
+  [true, "true"],
+])("a highlight that carries all of %j is not truncated", (source, value) => {
+  const [fragment] = getHighlightFragmentsFromResult(
+    getOption(value),
+    ["field"],
+    MARKERS,
+    source,
+  );
+
+  expect(fragment?.truncated).toBe(false);
 });

@@ -1,5 +1,3 @@
-import { expect, onTestFinished, test, vi } from "vitest";
-
 import { createMockSearchAdapter } from "src/mock/createMockSearchAdapter";
 import { ProductSchema, product } from "src/utils/internal/testSchema.fixture";
 import {
@@ -9,6 +7,7 @@ import {
 } from "src/utils/internal/testScout.fixture";
 import { Scout } from "src/utils/Scout";
 import { ScoutError } from "src/utils/ScoutError";
+import { expect, onTestFinished, test, vi } from "vitest";
 
 const getRejection = async (pending: Promise<unknown>) => {
   try {

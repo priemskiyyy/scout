@@ -1,6 +1,6 @@
 import { Scout, index } from "@priemskiyyy/scout";
-import { createMockSearchAdapter } from "@priemskiyyy/scout/mock";
 import type { SearchTotal, StandardSchema } from "@priemskiyyy/scout";
+import { createMockSearchAdapter } from "@priemskiyyy/scout/mock";
 
 export type Product = {
   id: string;

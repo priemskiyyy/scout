@@ -1,12 +1,11 @@
 import MiniSearch from "minisearch";
-import { expect, test } from "vitest";
-
 import {
   createProductIndex,
   PRODUCTS,
   resolveProduct,
 } from "src/minisearch.fixture";
 import { getDocumentFromResult } from "src/utils/getDocumentFromResult";
+import { expect, test } from "vitest";
 
 const getResult = (options: { storeFields?: readonly string[] } = {}) => {
   const [result] = createProductIndex(options).search("running");

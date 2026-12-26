@@ -1,19 +1,18 @@
 import { ScoutError } from "@priemskiyyy/scout";
-import type React from "react";
-
-import { Badge } from "src/components/Badge/Badge";
+import {
+  ACCURACY_LABELS,
+  ERROR_LABELS,
+} from "examples/shared/outpost/constants/labels";
 import { formatError } from "examples/shared/outpost/formatting/formatError";
 import { formatTook } from "examples/shared/outpost/formatting/formatTook";
 import { formatTotal } from "examples/shared/outpost/formatting/formatTotal";
 import type { EngineOutcome } from "examples/shared/outpost/types/EngineOutcome";
 import {
-  ACCURACY_LABELS,
-  ERROR_LABELS,
-} from "examples/shared/outpost/constants/labels";
-import {
   ACCURACY_TONES,
   ERROR_TONES,
 } from "examples/shared/ui/constants/tones";
+import type React from "react";
+import { Badge } from "src/components/Badge/Badge";
 
 type EngineOutcomeViewProps = { outcome: EngineOutcome };
 

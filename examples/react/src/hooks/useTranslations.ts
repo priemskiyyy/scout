@@ -1,10 +1,9 @@
-import { useEffect, useState } from "react";
-
 import { translateSearch } from "examples/shared/outpost/dialects/translateSearch";
 import type { DialectId } from "examples/shared/outpost/types/DialectId";
 import type { StoreState } from "examples/shared/outpost/types/StoreState";
 import type { Translation } from "examples/shared/outpost/types/Translation";
 import type { TranslationVariant } from "examples/shared/outpost/types/TranslationVariant";
+import { useEffect, useState } from "react";
 
 /** The store's search in every dialect, recomputed whenever it changes. */
 export const useTranslations = (

@@ -1,8 +1,7 @@
 import { insert } from "@orama/orama";
-import { expect, test } from "vitest";
-
 import { createProductDatabase, searchProducts } from "src/orama.fixture";
 import { getFacetsFromResponse } from "src/utils/getFacetsFromResponse";
+import { expect, test } from "vitest";
 
 test("a facet reports every bucket it counted and says so", async () => {
   const response = await searchProducts(createProductDatabase(), {

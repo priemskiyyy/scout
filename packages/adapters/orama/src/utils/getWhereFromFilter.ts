@@ -5,7 +5,6 @@ import type {
   FilterOperator,
   FilterValue,
 } from "@priemskiyyy/scout";
-
 import type { OramaWhere } from "src/types/OramaWhere";
 import { assertUnreachable } from "src/utils/assertUnreachable";
 import { getDeclaredKind } from "src/utils/getDeclaredKind";

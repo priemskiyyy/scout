@@ -1,10 +1,9 @@
 import { ScoutError } from "@priemskiyyy/scout";
-import { Show } from "solid-js";
-import type { Component } from "solid-js";
-
 import { ERROR_MEANINGS } from "examples/shared/outpost/constants/labels";
 import { formatError } from "examples/shared/outpost/formatting/formatError";
 import { ERROR_TONES } from "examples/shared/ui/constants/tones";
+import type { Component } from "solid-js";
+import { Show } from "solid-js";
 import { Badge } from "src/components/Badge/Badge";
 
 type SearchFailureProps = { error: Error };

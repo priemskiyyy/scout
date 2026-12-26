@@ -1,10 +1,9 @@
-import { splitHighlight } from "@priemskiyyy/scout/adapter";
 import type {
   HighlightFragment,
   HighlightMarkers,
   HighlightPart,
 } from "@priemskiyyy/scout";
-
+import { splitHighlight } from "@priemskiyyy/scout/adapter";
 import type { ElasticHit } from "src/types/ElasticHit";
 
 // `number_of_fragments: 0` answers with each value that matched whole, one

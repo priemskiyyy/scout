@@ -1,5 +1,4 @@
 import type { SearchTotal } from "@priemskiyyy/scout";
-
 import type { TypesenseSearchResponse } from "src/types/TypesenseSearchResponse";
 
 /**

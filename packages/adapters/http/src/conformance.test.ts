@@ -1,5 +1,4 @@
 import { testSearchAdapter } from "@priemskiyyy/scout/testing";
-
 import { http } from "src/http";
 import { createSearchBackend, productIndex } from "src/http.fixture";
 

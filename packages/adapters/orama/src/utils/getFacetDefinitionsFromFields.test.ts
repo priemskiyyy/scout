@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { createProductDatabase } from "src/orama.fixture";
 import { getFacetDefinitionsFromFields } from "src/utils/getFacetDefinitionsFromFields";
+import { expect, test } from "vitest";
 
 const db = createProductDatabase();
 

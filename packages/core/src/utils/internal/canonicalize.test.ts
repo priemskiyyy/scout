@@ -1,5 +1,5 @@
-import { expect, test } from "vitest";
 import { canonicalize } from "src/utils/internal/canonicalize";
+import { expect, test } from "vitest";
 
 const CONFIGURATION = expect.objectContaining({ code: "configuration" });
 

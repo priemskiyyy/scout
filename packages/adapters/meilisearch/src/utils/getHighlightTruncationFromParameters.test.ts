@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getHighlightTruncationFromParameters } from "src/utils/getHighlightTruncationFromParameters";
+import { expect, test } from "vitest";
 
 // Meilisearch never says whether it cropped a value, so a cropping search
 // cannot claim a fragment is whole.

@@ -1,10 +1,9 @@
 import clsx from "clsx";
-import { For } from "solid-js";
-import type { Component } from "solid-js";
-
 import type { CodeToken } from "examples/shared/outpost/types/CodeToken";
 import { getCodeTokens } from "examples/shared/outpost/utils/getCodeTokens";
 import { CODE_BLOCK_CLASS_NAME } from "examples/shared/ui/styles/codeStyles";
+import type { Component } from "solid-js";
+import { For } from "solid-js";
 
 type SearchCodeProps = { code: string };
 

@@ -1,8 +1,7 @@
 import { Client } from "@elastic/elasticsearch";
 import { testAgainstTruth } from "@priemskiyyy/scout-oracle";
-import { afterAll } from "vitest";
-
 import { elasticsearch } from "src/elasticsearch";
+import { afterAll } from "vitest";
 
 const INDEX = "oracle";
 

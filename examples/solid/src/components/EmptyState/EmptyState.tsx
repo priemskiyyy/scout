@@ -1,6 +1,5 @@
 import { Show } from "solid-js";
 import type { Component, JSX } from "solid-js";
-
 import { BaseIcon } from "src/components/BaseIcon/BaseIcon";
 
 type EmptyStateProps = {

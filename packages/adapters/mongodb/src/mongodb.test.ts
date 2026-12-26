@@ -4,14 +4,13 @@ import type {
   FilterExpression,
 } from "@priemskiyyy/scout";
 import { matchesFilter } from "@priemskiyyy/scout/adapter";
-import { expect, test } from "vitest";
-
 import { mongodb } from "src/mongodb";
 import { createMongoFake, productIndex } from "src/mongodb.fixture";
 import type { MongoFakeOptions } from "src/mongodb.fixture";
 import type { MongoSearchAdapterOptions } from "src/types/MongoSearchAdapterOptions";
 import type { MongoSearchCollection } from "src/types/MongoSearchCollection";
 import type { MongoSearchOptions } from "src/types/MongoSearchOptions";
+import { expect, test } from "vitest";
 
 const TOKENS = ["brand", "category", "tags"];
 

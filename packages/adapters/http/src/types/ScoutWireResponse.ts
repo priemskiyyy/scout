@@ -1,5 +1,4 @@
 import type { SearchTotal } from "@priemskiyyy/scout";
-
 import type { ScoutWireHit } from "src/types/ScoutWireHit";
 
 /**

@@ -1,10 +1,9 @@
+import { setTimeout } from "node:timers/promises";
 import { testAgainstTruth } from "@priemskiyyy/scout-oracle";
 import type { OracleDocument } from "@priemskiyyy/scout-oracle";
 import { MongoClient } from "mongodb";
-import { setTimeout } from "node:timers/promises";
-import { afterAll } from "vitest";
-
 import { mongodb } from "src/mongodb";
+import { afterAll } from "vitest";
 
 const client = new MongoClient(
   process.env["MONGODB_URL"] ??

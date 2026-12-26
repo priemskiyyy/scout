@@ -1,5 +1,4 @@
 import { ScoutError } from "@priemskiyyy/scout";
-
 import type { MiniSearchOptions } from "src/types/MiniSearchOptions";
 import type { MiniSearchResult } from "src/types/MiniSearchResult";
 import { getStoredFieldsFromResult } from "src/utils/getStoredFieldsFromResult";

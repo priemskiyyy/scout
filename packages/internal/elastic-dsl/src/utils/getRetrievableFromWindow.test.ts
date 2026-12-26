@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getRetrievableFromWindow } from "src/utils/getRetrievableFromWindow";
+import { expect, test } from "vitest";
 
 test("only whole pages inside of the window can be reached", () => {
   expect(getRetrievableFromWindow(10_000, 20)).toBe(10_000);

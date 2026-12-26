@@ -1,8 +1,7 @@
 import { testAgainstTruth } from "@priemskiyyy/scout-oracle";
 import { Meilisearch } from "meilisearch";
-import { afterAll } from "vitest";
-
 import { meilisearch } from "src/meilisearch";
+import { afterAll } from "vitest";
 
 const UID = "oracle";
 

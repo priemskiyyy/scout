@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getFacetsFromResponse } from "src/utils/getFacetsFromResponse";
+import { expect, test } from "vitest";
 
 test("each facet is keyed by its field, with its values as the backend sent them", () => {
   const brand = { values: [{ value: "Apex", count: 2 }], exhaustive: false };

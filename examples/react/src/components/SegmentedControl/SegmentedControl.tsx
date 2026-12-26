@@ -1,6 +1,6 @@
+import type { Option } from "examples/shared/outpost/types/Option";
 import { PILL_CLASS_NAME } from "examples/shared/ui/styles/pillStyles";
 import { segmentStyles } from "examples/shared/ui/styles/segmentStyles";
-import type { Option } from "examples/shared/outpost/types/Option";
 
 type SegmentedControlProps<T extends string | number> = {
   label: string;

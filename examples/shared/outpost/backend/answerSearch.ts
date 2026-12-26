@@ -10,7 +10,6 @@ import type {
   ScoutWireRefusal,
   ScoutWireResponse,
 } from "@priemskiyyy/scout-http";
-
 import {
   PAGING_WINDOW,
   TOTAL_CAP,

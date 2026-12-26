@@ -1,7 +1,6 @@
-import type React from "react";
-
-import { CODE_CLASS_NAME } from "examples/shared/ui/styles/codeStyles";
 import { BUILT_ON } from "examples/shared/outpost/constants/packages";
+import { CODE_CLASS_NAME } from "examples/shared/ui/styles/codeStyles";
+import type React from "react";
 
 export const Footer: React.FunctionComponent = () => (
   <footer className="border-t border-stone-200/70 dark:border-stone-800">

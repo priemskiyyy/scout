@@ -1,10 +1,9 @@
-import { Show } from "solid-js";
-import type { Component } from "solid-js";
-
 import { formatShown } from "examples/shared/outpost/formatting/formatShown";
 import type { StoreResult } from "examples/shared/outpost/types/StoreResult";
 import { ICONS } from "examples/shared/ui/constants/icons";
 import { buttonStyles } from "examples/shared/ui/styles/buttonStyles";
+import type { Component } from "solid-js";
+import { Show } from "solid-js";
 import { BaseIcon } from "src/components/BaseIcon/BaseIcon";
 
 type LoadMoreProps = {

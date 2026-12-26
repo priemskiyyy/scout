@@ -1,9 +1,8 @@
 import clsx from "clsx";
-import type React from "react";
-
-import { CODE_BLOCK_CLASS_NAME } from "examples/shared/ui/styles/codeStyles";
 import type { CodeToken } from "examples/shared/outpost/types/CodeToken";
 import { getCodeTokens } from "examples/shared/outpost/utils/getCodeTokens";
+import { CODE_BLOCK_CLASS_NAME } from "examples/shared/ui/styles/codeStyles";
+import type React from "react";
 
 type SearchCodeProps = { code: string };
 

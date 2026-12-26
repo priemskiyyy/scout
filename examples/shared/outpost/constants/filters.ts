@@ -2,9 +2,9 @@ import {
   BRANDS,
   CATEGORIES,
 } from "examples/shared/outpost/constants/catalogue";
+import { CATEGORY_LABELS } from "examples/shared/outpost/constants/labels";
 import type { FacetOption } from "examples/shared/outpost/types/FacetOption";
 import type { Option } from "examples/shared/outpost/types/Option";
-import { CATEGORY_LABELS } from "examples/shared/outpost/constants/labels";
 
 export const BRAND_OPTIONS: readonly FacetOption[] = BRANDS.map((brand) => ({
   value: brand,

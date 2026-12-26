@@ -1,6 +1,5 @@
 import { index } from "@priemskiyyy/scout";
 import type { StandardSchema } from "@priemskiyyy/scout";
-
 import type { AlgoliaExhaustive } from "src/types/AlgoliaExhaustive";
 import type { AlgoliaHighlightResult } from "src/types/AlgoliaHighlightResult";
 import type { AlgoliaHit } from "src/types/AlgoliaHit";

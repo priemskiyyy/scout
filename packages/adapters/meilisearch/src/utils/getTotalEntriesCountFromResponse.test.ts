@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getTotalEntriesCountFromResponse } from "src/utils/getTotalEntriesCountFromResponse";
+import { expect, test } from "vitest";
 
 test("page mode reports an exhaustive count below the cap", () => {
   expect(

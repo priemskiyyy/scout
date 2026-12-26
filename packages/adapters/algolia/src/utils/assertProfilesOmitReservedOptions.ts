@@ -1,5 +1,4 @@
 import { ScoutError } from "@priemskiyyy/scout";
-
 import type { AlgoliaSearchOptions } from "src/types/AlgoliaSearchOptions";
 import { RESERVED_OPTIONS } from "src/utils/constants/parameters";
 

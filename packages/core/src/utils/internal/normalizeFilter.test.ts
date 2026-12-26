@@ -1,8 +1,7 @@
-import { expect, test } from "vitest";
-
 import type { FilterExpression } from "src/types/FilterExpression";
 import type { FilterValue } from "src/types/FilterValue";
 import { normalizeFilter } from "src/utils/internal/normalizeFilter";
+import { expect, test } from "vitest";
 
 // The filters that mean a constant: one matches nothing, one restricts nothing.
 const NOTHING: FilterExpression = {

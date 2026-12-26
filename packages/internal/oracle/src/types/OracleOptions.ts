@@ -1,5 +1,4 @@
 import type { AnySearchAdapter } from "@priemskiyyy/scout";
-
 import type { OracleDocument } from "src/types/OracleDocument";
 import type { OracleField } from "src/types/OracleField";
 

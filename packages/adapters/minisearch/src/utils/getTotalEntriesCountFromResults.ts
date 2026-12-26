@@ -1,5 +1,4 @@
 import type { SearchTotal } from "@priemskiyyy/scout";
-
 import type { MiniSearchResult } from "src/types/MiniSearchResult";
 
 /**

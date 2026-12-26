@@ -1,22 +1,21 @@
 import { Binoculars } from "@phosphor-icons/react";
 import type { QueryKey } from "@tanstack/react-query";
+import { STATUS_LABELS } from "examples/shared/outpost/constants/labels";
+import { formatJson } from "examples/shared/outpost/formatting/formatJson";
+import { formatSearchCode } from "examples/shared/outpost/formatting/formatSearchCode";
+import type { SearchStatus } from "examples/shared/outpost/types/SearchStatus";
+import type { StoreState } from "examples/shared/outpost/types/StoreState";
+import { getFacetCountsNote } from "examples/shared/outpost/utils/getFacetCountsNote";
+import { getLatestPage } from "examples/shared/outpost/utils/getLatestPage";
+import { STATUS_TONES } from "examples/shared/ui/constants/tones";
 import type React from "react";
-
 import { Badge } from "src/components/Badge/Badge";
 import { CodeDetails } from "src/components/Code/CodeDetails";
 import { Panel } from "src/components/Panel/Panel";
 import { SearchCode } from "src/components/Search/SearchCode";
 import { SearchFacts } from "src/components/Search/SearchFacts";
 import { SearchFailure } from "src/components/Search/SearchFailure";
-import { formatJson } from "examples/shared/outpost/formatting/formatJson";
-import { formatSearchCode } from "examples/shared/outpost/formatting/formatSearchCode";
-import type { SearchStatus } from "examples/shared/outpost/types/SearchStatus";
 import type { StoreQuery } from "src/types/StoreQuery";
-import type { StoreState } from "examples/shared/outpost/types/StoreState";
-import { STATUS_LABELS } from "examples/shared/outpost/constants/labels";
-import { STATUS_TONES } from "examples/shared/ui/constants/tones";
-import { getFacetCountsNote } from "examples/shared/outpost/utils/getFacetCountsNote";
-import { getLatestPage } from "examples/shared/outpost/utils/getLatestPage";
 
 type LatestSearchPanelProps = {
   state: StoreState;

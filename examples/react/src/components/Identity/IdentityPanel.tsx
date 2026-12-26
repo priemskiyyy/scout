@@ -1,10 +1,9 @@
 import { Fingerprint } from "@phosphor-icons/react";
-import type React from "react";
-
-import { KeyComparisonCard } from "src/components/Identity/KeyComparisonCard";
-import { Panel } from "src/components/Panel/Panel";
 import type { OutpostRuntime } from "examples/shared/outpost/types/OutpostRuntime";
 import { getKeyComparisons } from "examples/shared/outpost/utils/getKeyComparisons";
+import type React from "react";
+import { KeyComparisonCard } from "src/components/Identity/KeyComparisonCard";
+import { Panel } from "src/components/Panel/Panel";
 
 type IdentityPanelProps = { runtime: OutpostRuntime };
 

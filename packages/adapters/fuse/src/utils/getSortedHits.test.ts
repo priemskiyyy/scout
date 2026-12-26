@@ -1,7 +1,6 @@
 import type { AdapterSort } from "@priemskiyyy/scout";
-import { expect, test } from "vitest";
-
 import { getSortedHits } from "src/utils/getSortedHits";
+import { expect, test } from "vitest";
 
 const getHits = (items: readonly Record<string, unknown>[]) =>
   items.map((item, refIndex) => ({ item, refIndex }));

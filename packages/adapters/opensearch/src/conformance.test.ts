@@ -1,5 +1,4 @@
 import { testSearchAdapter } from "@priemskiyyy/scout/testing";
-
 import { opensearch } from "src/opensearch";
 import { createOpenSearchFake, productIndex } from "src/opensearch.fixture";
 

@@ -1,8 +1,7 @@
 import type { SearchIndex } from "@priemskiyyy/scout";
-
+import { PAGE_SIZE } from "examples/shared/outpost/constants/store";
 import type { StoreShape } from "examples/shared/outpost/types/StoreShape";
 import type { StoreState } from "examples/shared/outpost/types/StoreState";
-import { PAGE_SIZE } from "examples/shared/outpost/constants/store";
 import { getFacetFields } from "examples/shared/outpost/utils/getFacetFields";
 import { getHighlightFields } from "examples/shared/outpost/utils/getHighlightFields";
 import { getStoreClauses } from "examples/shared/outpost/utils/getStoreClauses";

@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getHitsFromRows } from "src/utils/getHitsFromRows";
+import { expect, test } from "vitest";
 
 test("each row is its document without __scout, and the whole row is native", () => {
   const row = {

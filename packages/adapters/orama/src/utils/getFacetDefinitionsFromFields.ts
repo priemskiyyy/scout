@@ -1,5 +1,4 @@
 import { ScoutError } from "@priemskiyyy/scout";
-
 import type { OramaFacetDefinition } from "src/types/OramaFacetDefinition";
 import { getDeclaredKind } from "src/utils/getDeclaredKind";
 

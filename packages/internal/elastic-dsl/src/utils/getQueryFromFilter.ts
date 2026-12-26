@@ -1,5 +1,4 @@
 import type { FilterComparison, FilterExpression } from "@priemskiyyy/scout";
-
 import type { ElasticQuery } from "src/types/ElasticQuery";
 import { assertUnreachable } from "src/utils/assertUnreachable";
 import { getExactFieldFromKeywords } from "src/utils/getExactFieldFromKeywords";

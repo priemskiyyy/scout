@@ -1,11 +1,10 @@
-import { Show } from "solid-js";
-import type { Component } from "solid-js";
-
 import type { StoreState } from "examples/shared/outpost/types/StoreState";
 import { getSearchProblem } from "examples/shared/outpost/utils/getSearchProblem";
 import { ICONS, PROBLEM_ICONS } from "examples/shared/ui/constants/icons";
 import { PROBLEM_TONES } from "examples/shared/ui/constants/tones";
 import { buttonStyles } from "examples/shared/ui/styles/buttonStyles";
+import type { Component } from "solid-js";
+import { Show } from "solid-js";
 import { BaseIcon } from "src/components/BaseIcon/BaseIcon";
 import { SearchProblem } from "src/components/Store/SearchProblem";
 

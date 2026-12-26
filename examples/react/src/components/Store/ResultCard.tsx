@@ -1,19 +1,18 @@
 import { Star } from "@phosphor-icons/react";
 import clsx from "clsx";
+import { CATEGORY_LABELS } from "examples/shared/outpost/constants/labels";
+import { formatJson } from "examples/shared/outpost/formatting/formatJson";
+import { formatPrice } from "examples/shared/outpost/formatting/formatPrice";
+import { formatRating } from "examples/shared/outpost/formatting/formatRating";
+import type { StoreHit } from "examples/shared/outpost/types/StoreHit";
+import { getRequestedHighlight } from "examples/shared/outpost/utils/getRequestedHighlight";
+import { CARD_CLASS_NAME } from "examples/shared/ui/styles/cardStyles";
 import type React from "react";
-
 import { Badge } from "src/components/Badge/Badge";
 import { CodeDetails } from "src/components/Code/CodeDetails";
 import { IconTile } from "src/components/IconTile/IconTile";
 import { HighlightedText } from "src/components/Store/HighlightedText";
-import { formatJson } from "examples/shared/outpost/formatting/formatJson";
-import { formatPrice } from "examples/shared/outpost/formatting/formatPrice";
-import { formatRating } from "examples/shared/outpost/formatting/formatRating";
-import { CARD_CLASS_NAME } from "examples/shared/ui/styles/cardStyles";
-import type { StoreHit } from "examples/shared/outpost/types/StoreHit";
 import { CATEGORY_ICONS } from "src/utils/constants/icons";
-import { CATEGORY_LABELS } from "examples/shared/outpost/constants/labels";
-import { getRequestedHighlight } from "examples/shared/outpost/utils/getRequestedHighlight";
 
 type ResultCardProps = { hit: StoreHit };
 

@@ -1,11 +1,10 @@
 import { Scout } from "@priemskiyyy/scout";
 import type { AdapterSearchRequest } from "@priemskiyyy/scout";
-import { expect, test } from "vitest";
-
 import { fuse } from "src/fuse";
 import { createProductIndex, PRODUCTS, productIndex } from "src/fuse.fixture";
 import type { Product } from "src/fuse.fixture";
 import type { FuseIndex } from "src/types/FuseIndex";
+import { expect, test } from "vitest";
 
 const context = { signal: new AbortController().signal };
 

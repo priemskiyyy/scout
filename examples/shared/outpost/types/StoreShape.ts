@@ -1,5 +1,4 @@
 import type { IndexShapeOf, SearchAdapter } from "@priemskiyyy/scout";
-
 import type { createProductIndex } from "examples/shared/outpost/utils/createProductIndex";
 
 /**

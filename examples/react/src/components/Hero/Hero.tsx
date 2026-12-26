@@ -1,8 +1,7 @@
 import { Flask, MagnifyingGlass } from "@phosphor-icons/react";
-import type React from "react";
-
-import { HeroStep } from "src/components/Hero/HeroStep";
 import { buttonStyles } from "examples/shared/ui/styles/buttonStyles";
+import type React from "react";
+import { HeroStep } from "src/components/Hero/HeroStep";
 import { scrollToElement } from "src/utils/scrollToElement";
 
 export const Hero: React.FunctionComponent = () => (

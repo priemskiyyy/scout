@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import type { FilterExpression } from "src/types/FilterExpression";
 import { matchesFilter } from "src/utils/matchesFilter";
+import { expect, test } from "vitest";
 
 const DOCUMENT = {
   brand: "Nike",

@@ -1,11 +1,10 @@
-import type React from "react";
-import { StyleSheet, Text, View } from "react-native";
-
 import { CATEGORY_LABELS } from "examples/shared/outpost/constants/labels";
 import { formatPrice } from "examples/shared/outpost/formatting/formatPrice";
 import { formatRating } from "examples/shared/outpost/formatting/formatRating";
 import type { StoreHit } from "examples/shared/outpost/types/StoreHit";
 import { getRequestedHighlight } from "examples/shared/outpost/utils/getRequestedHighlight";
+import type React from "react";
+import { StyleSheet, Text, View } from "react-native";
 import { Badge } from "src/components/Badge/Badge";
 import { HighlightedText } from "src/components/HighlightedText/HighlightedText";
 import { COLORS } from "src/utils/constants/colors";

@@ -1,5 +1,4 @@
 import { testSearchAdapter } from "@priemskiyyy/scout/testing";
-
 import { elasticsearch } from "src/elasticsearch";
 import {
   createElasticsearchFake,

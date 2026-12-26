@@ -1,5 +1,4 @@
 import type { AdapterSearchHit, HighlightMarkers } from "@priemskiyyy/scout";
-
 import type { MeilisearchSearchHit } from "src/types/MeilisearchSearchHit";
 import type { MeilisearchSearchResponse } from "src/types/MeilisearchSearchResponse";
 import { HIT_METADATA_KEYS } from "src/utils/constants/parameters";

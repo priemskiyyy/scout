@@ -3,7 +3,6 @@ import type {
   FilterExpression,
   FilterValue,
 } from "@priemskiyyy/scout";
-
 import { assertUnreachable } from "src/utils/assertUnreachable";
 import { FILTER_JOINERS } from "src/utils/constants/filters";
 import { getQuotedValue } from "src/utils/getQuotedValue";

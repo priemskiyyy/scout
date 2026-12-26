@@ -3,9 +3,6 @@ import {
   useInfiniteQuery,
   useQueryClient,
 } from "@tanstack/solid-query";
-import { createMemo, createSignal, onCleanup } from "solid-js";
-import type { Component } from "solid-js";
-
 import { createOutpostRuntime } from "examples/shared/outpost/runtime/createOutpostRuntime";
 import {
   initialStoreState,
@@ -19,6 +16,8 @@ import { buildStoreSearch } from "examples/shared/outpost/utils/buildStoreSearch
 import { createStopSwitch } from "examples/shared/outpost/utils/createStopSwitch";
 import { createStoreQueryOptions } from "examples/shared/outpost/utils/createStoreQueryOptions";
 import { getSearchStatus } from "examples/shared/outpost/utils/getSearchStatus";
+import type { Component } from "solid-js";
+import { createMemo, createSignal, onCleanup } from "solid-js";
 import { Footer } from "src/components/Footer/Footer";
 import { Header } from "src/components/Header/Header";
 import { Hero } from "src/components/Hero/Hero";

@@ -1,9 +1,8 @@
 import { useIsFetching } from "@tanstack/react-query";
-import type React from "react";
-
+import { ENGINE_GUIDES } from "examples/shared/outpost/constants/engines";
 import { formatCount } from "examples/shared/outpost/formatting/formatCount";
 import type { EngineId } from "examples/shared/outpost/types/EngineId";
-import { ENGINE_GUIDES } from "examples/shared/outpost/constants/engines";
+import type React from "react";
 
 type StoreStatusBarProps = { engine: EngineId; cached: number };
 

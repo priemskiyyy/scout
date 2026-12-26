@@ -1,6 +1,5 @@
 import { ScoutError } from "@priemskiyyy/scout";
 import type { SearchAdapter } from "@priemskiyyy/scout";
-
 import { formatError } from "examples/shared/outpost/formatting/formatError";
 import type { EngineId } from "examples/shared/outpost/types/EngineId";
 import type { TimelineEvent } from "examples/shared/outpost/types/TimelineEvent";

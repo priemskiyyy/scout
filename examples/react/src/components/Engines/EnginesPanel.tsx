@@ -1,14 +1,13 @@
 import { ArrowsSplit } from "@phosphor-icons/react";
-import type React from "react";
-
-import { EngineCard } from "src/components/Engines/EngineCard";
-import { Panel } from "src/components/Panel/Panel";
+import { ENGINE_IDS } from "examples/shared/outpost/constants/engines";
 import type { EngineId } from "examples/shared/outpost/types/EngineId";
 import type { OutpostRuntime } from "examples/shared/outpost/types/OutpostRuntime";
-import type { StoreQuery } from "src/types/StoreQuery";
 import type { StoreState } from "examples/shared/outpost/types/StoreState";
 import { buildStoreSearch } from "examples/shared/outpost/utils/buildStoreSearch";
-import { ENGINE_IDS } from "examples/shared/outpost/constants/engines";
+import type React from "react";
+import { EngineCard } from "src/components/Engines/EngineCard";
+import { Panel } from "src/components/Panel/Panel";
+import type { StoreQuery } from "src/types/StoreQuery";
 
 type EnginesPanelProps = {
   runtime: OutpostRuntime;

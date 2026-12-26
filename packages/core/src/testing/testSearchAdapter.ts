@@ -1,5 +1,3 @@
-import { describe, expect, test } from "vitest";
-
 import type { SearchAdapterConformanceOptions } from "src/testing/types/SearchAdapterConformanceOptions";
 import type { AdapterSort } from "src/types/AdapterSort";
 import type { FilterExpression } from "src/types/FilterExpression";
@@ -10,6 +8,7 @@ import type { SearchIndex } from "src/types/SearchIndex";
 import { matchesFilter } from "src/utils/matchesFilter";
 import { Scout } from "src/utils/Scout";
 import { ScoutError } from "src/utils/ScoutError";
+import { describe, expect, test } from "vitest";
 
 const ACCURACIES: readonly unknown[] = [
   "exact",

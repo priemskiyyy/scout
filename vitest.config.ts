@@ -1,9 +1,9 @@
-import { svelte } from "@sveltejs/vite-plugin-svelte";
-import vue from "@vitejs/plugin-vue";
 import { existsSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { configDefaults, defineConfig } from "vitest/config";
+import { svelte } from "@sveltejs/vite-plugin-svelte";
+import vue from "@vitejs/plugin-vue";
 import solid from "vite-plugin-solid";
+import { configDefaults, defineConfig } from "vitest/config";
 import type { TestProjectConfiguration } from "vitest/config";
 
 const project = (directory: string, name: string) =>

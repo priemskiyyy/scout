@@ -1,5 +1,4 @@
 import { testSearchAdapter } from "@priemskiyyy/scout/testing";
-
 import { algolia } from "src/algolia";
 import { createAlgoliaFake, productIndex } from "src/algolia.fixture";
 

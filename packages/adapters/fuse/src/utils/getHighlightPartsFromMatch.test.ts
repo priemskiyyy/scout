@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getHighlightPartsFromMatch } from "src/utils/getHighlightPartsFromMatch";
+import { expect, test } from "vitest";
 
 test("inclusive ranges become alternating parts", () => {
   expect(

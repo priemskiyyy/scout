@@ -1,5 +1,4 @@
 import { ScoutError } from "@priemskiyyy/scout";
-
 import type { TypesenseProbe } from "src/types/TypesenseProbe";
 import type { TypesenseSearchParameters } from "src/types/TypesenseSearchParameters";
 import type { TypesenseSearchResponse } from "src/types/TypesenseSearchResponse";

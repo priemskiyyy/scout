@@ -7,12 +7,11 @@ import {
   within,
 } from "@solidjs/testing-library";
 import { QueryClient, QueryClientProvider } from "@tanstack/solid-query";
-import { afterEach, expect, test } from "vitest";
-
 import { QUERY_DEFAULTS } from "examples/shared/outpost/constants/queryDefaults";
 import type { OutpostRuntime } from "examples/shared/outpost/types/OutpostRuntime";
 import { startOutpost } from "examples/shared/outpost/utils/startOutpost";
 import { Application } from "src/Application";
+import { afterEach, expect, test } from "vitest";
 
 const runtimes: OutpostRuntime[] = [];
 

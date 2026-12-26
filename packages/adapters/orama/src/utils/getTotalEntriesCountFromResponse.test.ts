@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getTotalEntriesCountFromResponse } from "src/utils/getTotalEntriesCountFromResponse";
+import { expect, test } from "vitest";
 
 test("Orama's count of every match is exact", () => {
   expect(

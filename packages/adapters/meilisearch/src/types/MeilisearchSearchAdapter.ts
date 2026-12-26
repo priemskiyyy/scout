@@ -1,5 +1,4 @@
 import type { SearchAdapter } from "@priemskiyyy/scout";
-
 import type { MeilisearchIndexClient } from "src/types/MeilisearchIndexClient";
 import type { MeilisearchSearchHit } from "src/types/MeilisearchSearchHit";
 import type { MeilisearchSearchOptions } from "src/types/MeilisearchSearchOptions";

@@ -1,10 +1,9 @@
 import MiniSearch from "minisearch";
-import { expect, test } from "vitest";
-
 import { createProductIndex } from "src/minisearch.fixture";
 import type { MiniSearchIndex } from "src/types/MiniSearchIndex";
 import type { MiniSearchSearchOptions } from "src/types/MiniSearchSearchOptions";
 import { getResultsFromIndex } from "src/utils/getResultsFromIndex";
+import { expect, test } from "vitest";
 
 type Wildcard = typeof MiniSearch.wildcard;
 

@@ -1,5 +1,4 @@
 import type { SearchAdapter } from "@priemskiyyy/scout";
-
 import type { TypesenseHit } from "src/types/TypesenseHit";
 import type { TypesenseSearchClient } from "src/types/TypesenseSearchClient";
 import type { TypesenseSearchOptions } from "src/types/TypesenseSearchOptions";

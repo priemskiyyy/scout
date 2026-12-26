@@ -1,9 +1,8 @@
 import { QueryClient } from "@tanstack/query-core";
-import { expect, test } from "vitest";
-
 import { products } from "src/products.fixture";
 import type { Product } from "src/products.fixture";
 import { queryOptions } from "src/queryOptions";
+import { expect, test } from "vitest";
 
 const product = (id: string): Product => ({
   id,

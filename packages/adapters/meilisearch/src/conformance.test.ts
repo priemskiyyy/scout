@@ -1,5 +1,4 @@
 import { testSearchAdapter } from "@priemskiyyy/scout/testing";
-
 import { meilisearch } from "src/meilisearch";
 import { createMeilisearchFake, productIndex } from "src/meilisearch.fixture";
 

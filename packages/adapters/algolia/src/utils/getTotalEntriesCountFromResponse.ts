@@ -1,5 +1,4 @@
 import type { SearchTotal, SearchTotalScope } from "@priemskiyyy/scout";
-
 import type { AlgoliaSearchResponse } from "src/types/AlgoliaSearchResponse";
 
 // Past the pagination window the count is of matches pagination cannot reach.

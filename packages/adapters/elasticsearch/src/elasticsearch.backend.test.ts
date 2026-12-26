@@ -1,12 +1,11 @@
 import { Client } from "@elastic/elasticsearch";
 import { testSearchAdapter } from "@priemskiyyy/scout/testing";
-import { afterAll, beforeAll } from "vitest";
-
 import { elasticsearch } from "src/elasticsearch";
 import {
   createElasticsearchFake,
   productIndex,
 } from "src/elasticsearch.fixture";
+import { afterAll, beforeAll } from "vitest";
 
 // The index is seeded with the fake's own corpus and mapped the way the fake
 // maps it, so the conformance suite checks the same documents here that the

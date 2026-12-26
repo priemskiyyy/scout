@@ -1,8 +1,7 @@
-import type React from "react";
-import { StyleSheet, Text, View } from "react-native";
-
 import { LATENCY_OPTIONS } from "examples/shared/outpost/constants/labOptions";
 import type { CatalogueBackend } from "examples/shared/outpost/types/CatalogueBackend";
+import type React from "react";
+import { StyleSheet, Text, View } from "react-native";
 import { Card } from "src/components/Card/Card";
 import { LabSwitch } from "src/components/LabSwitch/LabSwitch";
 import { SegmentedControl } from "src/components/SegmentedControl/SegmentedControl";

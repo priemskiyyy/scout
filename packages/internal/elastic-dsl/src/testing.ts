@@ -1,5 +1,4 @@
 import type { FilterValue, SortDirection } from "@priemskiyyy/scout";
-
 import type { ElasticBoolQuery } from "src/types/ElasticBoolQuery";
 import type { ElasticQuery } from "src/types/ElasticQuery";
 import type { ElasticRange } from "src/types/ElasticRange";

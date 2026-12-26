@@ -1,9 +1,8 @@
 import { testSearchAdapter } from "@priemskiyyy/scout/testing";
-import { Client } from "typesense";
-import { afterAll, beforeAll } from "vitest";
-
 import { typesense } from "src/typesense";
 import { createTypesenseFake, productIndex } from "src/typesense.fixture";
+import { Client } from "typesense";
+import { afterAll, beforeAll } from "vitest";
 
 // The collection is seeded with the fake's own corpus, so the conformance
 // suite checks the same documents here that the fake answers with elsewhere.

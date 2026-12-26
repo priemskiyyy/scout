@@ -1,17 +1,16 @@
 import { Funnel, Prohibit } from "@phosphor-icons/react";
 import { flattenHits } from "@priemskiyyy/scout-tanstack-query";
 import clsx from "clsx";
+import type { SearchStatus } from "examples/shared/outpost/types/SearchStatus";
+import type { StoreState } from "examples/shared/outpost/types/StoreState";
+import { buttonStyles } from "examples/shared/ui/styles/buttonStyles";
 import type React from "react";
-
 import { EmptyState } from "src/components/EmptyState/EmptyState";
 import { LoadMore } from "src/components/Store/LoadMore";
 import { ResultCard } from "src/components/Store/ResultCard";
 import { ResultSkeleton } from "src/components/Store/ResultSkeleton";
 import { StoreProblem } from "src/components/Store/StoreProblem";
-import { buttonStyles } from "examples/shared/ui/styles/buttonStyles";
-import type { SearchStatus } from "examples/shared/outpost/types/SearchStatus";
 import type { StoreQuery } from "src/types/StoreQuery";
-import type { StoreState } from "examples/shared/outpost/types/StoreState";
 
 type StoreResultsProps = {
   status: SearchStatus;

@@ -1,5 +1,4 @@
 import type { AdapterSort } from "@priemskiyyy/scout";
-
 import type { FuseHit } from "src/types/FuseHit";
 import { getFieldValue } from "src/utils/getFieldValue";
 import { getOrderOfValues } from "src/utils/getOrderOfValues";

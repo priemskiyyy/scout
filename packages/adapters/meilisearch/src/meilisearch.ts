@@ -1,6 +1,5 @@
 import { ScoutError } from "@priemskiyyy/scout";
 import { createHighlightMarkers } from "@priemskiyyy/scout/adapter";
-
 import type { MeilisearchAdapterOptions } from "src/types/MeilisearchAdapterOptions";
 import type { MeilisearchSearchAdapter } from "src/types/MeilisearchSearchAdapter";
 import { DEFAULT_MAX_TOTAL_HITS } from "src/utils/constants/limits";

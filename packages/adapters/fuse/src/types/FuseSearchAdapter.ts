@@ -1,5 +1,4 @@
 import type { SearchAdapter } from "@priemskiyyy/scout";
-
 import type { FuseHit } from "src/types/FuseHit";
 import type { FuseIndex } from "src/types/FuseIndex";
 

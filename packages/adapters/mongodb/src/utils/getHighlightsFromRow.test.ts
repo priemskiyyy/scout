@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import type { MongoSearchHighlight } from "src/types/MongoSearchHighlight";
 import { getHighlightsFromRow } from "src/utils/getHighlightsFromRow";
+import { expect, test } from "vitest";
 
 const getRow = (highlights: MongoSearchHighlight[]) => ({
   _id: "p1",

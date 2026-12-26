@@ -1,5 +1,4 @@
 import type { AdapterSort } from "@priemskiyyy/scout";
-
 import { assertUnreachable } from "src/utils/assertUnreachable";
 
 /**

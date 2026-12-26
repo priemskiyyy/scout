@@ -1,5 +1,4 @@
 import { ScoutError } from "@priemskiyyy/scout";
-
 import type { MiniSearchIndex } from "src/types/MiniSearchIndex";
 import type { MiniSearchResult } from "src/types/MiniSearchResult";
 import type { MiniSearchSearchOptions } from "src/types/MiniSearchSearchOptions";

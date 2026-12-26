@@ -1,9 +1,8 @@
-import type React from "react";
-import { StyleSheet, Text, View } from "react-native";
-
 import { STATUS_LABELS } from "examples/shared/outpost/constants/labels";
 import type { SearchStatus } from "examples/shared/outpost/types/SearchStatus";
 import { STATUS_TONES } from "examples/shared/ui/constants/tones";
+import type React from "react";
+import { StyleSheet, Text, View } from "react-native";
 import { Badge } from "src/components/Badge/Badge";
 import { COLORS } from "src/utils/constants/colors";
 

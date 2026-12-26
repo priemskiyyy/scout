@@ -1,8 +1,7 @@
 import type { FilterExpression } from "@priemskiyyy/scout";
-import { expect, test } from "vitest";
-
 import { createProductDatabase, searchProducts } from "src/orama.fixture";
 import { getWhereFromFilter } from "src/utils/getWhereFromFilter";
+import { expect, test } from "vitest";
 
 const db = createProductDatabase();
 

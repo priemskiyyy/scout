@@ -1,6 +1,5 @@
 import { index } from "@priemskiyyy/scout";
 import type { StandardSchema } from "@priemskiyyy/scout";
-
 import type { MeilisearchIndexClient } from "src/types/MeilisearchIndexClient";
 import type { MeilisearchSearchHit } from "src/types/MeilisearchSearchHit";
 import type { MeilisearchSearchParams } from "src/types/MeilisearchSearchParams";

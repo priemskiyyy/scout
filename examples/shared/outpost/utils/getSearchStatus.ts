@@ -1,5 +1,4 @@
 import { ScoutError } from "@priemskiyyy/scout";
-
 import type { SearchStatus } from "examples/shared/outpost/types/SearchStatus";
 import type { StorePages } from "examples/shared/outpost/types/StorePages";
 

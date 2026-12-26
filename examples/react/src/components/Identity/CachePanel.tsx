@@ -1,12 +1,11 @@
 import { ArrowsClockwise, Database, Trash } from "@phosphor-icons/react";
 import { useQueryClient } from "@tanstack/react-query";
+import { buttonStyles } from "examples/shared/ui/styles/buttonStyles";
 import type React from "react";
-
 import { EmptyState } from "src/components/EmptyState/EmptyState";
 import { CacheRow } from "src/components/Identity/CacheRow";
 import { Panel } from "src/components/Panel/Panel";
 import { useQueryCacheEntries } from "src/hooks/useQueryCacheEntries";
-import { buttonStyles } from "examples/shared/ui/styles/buttonStyles";
 
 export const CachePanel: React.FunctionComponent = () => {
   const queryClient = useQueryClient();

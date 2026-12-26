@@ -1,11 +1,10 @@
 import { ArrowClockwise, Power } from "@phosphor-icons/react";
-import type React from "react";
-
 import type { SearchProblemAction } from "examples/shared/outpost/types/SearchProblemAction";
 import type { StoreState } from "examples/shared/outpost/types/StoreState";
 import { getSearchProblem } from "examples/shared/outpost/utils/getSearchProblem";
 import { PROBLEM_TONES } from "examples/shared/ui/constants/tones";
 import { buttonStyles } from "examples/shared/ui/styles/buttonStyles";
+import type React from "react";
 import { SearchProblem } from "src/components/Store/SearchProblem";
 import { PROBLEM_ICONS } from "src/utils/constants/icons";
 

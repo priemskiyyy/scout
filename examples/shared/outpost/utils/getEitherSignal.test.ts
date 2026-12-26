@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getEitherSignal } from "examples/shared/outpost/utils/getEitherSignal";
+import { expect, test } from "vitest";
 
 test("either signal aborting aborts the pair, with its own reason", () => {
   const first = new AbortController();

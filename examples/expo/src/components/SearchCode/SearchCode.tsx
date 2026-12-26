@@ -1,8 +1,7 @@
-import type React from "react";
-import { ScrollView, StyleSheet, Text } from "react-native";
-
 import type { CodeToken } from "examples/shared/outpost/types/CodeToken";
 import { getCodeTokens } from "examples/shared/outpost/utils/getCodeTokens";
+import type React from "react";
+import { ScrollView, StyleSheet, Text } from "react-native";
 import { COLORS } from "src/utils/constants/colors";
 
 type SearchCodeProps = { code: string };

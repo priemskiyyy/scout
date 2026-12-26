@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getFacetsFromResponse } from "src/utils/getFacetsFromResponse";
+import { expect, test } from "vitest";
 
 const COUNTS = {
   field_name: "price",

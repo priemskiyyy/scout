@@ -1,13 +1,12 @@
 import { ScoutError } from "@priemskiyyy/scout";
-import type React from "react";
-
-import { Badge } from "src/components/Badge/Badge";
-import { claimStyles } from "examples/shared/ui/styles/claimStyles";
 import {
   ERROR_MEANINGS,
   ERROR_ORDER,
 } from "examples/shared/outpost/constants/labels";
 import { ERROR_TONES } from "examples/shared/ui/constants/tones";
+import { claimStyles } from "examples/shared/ui/styles/claimStyles";
+import type React from "react";
+import { Badge } from "src/components/Badge/Badge";
 
 type ErrorLegendProps = { error: Error | null };
 

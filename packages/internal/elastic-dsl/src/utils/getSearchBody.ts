@@ -2,7 +2,6 @@ import type {
   AdapterSearchRequest,
   HighlightMarkers,
 } from "@priemskiyyy/scout";
-
 import type { ElasticBoolQuery } from "src/types/ElasticBoolQuery";
 import type { ElasticSearchBody } from "src/types/ElasticSearchBody";
 import type { ElasticSearchOptions } from "src/types/ElasticSearchOptions";

@@ -10,19 +10,18 @@ import {
   WifiX,
 } from "@phosphor-icons/react";
 import clsx from "clsx";
-import type React from "react";
-
-import { LabControl } from "src/components/Lab/LabControl";
-import { LabField } from "src/components/Lab/LabField";
-import { SegmentedControl } from "src/components/SegmentedControl/SegmentedControl";
-import { useValueStore } from "src/hooks/useValueStore";
-import { CARD_CLASS_NAME } from "examples/shared/ui/styles/cardStyles";
-import type { CatalogueBackend } from "examples/shared/outpost/types/CatalogueBackend";
-import type { ValidationMode } from "examples/shared/outpost/types/ValidationMode";
 import {
   LATENCY_OPTIONS,
   VALIDATION_OPTIONS,
 } from "examples/shared/outpost/constants/labOptions";
+import type { CatalogueBackend } from "examples/shared/outpost/types/CatalogueBackend";
+import type { ValidationMode } from "examples/shared/outpost/types/ValidationMode";
+import { CARD_CLASS_NAME } from "examples/shared/ui/styles/cardStyles";
+import type React from "react";
+import { LabControl } from "src/components/Lab/LabControl";
+import { LabField } from "src/components/Lab/LabField";
+import { SegmentedControl } from "src/components/SegmentedControl/SegmentedControl";
+import { useValueStore } from "src/hooks/useValueStore";
 
 type LabPanelProps = {
   backend: CatalogueBackend;

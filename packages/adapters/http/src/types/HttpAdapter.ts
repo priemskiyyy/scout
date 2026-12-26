@@ -1,5 +1,4 @@
 import type { SearchAdapter } from "@priemskiyyy/scout";
-
 import type { HttpAdapterOptions } from "src/types/HttpAdapterOptions";
 import type { ScoutWireHit } from "src/types/ScoutWireHit";
 import type { ScoutWireResponse } from "src/types/ScoutWireResponse";

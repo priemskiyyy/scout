@@ -1,9 +1,8 @@
 import { testSearchAdapter } from "@priemskiyyy/scout/testing";
 import { Meilisearch } from "meilisearch";
-import { afterAll, beforeAll } from "vitest";
-
 import { meilisearch } from "src/meilisearch";
 import { createMeilisearchFake, productIndex } from "src/meilisearch.fixture";
+import { afterAll, beforeAll } from "vitest";
 
 // The index is seeded with the fake's own corpus, so the conformance suite
 // checks the same documents here that the fake answers with elsewhere.

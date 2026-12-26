@@ -20,7 +20,7 @@ export const getSearchResponse = async (
   props: AlgoliaSearchProps,
 ): Promise<AlgoliaSearchResponse> => {
   if (cache) {
-    return await client.searchSingleIndex(props);
+    return client.searchSingleIndex(props);
   }
 
   const answer = await client.searchSingleIndexWithHTTPInfo(props);

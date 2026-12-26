@@ -1,10 +1,9 @@
 import type { Icon } from "@phosphor-icons/react";
 import clsx from "clsx";
+import { CARD_CLASS_NAME } from "examples/shared/ui/styles/cardStyles";
 import type React from "react";
 import type { ReactNode } from "react";
-
 import { IconTile } from "src/components/IconTile/IconTile";
-import { CARD_CLASS_NAME } from "examples/shared/ui/styles/cardStyles";
 
 type PanelProps = {
   title: string;

@@ -1,6 +1,5 @@
 import { ScoutError } from "@priemskiyyy/scout";
 import type { AdapterFacet } from "@priemskiyyy/scout";
-
 import type { ElasticSearchResponseBody } from "src/types/ElasticSearchResponseBody";
 import type { ElasticTermsAggregate } from "src/types/ElasticTermsAggregate";
 import { isPartialResponse } from "src/utils/isPartialResponse";

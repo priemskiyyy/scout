@@ -1,6 +1,5 @@
-import { splitHighlight } from "@priemskiyyy/scout/adapter";
 import type { HighlightFragment, HighlightMarkers } from "@priemskiyyy/scout";
-
+import { splitHighlight } from "@priemskiyyy/scout/adapter";
 import type { MeilisearchSearchHit } from "src/types/MeilisearchSearchHit";
 
 /**

@@ -1,8 +1,6 @@
-import { expect, test } from "vitest";
-
 import type { AlgoliaHit } from "src/types/AlgoliaHit";
-
 import { getHitsFromResponse } from "src/utils/getHitsFromResponse";
+import { expect, test } from "vitest";
 
 const MARKERS = { open: "[open]", close: "[close]" };
 

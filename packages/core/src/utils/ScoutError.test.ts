@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { ScoutError } from "src/utils/ScoutError";
+import { expect, test } from "vitest";
 
 test("a Scout error is an Error with a code, a name and a cause", () => {
   const cause = new Error("502 Bad Gateway");

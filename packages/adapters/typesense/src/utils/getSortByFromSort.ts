@@ -1,6 +1,5 @@
 import { ScoutError } from "@priemskiyyy/scout";
 import type { AdapterSort } from "@priemskiyyy/scout";
-
 import { MAX_SORT_FIELDS } from "src/utils/constants/limits";
 
 /**

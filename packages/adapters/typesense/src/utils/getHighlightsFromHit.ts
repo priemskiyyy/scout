@@ -1,5 +1,4 @@
 import type { HighlightFragment, HighlightMarkers } from "@priemskiyyy/scout";
-
 import type { TypesenseHit } from "src/types/TypesenseHit";
 import { getHighlightFragmentsFromEntry } from "src/utils/getHighlightFragmentsFromEntry";
 

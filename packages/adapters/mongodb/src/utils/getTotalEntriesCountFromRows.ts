@@ -1,5 +1,4 @@
 import type { SearchTotal } from "@priemskiyyy/scout";
-
 import type { MongoSearchRow } from "src/types/MongoSearchRow";
 import { LOWER_BOUND_THRESHOLD } from "src/utils/constants/limits";
 

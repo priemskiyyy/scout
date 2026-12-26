@@ -1,8 +1,8 @@
-import type { ActiveFilter } from "examples/shared/outpost/types/ActiveFilter";
-import type { StoreState } from "examples/shared/outpost/types/StoreState";
 import { RATING_OPTIONS } from "examples/shared/outpost/constants/filters";
 import { CATEGORY_LABELS } from "examples/shared/outpost/constants/labels";
 import { PRICE_BAND_OPTIONS } from "examples/shared/outpost/constants/store";
+import type { ActiveFilter } from "examples/shared/outpost/types/ActiveFilter";
+import type { StoreState } from "examples/shared/outpost/types/StoreState";
 
 /**
  * Every filter the store is applying, each with the action that removes it,

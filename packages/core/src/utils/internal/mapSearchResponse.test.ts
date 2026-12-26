@@ -1,5 +1,3 @@
-import { expect, test } from "vitest";
-
 import { createMockSearchAdapter } from "src/mock/createMockSearchAdapter";
 import type { AdapterSearchHit } from "src/types/AdapterSearchHit";
 import type { AdapterSearchRequest } from "src/types/AdapterSearchRequest";
@@ -11,6 +9,7 @@ import type { IndexRuntime } from "src/utils/internal/IndexRuntime";
 import { mapSearchResponse } from "src/utils/internal/mapSearchResponse";
 import { product } from "src/utils/internal/testSchema.fixture";
 import { productIndex } from "src/utils/internal/testScout.fixture";
+import { expect, test } from "vitest";
 
 const getRuntime = (
   declaration: IndexDeclaration = productIndex,

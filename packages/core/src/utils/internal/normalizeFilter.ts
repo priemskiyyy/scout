@@ -1,7 +1,7 @@
 import type { FilterExpression } from "src/types/FilterExpression";
 import type { FilterValue } from "src/types/FilterValue";
-import { assertUnreachable } from "src/utils/internal/assertUnreachable";
 import { assertOperandFitsOperator } from "src/utils/internal/assertOperandFitsOperator";
+import { assertUnreachable } from "src/utils/internal/assertUnreachable";
 import { canonicalize } from "src/utils/internal/canonicalize";
 
 // The order of the canonical keys, which is the default string order.

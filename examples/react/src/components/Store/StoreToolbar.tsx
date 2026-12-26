@@ -1,21 +1,20 @@
 import { Highlighter, ListNumbers } from "@phosphor-icons/react";
-import type React from "react";
-
-import { Badge } from "src/components/Badge/Badge";
-import { SegmentedControl } from "src/components/SegmentedControl/SegmentedControl";
-import { formatStoreHeadline } from "examples/shared/outpost/formatting/formatStoreHeadline";
-import { buttonStyles } from "examples/shared/ui/styles/buttonStyles";
-import { FIELD_CLASS_NAME } from "examples/shared/ui/styles/fieldStyles";
-import type { ProfileName } from "examples/shared/outpost/types/ProfileName";
-import type { SortName } from "examples/shared/outpost/types/SortName";
-import type { StoreResult } from "examples/shared/outpost/types/StoreResult";
-import type { StoreState } from "examples/shared/outpost/types/StoreState";
 import { ACCURACY_LABELS } from "examples/shared/outpost/constants/labels";
 import {
   PROFILE_OPTIONS,
   SORT_OPTIONS,
 } from "examples/shared/outpost/constants/store";
+import { formatStoreHeadline } from "examples/shared/outpost/formatting/formatStoreHeadline";
+import type { ProfileName } from "examples/shared/outpost/types/ProfileName";
+import type { SortName } from "examples/shared/outpost/types/SortName";
+import type { StoreResult } from "examples/shared/outpost/types/StoreResult";
+import type { StoreState } from "examples/shared/outpost/types/StoreState";
 import { ACCURACY_TONES } from "examples/shared/ui/constants/tones";
+import { buttonStyles } from "examples/shared/ui/styles/buttonStyles";
+import { FIELD_CLASS_NAME } from "examples/shared/ui/styles/fieldStyles";
+import type React from "react";
+import { Badge } from "src/components/Badge/Badge";
+import { SegmentedControl } from "src/components/SegmentedControl/SegmentedControl";
 
 type StoreToolbarProps = {
   state: StoreState;

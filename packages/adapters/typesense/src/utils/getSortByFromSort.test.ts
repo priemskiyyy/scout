@@ -1,7 +1,6 @@
 import type { AdapterSort } from "@priemskiyyy/scout";
-import { expect, test } from "vitest";
-
 import { getSortByFromSort } from "src/utils/getSortByFromSort";
+import { expect, test } from "vitest";
 
 test("a sort becomes its fields and directions, in priority order", () => {
   expect(

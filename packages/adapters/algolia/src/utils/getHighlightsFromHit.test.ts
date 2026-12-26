@@ -1,9 +1,7 @@
 import { createHighlightMarkers } from "@priemskiyyy/scout/adapter";
-import { expect, test } from "vitest";
-
 import type { AlgoliaHit } from "src/types/AlgoliaHit";
-
 import { getHighlightsFromHit } from "src/utils/getHighlightsFromHit";
+import { expect, test } from "vitest";
 
 const MARKERS = createHighlightMarkers();
 

@@ -1,10 +1,9 @@
 import type { Query } from "@tanstack/react-query";
-import type React from "react";
-
-import { Badge } from "src/components/Badge/Badge";
 import { formatClockTime } from "examples/shared/outpost/formatting/formatClockTime";
-import type { Tone } from "examples/shared/ui/types/Tone";
 import { getQueryKeySummary } from "examples/shared/outpost/utils/getQueryKeySummary";
+import type { Tone } from "examples/shared/ui/types/Tone";
+import type React from "react";
+import { Badge } from "src/components/Badge/Badge";
 
 type CacheRowProps = { query: Query };
 

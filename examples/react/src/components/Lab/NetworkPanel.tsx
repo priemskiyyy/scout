@@ -1,14 +1,13 @@
 import { Eraser, Terminal } from "@phosphor-icons/react";
+import type { CatalogueBackend } from "examples/shared/outpost/types/CatalogueBackend";
+import { buttonStyles } from "examples/shared/ui/styles/buttonStyles";
 import type React from "react";
-
 import { Badge } from "src/components/Badge/Badge";
 import { EmptyState } from "src/components/EmptyState/EmptyState";
 import { NetworkRow } from "src/components/Lab/NetworkRow";
 import { Panel } from "src/components/Panel/Panel";
 import { useEventLog } from "src/hooks/useEventLog";
 import { useValueStore } from "src/hooks/useValueStore";
-import { buttonStyles } from "examples/shared/ui/styles/buttonStyles";
-import type { CatalogueBackend } from "examples/shared/outpost/types/CatalogueBackend";
 
 type NetworkPanelProps = { backend: CatalogueBackend };
 

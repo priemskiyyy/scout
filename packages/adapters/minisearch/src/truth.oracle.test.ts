@@ -1,7 +1,6 @@
 import { testAgainstTruth } from "@priemskiyyy/scout-oracle";
 import type { OracleDocument } from "@priemskiyyy/scout-oracle";
 import MiniSearch from "minisearch";
-
 import { minisearch } from "src/minisearch";
 
 testAgainstTruth({

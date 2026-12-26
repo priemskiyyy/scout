@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getTotalEntriesCountFromResponse } from "src/utils/getTotalEntriesCountFromResponse";
+import { expect, test } from "vitest";
 
 test("a count inside the pagination window is exact and retrievable", () => {
   expect(

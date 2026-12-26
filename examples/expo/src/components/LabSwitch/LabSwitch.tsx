@@ -1,6 +1,5 @@
 import type React from "react";
 import { StyleSheet, Switch, Text, View } from "react-native";
-
 import { COLORS } from "src/utils/constants/colors";
 
 type LabSwitchProps = {

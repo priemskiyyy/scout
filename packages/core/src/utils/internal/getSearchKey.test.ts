@@ -1,11 +1,10 @@
-import { expect, test } from "vitest";
-
 import { createMockSearchAdapter } from "src/mock/createMockSearchAdapter";
 import {
   createTestScout,
   productIndex,
 } from "src/utils/internal/testScout.fixture";
 import { Scout } from "src/utils/Scout";
+import { expect, test } from "vitest";
 
 test("two searches that mean the same thing share a key", () => {
   const { products } = createTestScout();

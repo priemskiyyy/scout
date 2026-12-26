@@ -1,8 +1,7 @@
 import type { AdapterSearchRequest } from "@priemskiyyy/scout";
-import { expect, test } from "vitest";
-
 import type { ElasticSearchOptions } from "src/types/ElasticSearchOptions";
 import { getSearchBody } from "src/utils/getSearchBody";
+import { expect, test } from "vitest";
 
 const MARKERS = { open: "[open]", close: "[close]" };
 const SETTINGS = { keywords: { brand: "brand.keyword" } };

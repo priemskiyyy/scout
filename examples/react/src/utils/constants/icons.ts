@@ -25,11 +25,10 @@ import {
   WifiSlash,
   Wind,
 } from "@phosphor-icons/react";
-
 import type { Category } from "examples/shared/outpost/types/Category";
-import type { SearchProblemCode } from "examples/shared/outpost/types/SearchProblemCode";
 import type { DialectId } from "examples/shared/outpost/types/DialectId";
 import type { EngineId } from "examples/shared/outpost/types/EngineId";
+import type { SearchProblemCode } from "examples/shared/outpost/types/SearchProblemCode";
 
 export const CATEGORY_ICONS: Record<Category, Icon> = {
   tents: Tent,

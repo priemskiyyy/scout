@@ -1,8 +1,7 @@
 import { ScoutError } from "@priemskiyyy/scout";
 import type { FilterExpression, FilterValue } from "@priemskiyyy/scout";
-import { expect, test } from "vitest";
-
 import { getFilterByFromFilter } from "src/utils/getFilterByFromFilter";
+import { expect, test } from "vitest";
 
 const getEquality = (
   field: string,

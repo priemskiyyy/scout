@@ -1,6 +1,5 @@
 import type { FilterExpression } from "@priemskiyyy/scout";
 import fc from "fast-check";
-
 import type { OracleField } from "src/types/OracleField";
 import { NUMBERS } from "src/utils/oracleValues";
 

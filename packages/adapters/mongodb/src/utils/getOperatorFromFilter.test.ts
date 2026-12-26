@@ -1,7 +1,6 @@
 import type { FilterExpression } from "@priemskiyyy/scout";
-import { expect, test } from "vitest";
-
 import { getOperatorFromFilter } from "src/utils/getOperatorFromFilter";
+import { expect, test } from "vitest";
 
 const TOKENS = ["brand", "tags"];
 
