@@ -167,3 +167,17 @@ test.each<[string, FilterExpression, string[]]>([
     expect(await findIds({ type: "not", expression })).toEqual(ids);
   },
 );
+
+test("a range counts a document once, however many values of its list are inside", async () => {
+  const result = await edges
+    .search("")
+    .where((edge) => edge.scores.between(1, 20))
+    .execute();
+
+  expect(result.hits.map((hit) => hit.id).sort()).toEqual(["1", "2"]);
+  expect(result.total).toEqual({
+    value: 2,
+    accuracy: "exact",
+    scope: "matches",
+  });
+});

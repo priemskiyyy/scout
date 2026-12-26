@@ -109,7 +109,9 @@ const getComparison = (comparison: FilterComparison, sense: Sense): string => {
       return getRangeTerm(field, `${min}..${max}`, sense);
     }
 
-    return getRangeTerm(field, `[${min}..${max}]`, sense);
+    // Written once, Typesense finds the right documents and counts one again
+    // for each value of its list inside of the range, so `found` is too high.
+    return getRangeTerm(field, `[${min}..${max},${min}..${max}]`, sense);
   }
 
   return assertUnreachable(comparison.operator);

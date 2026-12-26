@@ -70,9 +70,9 @@ test("the four comparisons become their Typesense operators", () => {
   expect(getFilterByFromFilter(getRange("price", "lte", 1))).toBe("price:<=1");
 });
 
-test("a between filter becomes a Typesense range", () => {
+test("a between filter becomes a Typesense range, twice so that a list is counted once", () => {
   expect(getFilterByFromFilter(getBetween("price", 10, 20))).toBe(
-    "price:[10..20]",
+    "price:[10..20,10..20]",
   );
 });
 

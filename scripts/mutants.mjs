@@ -14,6 +14,12 @@ const OPENSEARCH = "packages/adapters/opensearch/src";
 // One mistake each. `find` has to fit exactly one place in `file`, and `describes` says what a user would see.
 export const mutants = [
   {
+    file: `${TYPESENSE}/utils/getFilterByFromFilter.ts`,
+    find: "`[${min}..${max},${min}..${max}]`",
+    replace: "`[${min}..${max}]`",
+    describes: "a Typesense range counting a list once for each value",
+  },
+  {
     file: `${CORE}/testing/customAdapter.test.ts`,
     find: '      total: { value: matches.length, accuracy: "exact", scope: "matches" },',
     replace:
