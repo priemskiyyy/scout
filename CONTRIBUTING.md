@@ -1,6 +1,6 @@
 # Contributing
 
-Use Node 22.18 or newer and the pnpm version in `package.json`. Run `pnpm install --frozen-lockfile`, then `pnpm check` before submitting a change.
+Use Node 22.18 or newer and the pnpm version in `package.json`. Run `pnpm install --frozen-lockfile`, then `pnpm check` before submitting a change. It takes about a minute. `pnpm attack` takes a few more and tries to break Scout: it plants every mistake in `scripts/mutants.mjs` and fails when no test notices one. CI runs both for every pull request, and `pnpm check:release` runs everything.
 
 ## Layout
 
@@ -11,7 +11,8 @@ Use Node 22.18 or newer and the pnpm version in `package.json`. Run `pnpm instal
   - Local: `orama`, `minisearch`, `fuse`.
 - `packages/internal/*`: private modules that adapters share, bundled into each of them and never published. `elastic-dsl` is the query translation, and the fake engine its `./testing` entry exports, that the Elasticsearch and OpenSearch adapters share.
 - `examples/*`: Outpost, one store searched through Scout. `examples/shared` holds the domain and the Tailwind recipes, `examples/react` is the full tour, and `examples/vue`, `solid`, `svelte` and `expo` run the store on each framework's TanStack Query binding.
-- `scripts/*`: the verification scripts behind `pnpm test:mutation`, `pnpm test:package` and `pnpm verify:release`.
+- `scripts/*`: the verification scripts behind `pnpm check`, `pnpm attack`, `pnpm test:package` and `pnpm verify:release`. `scripts/mutants.mjs` lists the planted mistakes.
+- `tools/typescript-7`: the second compiler, which every package is checked with beside TypeScript 6.
 
 Runtime owners and helpers live in `utils/`, shared contracts in `types/`, and constants in `utils/constants/`, grouped by topic. Internal contracts belong in each folder's `internal/` directory, so `utils/internal/` holds the helpers no consumer may import. Package entry points export the supported public API explicitly, one export per file, and they are the only files that re-export: each package's `index.ts`, and the core's `adapter.ts`, `mock.ts` and `testing.ts`. No other file is named `index.ts`. Use `src/...` imports within each package. An adapter keeps only its factory in `src/<name>.ts`. Every helper lives in `utils/`, one export per file, named for what it returns and from what, such as `getSearchParameters` or `getTotalEntriesCountFromResponse`, with its own test beside it; a helper that only throws when something is wrong is named `assert<Fact>`. `utils/constants/` holds the engine's limits, reserved options and grammar.
 
@@ -27,17 +28,19 @@ An adapter is a plain object: a `name`, the injected client as `native`, a `fing
 
 ## Testing
 
+`pnpm lint:typescript` runs TypeScript 6 and 7, and `pnpm test:any` fails on a type that TypeScript inferred as `any`. `pnpm test:lint` writes one wrong line for each lint rule and sees it refused, so a new rule gets a line in `scripts/verify-lint-rules.mjs`.
+
 `pnpm test:unit` runs one vitest project per package, each with a `src` alias onto its own source, all in `node` because Scout is headless. Use flat `test()` calls with `globals: false`. Assert calls with their arguments; a bare `toHaveBeenCalled()` is not an assertion. A new test is watched failing before it is trusted.
 
 Type contracts live in `*.contracts.ts` with `expectTypeOf` and a `// @ts-expect-error <reason sentence>` on every negative case. The directive suppresses only the line after it, so on a multi-line object literal it belongs on the offending property. A negative case counts only when the whole file compiles to exit 0.
 
 Adapters over an SDK test against an in-process fake of the SDK's shape, exported from `src/<name>.fixture.ts`, with `src/<name>.contracts.ts` pinning that fake to the real types. A remote adapter with an official image also has `src/<name>.backend.test.ts`, which seeds the real engine and runs the conformance suite against it with `evaluates: true`; `pnpm test:backends` starts each engine from `scripts/backends/compose.yaml` in turn, and `pnpm test:unit` never runs these. Algolia is hosted only, so it cannot have a credential-free real backend suite at all. `docs/verification.md` is the matrix and says plainly what has and has not been run. Orama, MiniSearch and Fuse run in process, so their tests are real by construction.
 
-Mutation testing covers the paths where a silent wrong answer is the failure mode: filter normalisation, canonical identity, page derivation, cancellation and disposal, facet decoding, highlight splitting, the conformance suite's own teeth, and each adapter's translation. Each mutant runs against the project that owns the file it touches, and a run only counts when that project's baseline was green. A mutation run is only evidence when the baseline was green.
+Mutation testing covers the paths where a silent wrong answer is the failure mode: filter normalisation, canonical identity, page derivation, cancellation and disposal, facet decoding, highlight splitting, the conformance suite's own teeth, and each adapter's translation. Each mutant runs against the project that owns the file it touches, and a run only counts when that project's baseline was green. The mistake exists only in what Vitest loads, so no source file changes. One that does not compile, or that fits more than one place, is not caught: it has to turn a test red. `pnpm test:mutation typesense` runs only the ones in a path or a description with that word.
 
 ## Documentation
 
-Every page under `docs/` starts with a frontmatter `description`, has one `h1`, links to sibling pages as `page.md`, and shows snippets that compile against the current API. Package READMEs follow the same rules. Keep prose concise and use commas, colons or separate sentences instead of em dashes.
+Every page under `docs/` starts with a frontmatter `description`, has one `h1`, links to sibling pages as `page.md`, and shows snippets that compile against the current API. Package READMEs follow the same rules. `pnpm build:docs && pnpm verify:docs` checks the links, the anchors, the headings and that a menu leads to each page. Keep prose concise and use commas, colons or separate sentences instead of em dashes.
 
 ## Skills
 

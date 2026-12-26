@@ -21,8 +21,8 @@ abort or disposal, ignores the signal, refuses and returns malformed documents.
 **Mutation tests** cover the functions where a wrong answer is silent rather
 than loud: filter normalisation, canonicalisation and set ordering, page
 derivation, cancellation and disposal, facet decoding and the query key. Source
-mutants are applied to the real source and the suite must go red for each. A
-run only counts when the baseline is green.
+mutants are applied to the real source as Vitest loads it, and the suite must go
+red for each. A run only counts when the baseline is green.
 
 Each mutant runs against the project that owns the file it touches, so every
 adapter's own translation is covered too: presenting a count that Typesense cut
@@ -143,9 +143,16 @@ pnpm install --frozen-lockfile
 pnpm check
 ```
 
-`pnpm check` runs the build, typecheck, lint, format check, every unit suite and
-the mutation run. It needs no Docker, no server and no credentials, because
-every engine it tests is either in process or faked in process.
+`pnpm check` runs the build, typecheck, lint, format check and every unit suite.
+It needs no Docker, no server and no credentials, because every engine it tests
+is either in process or faked in process.
+
+```sh
+pnpm attack
+```
+
+`pnpm attack` runs what takes minutes: the mutation run. CI runs it for every
+pull request too.
 
 ```sh
 pnpm build
