@@ -32,33 +32,39 @@ const getValue = (value: FilterValue) =>
 
 // The comparisons that find what a filter finds when one of them does.
 const getTerms = (comparison: FilterComparison) => {
-  const { field, operator, value } = comparison;
+  const { field } = comparison;
 
-  if (operator === "eq" || operator === "neq") {
-    return [`${field} = ${getValue(value)}`];
+  if (comparison.operator === "eq" || comparison.operator === "neq") {
+    return [`${field} = ${getValue(comparison.value)}`];
   }
 
-  if (operator === "in" || operator === "not-in") {
-    return value.map((member) => `${field} = ${getValue(member)}`);
+  if (comparison.operator === "in" || comparison.operator === "not-in") {
+    return comparison.value.map((member) => `${field} = ${getValue(member)}`);
   }
 
-  if (operator === "gt") {
-    return [`${field} > ${value}`];
+  if (comparison.operator === "gt") {
+    return [`${field} > ${comparison.value}`];
   }
 
-  if (operator === "gte") {
-    return [`${field} >= ${value}`];
+  if (comparison.operator === "gte") {
+    return [`${field} >= ${comparison.value}`];
   }
 
-  if (operator === "lt") {
-    return [`${field} < ${value}`];
+  if (comparison.operator === "lt") {
+    return [`${field} < ${comparison.value}`];
   }
 
-  if (operator === "lte") {
-    return [`${field} <= ${value}`];
+  if (comparison.operator === "lte") {
+    return [`${field} <= ${comparison.value}`];
   }
 
-  return [`${field} ${value[0]} TO ${value[1]}`];
+  if (comparison.operator === "between") {
+    const [min, max] = comparison.value;
+
+    return [`${field} ${min} TO ${max}`];
+  }
+
+  return [];
 };
 
 const getFilter = (

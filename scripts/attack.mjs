@@ -22,6 +22,12 @@ const ATTACKS = [
     script: "test:backends",
     env: { SCOUT_RUNS: "1000" },
   },
+  {
+    name: "evals",
+    says: "the ticket for agents can be solved, and is not solved already",
+    script: "test:evals",
+    env: {},
+  },
 ];
 
 const list = () =>

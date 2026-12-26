@@ -238,7 +238,9 @@ export const createQuarry = (
   shelves: Readonly<Record<string, readonly QuarryRecord[]>>,
 ): QuarryClient => ({
   query: async (query, { signal } = {}) => {
-    signal?.throwIfAborted();
+    if (signal?.aborted === true) {
+      throw signal.reason;
+    }
 
     const records = shelves[query.shelf];
 

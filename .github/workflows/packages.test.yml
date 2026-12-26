@@ -81,6 +81,6 @@ jobs:
 
       # The real engines have a workflow of their own, and the night plays more.
       - name: Attack Scout
-        run: pnpm attack laws mistakes
+        run: pnpm attack laws mistakes evals
         env:
           SCOUT_RUNS: "1000"
