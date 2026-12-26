@@ -138,7 +138,7 @@ const search = scout
 | `search_time_ms`         | `took`                                                                      |
 
 - `eq` becomes the exact `:=` in `filter_by`. It never uses the token matching `:`.
-- String values are backtick quoted and escaped, and groups are parenthesised.
+- String values are backtick quoted, nothing in a value can end its quotes, and groups are parenthesised.
 - A negation is pushed down to the fields, because Typesense negates a field and never a group.
 
 ### Tune with provider options

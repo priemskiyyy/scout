@@ -7,12 +7,25 @@ import type {
 import { assertUnreachable } from "src/utils/assertUnreachable";
 import { FILTER_JOINERS } from "src/utils/constants/filters";
 
-// Typesense reads a backtick quoted value literally, so only a backtick and a
-// backslash are escaped. A comma, a bracket, `&&`, `||` and any Unicode are
-// already inert inside one.
+// Typesense reads a backtick quoted value literally: a comma, a bracket, `&&`,
+// `||` and any Unicode are inert inside one. A backtick would end it, and
+// Typesense drops that character from every value it compares, so it is left
+// out. A backslash right before the closing backtick would keep the value open,
+// and what follows would be read as a filter, so a space goes between them. It
+// is not part of any token.
+const getQuoted = (value: string): string => {
+  const inert = value.replaceAll("`", "");
+
+  if (inert.endsWith("\\")) {
+    return `\`${inert} \``;
+  }
+
+  return `\`${inert}\``;
+};
+
 const getValue = (value: FilterValue): string => {
   if (typeof value === "string") {
-    return `\`${value.replace(/[\\`]/g, "\\$&")}\``;
+    return getQuoted(value);
   }
 
   return String(value);

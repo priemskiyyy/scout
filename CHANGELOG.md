@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### @priemskiyyy/scout-typesense
+
+- **Security.** A filter value that ends in a backslash no longer leaves its quotes. In a set, or beside another string filter, the value after it was read as filter syntax, so values chosen by a user could switch off the other filters of the search.
+
 ## @priemskiyyy/scout 0.1.1 - 2026-12-14
 
 - Ships the `declare-indexes`, `build-searches`, `scout-lifecycle`, `write-adapter` and `test-searches` agent skills. `npx @tanstack/intent@latest install` adds guidance to load them to an agent config file.

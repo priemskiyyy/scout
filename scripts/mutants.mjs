@@ -273,9 +273,15 @@ export const mutants = [
   },
   {
     file: `${TYPESENSE}/utils/getFilterByFromFilter.ts`,
-    find: 'value.replace(/[\\\\`]/g, "\\\\$&")',
-    replace: 'value.replace(/[`]/g, "\\\\$&")',
-    describes: "a Typesense filter value whose backslash is left unescaped",
+    find: 'value.replaceAll("`", "")',
+    replace: "value",
+    describes: "a backtick ending a Typesense filter value early",
+  },
+  {
+    file: `${TYPESENSE}/utils/getFilterByFromFilter.ts`,
+    find: 'if (inert.endsWith("\\\\")) {',
+    replace: 'if (inert.startsWith("\\\\")) {',
+    describes: "a value that ends in a backslash leaving its Typesense quotes",
   },
   {
     file: `${TYPESENSE}/utils/getFilterByFromFilter.ts`,

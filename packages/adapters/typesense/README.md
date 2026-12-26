@@ -73,8 +73,8 @@ scout.index("products").search("shoe").provider({ num_typos: 1 });
   empty query browses, sent as Typesense's `*`.
 - **Filters.** The normalised filter becomes one `filter_by` string. Equality
   is exact `:=`, never the token matching `:`, so a filter on `red` cannot also
-  return `dark red`. String values are backtick quoted, with a backtick and a
-  backslash escaped inside one. Every group is parenthesised, and a negation is
+  return `dark red`. String values are backtick quoted, and nothing in
+  a value can end its quotes. Every group is parenthesised, and a negation is
   pushed down to the fields, because Typesense negates a field and never a
   group.
 - **Sorts.** A sort becomes `sort_by`, such as `price:asc,name:desc`, and

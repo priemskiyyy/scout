@@ -129,20 +129,30 @@ test("a negated range becomes the two open ranges around it", () => {
   ).toBe("(price:<10 || price:>20)");
 });
 
-// A backtick would end the quoted value early and a backslash would escape the
-// wrong character, so those two are the only things rewritten. The rest proves
-// that everything else stays untouched.
+// A backtick would end the quoted value early, and Typesense drops it from every
+// value it compares, so it is left out. The rest stays untouched.
 const HOSTILE = "a`b\\c,d[e](f)&&g||h\"i'j é́ \u{1F600} 中文";
-const HOSTILE_ESCAPED = "a\\`b\\\\c,d[e](f)&&g||h\"i'j é́ \u{1F600} 中文";
+const HOSTILE_QUOTED = "ab\\c,d[e](f)&&g||h\"i'j é́ \u{1F600} 中文";
 
-test("a hostile value is quoted with only its backticks and backslashes escaped", () => {
+test("a hostile value is quoted with only its backticks left out", () => {
   expect(getFilterByFromFilter(getEquality("brand", "eq", HOSTILE))).toBe(
-    `brand:=\`${HOSTILE_ESCAPED}\``,
+    `brand:=\`${HOSTILE_QUOTED}\``,
   );
 });
 
-test("a hostile value in a set is escaped member by member", () => {
+test("a hostile value in a set is quoted member by member", () => {
   expect(getFilterByFromFilter(getSet("brand", "in", [HOSTILE, "b"]))).toBe(
-    `brand:=[\`${HOSTILE_ESCAPED}\`,\`b\`]`,
+    `brand:=[\`${HOSTILE_QUOTED}\`,\`b\`]`,
+  );
+});
+
+// Typesense reads a backslash before the closing backtick as an escape, however
+// many stand there, and would take what follows for more of the value.
+test("a value that ends in a backslash cannot reach its closing backtick", () => {
+  expect(getFilterByFromFilter(getSet("brand", "in", ["a\\", "b"]))).toBe(
+    "brand:=[`a\\ `,`b`]",
+  );
+  expect(getFilterByFromFilter(getEquality("brand", "eq", "a\\`"))).toBe(
+    "brand:=`a\\ `",
   );
 });
