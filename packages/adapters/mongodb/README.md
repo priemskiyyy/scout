@@ -149,6 +149,8 @@ With `unsupported-feature`, before anything is sent:
   every boolean facet, which MongoDB Search has no type for.
 - A string equality or set on a field not in `tokens`.
 - A set mixing value types, which `in` rejects.
+- A string over 8189 characters. A `token` field cuts it, and `neq` would find
+  the document it should hide.
 
 With `configuration`, from Scout itself before the adapter sees the search, a
 provider option the adapter writes: `index`, `compound`, `facet`, `count`,

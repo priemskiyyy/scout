@@ -7,6 +7,7 @@ import type {
 
 import type { MongoSearchOperator } from "src/types/MongoSearchOperator";
 import { assertUnreachable } from "src/utils/assertUnreachable";
+import { MAX_TOKEN_LENGTH } from "src/utils/constants/limits";
 
 // MongoDB Search compares a string only on a field it indexes as token, and a
 // set only when every value in it has the same type.
@@ -28,6 +29,17 @@ const assertExactlyComparable = (
     throw new ScoutError({
       code: "unsupported-feature",
       message: `MongoDB Search compares a string only on a field indexed as token. Map ${path} as token and list it in tokens.`,
+    });
+  }
+
+  if (
+    values.some(
+      (value) => typeof value === "string" && value.length > MAX_TOKEN_LENGTH,
+    )
+  ) {
+    throw new ScoutError({
+      code: "unsupported-feature",
+      message: `MongoDB Search compares no more than ${MAX_TOKEN_LENGTH} characters of a string, and a value that ${path} is filtered by is longer.`,
     });
   }
 };

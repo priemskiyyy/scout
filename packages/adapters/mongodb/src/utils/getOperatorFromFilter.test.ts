@@ -157,3 +157,17 @@ test.each([
     );
   },
 );
+
+// MongoDB Search cuts a longer string in the index and not in the filter, so a
+// negation would find the document it should hide.
+test("a string that a token field cuts is refused", () => {
+  const long = { ...nimbus, value: "x".repeat(8190) };
+
+  expect(translate({ ...nimbus, value: "x".repeat(8189) })).toBeDefined();
+  expect(() => translate(long)).toThrowError(
+    expect.objectContaining({ code: "unsupported-feature" }),
+  );
+  expect(() => translate({ type: "not", expression: long })).toThrowError(
+    expect.objectContaining({ code: "unsupported-feature" }),
+  );
+});
