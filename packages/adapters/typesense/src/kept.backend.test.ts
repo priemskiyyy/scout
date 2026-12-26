@@ -1,4 +1,4 @@
-import { index, Scout } from "@priemskiyyy/scout";
+import { index, Scout, ScoutError } from "@priemskiyyy/scout";
 import type { FilterExpression, StandardSchema } from "@priemskiyyy/scout";
 import { Client } from "typesense";
 import { afterAll, beforeAll, expect, test } from "vitest";
@@ -184,3 +184,60 @@ test.each([
     expect(others.hits).toHaveLength(LABELS.length - 1);
   },
 );
+
+// A field in Japanese divides a value beside such a sign differently, alone and
+// in a set. What the adapter asks and what it searches have to be the same.
+test("a value on a field in Japanese is found and hidden exactly, or refused", async () => {
+  const words = ["한국", "ไทย", "مرحبا", "é", "東京", "ab"];
+  const signs = ["½", "²", "³", "㎢", "™", "ⅷ", "・", "ｶ"];
+
+  const values = words.flatMap((word) =>
+    signs.flatMap((sign) => [`${word}${sign}`, `${sign}${word}`]),
+  );
+
+  await admin
+    .collections("japanese")
+    .documents()
+    .import(
+      values.map((label, position) => ({
+        id: `sign-${position}`,
+        label,
+        visible: false,
+      })),
+      { action: "create" },
+    );
+
+  const labels = getLabels("japanese", admin).search("").page({ size: 100 });
+
+  const isExact = async (value: string) => {
+    try {
+      const found = await labels
+        .where((label) => label.label.eq(value))
+        .execute();
+
+      const others = await labels
+        .where((label) => label.label.neq(value))
+        .where((label) => label.visible.eq(false))
+        .execute();
+
+      const isValue = (hit: { document: Label }) =>
+        hit.document.label === value;
+
+      return found.hits.some(isValue) && !others.hits.some(isValue);
+    } catch (error) {
+      return (
+        error instanceof ScoutError && error.code === "unsupported-feature"
+      );
+    }
+  };
+
+  const wrong: string[] = [];
+
+  for (const value of values) {
+    if (!(await isExact(value))) {
+      wrong.push(value);
+    }
+  }
+
+  expect(wrong).toEqual([]);
+});

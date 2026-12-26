@@ -23,6 +23,7 @@
 - `between` on a list field counts a document once. Typesense counted it for each value inside of the range, and the total was called exact.
 - **Security.** A value of which Typesense keeps no character, such as `---`, no longer switches a filter off. Inside of an `and` Typesense drops such a comparison without an error, so `notIn(["---", "b"])` beside another filter found `b` too. The adapter asks Typesense about a value without a plain letter or digit, in one small request beside the search and a second one when no document has the value, and refuses the search with `unsupported-feature` when the collection does not keep it.
 - **Security.** A backtick inside a word is compared as the document has it on a field with a `locale`. Typesense divides the word there and the filter joined it, so `eq` did not find the document, and `neq` and `notIn` found what they should hide.
+- **Security.** `eq` and `neq` send their value as a set. On a field with the `locale` `ja`, Typesense divides some values differently alone, such as `한국½`, so `eq` missed the document and `neq` showed it.
 
 ### @priemskiyyy/scout-opensearch
 

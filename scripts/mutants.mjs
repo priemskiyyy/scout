@@ -50,6 +50,12 @@ export const mutants = [
     describes: "a scoped key hiding that a Typesense filter was dropped",
   },
   {
+    file: `${TYPESENSE}/utils/getFilterByFromFilter.ts`,
+    find: "${EQUALITY[sense]}${getSetTerm(field, [comparison.value])}",
+    replace: "${EQUALITY[sense]}${getValue(field, comparison.value)}",
+    describes: "a Typesense filter comparing otherwise than its question",
+  },
+  {
     file: `${TYPESENSE}/utils/getProbesFromFilter.ts`,
     find: "const KEPT = /^[^\\0]*[a-z0-9]/i;",
     replace: "const KEPT = /^[^\\0]*[\\p{L}\\p{N}]/u;",

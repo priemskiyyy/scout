@@ -161,12 +161,22 @@ export const testAgainstTruth = ({
       for (const field of facets) {
         const counts = countValues(truth, field);
 
-        for (const { value, count } of result.facets[field].values) {
+        const { values, exhaustive } = result.facets[field];
+
+        for (const { value, count } of values) {
           expect({ field, value, count }).toEqual({
             field,
             value,
             count: counts.get(value) ?? 0,
           });
+        }
+
+        // An engine that says it listed every value has left none out.
+        if (exhaustive === true) {
+          expect({
+            field,
+            listed: values.filter(({ count }) => count > 0).length,
+          }).toEqual({ field, listed: counts.size });
         }
       }
 

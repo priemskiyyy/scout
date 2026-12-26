@@ -73,7 +73,8 @@ scout.index("products").search("shoe").provider({ num_typos: 1 });
   empty query browses, sent as Typesense's `*`.
 - **Filters.** The normalised filter becomes one `filter_by` string. Equality
   is exact `:=`, never the token matching `:`, so a filter on `red` cannot also
-  return `dark red`. Typesense still ignores letter case, accents and
+  return `dark red`. One value is sent as a set, `:=[...]`, because a field in
+  Japanese compares some values differently alone. Typesense still ignores letter case, accents and
   punctuation in it, so `C++` also finds `C` unless the collection lists the
   character in `symbols_to_index`. String values are backtick quoted, and nothing in
   a value can end its quotes. Every group is parenthesised, and a negation is
