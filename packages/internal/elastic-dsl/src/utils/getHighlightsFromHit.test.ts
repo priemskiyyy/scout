@@ -95,3 +95,17 @@ test("a requested field named like an Object method is not read from the prototy
     getHighlightsFromHit({ _source: {}, highlight: {} }, ["toString"], MARKERS),
   ).toEqual({});
 });
+
+// OpenSearch cuts the spaces around a highlighted value.
+test("a fragment that is not the whole value does not claim to be", () => {
+  const highlights = getHighlightsFromHit(
+    {
+      _source: { name: "  Leather boot " },
+      highlight: { name: ["Leather [open]boot[close]"] },
+    },
+    ["name"],
+    MARKERS,
+  );
+
+  expect(highlights.name?.[0]?.truncated).toBe("unknown");
+});

@@ -14,6 +14,12 @@ const OPENSEARCH = "packages/adapters/opensearch/src";
 // One mistake each. `find` has to fit exactly one place in `file`, and `describes` says what a user would see.
 export const mutants = [
   {
+    file: `${ELASTIC_DSL}/utils/getHighlightsFromHit.ts`,
+    find: 'if (value === parts.map((part) => part.text).join("")) {',
+    replace: 'if (typeof value === "string") {',
+    describes: "a highlight that lost its spaces claimed to be whole",
+  },
+  {
     file: `${MINISEARCH}/utils/getSortedMatches.ts`,
     find: "return getOrder(Number(left), Number(right));",
     replace: "return 0;",

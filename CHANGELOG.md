@@ -28,6 +28,7 @@
 ### @priemskiyyy/scout-elasticsearch and @priemskiyyy/scout-opensearch
 
 - `page.next` never names a page that the adapter refuses. With pages of 30, page 333 offered page 334, which ends past the default window of 10,000, so an infinite list ended in an error.
+- A highlight says `truncated: false` only when it carries the whole value. OpenSearch cuts the spaces around one, which is `"unknown"` now.
 
 ## @priemskiyyy/scout 0.1.1 - 2026-12-14
 
