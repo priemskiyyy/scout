@@ -1,0 +1,159 @@
+import { index, Scout } from "@priemskiyyy/scout";
+import type { FilterExpression, StandardSchema } from "@priemskiyyy/scout";
+import { Client } from "typesense";
+import { afterAll, beforeAll, expect, test } from "vitest";
+
+import { typesense } from "src/typesense";
+
+// Of some values Typesense keeps no character, and then a comparison is empty.
+// Which ones depends on the collection and on the field's locale.
+type Label = { id: string; label: string; visible: boolean };
+
+const LabelSchema: StandardSchema<Label> = {
+  "~standard": {
+    version: 1,
+    vendor: "scout-test",
+    validate: (value) => ({ value: JSON.parse(JSON.stringify(value)) }),
+  },
+};
+
+const url = new URL(process.env["TYPESENSE_URL"] ?? "http://localhost:8108");
+
+const connect = (apiKey: string) =>
+  new Client({
+    nodes: [
+      {
+        host: url.hostname,
+        port: Number(url.port),
+        protocol: url.protocol.replace(":", ""),
+      },
+    ],
+    apiKey,
+    connectionTimeoutSeconds: 10,
+  });
+
+const admin = connect("scout-backend-test");
+
+const COLLECTIONS = {
+  plain: {},
+  dashes: { symbols_to_index: ["-"] },
+  japanese: { locale: "ja" },
+};
+
+const LABELS = ["b", "blue", "---", "é", "中文"];
+
+const getLabels = (collection: string, client: Client) =>
+  new Scout({
+    indexes: {
+      labels: index({
+        schema: LabelSchema,
+        id: ({ id }) => id,
+        searchable: ["label"],
+        filterable: ["label", "visible"],
+      }),
+    },
+    adapters: { labels: typesense({ client, collection }) },
+  }).index("labels");
+
+// The comparison that must hold stands first: that is where Typesense drops
+// the second one without an error.
+const without = (...values: string[]): FilterExpression => ({
+  type: "and",
+  expressions: [
+    { type: "comparison", field: "visible", operator: "eq", value: true },
+    { type: "comparison", field: "label", operator: "not-in", value: values },
+  ],
+});
+
+const clients = { admin, scoped: admin };
+
+beforeAll(async () => {
+  for (const [name, { locale, ...settings }] of Object.entries<{
+    locale?: string;
+    symbols_to_index?: string[];
+  }>(COLLECTIONS)) {
+    await admin.collections().create({
+      name,
+      ...settings,
+      fields: [
+        {
+          name: "label",
+          type: "string",
+          ...(locale === undefined ? {} : { locale }),
+        },
+        { name: "visible", type: "bool" },
+      ],
+    });
+
+    await admin
+      .collections(name)
+      .documents()
+      .import(
+        LABELS.map((label, position) => ({
+          id: String(position),
+          label,
+          visible: true,
+        })),
+        { action: "create" },
+      );
+  }
+
+  const { value } = await admin.keys().create({
+    description: "search only",
+    actions: ["documents:search"],
+    collections: ["*"],
+  });
+
+  clients.scoped = connect(
+    admin
+      .keys()
+      .generateScopedSearchKey(value ?? "", { filter_by: "visible:=true" }),
+  );
+});
+
+afterAll(async () => {
+  for (const name of Object.keys(COLLECTIONS)) {
+    await admin.collections(name).delete();
+  }
+});
+
+test.each(["admin", "scoped"] satisfies (keyof typeof clients)[])(
+  "the %s key cannot switch a list off with a value that is empty for Typesense",
+  async (key) => {
+    const find = async (
+      collection: keyof typeof COLLECTIONS,
+      filter: FilterExpression,
+    ) => {
+      const result = await getLabels(collection, clients[key])
+        .search("")
+        .where(() => filter)
+        .execute();
+
+      return result.hits.map((hit) => hit.document.label).sort();
+    };
+
+    const refusal = { code: "unsupported-feature" };
+
+    await expect(find("plain", without("---", "b"))).rejects.toMatchObject(
+      refusal,
+    );
+    await expect(find("japanese", without("é", "blue"))).rejects.toMatchObject(
+      refusal,
+    );
+    await expect(
+      find("plain", {
+        type: "comparison",
+        field: "label",
+        operator: "eq",
+        value: "***",
+      }),
+    ).rejects.toMatchObject(refusal);
+
+    // The same values, where the collection or the field keeps them.
+    expect(await find("dashes", without("---", "b"))).toEqual(
+      ["blue", "é", "中文"].sort(),
+    );
+    expect(await find("plain", without("é", "blue"))).not.toContain("é");
+    expect(await find("japanese", without("中文"))).not.toContain("中文");
+  },
+);

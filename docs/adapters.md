@@ -75,7 +75,11 @@ typesense({
 The filter becomes one `filter_by` string. Equality is exact `:=` and never the
 token matching `:`, so a filter on `red` cannot also return `dark red`. Groups
 are parenthesised and a negation is pushed down to the fields, because Typesense
-negates a field and never a group. An empty string is refused. A sort becomes `sort_by`, an empty query is
+negates a field and never a group. An empty string is refused, and so is a
+value such as `---` of which the collection keeps no character. The adapter asks
+Typesense about a value without a plain letter or digit in one small request
+beside the search. Of a word over 100 characters Typesense compares only the
+first 100, so two long tokens that begin alike are equal to it. A sort becomes `sort_by`, an empty query is
 sent as `*`, and `found` is exact unless `search_cutoff` says the engine
 stopped counting early. Typesense reports every facet value as a string, and
 Scout reads it back as the type the index declared. A grouped search is

@@ -17,6 +17,7 @@
 - A negated range finds what the range does not. `not(price.gt(5))` on a list field also found a list with a price above 5, and never found a document without a price.
 - Filtering by an empty string is refused with `unsupported-feature`. Alone it was a `provider` error, and in a set Typesense ignored it in silence.
 - `between` on a list field counts a document once. Typesense counted it for each value inside of the range, and the total was called exact.
+- **Security.** A value of which Typesense keeps no character, such as `---` or an emoji, no longer switches a filter off. Inside of an `and` Typesense drops such a comparison without an error, so `notIn(["---", "b"])` beside another filter found `b` too. The adapter asks Typesense about a value without a plain letter or digit, in one small request beside the search, and refuses the search with `unsupported-feature` when the collection does not keep it.
 
 ### @priemskiyyy/scout-opensearch
 
