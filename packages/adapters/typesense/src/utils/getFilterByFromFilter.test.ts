@@ -135,12 +135,12 @@ test.each([
   expect(getFilterByFromFilter({ type: "not", expression })).toBe(filterBy);
 });
 
-// A backtick would end the quoted value early, and Typesense drops it from every
-// value it compares, so it is left out. The rest stays untouched.
+// A backtick would end the quoted value early, and a tab divides a word where
+// it does. The rest stays untouched.
 const HOSTILE = "a`b\\c,d[e](f)&&g||h\"i'j é́ \u{1F600} 中文";
-const HOSTILE_QUOTED = "ab\\c,d[e](f)&&g||h\"i'j é́ \u{1F600} 中文";
+const HOSTILE_QUOTED = "a\tb\\c,d[e](f)&&g||h\"i'j é́ \u{1F600} 中文";
 
-test("a hostile value is quoted with only its backticks left out", () => {
+test("a hostile value is quoted with only its backticks replaced", () => {
   expect(getFilterByFromFilter(getEquality("brand", "eq", HOSTILE))).toBe(
     `brand:=\`${HOSTILE_QUOTED}\``,
   );
@@ -159,7 +159,7 @@ test("a value that ends in a backslash cannot reach its closing backtick", () =>
     "brand:=[`a\\ `,`b`]",
   );
   expect(getFilterByFromFilter(getEquality("brand", "eq", "a\\`"))).toBe(
-    "brand:=`a\\ `",
+    "brand:=`a\\\t`",
   );
 });
 
