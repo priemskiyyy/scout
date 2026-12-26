@@ -343,7 +343,7 @@ testSearchAdapter({
   - the portable filters and escaping;
   - every declared facet, highlight, sort and profile, each served or refused with `unsupported-feature`.
 - The query must match at least two documents, and the equality value and the range must each match some documents but not all.
-- Pass `evaluates: true` only when the engine, or its fake, really evaluates searches. Against a fake that only records requests, assert the translated requests in the adapter's own tests instead.
+- Pass `evaluates: true` only when the engine, or its fake, really evaluates searches. Against a fake that only records requests, assert the translated requests in the adapter's own tests instead. With it the suite also checks that every hit matches the filter, that an exact total counts what the filter left, and that a match in a highlightable field is marked.
 
 ## Common Mistakes
 

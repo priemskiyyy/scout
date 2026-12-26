@@ -2,30 +2,14 @@
 
 ## Unreleased
 
-####### @priemskiyyy/scout
+### @priemskiyyy/scout
 
+- **Security.** A filter operand of the wrong type is refused with `configuration`, as the documentation says. From JavaScript, or from a filter built by hand out of a URL, `notIn("")` dropped the filter, `in("Sony")` filtered by its letters, and a string for `gt`, `gte`, `lt`, `lte` or `between` was written into the engine's filter without quotes. `null`, a `Date`, a `bigint` and a `Set` are refused too. Correct TypeScript never passed one.
 - A provider option set to `undefined` is left out, as it is in the identity. It switched off the same option of a profile on Meilisearch, Algolia and MiniSearch, while both searches shared one cache entry.
 - An adapter that serves several indexes is disposed once.
 - A `Scout` that is disposed in the moment between an engine's answer and the caller's result refuses that result too.
 - A schema or an `id` that throws rejects the search with a `validation` error, and an answer of the wrong shape with a `provider` error, each with the original as `cause`. They came out as they were thrown.
 - The conformance suite passes an engine that refuses to browse, and fails an evaluating adapter that drops highlights or counts without the filter.
-
-## @priemskiyyy/scout-algolia
-
-- With `restrictHighlightAndSnippetArrays`, a highlight of a list no longer names a wrong position, and with `replaceSynonymsInHighlight` one no longer claims to be the whole value.
-
-## @priemskiyyy/scout-minisearch
-
-- A stored field named `score`, `terms`, `queryTerms` or `match` stays in the document, and can be filtered and sorted by. It was taken for MiniSearch's own.
-- A sort by a boolean field orders the hits, `false` before `true` when ascending. It was ignored.
-
-## @priemskiyyy/scout-opensearch
-
-- Aborting a running search, or disposing its `Scout`, no longer ends the Node process with an uncaught `RequestAbortedError`. The caller got the right answer, and the process died after it.
-
-## @priemskiyyy/scout
-
-- **Security.** A filter operand of the wrong type is refused with `configuration`, as the documentation says. From JavaScript, or from a filter built by hand out of a URL, `notIn("")` dropped the filter, `in("Sony")` filtered by its letters, and a string for `gt`, `gte`, `lt`, `lte` or `between` was written into the engine's filter without quotes. `null`, a `Date`, a `bigint` and a `Set` are refused too. Correct TypeScript never passed one.
 
 ### @priemskiyyy/scout-typesense
 
@@ -34,14 +18,27 @@
 - Filtering by an empty string is refused with `unsupported-feature`. Alone it was a `provider` error, and in a set Typesense ignored it in silence.
 - `between` on a list field counts a document once. Typesense counted it for each value inside of the range, and the total was called exact.
 
-### @priemskiyyy/scout-meilisearch
+### @priemskiyyy/scout-opensearch
 
-- Filtering by an empty string is refused with `unsupported-feature`. Meilisearch does not index one, so `eq` found nothing and `neq` found every document, those with an empty string too.
+- Aborting a running search, or disposing its `Scout`, no longer ends the Node process with an uncaught `RequestAbortedError`. The caller got the right answer, and the process died after it.
 
 ### @priemskiyyy/scout-elasticsearch and @priemskiyyy/scout-opensearch
 
 - `page.next` never names a page that the adapter refuses. With pages of 30, page 333 offered page 334, which ends past the default window of 10,000, so an infinite list ended in an error.
 - A highlight says `truncated: false` only when it carries the whole value. OpenSearch cuts the spaces around one, which is `"unknown"` now.
+
+### @priemskiyyy/scout-meilisearch
+
+- Filtering by an empty string is refused with `unsupported-feature`. Meilisearch does not index one, so `eq` found nothing and `neq` found every document, those with an empty string too.
+
+### @priemskiyyy/scout-minisearch
+
+- A stored field named `score`, `terms`, `queryTerms` or `match` stays in the document, and can be filtered and sorted by. It was taken for MiniSearch's own.
+- A sort by a boolean field orders the hits, `false` before `true` when ascending. It was ignored.
+
+### @priemskiyyy/scout-algolia
+
+- With `restrictHighlightAndSnippetArrays`, a highlight of a list no longer names a wrong position, and with `replaceSynonymsInHighlight` one no longer claims to be the whole value.
 
 ## @priemskiyyy/scout 0.1.1 - 2026-12-14
 

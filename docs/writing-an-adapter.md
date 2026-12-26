@@ -317,10 +317,15 @@ around the throw, so the reason for each refusal reads at its site.
   query has to match at least two documents, the equality value has to be held
   by some documents and not all, and so does the range.
 
+  An engine that cannot browse refuses the empty query, and the suite accepts
+  that too.
+
   Pass `evaluates: true` when the engine behind the adapter really evaluates
   searches, an in-process engine or a fake that implements the engine's
   grammar. The suite then also checks that every hit matches the filter, using
-  `matchesFilter`, that pages hold different documents and that sorts order.
+  `matchesFilter`, that pages hold different documents, that sorts order, that an exact total
+  counts what the filter left, and that a query found in a highlightable field
+  is marked there.
   A fake that only records the request does not evaluate, and asserting which
   documents came back from it proves nothing.
 
