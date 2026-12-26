@@ -5,7 +5,7 @@
 // file that should not ship or an adapter that reaches for an SDK it promised
 // not to import fails here rather than in someone's application.
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
+import { execFile, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
   copyFileSync,
@@ -20,6 +20,7 @@ import {
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
 
 const workspace = fileURLToPath(new URL("..", import.meta.url));
 const artifacts = path.join(workspace, ".artifacts");
@@ -29,6 +30,17 @@ const consumer = mkdtempSync(path.join(tmpdir(), "scout-consumer-"));
 const rootPackage = JSON.parse(
   readFileSync(path.join(workspace, "package.json"), "utf8"),
 );
+
+const secondCompiler = JSON.parse(
+  readFileSync(path.join(workspace, "tools/typescript-7/package.json"), "utf8"),
+);
+
+// Whoever uses Scout may still have the last TypeScript 5 that it was built with, or already 7.
+const COMPILERS = {
+  "typescript-5": "5.8.3",
+  "typescript-6": rootPackage.devDependencies.typescript,
+  "typescript-7": secondCompiler.devDependencies.typescript,
+};
 
 /** Every adapter and the SDK it must never import, because the SDK is injected. */
 const INJECTED_SDKS = {
@@ -507,22 +519,29 @@ try {
     name: "scout-package-consumer",
     private: true,
     type: "module",
-    dependencies: Object.fromEntries(
-      [
-        "@elastic/elasticsearch",
-        "@opensearch-project/opensearch",
-        "@orama/orama",
-        "@tanstack/query-core",
-        "algoliasearch",
-        "fuse.js",
-        "meilisearch",
-        "minisearch",
-        "mongodb",
-        "typescript",
-        "typesense",
-        "vitest",
-      ].map((name) => [name, rootPackage.devDependencies[name]]),
-    ),
+    dependencies: {
+      ...Object.fromEntries(
+        Object.entries(COMPILERS).map(([name, version]) => [
+          name,
+          `npm:typescript@${version}`,
+        ]),
+      ),
+      ...Object.fromEntries(
+        [
+          "@elastic/elasticsearch",
+          "@opensearch-project/opensearch",
+          "@orama/orama",
+          "@tanstack/query-core",
+          "algoliasearch",
+          "fuse.js",
+          "meilisearch",
+          "minisearch",
+          "mongodb",
+          "typesense",
+          "vitest",
+        ].map((name) => [name, rootPackage.devDependencies[name]]),
+      ),
+    },
   });
   process.stdout.write(
     "Installing packed packages in an isolated consumer...\n",
@@ -618,13 +637,37 @@ try {
     include: ["*.ts"],
   });
   write("consumer.ts", CONSUMER);
-  run(process.execPath, ["node_modules/typescript/bin/tsc", "--noEmit"]);
+
+  // Most applications leave exactOptionalPropertyTypes off, and it changes what a type accepts.
+  await Promise.all(
+    Object.keys(COMPILERS).flatMap((compiler) =>
+      ["true", "false"].map((isExact) =>
+        promisify(execFile)(
+          process.execPath,
+          [
+            `node_modules/${compiler}/bin/tsc`,
+            "--noEmit",
+            "-p",
+            ".",
+            "--exactOptionalPropertyTypes",
+            isExact,
+          ],
+          { cwd: consumer },
+        ).catch((error) => {
+          throw new Error(
+            `The consumer does not compile on ${compiler} with exactOptionalPropertyTypes ${isExact}:\n${error.stdout}`,
+            { cause: error },
+          );
+        }),
+      ),
+    ),
+  );
 
   process.stdout.write(
     `Packed consumer passed for ${tarballs.length} packages: publint, tarball ` +
       `contents, no source or test files, no src/ imports, no injected SDK in ` +
-      `any adapter bundle, documented public types, and a compiled consumer ` +
-      `against every adapter and the TanStack integration.\n`,
+      `any adapter bundle, documented public types, and a consumer compiled ` +
+      `on TypeScript 5, 6 and 7 against every adapter and the TanStack integration.\n`,
   );
 } finally {
   rmSync(consumer, { recursive: true, force: true });

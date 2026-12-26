@@ -186,7 +186,7 @@ const highlightValue = (
   broken: boolean,
 ): AlgoliaHighlightResult | undefined => {
   if (Array.isArray(value)) {
-    return value.flatMap((element) => {
+    return value.flatMap((element: unknown) => {
       const result = highlightValue(element, query, params, broken);
 
       if (result === undefined) {
@@ -245,7 +245,10 @@ const countFacets = (
 
       for (const document of documents) {
         const value = document[field];
-        const values = Array.isArray(value) ? value : [value];
+
+        const values: readonly unknown[] = Array.isArray(value)
+          ? value
+          : [value];
 
         for (const each of values) {
           if (

@@ -18,18 +18,19 @@ export const snapshotValue = (
   }
 
   if (Array.isArray(value)) {
+    const entries: readonly unknown[] = value;
     const copy: unknown[] = [];
 
     snapshots.set(value, copy);
 
-    for (const entry of value) {
+    for (const entry of entries) {
       copy.push(snapshotValue(entry, snapshots));
     }
 
     return Object.freeze(copy);
   }
 
-  const prototype = Object.getPrototypeOf(value);
+  const prototype: unknown = Object.getPrototypeOf(value);
 
   if (prototype !== Object.prototype && prototype !== null) {
     // Defer unsupported-value errors to key() and execute().
@@ -40,7 +41,10 @@ export const snapshotValue = (
 
   snapshots.set(value, copy);
 
-  for (const [key, entry] of Object.entries(value)) {
+  const members: readonly (readonly [string, unknown])[] =
+    Object.entries(value);
+
+  for (const [key, entry] of members) {
     // Defining an own property also preserves a field named __proto__.
     Object.defineProperty(copy, key, {
       value: snapshotValue(entry, snapshots),

@@ -300,7 +300,6 @@ const { options } = ts.convertCompilerOptionsFromJson(
     skipLibCheck: true,
     noEmit: true,
     types: ["node"],
-    baseUrl: workspace,
   },
   workspace,
 );
@@ -330,9 +329,17 @@ const outcome = (codes) => {
 };
 
 const compile = ({ snippets, rootNames, paths }) => {
+  // Without a tsconfig there is no folder that a path could be relative to.
+  const absolutePaths = Object.fromEntries(
+    Object.entries(paths).map(([name, targets]) => [
+      name,
+      targets.map((target) => path.resolve(workspace, target)),
+    ]),
+  );
+
   const program = ts.createProgram({
     rootNames,
-    options: { ...options, paths },
+    options: { ...options, paths: absolutePaths },
     host,
   });
 

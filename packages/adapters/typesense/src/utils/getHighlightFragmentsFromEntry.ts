@@ -21,7 +21,7 @@ export const getHighlightFragmentsFromEntry = (
   // An array field is reported as parallel snippets and indices, so the
   // element that matched is part of the path.
   if (Array.isArray(entry.snippets)) {
-    return entry.snippets.map((snippet, position) => {
+    return entry.snippets.map((snippet: string, position) => {
       const index = entry.indices?.[position];
       const parts = splitHighlight(snippet, markers);
 

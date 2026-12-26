@@ -348,27 +348,27 @@
       ]
     },
     "source:docs/internals/architecture.md": {
-      "fingerprint": "fc3076729e329f3871824a667f4bb81f5532d4e60cd278cd887d55928d07e033",
+      "fingerprint": "1d241bf25901b105c0373be429e2498bbbf4709eaee6d515b35f63bbbf1614bf",
       "snapshot": {
-        "docs/internals/architecture.md": "9f1feb38e38f154cf7d2a46fc95e159ee2e4fb0263d2ba873c28454c00a6eee3"
+        "docs/internals/architecture.md": "b094576de5a15532508c10623500b3546408da51c69951e8353bed0e1138b73b"
       },
-      "head": "d4e4ba45418b5e9c29c07c2cb92642c48890f943",
-      "outcome": "updated",
-      "reason": "First batch: 11 skills authored and checked against the package sources",
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "outcome": "no-change",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
       "evidence": [
-        "Changed: docs/internals/architecture.md at d4e4ba45418b5e9c29c07c2cb92642c48890f943"
+        "Changed: docs/internals/architecture.md at aeee9b91d754a328feb96ede9db706381c8b3c05"
       ]
     },
     "source:docs/verification.md": {
-      "fingerprint": "507d41f36c68bb67639825c6076eb5c20e2a935ac5a853b9301a3f56957de5e7",
+      "fingerprint": "c5a5917a44e0b4a9e8e6fa02481063d98748c66ebed13d93f887005490efcf03",
       "snapshot": {
-        "docs/verification.md": "2f1ea5b77b92b791edb4620a26bfdbed929e9a34e40e9b386057c6699242a163"
+        "docs/verification.md": "0465a721f90604aae161716422e7f25e386ec12ecf6c1e5a2f3bc92b2a3ac27d"
       },
-      "head": "d4e4ba45418b5e9c29c07c2cb92642c48890f943",
-      "outcome": "updated",
-      "reason": "First batch: 11 skills authored and checked against the package sources",
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "outcome": "no-change",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
       "evidence": [
-        "Changed: docs/verification.md at d4e4ba45418b5e9c29c07c2cb92642c48890f943"
+        "Changed: docs/verification.md at aeee9b91d754a328feb96ede9db706381c8b3c05"
       ]
     },
     "source:packages/adapters/fuse/README.md": {
@@ -396,15 +396,15 @@
       ]
     },
     "source:CONTRIBUTING.md": {
-      "fingerprint": "453e8440edadedd2fdf0129236321b5660e21f0e0d51d15d8ab22980e9e0966b",
+      "fingerprint": "b9e8ae3bd330d800de9c7c9366a12815100238328d52b382367a64059e51519e",
       "snapshot": {
-        "CONTRIBUTING.md": "47886f1b60b77a720a788bf30b8f7df395a18804afaf3a3c3583bb7b7d100034"
+        "CONTRIBUTING.md": "5ec73fbbd6dc380c5a7a6fe7e842f96082e835a5939a73d10f37b7b256b53e66"
       },
-      "head": "68e5cac8e3bffc62ac1ff417d401c0c78682c853",
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
       "outcome": "no-change",
-      "reason": "Contributor guide and check script only; no skill teaches them",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
       "evidence": [
-        "Changed: CONTRIBUTING.md at 68e5cac8e3bffc62ac1ff417d401c0c78682c853"
+        "Changed: CONTRIBUTING.md at aeee9b91d754a328feb96ede9db706381c8b3c05"
       ]
     },
     "source:packages/tanstack-query/README.md": {
@@ -420,16 +420,15 @@
       ]
     },
     "source:.github/workflows/docs.yml": {
-      "fingerprint": "d20daa2c567408ec574eff4468364f2c0a2853d96b110ccc824782f83bf81ddf",
+      "fingerprint": "eeb200f6d2327a8d643b19323a3d15df696662db2c0c1ee43520e9fdc5c20c7f",
       "snapshot": {
-        ".github/workflows/docs.yml": "6d1e7ce41a0ca218de4821b858193b69518b5f374c484022f95d9ca927cca055"
+        ".github/workflows/docs.yml": "2da8ad6d6e96ab880c5872fc68f6fa2e4e95955be15e47cd359ac1aa71d58ba1"
       },
-      "head": "e0e067b0f544907c97a9407cb1cf175da2194743",
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
       "outcome": "no-change",
-      "reason": "The docs workflow now builds the packages and runs the snippet verifier; CI only, no skill guidance changes",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
       "evidence": [
-        "Changed: .github/workflows/docs.yml",
-        "node scripts/verify-snippets.mjs: 269 snippets compile, 160 of them in skills"
+        "Changed: .github/workflows/docs.yml at aeee9b91d754a328feb96ede9db706381c8b3c05"
       ]
     },
     "source:packages/adapters/elasticsearch/README.md": {
@@ -584,16 +583,15 @@
       ]
     },
     "source:scripts/verify-snippets.mjs": {
-      "fingerprint": "8ed019a1e90cd5fc55703c72874d899cd243f2e0447a19c7e2a91ba63ab64301",
+      "fingerprint": "4ae09efeaeb17620baefde237ef59d98eb20b246c28adc5f39543039455c7fb1",
       "snapshot": {
-        "scripts/verify-snippets.mjs": "bc5c01e3a9da4aaf503e7159eec5b9e0b6b763d121e44bda14861a13efb54e3c"
+        "scripts/verify-snippets.mjs": "013bdbe3f31e72a8aeac3b741960594af978fdec93612d32ee1177515becf3ec"
       },
-      "head": "e0e067b0f544907c97a9407cb1cf175da2194743",
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
       "outcome": "no-change",
-      "reason": "Snippet verifier and the declarations it compiles examples against; tooling only, no skill guidance changes",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
       "evidence": [
-        "Changed: scripts/verify-snippets.mjs",
-        "node scripts/verify-snippets.mjs: 269 snippets compile, 160 of them in skills"
+        "Changed: scripts/verify-snippets.mjs at aeee9b91d754a328feb96ede9db706381c8b3c05"
       ]
     },
     "source:CHANGELOG.md": {
@@ -681,15 +679,495 @@
       ]
     },
     "source:pnpm-workspace.yaml": {
-      "fingerprint": "10edda1be59f5fbfe4b3f09dc55148b5b943ad01ddbaa01830fe35cd0aacc8a6",
+      "fingerprint": "58699fc2c5548a1194feeafbab5caebd52ba9a2cbbc5ba12c084a91290a498ed",
       "snapshot": {
-        "pnpm-workspace.yaml": "f37adf20c928b69389fe84577e20321f6f5a4f6a4eb02ac51914121ce73a882e"
+        "pnpm-workspace.yaml": "b9480558de9e2e14918679eddc9f6da025cc47195eb5824a82759f560402040c"
       },
-      "head": "36cf227c782aa69b4ec455813472b5e518dc97ea",
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
       "outcome": "no-change",
-      "reason": "Only versions of dependencies changed, and no skill names one of them.",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
       "evidence": [
-        "Changed: pnpm-workspace.yaml at 36cf227c782aa69b4ec455813472b5e518dc97ea"
+        "Changed: pnpm-workspace.yaml at aeee9b91d754a328feb96ede9db706381c8b3c05"
+      ]
+    },
+    "source:.github/workflows/packages.test.yml": {
+      "fingerprint": "4a2a29a516c25afd8ec16b573e2c019601f4aa32fc9ac494f1915f756f218dd7",
+      "snapshot": {
+        ".github/workflows/packages.test.yml": "f1d30ee8f87b86eb1b2214ddae27080ddb5b7b79a99c93fa7fd8ebde6ec5414a"
+      },
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "outcome": "no-change",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
+      "evidence": [
+        "Changed: .github/workflows/packages.test.yml at aeee9b91d754a328feb96ede9db706381c8b3c05"
+      ]
+    },
+    "source:eslint.config.js": {
+      "fingerprint": "3d5767822f8eaecce9f500d5125b981160b5e30c1fb0909c01b8279626ca1276",
+      "snapshot": {
+        "eslint.config.js": "97bbc77f6b510a70634e242005dcafd6fc8ed52a16b3581f5dd181351ddf8c57"
+      },
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "outcome": "no-change",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
+      "evidence": [
+        "Changed: eslint.config.js at aeee9b91d754a328feb96ede9db706381c8b3c05"
+      ]
+    },
+    "source:examples/expo/tsconfig.json": {
+      "fingerprint": "091ec1b62ed1f3c015902d804b5de147c84e46af7434ebea2e59c7a17bd2e209",
+      "snapshot": {
+        "examples/expo/tsconfig.json": "357cb23cb429cbd93452aa7284fa09059294ab1acc407254bcfe218b40d68e14"
+      },
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "outcome": "no-change",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
+      "evidence": [
+        "Changed: examples/expo/tsconfig.json at aeee9b91d754a328feb96ede9db706381c8b3c05"
+      ]
+    },
+    "source:examples/react/tsconfig.json": {
+      "fingerprint": "ec6e061ba99cb21ebf17feb778207874df0805be2ada7d9a7f2727f88ec41bb1",
+      "snapshot": {
+        "examples/react/tsconfig.json": "82f4d9d788de63eb70d69991ab139ffd5824ed2bddff8f51df7524eb4f5889c4"
+      },
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "outcome": "no-change",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
+      "evidence": [
+        "Changed: examples/react/tsconfig.json at aeee9b91d754a328feb96ede9db706381c8b3c05"
+      ]
+    },
+    "source:examples/shared/tsconfig.json": {
+      "fingerprint": "637634848e95d3c15ad63c3462ae7342a6debb24482cb62722a4d902a51cdd0b",
+      "snapshot": {
+        "examples/shared/tsconfig.json": "68941b09bc210373649e6497e6cd6179dea323e56b904036076462cecbbb39da"
+      },
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "outcome": "no-change",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
+      "evidence": [
+        "Changed: examples/shared/tsconfig.json at aeee9b91d754a328feb96ede9db706381c8b3c05"
+      ]
+    },
+    "source:examples/solid/tsconfig.json": {
+      "fingerprint": "32717a3a2f0e770cd25cdaf6389f9711716188e78e8b5d60c504e5021b40dcc2",
+      "snapshot": {
+        "examples/solid/tsconfig.json": "a781df99c63426d2067bd680431f6a440aa7e62b317a278f11f8576f997070be"
+      },
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "outcome": "no-change",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
+      "evidence": [
+        "Changed: examples/solid/tsconfig.json at aeee9b91d754a328feb96ede9db706381c8b3c05"
+      ]
+    },
+    "source:examples/svelte/src/components/Store/FacetGroup.svelte": {
+      "fingerprint": "1ccdc2812e71c9792e7e08a52cf57ea8513fc420ab40665ad71ac5570446322c",
+      "snapshot": {
+        "examples/svelte/src/components/Store/FacetGroup.svelte": "9836d639a1c246c15231c32ed08e0fde31c5dbc5328a17753f6ae7e64b92b8f6"
+      },
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "outcome": "no-change",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
+      "evidence": [
+        "Changed: examples/svelte/src/components/Store/FacetGroup.svelte at aeee9b91d754a328feb96ede9db706381c8b3c05"
+      ]
+    },
+    "source:examples/svelte/src/components/Store/FilterPanel.svelte": {
+      "fingerprint": "e1525c1180cd046ef53bc64f9bee0d81ef8c99746ab10e4039e37c32319a3dc9",
+      "snapshot": {
+        "examples/svelte/src/components/Store/FilterPanel.svelte": "bf3e0b43b8a50300797f8f35b7a1fdaf90937a992c0c57deb17ccae47eae859c"
+      },
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "outcome": "no-change",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
+      "evidence": [
+        "Changed: examples/svelte/src/components/Store/FilterPanel.svelte at aeee9b91d754a328feb96ede9db706381c8b3c05"
+      ]
+    },
+    "source:examples/svelte/src/components/Store/HighlightedText.svelte": {
+      "fingerprint": "41984415fe456af56448024b2dd1581238ab4710d9547e57c7b825e33123f2ab",
+      "snapshot": {
+        "examples/svelte/src/components/Store/HighlightedText.svelte": "0c5226428d27d5af6ac26ab643440fa45762e647ce3db95c26a1f15078efe959"
+      },
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "outcome": "no-change",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
+      "evidence": [
+        "Changed: examples/svelte/src/components/Store/HighlightedText.svelte at aeee9b91d754a328feb96ede9db706381c8b3c05"
+      ]
+    },
+    "source:examples/svelte/tsconfig.json": {
+      "fingerprint": "be858a99e96c7b1628be7eb0a112fc208ff19029755546fd04d5eb935f061118",
+      "snapshot": {
+        "examples/svelte/tsconfig.json": "ca2d975f002c37045c9c4bd64241cea47a3abd7022ae759000858326a2ae735e"
+      },
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "outcome": "no-change",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
+      "evidence": [
+        "Changed: examples/svelte/tsconfig.json at aeee9b91d754a328feb96ede9db706381c8b3c05"
+      ]
+    },
+    "source:examples/vue/tsconfig.json": {
+      "fingerprint": "4ceac69ce427e08776211cc47cae15d467e0bf8131aa221f5a49975151c444bf",
+      "snapshot": {
+        "examples/vue/tsconfig.json": "ed0aa81efab14fda4a6d61fd68600fdef39f3de9f7c9c128be7ce10322a6af22"
+      },
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "outcome": "no-change",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
+      "evidence": [
+        "Changed: examples/vue/tsconfig.json at aeee9b91d754a328feb96ede9db706381c8b3c05"
+      ]
+    },
+    "source:packages/adapters/algolia/src/algolia.fixture.ts": {
+      "fingerprint": "4d6177504a912fdd7c79a02baf3fb024568928687b5e45774b73cf01ef80ecea",
+      "snapshot": {
+        "packages/adapters/algolia/src/algolia.fixture.ts": "ddbff5c596f4a382f01d036647721e3cec4210748b0fd7e27d9fc39bd873bb51"
+      },
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "outcome": "no-change",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
+      "evidence": [
+        "Changed: packages/adapters/algolia/src/algolia.fixture.ts at aeee9b91d754a328feb96ede9db706381c8b3c05"
+      ]
+    },
+    "source:packages/adapters/algolia/tsconfig.json": {
+      "fingerprint": "43fb1934a2358c9d4b5c999a3ab0d9de24a4d91bc63748a3510213dbb2b80f2b",
+      "snapshot": {
+        "packages/adapters/algolia/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "outcome": "no-change",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
+      "evidence": [
+        "Changed: packages/adapters/algolia/tsconfig.json at aeee9b91d754a328feb96ede9db706381c8b3c05"
+      ]
+    },
+    "source:packages/adapters/elasticsearch/tsconfig.json": {
+      "fingerprint": "606359678a5e2cc30e73150f2800537e180bff68bfa5f0b98c07b699ec86a2bb",
+      "snapshot": {
+        "packages/adapters/elasticsearch/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "outcome": "no-change",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
+      "evidence": [
+        "Changed: packages/adapters/elasticsearch/tsconfig.json at aeee9b91d754a328feb96ede9db706381c8b3c05"
+      ]
+    },
+    "source:packages/adapters/fuse/tsconfig.json": {
+      "fingerprint": "8111435e340e5d2cb7477848bdc6e63906c6e898e62a10f46fcf4e4e2ee619b6",
+      "snapshot": {
+        "packages/adapters/fuse/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "outcome": "no-change",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
+      "evidence": [
+        "Changed: packages/adapters/fuse/tsconfig.json at aeee9b91d754a328feb96ede9db706381c8b3c05"
+      ]
+    },
+    "source:packages/adapters/http/tsconfig.json": {
+      "fingerprint": "d1e6093cf760db2c9933cf30b04272f9d731712f5c6f54476006e3ac5ac32da1",
+      "snapshot": {
+        "packages/adapters/http/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "outcome": "no-change",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
+      "evidence": [
+        "Changed: packages/adapters/http/tsconfig.json at aeee9b91d754a328feb96ede9db706381c8b3c05"
+      ]
+    },
+    "source:packages/adapters/meilisearch/src/meilisearch.fixture.ts": {
+      "fingerprint": "aa169cc66598b4d9b93aee71141b24bc4d8b02db788ac5a06d62cbab17c1ff0e",
+      "snapshot": {
+        "packages/adapters/meilisearch/src/meilisearch.fixture.ts": "2e0ba12bfc726628fa1f769d189c160769e5d2a401df4886d48862afc8a960d0"
+      },
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "outcome": "no-change",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
+      "evidence": [
+        "Changed: packages/adapters/meilisearch/src/meilisearch.fixture.ts at aeee9b91d754a328feb96ede9db706381c8b3c05"
+      ]
+    },
+    "source:packages/adapters/meilisearch/src/utils/getHighlightFragmentsFromHit.ts": {
+      "fingerprint": "d629bdfac06cd2617ba305d7cbae63f59b82d13c545807f6bd84006d0296fedb",
+      "snapshot": {
+        "packages/adapters/meilisearch/src/utils/getHighlightFragmentsFromHit.ts": "2a0f5b91a38300cc2d35749f780a5ee82ed8c750eb8c23a76deb73c49fd96da6"
+      },
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "outcome": "no-change",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
+      "evidence": [
+        "Changed: packages/adapters/meilisearch/src/utils/getHighlightFragmentsFromHit.ts at aeee9b91d754a328feb96ede9db706381c8b3c05"
+      ]
+    },
+    "source:packages/adapters/meilisearch/tsconfig.json": {
+      "fingerprint": "795d63f38105b71b5d28145a7a998786ce58620b25d0c666dbffcb2a8a11a21e",
+      "snapshot": {
+        "packages/adapters/meilisearch/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "outcome": "no-change",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
+      "evidence": [
+        "Changed: packages/adapters/meilisearch/tsconfig.json at aeee9b91d754a328feb96ede9db706381c8b3c05"
+      ]
+    },
+    "source:packages/adapters/minisearch/tsconfig.json": {
+      "fingerprint": "acc96893efbbfbf3f61f161df76121d2e08bf473f709f37effa13be6e97d675a",
+      "snapshot": {
+        "packages/adapters/minisearch/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "outcome": "no-change",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
+      "evidence": [
+        "Changed: packages/adapters/minisearch/tsconfig.json at aeee9b91d754a328feb96ede9db706381c8b3c05"
+      ]
+    },
+    "source:packages/adapters/mongodb/tsconfig.json": {
+      "fingerprint": "6a6dacdba075c01eda49af8d757670fd19032bc0138f2bb0c415e408b7909d2c",
+      "snapshot": {
+        "packages/adapters/mongodb/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "outcome": "no-change",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
+      "evidence": [
+        "Changed: packages/adapters/mongodb/tsconfig.json at aeee9b91d754a328feb96ede9db706381c8b3c05"
+      ]
+    },
+    "source:packages/adapters/opensearch/tsconfig.json": {
+      "fingerprint": "827a03561ad6f9300e3e62c00ee80bea22ba45098004ed7f751e0a8f35c3f2fa",
+      "snapshot": {
+        "packages/adapters/opensearch/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "outcome": "no-change",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
+      "evidence": [
+        "Changed: packages/adapters/opensearch/tsconfig.json at aeee9b91d754a328feb96ede9db706381c8b3c05"
+      ]
+    },
+    "source:packages/adapters/orama/tsconfig.json": {
+      "fingerprint": "9c4dacb473e55a5c1b66388bc67247696d33ef58ca4e72996034448cbaa64a79",
+      "snapshot": {
+        "packages/adapters/orama/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "outcome": "no-change",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
+      "evidence": [
+        "Changed: packages/adapters/orama/tsconfig.json at aeee9b91d754a328feb96ede9db706381c8b3c05"
+      ]
+    },
+    "source:packages/adapters/typesense/src/utils/getHighlightFragmentsFromEntry.ts": {
+      "fingerprint": "1b7b1706513cc75aeb0e3c3c79e62549f6d34cf25bd1b22ae8da8c2dcfd49efb",
+      "snapshot": {
+        "packages/adapters/typesense/src/utils/getHighlightFragmentsFromEntry.ts": "267867d5e9279db44282655f61309dca77cd973d7c2751d2d79f0fc389a5c078"
+      },
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "outcome": "no-change",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
+      "evidence": [
+        "Changed: packages/adapters/typesense/src/utils/getHighlightFragmentsFromEntry.ts at aeee9b91d754a328feb96ede9db706381c8b3c05"
+      ]
+    },
+    "source:packages/adapters/typesense/tsconfig.json": {
+      "fingerprint": "e397790a8ee5e00fab43786c01d050c25020ce56129b90725e094e0dd251e033",
+      "snapshot": {
+        "packages/adapters/typesense/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "outcome": "no-change",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
+      "evidence": [
+        "Changed: packages/adapters/typesense/tsconfig.json at aeee9b91d754a328feb96ede9db706381c8b3c05"
+      ]
+    },
+    "source:packages/core/src/utils/internal/canonicalize.ts": {
+      "fingerprint": "44837ff0d296869dd145b88a0aaf169527d616247abd6e03997c64daefaa6e2b",
+      "snapshot": {
+        "packages/core/src/utils/internal/canonicalize.ts": "be46a4d42cf987bbcd7a51ee4f188a38b132673a4445afe6c895363bcbdb3642"
+      },
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "outcome": "no-change",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/canonicalize.ts at aeee9b91d754a328feb96ede9db706381c8b3c05"
+      ]
+    },
+    "source:packages/core/src/utils/internal/snapshotValue.ts": {
+      "fingerprint": "1fa1457a0840d42a6a5083fbebaf9536d6971ee217089c28a4d6fea92ba64b02",
+      "snapshot": {
+        "packages/core/src/utils/internal/snapshotValue.ts": "1052d6887c914af85f07f8e93e636d553d272c86e755c945bee07581c2e9b3dd"
+      },
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "outcome": "no-change",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/snapshotValue.ts at aeee9b91d754a328feb96ede9db706381c8b3c05"
+      ]
+    },
+    "source:packages/core/tsconfig.json": {
+      "fingerprint": "55e0e31fc1c24dc89fab68289dcedd0dbfce877419c7fe5b5481a9a5842b4aae",
+      "snapshot": {
+        "packages/core/tsconfig.json": "9e7a9dd5ef471725a71aa3b519a8807482dadb41f59c6bff99ad4135b945b2b7"
+      },
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "outcome": "no-change",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
+      "evidence": [
+        "Changed: packages/core/tsconfig.json at aeee9b91d754a328feb96ede9db706381c8b3c05"
+      ]
+    },
+    "source:packages/internal/elastic-dsl/tsconfig.json": {
+      "fingerprint": "5ba77eecd40ed4addfe69ea893cc2276c1dd6288bd98464e989daafb96272006",
+      "snapshot": {
+        "packages/internal/elastic-dsl/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "outcome": "no-change",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
+      "evidence": [
+        "Changed: packages/internal/elastic-dsl/tsconfig.json at aeee9b91d754a328feb96ede9db706381c8b3c05"
+      ]
+    },
+    "source:packages/tanstack-query/tsconfig.json": {
+      "fingerprint": "296a39ecdb78ddf14fece726f44a0577e28ac9c09c9d014b10a143a21daff349",
+      "snapshot": {
+        "packages/tanstack-query/tsconfig.json": "9e7a9dd5ef471725a71aa3b519a8807482dadb41f59c6bff99ad4135b945b2b7"
+      },
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "outcome": "no-change",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
+      "evidence": [
+        "Changed: packages/tanstack-query/tsconfig.json at aeee9b91d754a328feb96ede9db706381c8b3c05"
+      ]
+    },
+    "source:scripts/attack.mjs": {
+      "fingerprint": "c50ccaf5776a39fed36d2c66cfae71a770e292fc042ffa7f4e7ec65f12f6fe29",
+      "snapshot": {
+        "scripts/attack.mjs": "4168bb0592b37eb80232bcfead6a8f8553cf798dfa62981056f693fd4a017a8c"
+      },
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "outcome": "no-change",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
+      "evidence": [
+        "Changed: scripts/attack.mjs at aeee9b91d754a328feb96ede9db706381c8b3c05"
+      ]
+    },
+    "source:scripts/check.mjs": {
+      "fingerprint": "c1950ac78f3d692807d5483e383e74cdb210a62c10c9496de836853695e2d392",
+      "snapshot": {
+        "scripts/check.mjs": "d584f32731d83e50b3b3485e80f5386a015ceaae24dca41e7ede4ba3275320a8"
+      },
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "outcome": "no-change",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
+      "evidence": [
+        "Changed: scripts/check.mjs at aeee9b91d754a328feb96ede9db706381c8b3c05"
+      ]
+    },
+    "source:scripts/mutants.mjs": {
+      "fingerprint": "6c3233f1d4cea5bed461dcf0c5509bc925f71695b999450e61f6fbb972fa26bc",
+      "snapshot": {
+        "scripts/mutants.mjs": "50676602852fe5671b70aa666b9002c546f91d3909157e607600f4a5b12c3e48"
+      },
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "outcome": "no-change",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
+      "evidence": [
+        "Changed: scripts/mutants.mjs at aeee9b91d754a328feb96ede9db706381c8b3c05"
+      ]
+    },
+    "source:scripts/mutate.config.mjs": {
+      "fingerprint": "a98bea4aabdb81ac3af9a0de23473792c879f3c070e75a6c189cc5e121b82683",
+      "snapshot": {
+        "scripts/mutate.config.mjs": "4a9041c032b1cb2fd3d363d5f9432e13569709c40506251c412d46d66b321168"
+      },
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "outcome": "no-change",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
+      "evidence": [
+        "Changed: scripts/mutate.config.mjs at aeee9b91d754a328feb96ede9db706381c8b3c05"
+      ]
+    },
+    "source:scripts/mutate.mjs": {
+      "fingerprint": "af89b66bba3ffb187db1e6ba9dd92cb8c715e6e8c2964cbe01d9f9a6e221d8db",
+      "snapshot": {
+        "scripts/mutate.mjs": "782e8eb79ea7c6daf8deeba821bee46131827bd91dc5d74fabfde1928821da5b"
+      },
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "outcome": "no-change",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
+      "evidence": [
+        "Changed: scripts/mutate.mjs at aeee9b91d754a328feb96ede9db706381c8b3c05"
+      ]
+    },
+    "source:scripts/packages.mjs": {
+      "fingerprint": "d7cce854d4385bd89befc2b01bc5ffd280b9e1ecf58c7691fc9cdbeeba980c33",
+      "snapshot": {
+        "scripts/packages.mjs": "0c0730d0dbc84947240e917c90607a19b56be63f623f3c4f6002e04e453401ba"
+      },
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "outcome": "no-change",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
+      "evidence": [
+        "Changed: scripts/packages.mjs at aeee9b91d754a328feb96ede9db706381c8b3c05"
+      ]
+    },
+    "source:scripts/verify-docs.mjs": {
+      "fingerprint": "ee4bb92bc0c337e49f977f8711713205253d965d885ccb5ed7d21a8487fef5bb",
+      "snapshot": {
+        "scripts/verify-docs.mjs": "32cb37247396c691b2f832a972b7abb5556eefc8078d29fe888f2bd126f3dce1"
+      },
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "outcome": "no-change",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
+      "evidence": [
+        "Changed: scripts/verify-docs.mjs at aeee9b91d754a328feb96ede9db706381c8b3c05"
+      ]
+    },
+    "source:scripts/verify-lint-rules.mjs": {
+      "fingerprint": "0e4eec7abbc2b99e5503ef330d322ea3d9033f93ecc761b9b39300c581b25319",
+      "snapshot": {
+        "scripts/verify-lint-rules.mjs": "e18109d11e8769b0cb8388e91f03359035afa92cc15639f31e7705d38bfab625"
+      },
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "outcome": "no-change",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
+      "evidence": [
+        "Changed: scripts/verify-lint-rules.mjs at aeee9b91d754a328feb96ede9db706381c8b3c05"
+      ]
+    },
+    "source:scripts/verify-no-any.mjs": {
+      "fingerprint": "044949f9c206b4502bc94a7d99b108fbe0594781cfde0802fa6a04e893237fe6",
+      "snapshot": {
+        "scripts/verify-no-any.mjs": "537edf4bef3952c5c1a3ff7c6b50a2355d2a59b7a6f0f7af1c9997d4763b97a6"
+      },
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "outcome": "no-change",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
+      "evidence": [
+        "Changed: scripts/verify-no-any.mjs at aeee9b91d754a328feb96ede9db706381c8b3c05"
+      ]
+    },
+    "source:scripts/verify-packages.mjs": {
+      "fingerprint": "8d8218b2d2abe6a3dec879b1612a0349f7c0cbaaa958610c6b665fe7c0601b63",
+      "snapshot": {
+        "scripts/verify-packages.mjs": "449105887281dbbb8e8113cd24123c1bf0a09cf330eb34febb10b35e45160f7f"
+      },
+      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "outcome": "no-change",
+      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
+      "evidence": [
+        "Changed: scripts/verify-packages.mjs at aeee9b91d754a328feb96ede9db706381c8b3c05"
       ]
     }
   }

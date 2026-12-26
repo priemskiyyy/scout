@@ -11,6 +11,12 @@ on:
       - "docs/**"
       - "packages/**"
       - "README.md"
+      - "CONTRIBUTING.md"
+      - "AGENTS.md"
+      - "CHANGELOG.md"
+      - "_artifacts/**"
+      - "scripts/packages.mjs"
+      - "scripts/verify-docs.mjs"
       - "scripts/verify-snippets.mjs"
       - "scripts/snippets.*"
       - "scripts/snippets.app/**"
@@ -26,6 +32,12 @@ on:
       - "docs/**"
       - "packages/**"
       - "README.md"
+      - "CONTRIBUTING.md"
+      - "AGENTS.md"
+      - "CHANGELOG.md"
+      - "_artifacts/**"
+      - "scripts/packages.mjs"
+      - "scripts/verify-docs.mjs"
       - "scripts/verify-snippets.mjs"
       - "scripts/snippets.*"
       - "scripts/snippets.app/**"
@@ -55,6 +67,9 @@ jobs:
       - name: Setup workspace
         uses: ./.github/actions/setup
 
+      - name: Skills
+        run: pnpm lint:skills
+
       # The examples are typechecked against the declarations the packages ship.
       - name: Build packages
         run: pnpm build
@@ -67,6 +82,9 @@ jobs:
 
       - name: Build documentation
         run: pnpm build:docs
+
+      - name: Verify links, anchors and headings
+        run: pnpm verify:docs
 
       - name: Upload documentation
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' && !github.event.repository.private

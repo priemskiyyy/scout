@@ -135,7 +135,7 @@
   <fieldset class="flex flex-col gap-0.5">
     <legend class={LEGEND_CLASS_NAME}>Rating</legend>
     {#each RATING_OPTIONS as option (option.value)}
-      {@const checked = (storeState.minRating ?? 0) === option.value}
+      {const checked = $derived((storeState.minRating ?? 0) === option.value)}
       <label class={checkStyles({ checked })}>
         <input
           type="radio"

@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "vue-tsc --noEmit -p . && vite build",
+    "build": "vite build",
     "preview": "vite preview",
     "lint:typescript": "vue-tsc --noEmit -p ."
   },
@@ -14,7 +14,7 @@
     "@tanstack/vue-query": "5.103.2",
     "clsx": "2.1.1",
     "example-shared": "workspace:*",
-    "vue": "3.5.42"
+    "vue": "3.5.48"
   },
   "devDependencies": {
     "@tailwindcss/vite": "4.3.3",

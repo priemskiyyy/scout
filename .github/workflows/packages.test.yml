@@ -53,14 +53,31 @@ jobs:
       - name: Linting Eslint
         run: pnpm lint:eslint
 
+      - name: Lint rule probes
+        run: pnpm test:lint
+
+      - name: No inferred any
+        run: pnpm test:any
+
       - name: Unit tests
         run: pnpm test:unit
 
-      # Line coverage cannot see a filter that was quietly widened, so the
-      # paths where a wrong answer is silent are mutated instead.
-      - name: Mutation tests
-        run: pnpm test:mutation
-
       # Expo bundles for three platforms, which check:release does instead.
       - name: Build examples
-        run: pnpm -r --filter './examples/*' --filter '!example-expo' build
+        run: pnpm build:examples
+
+  # Line coverage cannot see a filter that was quietly widened, so the paths
+  # where a wrong answer is silent get a mistake planted in them instead.
+  attack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup workspace
+        uses: ./.github/actions/setup
+
+      - name: Attack Scout
+        run: pnpm attack

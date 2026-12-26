@@ -118,6 +118,6 @@ their lifetime.
 | Every adapter satisfies the contract                                 | each adapter's `conformance.test.ts`                                                                                                                              |
 
 Regression tests are checked against deliberately broken implementations.
-`scripts/mutate.mjs` breaks the core, the TanStack package, the reference
+`pnpm attack` breaks the core, the TanStack package, the reference
 adapter the conformance suite is checked against and the adapters on purpose,
 one change at a time, and fails when a break survives.

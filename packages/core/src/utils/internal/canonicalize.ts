@@ -1,7 +1,7 @@
 import { ScoutError } from "src/utils/ScoutError";
 
 const isPlainObject = (value: object): value is Record<string, unknown> => {
-  const prototype = Object.getPrototypeOf(value);
+  const prototype: unknown = Object.getPrototypeOf(value);
 
   return prototype === Object.prototype || prototype === null;
 };
@@ -97,7 +97,7 @@ export const canonicalize = (
   try {
     if (Array.isArray(value)) {
       // Array.from visits holes too, so a sparse array cannot impersonate [].
-      const parts = Array.from(value, (entry, position) =>
+      const parts = Array.from(value, (entry: unknown, position) =>
         canonicalize(entry, `${path}[${position}]`, parents),
       );
 
