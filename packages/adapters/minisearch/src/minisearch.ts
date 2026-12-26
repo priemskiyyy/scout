@@ -61,13 +61,13 @@ export const minisearch = <TWildcard extends symbol = never>({
       index,
       wildcard,
       request.query,
-      getSearchOptions(request, profiles?.[request.profile], resolve),
+      getSearchOptions(index, request, profiles?.[request.profile], resolve),
     );
 
     const matches = getSortedMatches(
       results.map((result) => ({
         result,
-        document: getDocumentFromResult(result, resolve),
+        document: getDocumentFromResult(index, result, resolve),
       })),
       request.sort,
     );

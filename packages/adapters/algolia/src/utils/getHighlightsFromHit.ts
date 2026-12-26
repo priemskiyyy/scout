@@ -26,7 +26,12 @@ export const getHighlightsFromHit = (
   return Object.fromEntries(
     requested.map((field) => [
       field,
-      getHighlightFragmentsFromResult(result[field], [field], markers),
+      getHighlightFragmentsFromResult(
+        result[field],
+        [field],
+        markers,
+        hit[field],
+      ),
     ]),
   );
 };

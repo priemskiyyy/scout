@@ -104,3 +104,19 @@ test("sorting leaves the matches it was given as they were", () => {
     "p6",
   ]);
 });
+
+test("a boolean orders false before true, and the later field breaks ties", () => {
+  const matches = [true, false, true].map((inStock, position) => ({
+    id: String(position),
+    document: { inStock, price: -position },
+  }));
+
+  const price: AdapterSort["by"][number] = { field: "price", direction: "asc" };
+
+  expect(
+    getIds(matches, getSort([{ field: "inStock", direction: "asc" }, price])),
+  ).toEqual(["1", "2", "0"]);
+  expect(
+    getIds(matches, getSort([{ field: "inStock", direction: "desc" }, price])),
+  ).toEqual(["2", "0", "1"]);
+});

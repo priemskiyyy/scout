@@ -275,3 +275,28 @@ test("what the engine cannot serve is refused, and the refusal reaches the calle
     message: "The array engine returns at most 100 documents a page.",
   });
 });
+
+// MiniSearch before 7.2 has no way to browse, and says so.
+testSearchAdapter({
+  name: "an engine that cannot browse",
+  index: products,
+  createAdapter: (): ReturnType<typeof arrayEngine> => {
+    const engine = arrayEngine(CORPUS);
+
+    return {
+      ...engine,
+      search: (request, context) => {
+        if (request.query === "") {
+          throw new ScoutError({
+            code: "unsupported-feature",
+            message: "The engine cannot browse.",
+          });
+        }
+
+        return engine.search(request, context);
+      },
+    };
+  },
+  evaluates: true,
+  fixtures: { query: "shoe", equality: { field: "brand", value: "Nike" } },
+});

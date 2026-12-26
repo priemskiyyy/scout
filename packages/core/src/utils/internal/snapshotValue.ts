@@ -45,6 +45,11 @@ export const snapshotValue = (
     Object.entries(value);
 
   for (const [key, entry] of members) {
+    // An option set to undefined is an absent one, as in the identity.
+    if (entry === undefined) {
+      continue;
+    }
+
     // Defining an own property also preserves a field named __proto__.
     Object.defineProperty(copy, key, {
       value: snapshotValue(entry, snapshots),

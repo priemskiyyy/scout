@@ -58,3 +58,34 @@ test("a hit Algolia highlighted nothing on has no highlights", () => {
     {},
   );
 });
+
+// `restrictHighlightAndSnippetArrays` answers with the matching elements only,
+// and `replaceSynonymsInHighlight` with another word than the document's.
+test("a highlight that does not fit the document claims neither a place nor to be whole", () => {
+  const highlights = getHighlightsFromHit(
+    {
+      objectID: "1",
+      tags: ["a", "b", "red boot"],
+      name: "red house",
+      _highlightResult: {
+        tags: [
+          {
+            value: "red [open]boot[close]",
+            matchLevel: "full",
+            matchedWords: [],
+          },
+        ],
+        name: {
+          value: "red [open]home[close]",
+          matchLevel: "full",
+          matchedWords: [],
+        },
+      },
+    },
+    ["tags", "name"],
+    { open: "[open]", close: "[close]" },
+  );
+
+  expect(highlights.tags?.[0]).toMatchObject({ path: ["tags"] });
+  expect(highlights.name?.[0]).toMatchObject({ truncated: "unknown" });
+});

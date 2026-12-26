@@ -1,7 +1,7 @@
 import { Scout } from "@priemskiyyy/scout";
 import type { AdapterSearchRequest } from "@priemskiyyy/scout";
 import type { ElasticSearchOptions } from "@priemskiyyy/scout-elastic-dsl";
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 
 import { opensearch } from "src/opensearch";
 import { createOpenSearchFake, productIndex } from "src/opensearch.fixture";
@@ -331,4 +331,29 @@ test("the last page that fits the window offers no page that is refused", async 
   await expect(search.page({ current: 2 }).execute()).rejects.toMatchObject({
     code: "unsupported-feature",
   });
+});
+
+// Node ends the process when a listener of an event answers with a promise
+// that rejects, and the client's `abort` answers with one.
+test("aborting hands no rejected promise to the signal", async () => {
+  const { adapter } = setup({ hold: true });
+  const controller = new AbortController();
+  const listeners: unknown[] = [];
+
+  vi.spyOn(controller.signal, "addEventListener").mockImplementation(
+    (_type: string, listener: unknown) => {
+      listeners.push(listener);
+    },
+  );
+
+  const pending = adapter.search(getRequest(), { signal: controller.signal });
+  const [listener] = listeners;
+
+  expect(typeof listener).toBe("function");
+
+  if (typeof listener === "function") {
+    expect(listener()).toBeUndefined();
+  }
+
+  await expect(pending).rejects.toThrow("Request aborted");
 });

@@ -177,7 +177,8 @@ export class Scout<
 
     const errors: unknown[] = [];
 
-    for (const adapter of Object.values(this.#adapters)) {
+    // One adapter can serve several indexes.
+    for (const adapter of new Set(Object.values(this.#adapters))) {
       try {
         adapter.dispose?.();
       } catch (error) {

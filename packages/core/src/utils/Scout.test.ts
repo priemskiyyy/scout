@@ -224,3 +224,16 @@ test("an adapter without dispose is simply not disposed", () => {
 
   expect(() => scout.dispose()).not.toThrow();
 });
+
+test("an adapter that serves two indexes is disposed once", () => {
+  const mock = createMockSearchAdapter();
+
+  const scout = new Scout({
+    indexes: { products: productIndex, archive: productIndex },
+    adapters: { products: mock.adapter, archive: mock.adapter },
+  });
+
+  scout.dispose();
+
+  expect(mock.disposals()).toBe(1);
+});

@@ -182,3 +182,49 @@ test("through a Scout, a sort orders every match before the page is cut", async 
   expect(second.hits.map((hit) => hit.id)).toEqual(["p5", "p1"]);
   expect(first.page.next).toBe(2);
 });
+
+// MiniSearch writes the stored fields over its own keys of a result, so only
+// the instance can say whether `score` is the document's or the engine's.
+test("a stored field named like MiniSearch's own metadata stays in the document", async () => {
+  type Film = { id: string; name: string; score: number; match: string };
+
+  const films: Film[] = [
+    { id: "a", name: "first film", score: 3, match: "yes" },
+    { id: "b", name: "second film", score: 9, match: "no" },
+    { id: "c", name: "third film", score: 5, match: "yes" },
+  ];
+
+  const instance = new MiniSearch<Film>({
+    fields: ["name"],
+    storeFields: ["name", "score", "match"],
+  });
+
+  instance.addAll(films);
+
+  const adapter = minisearch({
+    index: instance,
+    wildcard: MiniSearch.wildcard,
+    revision: () => 1,
+  });
+
+  const response = await adapter.search(
+    {
+      ...getRequest(),
+      query: "film",
+      searchable: ["name"],
+      filter: {
+        type: "comparison",
+        field: "score",
+        operator: "gte",
+        value: 5,
+      },
+      sort: { name: "best", by: [{ field: "score", direction: "desc" }] },
+    },
+    { signal: new AbortController().signal },
+  );
+
+  expect(response.hits.map((hit) => hit.document)).toEqual([
+    films[1],
+    films[2],
+  ]);
+});

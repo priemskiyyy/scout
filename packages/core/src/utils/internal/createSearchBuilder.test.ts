@@ -92,3 +92,24 @@ test("a between with its bounds the wrong way round is refused", () => {
     search.where((fields) => fields.price.between(50, 300)),
   ).not.toThrow();
 });
+
+// The identity leaves an undefined member out. An adapter spreads the options
+// over a profile, where the same member would switch off the profile's own.
+test("a provider option set to undefined never reaches the adapter", async () => {
+  const { mock, products } = createTestScout();
+  const search = products.search("shoe");
+
+  const unset = search.provider({
+    boost: 2,
+    strategy: undefined,
+    ranking: { typos: undefined },
+  });
+
+  await unset.execute();
+
+  expect(mock.requests[0]?.request.provider).toStrictEqual({
+    boost: 2,
+    ranking: {},
+  });
+  expect(unset.key()).toEqual(search.provider({ boost: 2, ranking: {} }).key());
+});

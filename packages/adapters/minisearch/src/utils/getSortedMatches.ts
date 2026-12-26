@@ -8,7 +8,7 @@ const getFieldValue = (document: unknown, field: string): unknown => {
   return Object.getOwnPropertyDescriptor(document, field)?.value;
 };
 
-// Numbers, then strings, then everything else, a missing field included, so a
+// Numbers, then strings, then booleans, then everything else, a missing field included, so a
 // value that has no order sorts last whichever way the sort runs.
 const getRank = (value: unknown) => {
   if (typeof value === "number" && !Number.isNaN(value)) {
@@ -19,7 +19,11 @@ const getRank = (value: unknown) => {
     return 1;
   }
 
-  return 2;
+  if (typeof value === "boolean") {
+    return 2;
+  }
+
+  return 3;
 };
 
 const getOrder = <TValue extends number | string>(
@@ -46,6 +50,10 @@ const getValueOrder = (left: unknown, right: unknown) => {
 
   if (typeof left === "string" && typeof right === "string") {
     return getOrder(left, right);
+  }
+
+  if (typeof left === "boolean" && typeof right === "boolean") {
+    return getOrder(Number(left), Number(right));
   }
 
   return 0;

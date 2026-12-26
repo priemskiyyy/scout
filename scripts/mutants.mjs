@@ -14,6 +14,75 @@ const OPENSEARCH = "packages/adapters/opensearch/src";
 // One mistake each. `find` has to fit exactly one place in `file`, and `describes` says what a user would see.
 export const mutants = [
   {
+    file: `${TYPESENSE}/utils/getFilterByFromFilter.ts`,
+    find: "`[${min}..${max},${min}..${max}]`",
+    replace: "`[${min}..${max}]`",
+    describes: "a Typesense range counting a list once for each value",
+  },
+  {
+    file: `${CORE}/testing/customAdapter.test.ts`,
+    find: '      total: { value: matches.length, accuracy: "exact", scope: "matches" },',
+    replace:
+      '      total: { value: documents.length, accuracy: "exact", scope: "matches" },',
+    describes:
+      "the conformance suite passing an adapter that counts without the filter",
+  },
+  {
+    file: `${CORE}/testing/customAdapter.test.ts`,
+    find: "        highlights: getHighlights(document, request.highlights, words),",
+    replace: "        highlights: {},",
+    describes: "the conformance suite passing an adapter that drops highlights",
+  },
+  {
+    file: `${CORE}/utils/internal/mapSearchResponse.ts`,
+    find: '      code: "validation",\n      message: `The schema or',
+    replace: '      code: "provider",\n      message: `The schema or',
+    describes: "a schema that throws blamed on the engine",
+  },
+  {
+    file: `${CORE}/utils/Scout.ts`,
+    find: "of new Set(Object.values(this.#adapters))",
+    replace: "of Object.values(this.#adapters)",
+    describes: "an adapter that serves two indexes disposed twice",
+  },
+  {
+    file: `${CORE}/utils/internal/snapshotValue.ts`,
+    find: "    if (entry === undefined) {\n      continue;\n    }\n",
+    replace: "",
+    describes:
+      "an option set to undefined switching off a profile behind one identity",
+  },
+  {
+    file: `${ALGOLIA}/utils/getHighlightFragmentsFromResult.ts`,
+    find: "!Array.isArray(source) || source.length === length;",
+    replace: "true;",
+    describes: "a wrong place in an Algolia list",
+  },
+  {
+    file: `${ELASTIC_DSL}/utils/getHighlightsFromHit.ts`,
+    find: 'if (value === parts.map((part) => part.text).join("")) {',
+    replace: 'if (typeof value === "string") {',
+    describes: "a highlight that lost its spaces claimed to be whole",
+  },
+  {
+    file: `${MINISEARCH}/utils/getSortedMatches.ts`,
+    find: "return getOrder(Number(left), Number(right));",
+    replace: "return 0;",
+    describes: "a MiniSearch sort by a boolean ignored",
+  },
+  {
+    file: `${MINISEARCH}/utils/getStoredFieldsFromResult.ts`,
+    find: "      stored[key] = fields[key];\n",
+    replace: "",
+    describes: "a document field named score lost to MiniSearch's own",
+  },
+  {
+    file: `${OPENSEARCH}/opensearch.ts`,
+    find: "      pending.abort();\n",
+    replace: "      return pending.abort();\n",
+    describes: "an aborted OpenSearch search ending the Node process",
+  },
+  {
     file: `${ELASTIC_DSL}/utils/getRetrievableFromWindow.ts`,
     find: "window - (window % size)",
     replace: "window",
@@ -163,21 +232,33 @@ export const mutants = [
   },
   {
     file: `${CORE}/utils/internal/executeSearch.ts`,
-    find: "    if (caller.aborted) {\n      throw getAbortedError(name, caller.reason);\n    }\n\n    return response;",
-    replace: "    return response;",
+    find: "  if (caller.aborted) {\n    throw getAbortedError(name, caller.reason);\n  }\n",
+    replace: "",
     describes: "a late answer returned after the caller aborted",
   },
   {
     file: `${CORE}/utils/internal/executeSearch.ts`,
-    find: "    if (closed.aborted) {\n      throw getDisposedError(name);\n    }\n\n    if (caller.aborted) {",
-    replace: "    if (caller.aborted) {",
+    find: "  if (closed.aborted) {\n    throw getDisposedError(name, cause);\n  }\n",
+    replace: "",
     describes: "a late answer returned after the Scout was disposed",
   },
   {
     file: `${CORE}/utils/internal/executeSearch.ts`,
-    find: "    if (caller.aborted) {\n      throw getAbortedError(name, caller.reason);\n    }\n\n    if (error instanceof ScoutError) {",
-    replace: "    if (error instanceof ScoutError) {",
+    find: "    assertIsWanted(runtime, caller, error);\n",
+    replace: "",
     describes: "an engine rejection caused by the abort reported as a failure",
+  },
+  {
+    file: `${CORE}/utils/internal/executeSearch.ts`,
+    find: "  assertIsWanted(runtime, caller);\n\n  return result;",
+    replace: "  return result;",
+    describes: "a result let out by a Scout that was just disposed",
+  },
+  {
+    file: `${CORE}/utils/internal/executeSearch.ts`,
+    find: "  cancelled.catch(() => undefined);\n",
+    replace: "",
+    describes: "a rejection of its own that nobody observes",
   },
   {
     file: `${CORE}/utils/internal/getSearchKey.ts`,
@@ -646,7 +727,7 @@ export const mutants = [
   },
   {
     file: `${MINISEARCH}/utils/getSearchOptions.ts`,
-    find: "    options.filter = (result) =>\n      matchesFilter(filter, getDocumentFromResult(result, resolve));\n",
+    find: "    options.filter = (result) =>\n      matchesFilter(filter, getDocumentFromResult(index, result, resolve));\n",
     replace: "",
     describes: "a MiniSearch filter dropped instead of run over every match",
   },
@@ -1033,8 +1114,8 @@ export const mutants = [
   },
   {
     file: `${OPENSEARCH}/opensearch.ts`,
-    find: "const handleAbort = () => pending.abort();",
-    replace: "const handleAbort = () => undefined;",
+    find: "      pending.abort();\n",
+    replace: "",
     describes:
       "an abort that settles the caller and leaves the request running",
   },

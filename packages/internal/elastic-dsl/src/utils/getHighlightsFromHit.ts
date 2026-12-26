@@ -1,18 +1,27 @@
 import { splitHighlight } from "@priemskiyyy/scout/adapter";
-import type { HighlightFragment, HighlightMarkers } from "@priemskiyyy/scout";
+import type {
+  HighlightFragment,
+  HighlightMarkers,
+  HighlightPart,
+} from "@priemskiyyy/scout";
 
 import type { ElasticHit } from "src/types/ElasticHit";
 
 // `number_of_fragments: 0` answers with each value that matched whole, one
-// fragment per value, so only a string field's fragment is the whole field.
-const getTruncated = (source: unknown, field: string): boolean | "unknown" => {
+// fragment per value, so only a string field's fragment can be the whole field.
+// OpenSearch still cuts the spaces around it, so the two are compared.
+const getTruncated = (
+  source: unknown,
+  field: string,
+  parts: readonly HighlightPart[],
+): boolean | "unknown" => {
   if (typeof source !== "object" || source === null) {
     return "unknown";
   }
 
-  if (
-    typeof Object.getOwnPropertyDescriptor(source, field)?.value === "string"
-  ) {
+  const value: unknown = Object.getOwnPropertyDescriptor(source, field)?.value;
+
+  if (value === parts.map((part) => part.text).join("")) {
     return false;
   }
 
@@ -41,13 +50,15 @@ export const getHighlightsFromHit = (
       continue;
     }
 
-    const truncated = getTruncated(hit._source, field);
+    highlights[field] = values.map((value) => {
+      const parts = splitHighlight(value, markers);
 
-    highlights[field] = values.map((value) => ({
-      path: [field],
-      parts: splitHighlight(value, markers),
-      truncated,
-    }));
+      return {
+        path: [field],
+        parts,
+        truncated: getTruncated(hit._source, field, parts),
+      };
+    });
   }
 
   return highlights;

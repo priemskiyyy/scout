@@ -98,6 +98,9 @@ One more source: a validator that answers with a promise is a validation
 failure, not something Scout awaits. Validation is synchronous, because a page
 of fifty hits would otherwise await fifty times.
 
+A schema or an `id` that throws rejects the search with this code too, also
+under `validate: "skip"`, and what it threw is the `cause`.
+
 ## `"aborted"`
 
 **What you see.** A rejected search whose `cause` is the abort reason, or

@@ -13,10 +13,11 @@ import { getDocumentFromResult } from "src/utils/getDocumentFromResult";
  *
  * @example
  * ```ts
- * const options = getSearchOptions(request, profiles?.[request.profile], resolve);
+ * const options = getSearchOptions(index, request, profiles?.[request.profile], resolve);
  * ```
  */
 export const getSearchOptions = (
+  index: object,
   request: AdapterSearchRequest<MiniSearchProfile>,
   profile: MiniSearchProfile | undefined,
   resolve: MiniSearchOptions["resolve"],
@@ -33,7 +34,7 @@ export const getSearchOptions = (
   // total it reports is already the filtered one.
   if (filter !== null) {
     options.filter = (result) =>
-      matchesFilter(filter, getDocumentFromResult(result, resolve));
+      matchesFilter(filter, getDocumentFromResult(index, result, resolve));
   }
 
   return options;
