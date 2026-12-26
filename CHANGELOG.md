@@ -2,7 +2,11 @@
 
 ## Unreleased
 
-##### @priemskiyyy/scout-minisearch
+###### @priemskiyyy/scout-algolia
+
+- With `restrictHighlightAndSnippetArrays`, a highlight of a list no longer names a wrong position, and with `replaceSynonymsInHighlight` one no longer claims to be the whole value.
+
+## @priemskiyyy/scout-minisearch
 
 - A stored field named `score`, `terms`, `queryTerms` or `match` stays in the document, and can be filtered and sorted by. It was taken for MiniSearch's own.
 - A sort by a boolean field orders the hits, `false` before `true` when ascending. It was ignored.

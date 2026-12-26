@@ -17,6 +17,7 @@ test("a value is one whole fragment split on the search's markers", () => {
       getOption("Acme [open]running[close] shoe"),
       ["title"],
       MARKERS,
+      undefined,
     ),
   ).toEqual([
     {
@@ -37,6 +38,7 @@ test("an array reports which element matched", () => {
       [getOption("[open]running[close]"), getOption("sale")],
       ["tags"],
       MARKERS,
+      undefined,
     ),
   ).toEqual([
     {
@@ -58,6 +60,7 @@ test("a nested object is walked, and each value keeps its path", () => {
       { city: getOption("[open]Berlin[close]") },
       ["address"],
       MARKERS,
+      undefined,
     ),
   ).toEqual([
     {
@@ -76,6 +79,7 @@ test("a nested attribute named value is walked rather than read as a value", () 
       { value: getOption("[open]cheap[close]"), currency: getOption("EUR") },
       ["price"],
       MARKERS,
+      undefined,
     ),
   ).toEqual([
     {
@@ -97,12 +101,13 @@ test("an unbalanced marker degrades to plain text instead of a guess", () => {
       getOption("Acme [open]running shoe"),
       ["title"],
       MARKERS,
+      undefined,
     )[0]?.parts,
   ).toEqual([{ text: "Acme running shoe", matched: false }]);
 });
 
 test("an attribute Algolia did not highlight has no fragments", () => {
   expect(
-    getHighlightFragmentsFromResult(undefined, ["title"], MARKERS),
+    getHighlightFragmentsFromResult(undefined, ["title"], MARKERS, undefined),
   ).toEqual([]);
 });

@@ -14,6 +14,12 @@ const OPENSEARCH = "packages/adapters/opensearch/src";
 // One mistake each. `find` has to fit exactly one place in `file`, and `describes` says what a user would see.
 export const mutants = [
   {
+    file: `${ALGOLIA}/utils/getHighlightFragmentsFromResult.ts`,
+    find: "!Array.isArray(source) || source.length === length;",
+    replace: "true;",
+    describes: "a wrong place in an Algolia list",
+  },
+  {
     file: `${ELASTIC_DSL}/utils/getHighlightsFromHit.ts`,
     find: 'if (value === parts.map((part) => part.text).join("")) {',
     replace: 'if (typeof value === "string") {',
