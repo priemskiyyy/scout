@@ -2,7 +2,11 @@
 
 ## Unreleased
 
-###### @priemskiyyy/scout-algolia
+####### @priemskiyyy/scout
+
+- A provider option set to `undefined` is left out, as it is in the identity. It switched off the same option of a profile on Meilisearch, Algolia and MiniSearch, while both searches shared one cache entry.
+
+## @priemskiyyy/scout-algolia
 
 - With `restrictHighlightAndSnippetArrays`, a highlight of a list no longer names a wrong position, and with `replaceSynonymsInHighlight` one no longer claims to be the whole value.
 

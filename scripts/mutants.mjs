@@ -14,6 +14,13 @@ const OPENSEARCH = "packages/adapters/opensearch/src";
 // One mistake each. `find` has to fit exactly one place in `file`, and `describes` says what a user would see.
 export const mutants = [
   {
+    file: `${CORE}/utils/internal/snapshotValue.ts`,
+    find: "    if (entry === undefined) {\n      continue;\n    }\n",
+    replace: "",
+    describes:
+      "an option set to undefined switching off a profile behind one identity",
+  },
+  {
     file: `${ALGOLIA}/utils/getHighlightFragmentsFromResult.ts`,
     find: "!Array.isArray(source) || source.length === length;",
     replace: "true;",
