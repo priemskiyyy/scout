@@ -1,11 +1,13 @@
 import type { FilterExpression } from "@priemskiyyy/scout";
 
+import type { TypesenseProbe } from "src/types/TypesenseProbe";
 import { assertUnreachable } from "src/utils/assertUnreachable";
 import { getQuotedValue } from "src/utils/getQuotedValue";
 
 // Typesense keeps a plain letter or digit in every locale. Of anything else
 // only the collection's `symbols_to_index` and the field's `locale` can tell.
-const KEPT = /[a-z0-9]/i;
+// A field in Chinese ends the value at U+0000, so it counts only in front.
+const KEPT = /^[^\0]*[a-z0-9]/i;
 
 const getUncertainValues = (
   expression: FilterExpression,
@@ -34,9 +36,11 @@ const getUncertainValues = (
 };
 
 /**
- * One `filter_by` for each field that is compared with a value of which
- * Typesense may keep nothing, such as `---`. It finds every document when all
- * of these values are kept, and is refused or finds none when one is not.
+ * Two filters for each field that is compared with a value of which Typesense
+ * may keep nothing, such as `---`. Both are refused or find nothing when one of
+ * the values is not kept. When all are, `everything` finds every document, for
+ * which Typesense has to collect them all. `equal` is far cheaper and settles it
+ * as soon as it finds one, but a value that no document has finds none either.
  *
  * Inside of an `&&` Typesense drops such a comparison without an error, so a
  * `notIn` would show everything it was asked to hide. A scoped key puts an
@@ -45,12 +49,12 @@ const getUncertainValues = (
  * @example
  * ```ts
  * getProbesFromFilter({ type: "comparison", field: "brand", operator: "neq", value: "---" });
- * // [{ field: "brand", filterBy: "(brand:=[`---`] || brand:!=[`---`])" }]
+ * // [{ field: "brand", equal: "brand:=[`---`]", everything: "(brand:=[`---`] || brand:!=[`---`])" }]
  * ```
  */
 export const getProbesFromFilter = (
   expression: FilterExpression,
-): readonly { readonly field: string; readonly filterBy: string }[] => {
+): readonly TypesenseProbe[] => {
   const values = new Map<string, Set<string>>();
 
   for (const { field, value } of getUncertainValues(expression)) {
@@ -62,7 +66,8 @@ export const getProbesFromFilter = (
 
   return [...values].map(([field, known]) => {
     const list = `[${[...known].join(",")}]`;
+    const equal = `${field}:=${list}`;
 
-    return { field, filterBy: `(${field}:=${list} || ${field}:!=${list})` };
+    return { field, equal, everything: `(${equal} || ${field}:!=${list})` };
   });
 };

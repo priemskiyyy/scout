@@ -38,6 +38,7 @@ const COLLECTIONS = {
   plain: {},
   dashes: { symbols_to_index: ["-"] },
   japanese: { locale: "ja" },
+  chinese: { locale: "zh" },
 };
 
 const LABELS = ["b", "blue", "---", "é", "中文"];
@@ -138,6 +139,9 @@ test.each(["admin", "scoped"] satisfies (keyof typeof clients)[])(
       refusal,
     );
     await expect(find("japanese", without("é", "blue"))).rejects.toMatchObject(
+      refusal,
+    );
+    await expect(find("chinese", without("\0a", "blue"))).rejects.toMatchObject(
       refusal,
     );
     await expect(
