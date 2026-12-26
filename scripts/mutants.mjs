@@ -32,6 +32,12 @@ export const mutants = [
     describes: "a value that Meilisearch cuts after it decomposed it",
   },
   {
+    file: `${MEILISEARCH}/utils/getComparedByteLength.ts`,
+    find: '.replaceAll("\\uFEFF", "中")',
+    replace: "",
+    describes: "a value that Meilisearch cuts and JavaScript trims",
+  },
+  {
     file: `${TYPESENSE}/typesense.ts`,
     find: "    if (probes.length > 0) {",
     replace: "    if (probes.length > 1) {",
@@ -39,14 +45,14 @@ export const mutants = [
   },
   {
     file: `${TYPESENSE}/utils/assertValuesAreKept.ts`,
-    find: "  if (visible > 0) {",
-    replace: "  if (visible > 0 && false) {",
+    find: "  if (await isFinding({})) {",
+    replace: "  if ((await isFinding({})) && false) {",
     describes: "a scoped key hiding that a Typesense filter was dropped",
   },
   {
     file: `${TYPESENSE}/utils/getProbesFromFilter.ts`,
-    find: "const KEPT = /[a-z0-9]/i;",
-    replace: "const KEPT = /[\\p{L}\\p{N}]/u;",
+    find: "const KEPT = /^[^\\0]*[a-z0-9]/i;",
+    replace: "const KEPT = /^[^\\0]*[\\p{L}\\p{N}]/u;",
     describes: "a letter that a Typesense locale drops switching a filter off",
   },
   {
@@ -408,9 +414,34 @@ export const mutants = [
   },
   {
     file: `${TYPESENSE}/utils/getQuotedValue.ts`,
-    find: 'value.replaceAll("`", "")',
-    replace: "value",
+    find: '= value.replaceAll("`", "\\t")',
+    replace: "= value",
     describes: "a backtick ending a Typesense filter value early",
+  },
+  {
+    file: `${TYPESENSE}/utils/getQuotedValue.ts`,
+    find: 'value.replaceAll("`", "\\t")',
+    replace: 'value.replaceAll("`", "")',
+    describes:
+      "a backtick joining two words of a Typesense field with a locale",
+  },
+  {
+    file: `${TYPESENSE}/utils/getProbesFromFilter.ts`,
+    find: "/^[^\\0]*",
+    replace: "/",
+    describes: "a value that ends at once for a Typesense field in Chinese",
+  },
+  {
+    file: `${TYPESENSE}/utils/assertValuesAreKept.ts`,
+    find: "      (await isFinding({ filter_by: equal })) ||\n",
+    replace: "",
+    describes: "every Typesense filter in Chinese collecting all documents",
+  },
+  {
+    file: `${TYPESENSE}/utils/assertValuesAreKept.ts`,
+    find: " ||\n      (await isFinding({ filter_by: everything }))",
+    replace: "",
+    describes: "a value that no Typesense document has refused as empty",
   },
   {
     file: `${TYPESENSE}/utils/getQuotedValue.ts`,
@@ -432,8 +463,8 @@ export const mutants = [
   },
   {
     file: `${TYPESENSE}/utils/getQuotedValue.ts`,
-    find: 'if (inert === "") {',
-    replace: 'if (inert === " ") {',
+    find: 'if (value.replaceAll("`", "") === "") {',
+    replace: 'if (value.replaceAll("`", "") === " ") {',
     describes: "an empty string left out of a Typesense set in silence",
   },
   {

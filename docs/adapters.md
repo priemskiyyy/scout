@@ -78,7 +78,7 @@ are parenthesised and a negation is pushed down to the fields, because Typesense
 negates a field and never a group. An empty string is refused, and so is a
 value such as `---` of which the collection keeps no character. The adapter asks
 Typesense about a value without a plain letter or digit in one small request
-beside the search. Of a word over 100 characters Typesense compares only the
+beside the search, and in a second one when no document has the value. Of a word over 100 characters Typesense compares only the
 first 100, so two long tokens that begin alike are equal to it. A sort becomes `sort_by`, an empty query is
 sent as `*`, and `found` is exact unless `search_cutoff` says the engine
 stopped counting early. Typesense reports every facet value as a string, and

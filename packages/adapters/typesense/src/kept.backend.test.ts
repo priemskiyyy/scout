@@ -38,9 +38,11 @@ const COLLECTIONS = {
   plain: {},
   dashes: { symbols_to_index: ["-"] },
   japanese: { locale: "ja" },
+  german: { locale: "de" },
+  chinese: { locale: "zh" },
 };
 
-const LABELS = ["b", "blue", "---", "é", "中文"];
+const LABELS = ["b", "blue", "---", "é", "中文", "rot`wein"];
 
 const getLabels = (collection: string, client: Client) =>
   new Scout({
@@ -140,6 +142,9 @@ test.each(["admin", "scoped"] satisfies (keyof typeof clients)[])(
     await expect(find("japanese", without("é", "blue"))).rejects.toMatchObject(
       refusal,
     );
+    await expect(find("chinese", without("\0a", "blue"))).rejects.toMatchObject(
+      refusal,
+    );
     await expect(
       find("plain", {
         type: "comparison",
@@ -151,9 +156,31 @@ test.each(["admin", "scoped"] satisfies (keyof typeof clients)[])(
 
     // The same values, where the collection or the field keeps them.
     expect(await find("dashes", without("---", "b"))).toEqual(
-      ["blue", "é", "中文"].sort(),
+      ["blue", "é", "中文", "rot`wein"].sort(),
     );
     expect(await find("plain", without("é", "blue"))).not.toContain("é");
     expect(await find("japanese", without("中文"))).not.toContain("中文");
+  },
+);
+
+test.each([
+  "plain",
+  "japanese",
+  "german",
+] satisfies (keyof typeof COLLECTIONS)[])(
+  "a backtick in a %s value is compared as in the document",
+  async (collection) => {
+    const search = getLabels(collection, admin).search("");
+
+    const found = await search
+      .where((label) => label.label.eq("rot`wein"))
+      .execute();
+
+    const others = await search
+      .where((label) => label.label.neq("rot`wein"))
+      .execute();
+
+    expect(found.hits.map((hit) => hit.document.label)).toEqual(["rot`wein"]);
+    expect(others.hits).toHaveLength(LABELS.length - 1);
   },
 );

@@ -3,9 +3,9 @@
   "baseline": "d4e4ba45418b5e9c29c07c2cb92642c48890f943",
   "items": {
     "skill:packages/adapters/fuse/skills/fuse-adapter/SKILL.md": {
-      "fingerprint": "03a5a024370caedca6e55ef5d5d99ae203dae4b3a3064693f48286795778eb16",
+      "fingerprint": "10c2abe805a8539fc34a11eb94caa44611479fd26ef0571cf0b18d5c715cf2e6",
       "snapshot": {
-        "docs/adapters.md": "6b64c3ac27f332ec829cc4586cd645a66e36915c6e62529476a8e6dc6ff056cc",
+        "docs/adapters.md": "65dc7a80f82b1571d1f5fa77bfec98e83b4e74a3bbd9e47968d8f7f353d0737e",
         "packages/adapters/fuse/skills/fuse-adapter/SKILL.md": "814cfc07b86ca68fd7caa53d6b7d4a01c010191e1d48d57d3320d3ec11c9d0af",
         "packages/adapters/fuse/src/fuse.ts": "ea7efe3e3e02d171155697853495bbfa2d475c3c353dab6efff6b5158dbdfd6b",
         "packages/adapters/fuse/src/types/FuseAdapterOptions.ts": "29b1edc37069e528bc549f16a636ed40e6ac76c77c8bc8f9d924f13d75b7179b",
@@ -14,15 +14,15 @@
         "packages/adapters/fuse/src/utils/getQueryFromRequest.ts": "02abd1e9f0ce3361ee1debd928535f75293fb7937f5173feb017b400141bef0b",
         "packages/adapters/fuse/src/utils/getSortedHits.ts": "d4c8bde08bc1462a9dcb64fb207b26a5de6ed891161209132584f7a7499d2019"
       },
-      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
+      "head": "f2376d909e3d35f32e78f1dbc2d6772e38c66388",
       "outcome": "no-change",
-      "reason": "Read beside the change: what it says about its own engine or topic still holds.",
+      "reason": "Read beside the change: it says nothing about these requests, a backtick or what Meilisearch trims.",
       "evidence": ["docs/adapters.md"]
     },
     "skill:packages/adapters/http/skills/http-adapter/SKILL.md": {
-      "fingerprint": "4f3964e11bf1979045ce19b9e85f79b8aae0b6e26dbc5b4dbf7775a88eff04ab",
+      "fingerprint": "da081f44d7d1dfc5afe11aafa8270c3cb9f821bc76ecdac86310f4a5770ca95a",
       "snapshot": {
-        "docs/adapters.md": "6b64c3ac27f332ec829cc4586cd645a66e36915c6e62529476a8e6dc6ff056cc",
+        "docs/adapters.md": "65dc7a80f82b1571d1f5fa77bfec98e83b4e74a3bbd9e47968d8f7f353d0737e",
         "docs/security.md": "ae8f44e3e81e9425b62a23a276b8d7c330fed5f5c84d4bb76454f08c8a22760a",
         "packages/adapters/http/skills/http-adapter/SKILL.md": "ca4e06bdd0878b80df1834264fa18c5c996e455fa70c80c32598dbaa38f60588",
         "packages/adapters/http/src/http.ts": "5aa548a477742002f964d7da760e4dd402aa34259fd8ff733150815fb89675b5",
@@ -32,15 +32,15 @@
         "packages/adapters/http/src/types/ScoutWireResponse.ts": "a04173f6df6386c71bead3660300392ae78a24926696cc6542666145ae9729d3",
         "packages/adapters/http/src/utils/getFacetsFromResponse.ts": "221cb0ab97915468c72162b46438359f30c2e0d9820358c6f5c1b629ca421803"
       },
-      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
+      "head": "f2376d909e3d35f32e78f1dbc2d6772e38c66388",
       "outcome": "no-change",
-      "reason": "Read beside the change: what it says about its own engine or topic still holds.",
+      "reason": "Read beside the change: it says nothing about these requests, a backtick or what Meilisearch trims.",
       "evidence": ["docs/adapters.md"]
     },
     "skill:packages/adapters/minisearch/skills/minisearch-adapter/SKILL.md": {
-      "fingerprint": "1618493d85b4bb70abacebd4337fa9209205febf15a257bf0db5212e40c6a42e",
+      "fingerprint": "2a7940329db7458327580cd7d3bcf1058cb6b5aed50a4e1ecf140a0bdf731fd9",
       "snapshot": {
-        "docs/adapters.md": "6b64c3ac27f332ec829cc4586cd645a66e36915c6e62529476a8e6dc6ff056cc",
+        "docs/adapters.md": "65dc7a80f82b1571d1f5fa77bfec98e83b4e74a3bbd9e47968d8f7f353d0737e",
         "packages/adapters/minisearch/skills/minisearch-adapter/SKILL.md": "17c3d796c27c31960c76e1d22005a25d1797040e1b1498f89519bd083dc977b9",
         "packages/adapters/minisearch/src/minisearch.ts": "841fc626248b01aaf8493f3be8145c0a7500c824a7b8cec64c9d1d637ab8a6fc",
         "packages/adapters/minisearch/src/types/MiniSearchOptions.ts": "a46394a0608a82b777186f4566bdee60a2137abde59364e4746a6b12833543e3",
@@ -50,15 +50,15 @@
         "packages/adapters/minisearch/src/utils/getResultsFromIndex.ts": "40b038cc4f0178f1b2ff5d0f7bbbbdb85892a5da792b9b5164c3a9a6915b830f",
         "packages/adapters/minisearch/src/utils/getSearchOptions.ts": "c61fdd6ba5fe53c9d7f02761b21fa3c33ec292aa8a854ce2cdcbb4b4e3a296db"
       },
-      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
+      "head": "f2376d909e3d35f32e78f1dbc2d6772e38c66388",
       "outcome": "no-change",
-      "reason": "Read beside the change: what it says about its own engine or topic still holds.",
+      "reason": "Read beside the change: it says nothing about these requests, a backtick or what Meilisearch trims.",
       "evidence": ["docs/adapters.md"]
     },
     "skill:packages/adapters/orama/skills/orama-adapter/SKILL.md": {
-      "fingerprint": "4d05391eb1b593160f12c50f60804419641abb0a605b907bc07abfa3cdd77a2d",
+      "fingerprint": "f28120e778e756ab4c007f8395235bd62aeb461f353e39e1816a4e2e3d673d21",
       "snapshot": {
-        "docs/adapters.md": "6b64c3ac27f332ec829cc4586cd645a66e36915c6e62529476a8e6dc6ff056cc",
+        "docs/adapters.md": "65dc7a80f82b1571d1f5fa77bfec98e83b4e74a3bbd9e47968d8f7f353d0737e",
         "packages/adapters/orama/skills/orama-adapter/SKILL.md": "4ccd126b151bf430535420fce5c40ead66ea2c18809e1fed02281c14f39ac502",
         "packages/adapters/orama/src/orama.ts": "f1840092877dc53a27f683f5ebf8c88371eaa99ae731b0e89829f69f9bd25d8a",
         "packages/adapters/orama/src/types/OramaSearchAdapterOptions.ts": "6c8f46043d9a12f3e8614a4b65d91294eca9a9b86cc7eaee3a3a7d5a6cfdfd0e",
@@ -68,17 +68,17 @@
         "packages/adapters/orama/src/utils/getSortByFromSort.ts": "f80af341aff0b7bf6a34e9d36a3b6190c05c2c88d583cc18ca442a611382f933",
         "packages/adapters/orama/src/utils/getWhereFromFilter.ts": "17aaa56e65039c323989b21e7fd49fd5b8f0c355131819df32f3d3a6430a0f27"
       },
-      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
+      "head": "f2376d909e3d35f32e78f1dbc2d6772e38c66388",
       "outcome": "no-change",
-      "reason": "Read beside the change: what it says about its own engine or topic still holds.",
+      "reason": "Read beside the change: it says nothing about these requests, a backtick or what Meilisearch trims.",
       "evidence": ["docs/adapters.md"]
     },
     "skill:packages/adapters/typesense/skills/typesense-adapter/SKILL.md": {
-      "fingerprint": "519ccb255170482942383b821dd3efbf5acd4e4c4418b3034907c2aafc37d394",
+      "fingerprint": "dc506ce0b4618e835e44b9ed32d555fe9e4a0730212b4b837773ef25073d9ba9",
       "snapshot": {
-        "docs/adapters.md": "6b64c3ac27f332ec829cc4586cd645a66e36915c6e62529476a8e6dc6ff056cc",
+        "docs/adapters.md": "65dc7a80f82b1571d1f5fa77bfec98e83b4e74a3bbd9e47968d8f7f353d0737e",
         "docs/security.md": "ae8f44e3e81e9425b62a23a276b8d7c330fed5f5c84d4bb76454f08c8a22760a",
-        "packages/adapters/typesense/skills/typesense-adapter/SKILL.md": "87a84c43e726075bbe82134c1e4369ec8dc6ef1815b1adee4d2c08f14c6ad75e",
+        "packages/adapters/typesense/skills/typesense-adapter/SKILL.md": "c7293439ec8eb5f701e8bcb94f4c25850c397dcd6967499183ff20a068b3f31f",
         "packages/adapters/typesense/src/types/TypesenseAdapterOptions.ts": "2512f8d698200587c5d955d2c234d48967540d451ca0e1dcc97daf6b91c591d6",
         "packages/adapters/typesense/src/types/TypesenseSearchOptions.ts": "b5f11fc71dcafb551834e47cf7f89755635eb4e098983d9cd38a019531022fa0",
         "packages/adapters/typesense/src/typesense.ts": "4376e1e9905e972e33655e47e4282c56136fd7ef112e83419bf05712c9ec7d33",
@@ -89,13 +89,12 @@
         "packages/adapters/typesense/src/utils/getSearchParameters.ts": "0364510b40544766ea9bf095c22c7e57139b184cf20acfcf6b3c3ad283d852e6",
         "packages/adapters/typesense/src/utils/getTotalEntriesCountFromResponse.ts": "156c6cd884aaeb94f05a2804d2d002919919ab3922f76c6782900418e6b88ed1"
       },
-      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
+      "head": "f2376d909e3d35f32e78f1dbc2d6772e38c66388",
       "outcome": "updated",
-      "reason": "The skill says which values are refused, what the extra request is and that long words are cut.",
+      "reason": "The skill says that a second request follows when no document has the value.",
       "evidence": [
         "docs/adapters.md",
-        "packages/adapters/typesense/skills/typesense-adapter/SKILL.md",
-        "packages/adapters/typesense/src/typesense.ts"
+        "packages/adapters/typesense/skills/typesense-adapter/SKILL.md"
       ]
     },
     "skill:packages/core/skills/build-searches/SKILL.md": {
@@ -141,9 +140,9 @@
       "evidence": ["packages/core/src/utils/Scout.ts"]
     },
     "skill:packages/core/skills/scout-lifecycle/SKILL.md": {
-      "fingerprint": "7f5cbb03a77729617877bad48853c475dced6a7a8aedaf3fe5615cc64d550099",
+      "fingerprint": "0978c7946152ebb762362c5a6dcdd6df4d1e51ef02355396c0518634e35cdd2b",
       "snapshot": {
-        "docs/adapters.md": "6b64c3ac27f332ec829cc4586cd645a66e36915c6e62529476a8e6dc6ff056cc",
+        "docs/adapters.md": "65dc7a80f82b1571d1f5fa77bfec98e83b4e74a3bbd9e47968d8f7f353d0737e",
         "docs/internals/query-identity.md": "74442e3dd841bc5d7fdffc7a0bde8aa3e95d0bfbdbeba44c6c2183ff251dd90c",
         "docs/native-access.md": "6e41335b0bf8167e1e1766f16632a7590591350667fdfb810f0e3896ada8e7bd",
         "docs/security.md": "ae8f44e3e81e9425b62a23a276b8d7c330fed5f5c84d4bb76454f08c8a22760a",
@@ -152,9 +151,9 @@
         "packages/core/src/utils/Scout.ts": "afedcab135482c664709f1c3b1920e0ddf4655663891da6945c7ba013c320130",
         "packages/core/src/utils/internal/executeSearch.ts": "cb89be3baac34765b084870bd223b52a4a3ef82e76cfae15411eba2fa919445c"
       },
-      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
+      "head": "f2376d909e3d35f32e78f1dbc2d6772e38c66388",
       "outcome": "no-change",
-      "reason": "Read beside the change: what it says about its own engine or topic still holds.",
+      "reason": "Read beside the change: it says nothing about these requests, a backtick or what Meilisearch trims.",
       "evidence": ["docs/adapters.md"]
     },
     "skill:packages/core/skills/test-searches/SKILL.md": {
@@ -222,12 +221,12 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "9356dbca071fa49448c58638aba7a0d172aff027d4d196a898e130eb482a1527",
+      "fingerprint": "bd2dded857a4aedac046ee1a1d80bbb5d675d9a484da89f26268fac30b9ac582",
       "snapshot": {
         "_artifacts/domain_map.yaml": "ae2c027856a53a42bd1938d582902b4703b3a3376a71845b6aeafa6d95281510",
         "_artifacts/skill_spec.md": "8e2dc80f66259015ded14c63fa4891f62692c7cc7a09e1bffe5d1a5f6048e7e7",
         "_artifacts/skill_tree.yaml": "6130c84968a05074120d9c8b6dcd6b94f9bee1a674d2fb71d81fb65ea5b43ea4",
-        "docs/adapters.md": "6b64c3ac27f332ec829cc4586cd645a66e36915c6e62529476a8e6dc6ff056cc",
+        "docs/adapters.md": "65dc7a80f82b1571d1f5fa77bfec98e83b4e74a3bbd9e47968d8f7f353d0737e",
         "docs/facets.md": "5fbbd79a23e6bde3036e74154f3a3f9508061697bfa85ffd0514f293ddcebd47",
         "docs/filters.md": "f2bd629880a8b06c813b7804ec45f6ebed64f411f06372a52eea88d28686f17c",
         "docs/getting-started.md": "3eff12aa437c84a6a76d864e0baa7171444a219fca0f058926d7efa66b952fab",
@@ -274,7 +273,7 @@
         "packages/adapters/orama/src/utils/getSearchParameters.ts": "9537c63b18c6214bc928b429ebc1980c87c5e750a4a08d6a30ec24221e895b35",
         "packages/adapters/orama/src/utils/getSortByFromSort.ts": "f80af341aff0b7bf6a34e9d36a3b6190c05c2c88d583cc18ca442a611382f933",
         "packages/adapters/orama/src/utils/getWhereFromFilter.ts": "17aaa56e65039c323989b21e7fd49fd5b8f0c355131819df32f3d3a6430a0f27",
-        "packages/adapters/typesense/skills/typesense-adapter/SKILL.md": "87a84c43e726075bbe82134c1e4369ec8dc6ef1815b1adee4d2c08f14c6ad75e",
+        "packages/adapters/typesense/skills/typesense-adapter/SKILL.md": "c7293439ec8eb5f701e8bcb94f4c25850c397dcd6967499183ff20a068b3f31f",
         "packages/adapters/typesense/src/types/TypesenseAdapterOptions.ts": "2512f8d698200587c5d955d2c234d48967540d451ca0e1dcc97daf6b91c591d6",
         "packages/adapters/typesense/src/types/TypesenseSearchOptions.ts": "b5f11fc71dcafb551834e47cf7f89755635eb4e098983d9cd38a019531022fa0",
         "packages/adapters/typesense/src/typesense.ts": "4376e1e9905e972e33655e47e4282c56136fd7ef112e83419bf05712c9ec7d33",
@@ -319,12 +318,11 @@
         "packages/tanstack-query/src/infiniteQueryOptions.ts": "5f1d038498463ae5569a6a02d3348bdb63a49e6f23e36fd069d6bb0bfc5c2114",
         "packages/tanstack-query/src/queryOptions.ts": "18a5f696d7a7061b65d860db355d508587bc23471816cf5993b3ef1bbba83542"
       },
-      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
+      "head": "f2376d909e3d35f32e78f1dbc2d6772e38c66388",
       "outcome": "no-change",
-      "reason": "Read beside the change: what it says about its own engine or topic still holds.",
+      "reason": "Read beside the change: it says nothing about these requests, a backtick or what Meilisearch trims.",
       "evidence": [
         "docs/adapters.md",
-        "docs/filters.md",
         "packages/adapters/typesense/skills/typesense-adapter/SKILL.md"
       ]
     },
@@ -582,13 +580,13 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "d7c586bc87babc1f9778cd8fe1fc98e059d77f89c3c6e9973f3d35720f7ef181",
+      "fingerprint": "d98ddd1af3f579f7065087dcd45d25b50b8f83dbcd71086b2f9f90d4b2c8c461",
       "snapshot": {
-        "CHANGELOG.md": "e896467663409c6f2e17392ee1a6aadf12a3b433ce3388ac449f75dbfbce968b"
+        "CHANGELOG.md": "5d8b2037e3b5016bd052f6b5234ab9aaab2f0fadb5714b54ba0608ca6cc56bf2"
       },
-      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
+      "head": "f2376d909e3d35f32e78f1dbc2d6772e38c66388",
       "outcome": "no-change",
-      "reason": "Read beside the change: what it says about its own engine or topic still holds.",
+      "reason": "Read beside the change: it says nothing about these requests, a backtick or what Meilisearch trims.",
       "evidence": ["CHANGELOG.md"]
     },
     "source:README.md": {
@@ -624,13 +622,13 @@
       "evidence": ["packages/adapters/minisearch/README.md"]
     },
     "source:packages/adapters/typesense/README.md": {
-      "fingerprint": "1181c4c25c098da93741b485bbb59adc9d77906f2a4e2c32ccde7699935d25bd",
+      "fingerprint": "5ee86c1898e319dc02b6b6bc48fd9160206b03ce3f292a10b3c35492b4b9c915",
       "snapshot": {
-        "packages/adapters/typesense/README.md": "5532cbfc333761989e57ba146dfc9061982520d8a1743370f9e3e5cfdede031e"
+        "packages/adapters/typesense/README.md": "8ae822e9c157d5d2e51189bce21a48c9b95295f9873d0e5e8d034024a0361233"
       },
-      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
+      "head": "f2376d909e3d35f32e78f1dbc2d6772e38c66388",
       "outcome": "no-change",
-      "reason": "Read beside the change: what it says about its own engine or topic still holds.",
+      "reason": "Read beside the change: it says nothing about these requests, a backtick or what Meilisearch trims.",
       "evidence": ["packages/adapters/typesense/README.md"]
     },
     "source:scripts/verify-release.mjs": {
@@ -1052,13 +1050,13 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "2c6eeec1a319dfb7e3e3237f3ccd10f8786904ccee9f186ca2ab238d5baad52c",
+      "fingerprint": "6a489ca3948a3d67cac4df63a56a00f4a14ff79df4db915e182610b1ee7c511a",
       "snapshot": {
-        "scripts/mutants.mjs": "48dd9410a4a469f635919593beb89b68b124c87f2826bfb939e8a1224e2b1899"
+        "scripts/mutants.mjs": "62d33c2db57a66a86d096a35536d0ffb17e67ef5fa0305082a8b0768cefb9cfb"
       },
-      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
+      "head": "f2376d909e3d35f32e78f1dbc2d6772e38c66388",
       "outcome": "no-change",
-      "reason": "Read beside the change: what it says about its own engine or topic still holds.",
+      "reason": "Read beside the change: it says nothing about these requests, a backtick or what Meilisearch trims.",
       "evidence": ["scripts/mutants.mjs"]
     },
     "source:scripts/mutate.config.mjs": {
@@ -1220,13 +1218,13 @@
       "evidence": ["packages/adapters/typesense/src/edges.backend.test.ts"]
     },
     "source:packages/adapters/typesense/src/utils/getFilterByFromFilter.test.ts": {
-      "fingerprint": "2de154d1d039613dd5b8f04e205cdbfc6e581981a5c2f7ce9c18b36a0849f5e4",
+      "fingerprint": "0033a4028b1e589b2bfd188823a70fcd015b9fc5a48457a00728274ad12223ba",
       "snapshot": {
-        "packages/adapters/typesense/src/utils/getFilterByFromFilter.test.ts": "6aba301297add4ea1c6ac83ed0a31f11f3cb4c1993f1fdb637d4b9b47f4641e3"
+        "packages/adapters/typesense/src/utils/getFilterByFromFilter.test.ts": "2c1587412e959eba170b0bb9c92b7f23325c1d6e20d02af2ffd6c0ad491c22a2"
       },
-      "head": "6d1182a51632cd93db7089dfeb10d9a2db460fd5",
+      "head": "f2376d909e3d35f32e78f1dbc2d6772e38c66388",
       "outcome": "no-change",
-      "reason": "Read beside the change: no sentence of the skill describes what changed.",
+      "reason": "Read beside the change: it says nothing about these requests, a backtick or what Meilisearch trims.",
       "evidence": [
         "packages/adapters/typesense/src/utils/getFilterByFromFilter.test.ts"
       ]
@@ -1522,13 +1520,13 @@
       ]
     },
     "source:packages/adapters/meilisearch/src/cut.backend.test.ts": {
-      "fingerprint": "92494be8255f45976f0d2c4a2385639aef0dceb77e9e514e6b96757d4b949f7d",
+      "fingerprint": "a38693e0a6621fd22a5ec5032a991678739a92244c899961f449a776d3c1ce78",
       "snapshot": {
-        "packages/adapters/meilisearch/src/cut.backend.test.ts": "c90371ca18e6f38365898d34e992abfa0e73c7c76a843ca2f1953382da40e600"
+        "packages/adapters/meilisearch/src/cut.backend.test.ts": "49773166e08c51adc560d4ea9119faeff3b2456268cb365a4294e6f725a16e4f"
       },
-      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
+      "head": "f2376d909e3d35f32e78f1dbc2d6772e38c66388",
       "outcome": "no-change",
-      "reason": "Read beside the change: what it says about its own engine or topic still holds.",
+      "reason": "Read beside the change: it says nothing about these requests, a backtick or what Meilisearch trims.",
       "evidence": ["packages/adapters/meilisearch/src/cut.backend.test.ts"]
     },
     "source:packages/adapters/meilisearch/src/utils/constants/limits.ts": {
@@ -1544,25 +1542,25 @@
       ]
     },
     "source:packages/adapters/meilisearch/src/utils/getComparedByteLength.test.ts": {
-      "fingerprint": "4dcc0b72111234b84a1736f95005aab64c288aea9b900b1d7faca81be5b5700e",
+      "fingerprint": "eaaa5f3a45756f06f06b03bd90321db249d78529b0ffc23d90429f54b75d3018",
       "snapshot": {
-        "packages/adapters/meilisearch/src/utils/getComparedByteLength.test.ts": "899e1d80286de4d0cc65c03f4ba6ce9c228e6b0c2d71144db13ec319526ec698"
+        "packages/adapters/meilisearch/src/utils/getComparedByteLength.test.ts": "941be7056e8d5d3c77ce4d04bfe39f220c5a7041d4a3ed93ac25b7d934f86b85"
       },
-      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
+      "head": "f2376d909e3d35f32e78f1dbc2d6772e38c66388",
       "outcome": "no-change",
-      "reason": "Read beside the change: what it says about its own engine or topic still holds.",
+      "reason": "Read beside the change: it says nothing about these requests, a backtick or what Meilisearch trims.",
       "evidence": [
         "packages/adapters/meilisearch/src/utils/getComparedByteLength.test.ts"
       ]
     },
     "source:packages/adapters/meilisearch/src/utils/getComparedByteLength.ts": {
-      "fingerprint": "bc6a1294daf81ca370745de22268b2ce0da2e426fa57c4138cb30e53806d1bcc",
+      "fingerprint": "5a48f2d2c7706f06067610f15ac3000614d09fcbbc847097fcb5036f6965d1ca",
       "snapshot": {
-        "packages/adapters/meilisearch/src/utils/getComparedByteLength.ts": "2889479d4cbdccb1dc02dfb8487acbc82a1d3ed0908b00ae5dffecd0cfca63b9"
+        "packages/adapters/meilisearch/src/utils/getComparedByteLength.ts": "4b1b8aa83c9a43137916dad02bc43908b1f95e905dbdbba393eb604477b6add4"
       },
-      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
+      "head": "f2376d909e3d35f32e78f1dbc2d6772e38c66388",
       "outcome": "no-change",
-      "reason": "Read beside the change: what it says about its own engine or topic still holds.",
+      "reason": "Read beside the change: it says nothing about these requests, a backtick or what Meilisearch trims.",
       "evidence": [
         "packages/adapters/meilisearch/src/utils/getComparedByteLength.ts"
       ]
@@ -1612,58 +1610,68 @@
       ]
     },
     "source:packages/adapters/typesense/src/kept.backend.test.ts": {
-      "fingerprint": "e1ad0d2e6efde75d6e75e2a91e24858d734d6e8339f696fb1cb660a779a36a7a",
+      "fingerprint": "511076c9a4172420b1b8fe6b0910cb631098155e7d5a9858fcc55b9c95b283b0",
       "snapshot": {
-        "packages/adapters/typesense/src/kept.backend.test.ts": "9fb8ffb30cf62f5b461d80168fc7c87f83a1bbd0667c8c7459dd927ba5d5e5f8"
+        "packages/adapters/typesense/src/kept.backend.test.ts": "0028387a2416a8270c993d1ca619276113a49f4d5a2feb514950bbf5ba40c34c"
       },
-      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
+      "head": "f2376d909e3d35f32e78f1dbc2d6772e38c66388",
       "outcome": "no-change",
-      "reason": "Read beside the change: what it says about its own engine or topic still holds.",
+      "reason": "Read beside the change: it says nothing about these requests, a backtick or what Meilisearch trims.",
       "evidence": ["packages/adapters/typesense/src/kept.backend.test.ts"]
     },
     "source:packages/adapters/typesense/src/typesense.test.ts": {
-      "fingerprint": "b37ae5260f797147f552ad1ece2f392c7c501f03f2cdfe75e804e21acd6c1cb3",
+      "fingerprint": "80c870a517e3b6075efbc5258bbdafdcc9deec1b00bb89eb2dab1c48321d150b",
       "snapshot": {
-        "packages/adapters/typesense/src/typesense.test.ts": "59ec0753e05737f85604f6555ef5ae915e621655835953a914bd9ff4cb6bae7d"
+        "packages/adapters/typesense/src/typesense.test.ts": "3de6f1b8a1aa062c1c5bf5c5dea10f214e274eb069d97b80a39aa421333d743e"
       },
-      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
+      "head": "f2376d909e3d35f32e78f1dbc2d6772e38c66388",
       "outcome": "no-change",
-      "reason": "Read beside the change: what it says about its own engine or topic still holds.",
+      "reason": "Read beside the change: it says nothing about these requests, a backtick or what Meilisearch trims.",
       "evidence": ["packages/adapters/typesense/src/typesense.test.ts"]
     },
     "source:packages/adapters/typesense/src/utils/assertValuesAreKept.ts": {
-      "fingerprint": "e24f6136f9d399988089fff1b303df6a9e8296a2cbc8e91f3b0942d16e5dcdf8",
+      "fingerprint": "fe913528abe151f3be79d4e8e81ffe50975309798609f13bc5b9f9805244f357",
       "snapshot": {
-        "packages/adapters/typesense/src/utils/assertValuesAreKept.ts": "9c661af5c3334bf618ff184fbe4c6c34025b55fe012ecb5f00c386fa325d8b71"
+        "packages/adapters/typesense/src/utils/assertValuesAreKept.ts": "e004120e64c5a59dbcae70cc6a3b418cf6c1b0ec229c2171c6afac8fca1127cc"
       },
-      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
+      "head": "f2376d909e3d35f32e78f1dbc2d6772e38c66388",
       "outcome": "no-change",
-      "reason": "Read beside the change: what it says about its own engine or topic still holds.",
+      "reason": "Read beside the change: it says nothing about these requests, a backtick or what Meilisearch trims.",
       "evidence": [
         "packages/adapters/typesense/src/utils/assertValuesAreKept.ts"
       ]
     },
     "source:packages/adapters/typesense/src/utils/getProbesFromFilter.ts": {
-      "fingerprint": "77cc16d19f06552af1811246d3e9b2bd1dbb90e2a3aa75ea0bad1ce25de3967f",
+      "fingerprint": "0f5d1a200e53e3efe97d62fd93548bd41ed4a88200d027f13ec8170984d458a7",
       "snapshot": {
-        "packages/adapters/typesense/src/utils/getProbesFromFilter.ts": "85c9dbc61906bf40be5b113c0727e6c04466c94b04603455a0042d81979503ee"
+        "packages/adapters/typesense/src/utils/getProbesFromFilter.ts": "c02f45f3c175529718038921a965206e5d9091bac1d7c7daaec6766262d2aa7e"
       },
-      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
+      "head": "f2376d909e3d35f32e78f1dbc2d6772e38c66388",
       "outcome": "no-change",
-      "reason": "Read beside the change: what it says about its own engine or topic still holds.",
+      "reason": "Read beside the change: it says nothing about these requests, a backtick or what Meilisearch trims.",
       "evidence": [
         "packages/adapters/typesense/src/utils/getProbesFromFilter.ts"
       ]
     },
     "source:packages/adapters/typesense/src/utils/getQuotedValue.ts": {
-      "fingerprint": "3faf808fccfd652a1893a29189ba448f9b69a5efcd8d2c3c1875ee3a9e9eb161",
+      "fingerprint": "6482f900f8f598b933e5d02e1cfbcbe24b834ef95df818a33b6857fe765fbc04",
       "snapshot": {
-        "packages/adapters/typesense/src/utils/getQuotedValue.ts": "5db201764c0b80ebdb928936099fac18de04de6ab76c698a0dfeb228f2fdf700"
+        "packages/adapters/typesense/src/utils/getQuotedValue.ts": "0119711f6548875cdc47dc2d453ca055288e6e2eb0bf225f13a83b436335db72"
       },
-      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
+      "head": "f2376d909e3d35f32e78f1dbc2d6772e38c66388",
       "outcome": "no-change",
-      "reason": "Read beside the change: what it says about its own engine or topic still holds.",
+      "reason": "Read beside the change: it says nothing about these requests, a backtick or what Meilisearch trims.",
       "evidence": ["packages/adapters/typesense/src/utils/getQuotedValue.ts"]
+    },
+    "source:packages/adapters/typesense/src/types/TypesenseProbe.ts": {
+      "fingerprint": "9362f468046d3cb73c8e047f3c30132d41be5daed5e8fb9d5a0a908424c72411",
+      "snapshot": {
+        "packages/adapters/typesense/src/types/TypesenseProbe.ts": "6592a690eb7379e7bb6cea60e74571dfc3a2e933476d7d392b2b3a394caf1f71"
+      },
+      "head": "f2376d909e3d35f32e78f1dbc2d6772e38c66388",
+      "outcome": "no-change",
+      "reason": "Read beside the change: it says nothing about these requests, a backtick or what Meilisearch trims.",
+      "evidence": ["packages/adapters/typesense/src/types/TypesenseProbe.ts"]
     }
   }
 }

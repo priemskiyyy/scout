@@ -11,7 +11,11 @@
 export const getComparedByteLength = (value: string): number => {
   let bytes = 0;
 
-  for (const character of value.trim().normalize("NFKD").toLowerCase()) {
+  // JavaScript trims U+FEFF, and Meilisearch does not. Another character of
+  // three bytes stands for it, so that it is counted.
+  const compared = value.replaceAll("\uFEFF", "中").trim();
+
+  for (const character of compared.normalize("NFKD").toLowerCase()) {
     const code = character.codePointAt(0) ?? 0;
 
     if (code < 0x80) {

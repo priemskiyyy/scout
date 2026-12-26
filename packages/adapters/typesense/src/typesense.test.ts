@@ -220,7 +220,8 @@ const HIDDEN: FilterExpression = {
   ],
 };
 
-const PROBE = "(brand:=[`---`,`中文`] || brand:!=[`---`,`中文`])";
+const EQUAL = "brand:=[`---`,`中文`]";
+const EVERYTHING = `(${EQUAL} || brand:!=[\`---\`,\`中文\`])`;
 
 test("a value without a plain letter or digit is asked about, beside the search", async () => {
   const { fake, adapter } = setup();
@@ -233,9 +234,49 @@ test("a value without a plain letter or digit is asked about, beside the search"
     q: "*",
     query_by: "name,brand,tags",
     per_page: 0,
-    filter_by: PROBE,
+    filter_by: EQUAL,
   });
   expect(fake.signals).toEqual([signal, signal]);
+});
+
+// The second question has to collect every document, so it is asked only then.
+test("a value that no document has is searched, and not refused", async () => {
+  const { fake, adapter } = setup({
+    respond: (response, parameters) => {
+      if (parameters.filter_by === EQUAL) {
+        return { ...response, found: 0 };
+      }
+
+      return response;
+    },
+  });
+
+  await adapter.search(getRequest({ filter: HIDDEN }), {
+    signal: new AbortController().signal,
+  });
+
+  expect(fake.calls.slice(1).map((call) => call.filter_by)).toEqual([
+    EQUAL,
+    EVERYTHING,
+  ]);
+});
+
+test("a letter after the end that Typesense may see in a value is no answer", async () => {
+  const { fake, adapter } = setup();
+
+  await adapter.search(
+    getRequest({
+      filter: {
+        type: "comparison",
+        field: "brand",
+        operator: "neq",
+        value: "\0Nimbus",
+      },
+    }),
+    { signal: new AbortController().signal },
+  );
+
+  expect(fake.calls).toHaveLength(2);
 });
 
 test("a value with a plain letter or digit costs no other request", async () => {
@@ -257,13 +298,13 @@ test("a value with a plain letter or digit costs no other request", async () => 
 });
 
 // Alone, the server says so. Behind a scoped key it drops the comparison in
-// silence, and then finds nothing where the probe has to find everything.
+// silence, and then finds nothing where a probe has to find everything.
 test.each<[string, TypesenseFakeOptions]>([
   [
     "with an error",
     {
       respond: (response, parameters) => {
-        if (parameters.filter_by === PROBE) {
+        if (parameters.filter_by === EQUAL) {
           throw new Error(
             "Request failed with HTTP code 400 | Server said: Error with filter field `brand`: Filter value cannot be empty.",
           );
@@ -277,7 +318,7 @@ test.each<[string, TypesenseFakeOptions]>([
     "in silence",
     {
       respond: (response, parameters) => {
-        if (parameters.filter_by === PROBE) {
+        if ([EQUAL, EVERYTHING].includes(parameters.filter_by ?? "")) {
           return { ...response, found: 0 };
         }
 

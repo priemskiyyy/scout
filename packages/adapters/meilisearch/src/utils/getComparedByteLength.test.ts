@@ -23,3 +23,8 @@ test.each([
     expect(getComparedByteLength(value)).toBe(bytes);
   }
 });
+
+test("a character that only JavaScript trims is counted", () => {
+  expect(getComparedByteLength("\uFEFFRed\uFEFF")).toBe(9);
+  expect(getComparedByteLength(" \uFEFF ")).toBe(3);
+});

@@ -80,3 +80,15 @@ test("a string is found and hidden exactly, or refused where Meilisearch cuts it
     expect(others.hits).toHaveLength(LABELS.length - 1);
   }
 });
+
+// JavaScript trims U+FEFF, and Meilisearch counts and cuts it.
+test("a string that only JavaScript trims is refused where Meilisearch cuts it", async () => {
+  await expect(
+    labels
+      .search("")
+      .where((document) =>
+        document.label.neq(`${"\uFEFF".repeat(150)}${"a".repeat(300)}`),
+      )
+      .execute(),
+  ).rejects.toMatchObject({ code: "unsupported-feature" });
+});

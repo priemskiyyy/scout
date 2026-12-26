@@ -1,5 +1,6 @@
 import { ScoutError } from "@priemskiyyy/scout";
 
+import type { TypesenseProbe } from "src/types/TypesenseProbe";
 import type { TypesenseSearchParameters } from "src/types/TypesenseSearchParameters";
 import type { TypesenseSearchResponse } from "src/types/TypesenseSearchResponse";
 
@@ -11,7 +12,7 @@ const isRefusedAsEmpty = (error: unknown) =>
  * field with. See `getProbesFromFilter` for what a probe finds.
  */
 export const assertValuesAreKept = async (
-  { field, filterBy }: { readonly field: string; readonly filterBy: string },
+  { field, equal, everything }: TypesenseProbe,
   count: (
     parameters: TypesenseSearchParameters,
   ) => Promise<TypesenseSearchResponse>,
@@ -21,10 +22,14 @@ export const assertValuesAreKept = async (
     message: `Typesense keeps no character of a value that ${field} is filtered by, so it cannot compare with it. List the characters in the collection's symbols_to_index, or filter by a value with a letter or a digit.`,
   } satisfies ConstructorParameters<typeof ScoutError>[0];
 
-  try {
-    const { found } = await count({ filter_by: filterBy });
+  const isFinding = async (parameters: TypesenseSearchParameters) =>
+    (await count(parameters)).found > 0;
 
-    if (found > 0) {
+  try {
+    if (
+      (await isFinding({ filter_by: equal })) ||
+      (await isFinding({ filter_by: everything }))
+    ) {
       return;
     }
   } catch (error) {
@@ -37,9 +42,7 @@ export const assertValuesAreKept = async (
 
   // Nothing is found in a collection without documents either, or behind a
   // scoped key that shows none, and there nothing can be shown by mistake.
-  const { found: visible } = await count({});
-
-  if (visible > 0) {
+  if (await isFinding({})) {
     throw new ScoutError(refusal);
   }
 };

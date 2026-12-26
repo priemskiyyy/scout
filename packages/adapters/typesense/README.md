@@ -78,7 +78,10 @@ scout.index("products").search("shoe").provider({ num_typos: 1 });
   character in `symbols_to_index`. String values are backtick quoted, and nothing in
   a value can end its quotes. Every group is parenthesised, and a negation is
   pushed down to the fields, because Typesense negates a field and never a
-  group. On Typesense 27.1 a negated `gte` with the lowest number of an `int32`
+  group. A backtick in a value is sent as a tab, which divides a word just where
+  Typesense does: nowhere, or at the backtick when the field has a `locale`. A
+  collection that lists the backtick in `symbols_to_index` cannot be filtered by
+  one. On Typesense 27.1 a negated `gte` with the lowest number of an `int32`
   field finds every document. 30.2 answers it right.
 - **Sorts.** A sort becomes `sort_by`, such as `price:asc,name:desc`, and
   relevance sends none. Typesense sorts a string field only when the collection
@@ -114,7 +117,10 @@ With `unsupported-feature`, before anything is sent:
   would show what it hides. Which characters it keeps is up to the collection's
   `symbols_to_index` and the field's `locale`, so the adapter asks: for a value
   without a plain letter or digit it sends one more request for each such field,
-  with `per_page: 0`, at the same time as the search.
+  with `per_page: 0`, at the same time as the search. It looks for the value
+  alone. Only when no document has it, a second one follows that has to collect
+  every document, so on a large collection a filter that finds nothing takes
+  longer than the others.
 - A grouped search. `group_by` answers with `grouped_hits`, a result shape
   Scout does not map, and a preset that turns grouping on is refused when the
   answer arrives. Ask for one through the native client.
