@@ -84,3 +84,29 @@ jobs:
         run: pnpm attack laws mistakes evals
         env:
           SCOUT_RUNS: "1000"
+
+  # The examples over the built packages, in a browser. It is what notices that
+  # an upgrade brings a second React or Vue into an application.
+  examples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup workspace
+        uses: ./.github/actions/setup
+
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Examples in a browser
+        run: pnpm test:examples
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: example-results
+          path: .artifacts/example-results
+          retention-days: 7

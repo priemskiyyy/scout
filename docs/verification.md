@@ -123,7 +123,9 @@ contract against the real `algoliasearch` 5.59.0 declarations.
   Orama hold the whole corpus in memory by design.
 - **Browsers.** The React example was manually checked at desktop (1280 by 900)
   and mobile (390 by 844) sizes, including engine switching, filtering, pagination
-  and document inspection. There is no automated browser suite.
+  and document inspection. 19 tests drive the React, Vue, Solid and Svelte
+  examples in Chromium for every pull request (`pnpm test:examples`). Firefox,
+  Safari and a phone were never tried.
 
 ## Release gates
 
