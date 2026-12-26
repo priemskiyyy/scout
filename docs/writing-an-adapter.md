@@ -200,13 +200,18 @@ The rest is the part that goes quietly wrong:
 - **Escaping is a correctness problem, not a formatting one.** Quote and escape
   string values so a value containing a quote, a backslash, a comma, a bracket
   or one of the engine's own keywords cannot change the meaning of the
-  expression. The conformance suite sends a quote, a backslash and a colon.
+  expression. The conformance suite sends a quote, a backslash and a colon. Try
+  a value that ends in a backslash on the real engine, right before another
+  value: not every engine reads two backslashes as one.
 - **Exact equality means exact.** Typesense's `:` is token oriented and `:=` is
   exact, and Scout's `eq` is the exact one. Getting this wrong silently returns
   partial word matches.
 - **Follow the engine's boolean grammar.** Parenthesise every group, push a
   negation down where the engine cannot negate a group, as Typesense cannot,
   and refuse a tree the engine cannot express with `"unsupported-feature"`.
+- **The opposite range is not the negation.** `not(price > 5)` also finds a
+  document without a price, and leaves out a list that holds 1 and 10, while
+  `price <= 5` does the reverse in both. Negate what the range finds.
 - **Refuse a value you cannot encode.** Throw a `"configuration"` error rather
   than stringifying a `Date` or an object into something that filters on the
   wrong thing.

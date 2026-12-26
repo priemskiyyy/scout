@@ -14,6 +14,24 @@ const OPENSEARCH = "packages/adapters/opensearch/src";
 // One mistake each. `find` has to fit exactly one place in `file`, and `describes` says what a user would see.
 export const mutants = [
   {
+    file: `${ELASTIC_DSL}/utils/getRetrievableFromWindow.ts`,
+    find: "window - (window % size)",
+    replace: "window",
+    describes: "a next page offered that the window refuses",
+  },
+  {
+    file: `${CORE}/utils/internal/assertOperandFitsOperator.ts`,
+    find: 'return { what: "a number", isValid: isNumber };',
+    replace: 'return { what: "a number", isValid: isFilterValue };',
+    describes: "a string for a range reaching the filter of an engine",
+  },
+  {
+    file: `${CORE}/utils/internal/assertOperandFitsOperator.ts`,
+    find: "Array.isArray(value) && Array.from(value).every(isFilterValue),",
+    replace: "Array.from(value ?? []).every(isFilterValue),",
+    describes: "a text taken for a list of its letters",
+  },
+  {
     file: `${CORE}/utils/internal/normalizeFilter.ts`,
     find: 'return expression.operator === "not-in";',
     replace: 'return expression.operator === "in";',
@@ -273,16 +291,33 @@ export const mutants = [
   },
   {
     file: `${TYPESENSE}/utils/getFilterByFromFilter.ts`,
-    find: 'value.replace(/[\\\\`]/g, "\\\\$&")',
-    replace: 'value.replace(/[`]/g, "\\\\$&")',
-    describes: "a Typesense filter value whose backslash is left unescaped",
+    find: 'value.replaceAll("`", "")',
+    replace: "value",
+    describes: "a backtick ending a Typesense filter value early",
   },
   {
     file: `${TYPESENSE}/utils/getFilterByFromFilter.ts`,
-    find: 'return { type: "or", expressions: expression.expressions.map(getNegation) };',
-    replace:
-      'return { type: "and", expressions: expression.expressions.map(getNegation) };',
+    find: 'if (inert.endsWith("\\\\")) {',
+    replace: 'if (inert.startsWith("\\\\")) {',
+    describes: "a value that ends in a backslash leaving its Typesense quotes",
+  },
+  {
+    file: `${TYPESENSE}/utils/getFilterByFromFilter.ts`,
+    find: "members.join(NEGATED_JOINERS[expression.type])",
+    replace: "members.join(FILTER_JOINERS[expression.type])",
     describes: "a negated Typesense and pushed down without De Morgan",
+  },
+  {
+    file: `${TYPESENSE}/utils/getFilterByFromFilter.ts`,
+    find: "return `${field}${EQUALITY.excludes}[${range}]`;",
+    replace: "return `${field}:[${range}]`;",
+    describes: "a negated Typesense range that finds what the range finds",
+  },
+  {
+    file: `${TYPESENSE}/utils/getFilterByFromFilter.ts`,
+    find: 'if (inert === "") {',
+    replace: 'if (inert === " ") {',
+    describes: "an empty string left out of a Typesense set in silence",
   },
   {
     file: `${CORE}/utils/internal/resolveSearch.ts`,
@@ -421,6 +456,12 @@ export const mutants = [
     find: 'value.replace(/\\\\/g, "\\\\\\\\").replace(/"/g, \'\\\\"\')',
     replace: "value.replace(/\"/g, '\\\\\"')",
     describes: "a Meilisearch filter value whose backslash is left unescaped",
+  },
+  {
+    file: `${MEILISEARCH}/utils/getFilterFromFilter.ts`,
+    find: 'if (value === "") {',
+    replace: 'if (value === " ") {',
+    describes: "an empty string that Meilisearch compares with nothing",
   },
   {
     file: `${MEILISEARCH}/utils/getFilterFromFilter.ts`,
@@ -932,7 +973,7 @@ export const mutants = [
   },
   {
     file: `${ELASTICSEARCH}/elasticsearch.ts`,
-    find: "      retrievable: maxResultWindow,\n",
+    find: "      retrievable: getRetrievableFromWindow(maxResultWindow, size),\n",
     replace: "",
     describes: "paging running past max_result_window",
   },
@@ -986,7 +1027,7 @@ export const mutants = [
   },
   {
     file: `${OPENSEARCH}/opensearch.ts`,
-    find: "        retrievable: maxResultWindow,\n",
+    find: "        retrievable: getRetrievableFromWindow(maxResultWindow, size),\n",
     replace: "",
     describes: "paging running past max_result_window",
   },

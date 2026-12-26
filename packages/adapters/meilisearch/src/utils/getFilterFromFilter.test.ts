@@ -1,3 +1,4 @@
+import { ScoutError } from "@priemskiyyy/scout";
 import type { FilterExpression, FilterValue } from "@priemskiyyy/scout";
 import { expect, test } from "vitest";
 
@@ -113,3 +114,23 @@ test("a field name that is not a Meilisearch attribute is refused", () => {
     }),
   );
 });
+
+// Meilisearch does not index one, so eq would find nothing and neq would find
+// the documents it was asked to hide.
+test.each([
+  getEquality("brand", "eq", ""),
+  getEquality("brand", "neq", ""),
+  getSet("brand", "in", ["", "Apex"]),
+  getSet("brand", "not-in", ["", "Apex"]),
+])(
+  "an empty string is refused, because Meilisearch does not index one",
+  (filter) => {
+    expect(() => getFilterFromFilter(filter)).toThrow(
+      new ScoutError({
+        code: "unsupported-feature",
+        message:
+          "Meilisearch cannot filter brand by an empty string. Filter by a value that stands for one instead.",
+      }),
+    );
+  },
+);

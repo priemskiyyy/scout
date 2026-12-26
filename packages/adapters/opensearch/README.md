@@ -90,8 +90,8 @@ scout.index("products").search("shoe").provider({ min_score: 1.5 });
 - **Sorts.** A sort becomes the `sort` array, one exact field after another,
   and relevance sends none.
 - **Pages.** `from` is `(current - 1) * size`. Paging ends at
-  `max_result_window`, which the adapter reports as `retrievable`, so the last
-  page is the last one OpenSearch will serve, while the total still counts
+  `max_result_window`: the last whole page inside of it has no next one, so no
+  page is offered that OpenSearch would refuse, while the total still counts
   every match.
 - **Totals.** `hits.total` is exact when its relation is `eq` and a lower bound
   when it is `gte`, where OpenSearch stopped counting. A search that hit its

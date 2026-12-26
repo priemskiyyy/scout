@@ -137,9 +137,10 @@ const search = scout
 | Highlighted text         | Parts, split on markers minted for each search                              |
 | `search_time_ms`         | `took`                                                                      |
 
-- `eq` becomes the exact `:=` in `filter_by`. It never uses the token matching `:`.
-- String values are backtick quoted and escaped, and groups are parenthesised.
-- A negation is pushed down to the fields, because Typesense negates a field and never a group.
+- `eq` becomes the exact `:=` in `filter_by`. It never uses the token matching `:`. Typesense still ignores letter case, accents and punctuation in it, so `C++` also finds `C` unless the collection lists the character in `symbols_to_index`.
+- String values are backtick quoted, nothing in a value can end its quotes, and groups are parenthesised.
+- A negation is pushed down to the fields, because Typesense negates a field and never a group. A negated range finds every document that the range does not, also one without the field.
+- An empty string cannot be filtered by, and is refused with `unsupported-feature`.
 
 ### Tune with provider options
 

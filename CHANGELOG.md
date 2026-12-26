@@ -1,5 +1,25 @@
 # Changelog
 
+## Unreleased
+
+### @priemskiyyy/scout
+
+- **Security.** A filter operand of the wrong type is refused with `configuration`, as the documentation says. From JavaScript, or from a filter built by hand out of a URL, `notIn("")` dropped the filter, `in("Sony")` filtered by its letters, and a string for `gt`, `gte`, `lt`, `lte` or `between` was written into the engine's filter without quotes. `null`, a `Date`, a `bigint` and a `Set` are refused too. Correct TypeScript never passed one.
+
+### @priemskiyyy/scout-typesense
+
+- **Security.** A filter value that ends in a backslash no longer leaves its quotes. In a set, or beside another string filter, the value after it was read as filter syntax, so values chosen by a user could switch off the other filters of the search.
+- A negated range finds what the range does not. `not(price.gt(5))` on a list field also found a list with a price above 5, and never found a document without a price.
+- Filtering by an empty string is refused with `unsupported-feature`. Alone it was a `provider` error, and in a set Typesense ignored it in silence.
+
+### @priemskiyyy/scout-meilisearch
+
+- Filtering by an empty string is refused with `unsupported-feature`. Meilisearch does not index one, so `eq` found nothing and `neq` found every document, those with an empty string too.
+
+### @priemskiyyy/scout-elasticsearch and @priemskiyyy/scout-opensearch
+
+- `page.next` never names a page that the adapter refuses. With pages of 30, page 333 offered page 334, which ends past the default window of 10,000, so an infinite list ended in an error.
+
 ## @priemskiyyy/scout 0.1.1 - 2026-12-14
 
 - Ships the `declare-indexes`, `build-searches`, `scout-lifecycle`, `write-adapter` and `test-searches` agent skills. `npx @tanstack/intent@latest install` adds guidance to load them to an agent config file.

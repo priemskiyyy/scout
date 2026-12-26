@@ -73,8 +73,10 @@ scout.index("products").search("shoe").provider({ num_typos: 1 });
   empty query browses, sent as Typesense's `*`.
 - **Filters.** The normalised filter becomes one `filter_by` string. Equality
   is exact `:=`, never the token matching `:`, so a filter on `red` cannot also
-  return `dark red`. String values are backtick quoted, with a backtick and a
-  backslash escaped inside one. Every group is parenthesised, and a negation is
+  return `dark red`. Typesense still ignores letter case, accents and
+  punctuation in it, so `C++` also finds `C` unless the collection lists the
+  character in `symbols_to_index`. String values are backtick quoted, and nothing in
+  a value can end its quotes. Every group is parenthesised, and a negation is
   pushed down to the fields, because Typesense negates a field and never a
   group.
 - **Sorts.** A sort becomes `sort_by`, such as `price:asc,name:desc`, and
@@ -104,6 +106,8 @@ With `unsupported-feature`, before anything is sent:
 
 - A page larger than 250, which Typesense rejects.
 - A sort by more than three fields, which is Typesense's limit.
+- A filter by an empty string, which Typesense cannot parse alone and leaves out
+  of a set in silence.
 - A grouped search. `group_by` answers with `grouped_hits`, a result shape
   Scout does not map, and a preset that turns grouping on is refused when the
   answer arrives. Ask for one through the native client.

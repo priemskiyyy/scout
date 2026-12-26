@@ -191,3 +191,44 @@ test("execute never throws synchronously, whatever it refuses", () => {
   expect(returned).toBeInstanceOf(Promise);
   returned.catch(() => undefined);
 });
+
+// A caller in JavaScript, or a filter read from a URL, brings what the types
+// forbid. An adapter reads its operands without checking them, so a string for
+// a range would become part of the engine's filter.
+test.each([
+  ["in", '"Sony"'],
+  ["in", "null"],
+  ["not-in", '""'],
+  ["not-in", '{ "length": 0 }'],
+  ["in", '["Sony", null]'],
+  ["in", '[["Sony"]]'],
+  ["eq", "null"],
+  ["neq", '["Sony"]'],
+  ["eq", '{ "gt": "" }'],
+  ["gt", '"5 || inStock:=false"'],
+  ["lte", "true"],
+  ["between", '"19"'],
+  ["between", "[1]"],
+  ["between", "[1, 2, 3]"],
+  ["between", '["1", "2"]'],
+])(
+  "a filter whose %s compares with %s is refused before anything is sent",
+  async (operator, value) => {
+    const { mock, products } = createTestScout();
+
+    const filter = JSON.parse(
+      `{ "type": "comparison", "field": "price", "operator": "${operator}", "value": ${value} }`,
+    );
+
+    const search = products.search("shoe").where(() => filter);
+
+    await expect(search.execute()).rejects.toMatchObject({
+      code: "configuration",
+      message: expect.stringContaining("price"),
+    });
+    expect(() => search.key()).toThrowError(
+      expect.objectContaining({ code: "configuration" }),
+    );
+    expect(mock.requests).toHaveLength(0);
+  },
+);

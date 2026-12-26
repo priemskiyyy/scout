@@ -42,6 +42,13 @@ return `dark red`. `between` is inclusive at both ends, and one with its bounds
 the wrong way round is refused as you build it, because every engine answers it
 with nothing and no error.
 
+Two engines fold a string before they compare it, in every string filter, and
+no adapter can switch that off. Meilisearch ignores letter case and the spaces
+around a value, so `eq("Red")` also finds `red`. Typesense ignores letter case,
+accents and punctuation, so `eq("C++")` also finds `C`, unless the collection
+keeps a character through `symbols_to_index`. Do not tell two ids apart on them
+by letter case or punctuation alone.
+
 A field the index did not declare filterable is not on the object at all, so
 `product.name.eq("x")` is a compile error when `name` was left out of
 `filterable`.
@@ -117,8 +124,8 @@ for itself.
 Set values are sorted and de-duplicated by their canonical form rather than by
 the value, so `1` and `1` collapse while `"1"` and `1` do not, and a mixed list
 stays deterministic. Both membership operators require an array. A malformed
-operand is a `"configuration"` error; it is never treated as an empty set, and
-every operand is checked, even one after a member that already decided the
+operand, such as a string for `gt` or `null` for `eq`, is a `"configuration"`
+error; it is never treated as an empty set, and every operand is checked, even one after a member that already decided the
 group.
 
 Nothing beyond this is rearranged. Deciding a group is not clever Boolean
@@ -146,8 +153,8 @@ nothing and one that restricts nothing never share a cache entry.
 Each comparison carries the value its operator compares with: a string, a
 number or a boolean for `eq` and `neq`, a list of them for `in` and `notIn`,
 a number for a range, and a `[min, max]` pair for `between`. A filter built by
-hand with the wrong value does not compile, and the core refuses `NaN` and an
-infinite number before any adapter sees them, so no adapter checks an operand's
+hand with the wrong value does not compile, and the core refuses it before any
+adapter sees it, together with `NaN` and an infinite number, so no adapter checks an operand's
 type. Encoding the value is the adapter's business, because only the adapter
 knows the wire format:
 

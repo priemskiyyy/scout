@@ -75,7 +75,7 @@ typesense({
 The filter becomes one `filter_by` string. Equality is exact `:=` and never the
 token matching `:`, so a filter on `red` cannot also return `dark red`. Groups
 are parenthesised and a negation is pushed down to the fields, because Typesense
-negates a field and never a group. A sort becomes `sort_by`, an empty query is
+negates a field and never a group. An empty string is refused. A sort becomes `sort_by`, an empty query is
 sent as `*`, and `found` is exact unless `search_cutoff` says the engine
 stopped counting early. Typesense reports every facet value as a string, and
 Scout reads it back as the type the index declared. A grouped search is
@@ -150,6 +150,7 @@ are:
 - `pagination: "offset"` reads `estimatedTotalHits`, which is `"estimated"`
   however small it is.
 
+A filter by an empty string is refused, because Meilisearch does not index one.
 Tell the adapter your index's `maxTotalHits`. It is also the largest page the
 engine can fill. Highlights come from markers made for each search rather than
 from `_matchesPosition`, whose offsets count UTF-8 bytes and not JavaScript

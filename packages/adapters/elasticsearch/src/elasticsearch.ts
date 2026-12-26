@@ -5,6 +5,7 @@ import {
   RESERVED_OPTIONS,
   getFacetsFromResponse,
   getHitsFromResponse,
+  getRetrievableFromWindow,
   getSearchBody,
   getTotalEntriesCountFromResponse,
 } from "@priemskiyyy/scout-elastic-dsl";
@@ -61,7 +62,7 @@ export const elasticsearch = ({
       total: getTotalEntriesCountFromResponse(body),
       facets: getFacetsFromResponse(body),
       took: body.took,
-      retrievable: maxResultWindow,
+      retrievable: getRetrievableFromWindow(maxResultWindow, size),
       native: body,
     };
   },
