@@ -2,7 +2,7 @@ import { ScoutError } from "@priemskiyyy/scout";
 
 import type { MiniSearchOptions } from "src/types/MiniSearchOptions";
 import type { MiniSearchResult } from "src/types/MiniSearchResult";
-import { RESULT_METADATA } from "src/utils/constants/results";
+import { getStoredFieldsFromResult } from "src/utils/getStoredFieldsFromResult";
 
 /**
  * The application document behind one result. A result carries only the
@@ -11,16 +11,15 @@ import { RESULT_METADATA } from "src/utils/constants/results";
  *
  * @example
  * ```ts
- * getDocumentFromResult(result, undefined); // { id: "p1", title: "Running shoe", ... }
+ * getDocumentFromResult(index, result, undefined); // { id: "p1", title: "Running shoe", ... }
  * ```
  */
 export const getDocumentFromResult = (
+  index: object,
   result: MiniSearchResult,
   resolve: MiniSearchOptions["resolve"],
 ): unknown => {
-  const stored = Object.fromEntries(
-    Object.entries(result).filter(([key]) => !RESULT_METADATA.includes(key)),
-  );
+  const stored = getStoredFieldsFromResult(index, result);
 
   if (typeof resolve === "function") {
     return resolve(result.id, stored);

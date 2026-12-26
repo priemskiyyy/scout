@@ -1,3 +1,4 @@
+import MiniSearch from "minisearch";
 import { expect, test } from "vitest";
 
 import {
@@ -18,13 +19,16 @@ const getResult = (options: { storeFields?: readonly string[] } = {}) => {
 };
 
 test("stored fields and the id are the document when every schema field is stored", () => {
-  expect(getDocumentFromResult(getResult(), undefined)).toEqual(PRODUCTS[0]);
+  expect(
+    getDocumentFromResult(createProductIndex(), getResult(), undefined),
+  ).toEqual(PRODUCTS[0]);
 });
 
 test("a resolver builds the document from the id and the stored subset", () => {
   const seen: unknown[] = [];
 
   const document = getDocumentFromResult(
+    createProductIndex(),
     getResult({ storeFields: ["title"] }),
     (id, stored) => {
       seen.push({ id, stored });
@@ -39,7 +43,11 @@ test("a resolver builds the document from the id and the stored subset", () => {
 
 test("an instance that stores nothing and has no resolver says so itself", () => {
   expect(() =>
-    getDocumentFromResult(getResult({ storeFields: [] }), undefined),
+    getDocumentFromResult(
+      createProductIndex(),
+      getResult({ storeFields: [] }),
+      undefined,
+    ),
   ).toThrowError(
     expect.objectContaining({
       code: "configuration",
@@ -47,4 +55,28 @@ test("an instance that stores nothing and has no resolver says so itself", () =>
         "MiniSearch stored no fields for document p1. A result carries only the fields in storeFields, so list every schema field there or pass resolve to build the document.",
     }),
   );
+});
+
+test("a stored id that belongs to another document brings nothing of it along", () => {
+  const index = new MiniSearch({
+    idField: "sku",
+    fields: ["name"],
+    storeFields: ["id", "name", "score"],
+  });
+
+  index.addAll([
+    { sku: "x", id: "y", name: "first", score: 1 },
+    { sku: "y", id: "z", name: "second", score: 2 },
+  ]);
+
+  const [result] = index.search("first");
+
+  if (result === undefined) {
+    throw new Error("The index holds a first document.");
+  }
+
+  expect(getDocumentFromResult(index, result, undefined)).toEqual({
+    id: "y",
+    name: "first",
+  });
 });

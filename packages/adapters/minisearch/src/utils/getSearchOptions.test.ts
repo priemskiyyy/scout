@@ -30,13 +30,20 @@ const getIds = (filter: FilterExpression) =>
   createProductIndex()
     .search(
       MiniSearch.wildcard,
-      getSearchOptions(getRequest({ filter }), undefined, undefined),
+      getSearchOptions(
+        createProductIndex(),
+        getRequest({ filter }),
+        undefined,
+        undefined,
+      ),
     )
     .map((result) => result.id)
     .sort();
 
 test("a search reads the profile's fields and no filter unless it has one", () => {
-  expect(getSearchOptions(getRequest(), undefined, undefined)).toEqual({
+  expect(
+    getSearchOptions(createProductIndex(), getRequest(), undefined, undefined),
+  ).toEqual({
     fields: ["title", "category", "tags"],
   });
 });
@@ -44,9 +51,15 @@ test("a search reads the profile's fields and no filter unless it has one", () =
 test("the profile's fields are the only fields searched", () => {
   const products = createProductIndex();
 
-  const everywhere = getSearchOptions(getRequest(), undefined, undefined);
+  const everywhere = getSearchOptions(
+    createProductIndex(),
+    getRequest(),
+    undefined,
+    undefined,
+  );
 
   const titles = getSearchOptions(
+    createProductIndex(),
     getRequest({ searchable: ["title"] }),
     undefined,
     undefined,
@@ -59,9 +72,15 @@ test("the profile's fields are the only fields searched", () => {
 test("the profile's tuning is applied, and provider options override it", () => {
   const products = createProductIndex();
 
-  const prefixed = getSearchOptions(getRequest(), { prefix: true }, undefined);
+  const prefixed = getSearchOptions(
+    createProductIndex(),
+    getRequest(),
+    { prefix: true },
+    undefined,
+  );
 
   const overridden = getSearchOptions(
+    createProductIndex(),
     getRequest({ provider: { prefix: false } }),
     { prefix: true },
     undefined,

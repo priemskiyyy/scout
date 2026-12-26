@@ -14,6 +14,12 @@ const OPENSEARCH = "packages/adapters/opensearch/src";
 // One mistake each. `find` has to fit exactly one place in `file`, and `describes` says what a user would see.
 export const mutants = [
   {
+    file: `${MINISEARCH}/utils/getStoredFieldsFromResult.ts`,
+    find: "      stored[key] = fields[key];\n",
+    replace: "",
+    describes: "a document field named score lost to MiniSearch's own",
+  },
+  {
     file: `${OPENSEARCH}/opensearch.ts`,
     find: "      pending.abort();\n",
     replace: "      return pending.abort();\n",
@@ -652,7 +658,7 @@ export const mutants = [
   },
   {
     file: `${MINISEARCH}/utils/getSearchOptions.ts`,
-    find: "    options.filter = (result) =>\n      matchesFilter(filter, getDocumentFromResult(result, resolve));\n",
+    find: "    options.filter = (result) =>\n      matchesFilter(filter, getDocumentFromResult(index, result, resolve));\n",
     replace: "",
     describes: "a MiniSearch filter dropped instead of run over every match",
   },

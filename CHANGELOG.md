@@ -2,7 +2,11 @@
 
 ## Unreleased
 
-#### @priemskiyyy/scout-opensearch
+##### @priemskiyyy/scout-minisearch
+
+- A stored field named `score`, `terms`, `queryTerms` or `match` stays in the document, and can be filtered and sorted by. It was taken for MiniSearch's own.
+
+## @priemskiyyy/scout-opensearch
 
 - Aborting a running search, or disposing its `Scout`, no longer ends the Node process with an uncaught `RequestAbortedError`. The caller got the right answer, and the process died after it.
 
