@@ -14,6 +14,12 @@ const OPENSEARCH = "packages/adapters/opensearch/src";
 // One mistake each. `find` has to fit exactly one place in `file`, and `describes` says what a user would see.
 export const mutants = [
   {
+    file: `${CORE}/utils/Scout.ts`,
+    find: "of new Set(Object.values(this.#adapters))",
+    replace: "of Object.values(this.#adapters)",
+    describes: "an adapter that serves two indexes disposed twice",
+  },
+  {
     file: `${CORE}/utils/internal/snapshotValue.ts`,
     find: "    if (entry === undefined) {\n      continue;\n    }\n",
     replace: "",

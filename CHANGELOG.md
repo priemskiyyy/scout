@@ -5,6 +5,7 @@
 ####### @priemskiyyy/scout
 
 - A provider option set to `undefined` is left out, as it is in the identity. It switched off the same option of a profile on Meilisearch, Algolia and MiniSearch, while both searches shared one cache entry.
+- An adapter that serves several indexes is disposed once.
 
 ## @priemskiyyy/scout-algolia
 
