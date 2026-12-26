@@ -8,6 +8,10 @@
 - A negated range finds what the range does not. `not(price.gt(5))` on a list field also found a list with a price above 5, and never found a document without a price.
 - Filtering by an empty string is refused with `unsupported-feature`. Alone it was a `provider` error, and in a set Typesense ignored it in silence.
 
+### @priemskiyyy/scout-meilisearch
+
+- Filtering by an empty string is refused with `unsupported-feature`. Meilisearch does not index one, so `eq` found nothing and `neq` found every document, those with an empty string too.
+
 ## @priemskiyyy/scout 0.1.1 - 2026-12-14
 
 - Ships the `declare-indexes`, `build-searches`, `scout-lifecycle`, `write-adapter` and `test-searches` agent skills. `npx @tanstack/intent@latest install` adds guidance to load them to an agent config file.

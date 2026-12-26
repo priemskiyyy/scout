@@ -10,7 +10,15 @@ import { FIELD_PATTERN, RANGE_SYMBOLS } from "src/utils/constants/filters";
 
 // Meilisearch reads a double quoted string with backslash escapes. The
 // backslashes go first, or the one added for a quote would be doubled.
-const getValue = (value: FilterValue): string => {
+const getValue = (field: string, value: FilterValue): string => {
+  // It parses, and compares with nothing: neq would find what it should hide.
+  if (value === "") {
+    throw new ScoutError({
+      code: "unsupported-feature",
+      message: `Meilisearch cannot filter ${field} by an empty string. Filter by a value that stands for one instead.`,
+    });
+  }
+
   if (typeof value === "string") {
     return `"${value.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
   }
@@ -31,19 +39,19 @@ const getComparison = (comparison: FilterComparison): string => {
   }
 
   if (comparison.operator === "eq") {
-    return `${field} = ${getValue(comparison.value)}`;
+    return `${field} = ${getValue(field, comparison.value)}`;
   }
 
   if (comparison.operator === "neq") {
-    return `${field} != ${getValue(comparison.value)}`;
+    return `${field} != ${getValue(field, comparison.value)}`;
   }
 
   if (comparison.operator === "in") {
-    return `${field} IN [${comparison.value.map(getValue).join(", ")}]`;
+    return `${field} IN [${comparison.value.map((value) => getValue(field, value)).join(", ")}]`;
   }
 
   if (comparison.operator === "not-in") {
-    return `${field} NOT IN [${comparison.value.map(getValue).join(", ")}]`;
+    return `${field} NOT IN [${comparison.value.map((value) => getValue(field, value)).join(", ")}]`;
   }
 
   if (comparison.operator === "between") {

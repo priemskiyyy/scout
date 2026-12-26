@@ -69,8 +69,7 @@ they win over the profile's.
 - **Filters.** The normalised filter becomes a Meilisearch filter expression:
   `field = value`, `field != value`, `field > n`, `field IN [a, b]`,
   `field NOT IN [a, b]`, `field min TO max`, and `AND`, `OR` and `NOT` with
-  every member parenthesised. A null comparison becomes `IS NULL` or
-  `IS NOT NULL`, because Meilisearch has no null literal. String values are
+  every member parenthesised. String values are
   double quoted with backslashes and quotes escaped, so a value cannot end its
   clause and start another.
 - **Sorts.** A sort's fields become the `sort` array, such as
@@ -114,6 +113,8 @@ Each refusal rejects the search before anything is sent.
 
 - A page larger than `maxTotalHits`, which is the most Meilisearch will fill,
   with the code `unsupported-feature`.
+- A filter by an empty string, with the code `unsupported-feature`.
+  Meilisearch does not index one, so `neq` would find what it should hide.
 - A filter field that is not a plain attribute name, with the code
   `configuration`. A filter's values need no check here: each operator's value
   is typed, and Scout refuses `NaN` and infinite numbers.

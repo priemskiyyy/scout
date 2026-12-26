@@ -441,6 +441,12 @@ export const mutants = [
   },
   {
     file: `${MEILISEARCH}/utils/getFilterFromFilter.ts`,
+    find: 'if (value === "") {',
+    replace: 'if (value === " ") {',
+    describes: "an empty string that Meilisearch compares with nothing",
+  },
+  {
+    file: `${MEILISEARCH}/utils/getFilterFromFilter.ts`,
     find: '.join(" OR ");',
     replace: '.join(" AND ");',
     describes: "a Meilisearch or translated as an and",
