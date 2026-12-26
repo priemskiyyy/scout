@@ -317,7 +317,7 @@ const respondTo = (
  * const fake = createTypesenseFake();
  * const adapter = typesense({ client: fake.client, collection: "products", ... });
  * await adapter.search(request, { signal });
- * expect(fake.calls[0]?.filter_by).toBe("brand:=`Nimbus`");
+ * expect(fake.calls[0]?.filter_by).toBe("brand:=[`Nimbus`]");
  * ```
  */
 export const createTypesenseFake = (

@@ -44,7 +44,7 @@ test("a hostile value reaches Typesense escaped inside its backticks", async () 
   expect(translations.typesense).toMatchObject({
     kind: "sent",
     request: {
-      filter_by: expect.stringContaining("brand:=`He said"),
+      filter_by: expect.stringContaining("brand:=[`He said"),
     },
   });
 });

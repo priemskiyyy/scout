@@ -35,22 +35,22 @@ const getBetween = (
 
 test("an eq filter on a string is exact and quoted, never a token match", () => {
   expect(getFilterByFromFilter(getEquality("brand", "eq", "dark red"))).toBe(
-    "brand:=`dark red`",
+    "brand:=[`dark red`]",
   );
 });
 
 test("an eq filter on a number or a boolean is written bare", () => {
   expect(getFilterByFromFilter(getEquality("price", "eq", 120))).toBe(
-    "price:=120",
+    "price:=[120]",
   );
   expect(getFilterByFromFilter(getEquality("inStock", "eq", true))).toBe(
-    "inStock:=true",
+    "inStock:=[true]",
   );
 });
 
 test("a neq filter is written with the not equal operator", () => {
   expect(getFilterByFromFilter(getEquality("brand", "neq", "Nimbus"))).toBe(
-    "brand:!=`Nimbus`",
+    "brand:!=[`Nimbus`]",
   );
 });
 
@@ -91,7 +91,7 @@ test("every group is parenthesised, so precedence survives", () => {
         },
       ],
     }),
-  ).toBe("(inStock:=true && (brand:=`A` || brand:=`B`))");
+  ).toBe("(inStock:=[true] && (brand:=[`A`] || brand:=[`B`]))");
 });
 
 test("a negation is pushed down to the fields, because Typesense cannot negate a group", () => {
@@ -108,7 +108,7 @@ test("a negation is pushed down to the fields, because Typesense cannot negate a
         ],
       },
     }),
-  ).toBe("(brand:!=`A` || brand:=`B` || tags:!=[`C`] || tags:=[`D`])");
+  ).toBe("(brand:!=[`A`] || brand:=[`B`] || tags:!=[`C`] || tags:=[`D`])");
 });
 
 test("a doubled negation is the expression itself again", () => {
@@ -120,7 +120,7 @@ test("a doubled negation is the expression itself again", () => {
         expression: getEquality("brand", "eq", "A"),
       },
     }),
-  ).toBe("brand:=`A`");
+  ).toBe("brand:=[`A`]");
 });
 
 // `price:<=5` is no negation of `price:>5`: a list that holds 1 and 10 is in
@@ -142,7 +142,7 @@ const HOSTILE_QUOTED = "a\tb\\c,d[e](f)&&g||h\"i'j é́ \u{1F600} 中文";
 
 test("a hostile value is quoted with only its backticks replaced", () => {
   expect(getFilterByFromFilter(getEquality("brand", "eq", HOSTILE))).toBe(
-    `brand:=\`${HOSTILE_QUOTED}\``,
+    `brand:=[\`${HOSTILE_QUOTED}\`]`,
   );
 });
 
@@ -159,7 +159,7 @@ test("a value that ends in a backslash cannot reach its closing backtick", () =>
     "brand:=[`a\\ `,`b`]",
   );
   expect(getFilterByFromFilter(getEquality("brand", "eq", "a\\`"))).toBe(
-    "brand:=`a\\\t`",
+    "brand:=[`a\\\t`]",
   );
 });
 

@@ -30,6 +30,8 @@ const OPPOSITE: Readonly<Record<Sense, Sense>> = {
   excludes: "finds",
 };
 
+// One value is a set too. A field in Japanese divides `한국½` alone in another way
+// than in a set or in the document, and would not find it.
 const getSetTerm = (field: string, values: readonly FilterValue[]) =>
   `[${values.map((value) => getValue(field, value)).join(",")}]`;
 
@@ -47,11 +49,11 @@ const getComparison = (comparison: FilterComparison, sense: Sense): string => {
   const { field } = comparison;
 
   if (comparison.operator === "eq") {
-    return `${field}${EQUALITY[sense]}${getValue(field, comparison.value)}`;
+    return `${field}${EQUALITY[sense]}${getSetTerm(field, [comparison.value])}`;
   }
 
   if (comparison.operator === "neq") {
-    return `${field}${EQUALITY[OPPOSITE[sense]]}${getValue(field, comparison.value)}`;
+    return `${field}${EQUALITY[OPPOSITE[sense]]}${getSetTerm(field, [comparison.value])}`;
   }
 
   if (comparison.operator === "in") {
@@ -135,7 +137,7 @@ const getTerm = (expression: FilterExpression, sense: Sense): string => {
  * @example
  * ```ts
  * getFilterByFromFilter({ type: "comparison", field: "brand", operator: "eq", value: "Acme" });
- * // "brand:=`Acme`"
+ * // "brand:=[`Acme`]"
  * ```
  */
 export const getFilterByFromFilter = (expression: FilterExpression): string =>

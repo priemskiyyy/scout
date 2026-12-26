@@ -63,7 +63,7 @@ test("a filter, a sort and facets reach their parameters", () => {
   );
 
   expect(parameters).toMatchObject({
-    filter_by: "brand:=`A`",
+    filter_by: "brand:=[`A`]",
     sort_by: "price:asc",
     facet_by: "brand,price",
   });

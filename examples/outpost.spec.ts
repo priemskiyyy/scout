@@ -93,7 +93,7 @@ test("a negated group translates for every dialect but Algolia", async ({
   await dialects.getByRole("tab", { name: /Typesense/ }).click();
 
   await expect(dialects.getByLabel("What Typesense was handed")).toContainText(
-    "brand:!=`Vester`",
+    "brand:!=[`Vester`]",
   );
 });
 
