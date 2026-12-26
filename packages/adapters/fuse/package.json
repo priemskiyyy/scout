@@ -51,6 +51,7 @@
     "fuse.js": ">=7.5 <8"
   },
   "devDependencies": {
-    "@priemskiyyy/scout": "workspace:*"
+    "@priemskiyyy/scout": "workspace:*",
+    "@priemskiyyy/scout-oracle": "workspace:*"
   }
 }

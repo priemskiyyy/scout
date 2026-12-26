@@ -54,6 +54,7 @@
     "meilisearch": ">=0.50 <1"
   },
   "devDependencies": {
-    "@priemskiyyy/scout": "workspace:*"
+    "@priemskiyyy/scout": "workspace:*",
+    "@priemskiyyy/scout-oracle": "workspace:*"
   }
 }

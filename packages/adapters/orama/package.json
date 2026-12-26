@@ -57,6 +57,7 @@
     "@priemskiyyy/scout": ">=0.1.0 <0.2"
   },
   "devDependencies": {
-    "@priemskiyyy/scout": "workspace:*"
+    "@priemskiyyy/scout": "workspace:*",
+    "@priemskiyyy/scout-oracle": "workspace:*"
   }
 }
