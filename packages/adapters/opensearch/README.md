@@ -118,6 +118,13 @@ scout.index("products").search("shoe").provider({ min_score: 1.5 });
 `result.native` keeps the whole answer, `response.body`. The transport's
 headers and `meta` are left out, because they describe the connection.
 
+## Long values and `ignore_above`
+
+The `.keyword` field of a dynamic mapping has `ignore_above: 256`. A longer value
+is not in it, so `eq` never finds the document, and `neq` and `notIn` find it
+although they should hide it. The adapter cannot see the mapping. Map the field
+without `ignore_above` when a filter has to hide something by such a value.
+
 ## What it refuses
 
 With `unsupported-feature`, before anything is sent:

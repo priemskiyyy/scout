@@ -3,9 +3,9 @@
   "baseline": "d4e4ba45418b5e9c29c07c2cb92642c48890f943",
   "items": {
     "skill:packages/adapters/fuse/skills/fuse-adapter/SKILL.md": {
-      "fingerprint": "d25d22238889d419f864bef77a50c3295ad9209d5f10a0185c9729287f917bc5",
+      "fingerprint": "03a5a024370caedca6e55ef5d5d99ae203dae4b3a3064693f48286795778eb16",
       "snapshot": {
-        "docs/adapters.md": "6bb72238a8dc1f6c17b27ebbcb8d7306c0e6cfe9f795132a93829a4556880169",
+        "docs/adapters.md": "6b64c3ac27f332ec829cc4586cd645a66e36915c6e62529476a8e6dc6ff056cc",
         "packages/adapters/fuse/skills/fuse-adapter/SKILL.md": "814cfc07b86ca68fd7caa53d6b7d4a01c010191e1d48d57d3320d3ec11c9d0af",
         "packages/adapters/fuse/src/fuse.ts": "ea7efe3e3e02d171155697853495bbfa2d475c3c353dab6efff6b5158dbdfd6b",
         "packages/adapters/fuse/src/types/FuseAdapterOptions.ts": "29b1edc37069e528bc549f16a636ed40e6ac76c77c8bc8f9d924f13d75b7179b",
@@ -14,15 +14,15 @@
         "packages/adapters/fuse/src/utils/getQueryFromRequest.ts": "02abd1e9f0ce3361ee1debd928535f75293fb7937f5173feb017b400141bef0b",
         "packages/adapters/fuse/src/utils/getSortedHits.ts": "d4c8bde08bc1462a9dcb64fb207b26a5de6ed891161209132584f7a7499d2019"
       },
-      "head": "bc26464457bab76a3fcb980b23764e73e7f0cd0a",
+      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
       "outcome": "no-change",
       "reason": "Read beside the change: what it says about its own engine or topic still holds.",
       "evidence": ["docs/adapters.md"]
     },
     "skill:packages/adapters/http/skills/http-adapter/SKILL.md": {
-      "fingerprint": "4f280d83ba6a1ee90743d8ace1864a42350ab56729d210fae1d7010e831d4104",
+      "fingerprint": "4f3964e11bf1979045ce19b9e85f79b8aae0b6e26dbc5b4dbf7775a88eff04ab",
       "snapshot": {
-        "docs/adapters.md": "6bb72238a8dc1f6c17b27ebbcb8d7306c0e6cfe9f795132a93829a4556880169",
+        "docs/adapters.md": "6b64c3ac27f332ec829cc4586cd645a66e36915c6e62529476a8e6dc6ff056cc",
         "docs/security.md": "ae8f44e3e81e9425b62a23a276b8d7c330fed5f5c84d4bb76454f08c8a22760a",
         "packages/adapters/http/skills/http-adapter/SKILL.md": "ca4e06bdd0878b80df1834264fa18c5c996e455fa70c80c32598dbaa38f60588",
         "packages/adapters/http/src/http.ts": "5aa548a477742002f964d7da760e4dd402aa34259fd8ff733150815fb89675b5",
@@ -32,15 +32,15 @@
         "packages/adapters/http/src/types/ScoutWireResponse.ts": "a04173f6df6386c71bead3660300392ae78a24926696cc6542666145ae9729d3",
         "packages/adapters/http/src/utils/getFacetsFromResponse.ts": "221cb0ab97915468c72162b46438359f30c2e0d9820358c6f5c1b629ca421803"
       },
-      "head": "bc26464457bab76a3fcb980b23764e73e7f0cd0a",
+      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
       "outcome": "no-change",
       "reason": "Read beside the change: what it says about its own engine or topic still holds.",
       "evidence": ["docs/adapters.md"]
     },
     "skill:packages/adapters/minisearch/skills/minisearch-adapter/SKILL.md": {
-      "fingerprint": "fd095472dc5471714e916f48986fcfc95127de769371a2346b178c0cd4b85004",
+      "fingerprint": "1618493d85b4bb70abacebd4337fa9209205febf15a257bf0db5212e40c6a42e",
       "snapshot": {
-        "docs/adapters.md": "6bb72238a8dc1f6c17b27ebbcb8d7306c0e6cfe9f795132a93829a4556880169",
+        "docs/adapters.md": "6b64c3ac27f332ec829cc4586cd645a66e36915c6e62529476a8e6dc6ff056cc",
         "packages/adapters/minisearch/skills/minisearch-adapter/SKILL.md": "17c3d796c27c31960c76e1d22005a25d1797040e1b1498f89519bd083dc977b9",
         "packages/adapters/minisearch/src/minisearch.ts": "841fc626248b01aaf8493f3be8145c0a7500c824a7b8cec64c9d1d637ab8a6fc",
         "packages/adapters/minisearch/src/types/MiniSearchOptions.ts": "a46394a0608a82b777186f4566bdee60a2137abde59364e4746a6b12833543e3",
@@ -50,19 +50,15 @@
         "packages/adapters/minisearch/src/utils/getResultsFromIndex.ts": "40b038cc4f0178f1b2ff5d0f7bbbbdb85892a5da792b9b5164c3a9a6915b830f",
         "packages/adapters/minisearch/src/utils/getSearchOptions.ts": "c61fdd6ba5fe53c9d7f02761b21fa3c33ec292aa8a854ce2cdcbb4b4e3a296db"
       },
-      "head": "6d1182a51632cd93db7089dfeb10d9a2db460fd5",
+      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
       "outcome": "no-change",
-      "reason": "Read beside the change: no sentence of the skill describes what changed.",
-      "evidence": [
-        "packages/adapters/minisearch/src/minisearch.ts",
-        "packages/adapters/minisearch/src/utils/getDocumentFromResult.ts",
-        "packages/adapters/minisearch/src/utils/getSearchOptions.ts"
-      ]
+      "reason": "Read beside the change: what it says about its own engine or topic still holds.",
+      "evidence": ["docs/adapters.md"]
     },
     "skill:packages/adapters/orama/skills/orama-adapter/SKILL.md": {
-      "fingerprint": "85eef83ee55ea639786078d451e1239390ebcf0f772971d2765fb853cb542f63",
+      "fingerprint": "4d05391eb1b593160f12c50f60804419641abb0a605b907bc07abfa3cdd77a2d",
       "snapshot": {
-        "docs/adapters.md": "6bb72238a8dc1f6c17b27ebbcb8d7306c0e6cfe9f795132a93829a4556880169",
+        "docs/adapters.md": "6b64c3ac27f332ec829cc4586cd645a66e36915c6e62529476a8e6dc6ff056cc",
         "packages/adapters/orama/skills/orama-adapter/SKILL.md": "4ccd126b151bf430535420fce5c40ead66ea2c18809e1fed02281c14f39ac502",
         "packages/adapters/orama/src/orama.ts": "f1840092877dc53a27f683f5ebf8c88371eaa99ae731b0e89829f69f9bd25d8a",
         "packages/adapters/orama/src/types/OramaSearchAdapterOptions.ts": "6c8f46043d9a12f3e8614a4b65d91294eca9a9b86cc7eaee3a3a7d5a6cfdfd0e",
@@ -72,39 +68,41 @@
         "packages/adapters/orama/src/utils/getSortByFromSort.ts": "f80af341aff0b7bf6a34e9d36a3b6190c05c2c88d583cc18ca442a611382f933",
         "packages/adapters/orama/src/utils/getWhereFromFilter.ts": "17aaa56e65039c323989b21e7fd49fd5b8f0c355131819df32f3d3a6430a0f27"
       },
-      "head": "bc26464457bab76a3fcb980b23764e73e7f0cd0a",
+      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
       "outcome": "no-change",
       "reason": "Read beside the change: what it says about its own engine or topic still holds.",
       "evidence": ["docs/adapters.md"]
     },
     "skill:packages/adapters/typesense/skills/typesense-adapter/SKILL.md": {
-      "fingerprint": "698edfebf33f3e093622027ad3169a70674ecbef501a7251c40a3abde9d124cc",
+      "fingerprint": "519ccb255170482942383b821dd3efbf5acd4e4c4418b3034907c2aafc37d394",
       "snapshot": {
-        "docs/adapters.md": "6bb72238a8dc1f6c17b27ebbcb8d7306c0e6cfe9f795132a93829a4556880169",
+        "docs/adapters.md": "6b64c3ac27f332ec829cc4586cd645a66e36915c6e62529476a8e6dc6ff056cc",
         "docs/security.md": "ae8f44e3e81e9425b62a23a276b8d7c330fed5f5c84d4bb76454f08c8a22760a",
-        "packages/adapters/typesense/skills/typesense-adapter/SKILL.md": "e318c0b3590afc93a14792504885a51b860517d2980936ed3c5934bb9ec497a6",
+        "packages/adapters/typesense/skills/typesense-adapter/SKILL.md": "87a84c43e726075bbe82134c1e4369ec8dc6ef1815b1adee4d2c08f14c6ad75e",
         "packages/adapters/typesense/src/types/TypesenseAdapterOptions.ts": "2512f8d698200587c5d955d2c234d48967540d451ca0e1dcc97daf6b91c591d6",
         "packages/adapters/typesense/src/types/TypesenseSearchOptions.ts": "b5f11fc71dcafb551834e47cf7f89755635eb4e098983d9cd38a019531022fa0",
-        "packages/adapters/typesense/src/typesense.ts": "663cc73888872da4e886bc2aeec670414852b5eb8a3d536fc5e089ff92493ae9",
+        "packages/adapters/typesense/src/typesense.ts": "4376e1e9905e972e33655e47e4282c56136fd7ef112e83419bf05712c9ec7d33",
         "packages/adapters/typesense/src/utils/constants/limits.ts": "e205ea5146b021f1cd0785fa267fcb378ba3de68788abcbc6102f18a657cf1e7",
         "packages/adapters/typesense/src/utils/constants/parameters.ts": "635a4b3e7ade5c941f6bbf486fe23e333fb7b35bf4dcda064446124715e57f07",
         "packages/adapters/typesense/src/utils/getFacetsFromResponse.ts": "8e097a760b849a7a67c7115c552e350d35bde7d46d09a6ebcd09dc6d3f0e9b99",
-        "packages/adapters/typesense/src/utils/getFilterByFromFilter.ts": "eab184477a211461c72df496c9cd4bd084909dc4dbe7fbd782536162e0a696ec",
+        "packages/adapters/typesense/src/utils/getFilterByFromFilter.ts": "3faffd3b6233c17b7935e0babf6694224a9fbdd9376195277c8debc1b9338cca",
         "packages/adapters/typesense/src/utils/getSearchParameters.ts": "0364510b40544766ea9bf095c22c7e57139b184cf20acfcf6b3c3ad283d852e6",
         "packages/adapters/typesense/src/utils/getTotalEntriesCountFromResponse.ts": "156c6cd884aaeb94f05a2804d2d002919919ab3922f76c6782900418e6b88ed1"
       },
-      "head": "6d1182a51632cd93db7089dfeb10d9a2db460fd5",
-      "outcome": "no-change",
-      "reason": "Read beside the change: no sentence of the skill describes what changed.",
+      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
+      "outcome": "updated",
+      "reason": "The skill says which values are refused, what the extra request is and that long words are cut.",
       "evidence": [
-        "packages/adapters/typesense/src/utils/getFilterByFromFilter.ts"
+        "docs/adapters.md",
+        "packages/adapters/typesense/skills/typesense-adapter/SKILL.md",
+        "packages/adapters/typesense/src/typesense.ts"
       ]
     },
     "skill:packages/core/skills/build-searches/SKILL.md": {
-      "fingerprint": "31233d5e54c4c9ad6f84ca0e2a945d729493a61be1668b65b6f29b2700654b86",
+      "fingerprint": "43701b61ace66264467ab6b3a0418307a6428eae5a9c817c80fe4852046cd7b2",
       "snapshot": {
         "docs/facets.md": "5fbbd79a23e6bde3036e74154f3a3f9508061697bfa85ffd0514f293ddcebd47",
-        "docs/filters.md": "993b327b170a92924ba8f0ced3830cb876d789e9134e44c68858c85421ac1679",
+        "docs/filters.md": "f2bd629880a8b06c813b7804ec45f6ebed64f411f06372a52eea88d28686f17c",
         "docs/highlights.md": "28243763ce5b26f17a7c031f9ee7f6c31acf6402dac115f86c1704a7e51fc731",
         "docs/pagination.md": "1fb5107aee4b6bfa2c0f8cdcc92456b3b19ddb06db6abb313ac7cc847b490164",
         "docs/search-builder.md": "d40f05501b72fb59ebc554353be16f687ad56012bf9155f191898eb28be2f747",
@@ -119,14 +117,10 @@
         "packages/core/src/utils/internal/executeSearch.ts": "cb89be3baac34765b084870bd223b52a4a3ef82e76cfae15411eba2fa919445c",
         "packages/core/src/utils/internal/getSearchPage.ts": "0e4ed767f03b8151b39764e45975ca8d9e692ab6506071a15733f29f0299d7dc"
       },
-      "head": "6d1182a51632cd93db7089dfeb10d9a2db460fd5",
+      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
       "outcome": "no-change",
-      "reason": "Read beside the change: no sentence of the skill describes what changed.",
-      "evidence": [
-        "docs/troubleshooting.md",
-        "packages/core/src/utils/internal/createSearchBuilder.ts",
-        "packages/core/src/utils/internal/executeSearch.ts"
-      ]
+      "reason": "Read beside the change: what it says about its own engine or topic still holds.",
+      "evidence": ["docs/filters.md"]
     },
     "skill:packages/core/skills/declare-indexes/SKILL.md": {
       "fingerprint": "cd5a3c68c722eaecf53dd62ef41beae87cf5a0b0a061eb68a1ca9960fa308470",
@@ -147,9 +141,9 @@
       "evidence": ["packages/core/src/utils/Scout.ts"]
     },
     "skill:packages/core/skills/scout-lifecycle/SKILL.md": {
-      "fingerprint": "7fbff29c57d809978e4ea4b4ec8d22f336333cc766822865662ffa5a0c8fc93c",
+      "fingerprint": "7f5cbb03a77729617877bad48853c475dced6a7a8aedaf3fe5615cc64d550099",
       "snapshot": {
-        "docs/adapters.md": "6bb72238a8dc1f6c17b27ebbcb8d7306c0e6cfe9f795132a93829a4556880169",
+        "docs/adapters.md": "6b64c3ac27f332ec829cc4586cd645a66e36915c6e62529476a8e6dc6ff056cc",
         "docs/internals/query-identity.md": "74442e3dd841bc5d7fdffc7a0bde8aa3e95d0bfbdbeba44c6c2183ff251dd90c",
         "docs/native-access.md": "6e41335b0bf8167e1e1766f16632a7590591350667fdfb810f0e3896ada8e7bd",
         "docs/security.md": "ae8f44e3e81e9425b62a23a276b8d7c330fed5f5c84d4bb76454f08c8a22760a",
@@ -158,13 +152,10 @@
         "packages/core/src/utils/Scout.ts": "afedcab135482c664709f1c3b1920e0ddf4655663891da6945c7ba013c320130",
         "packages/core/src/utils/internal/executeSearch.ts": "cb89be3baac34765b084870bd223b52a4a3ef82e76cfae15411eba2fa919445c"
       },
-      "head": "6d1182a51632cd93db7089dfeb10d9a2db460fd5",
+      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
       "outcome": "no-change",
-      "reason": "Read beside the change: no sentence of the skill describes what changed.",
-      "evidence": [
-        "packages/core/src/utils/Scout.ts",
-        "packages/core/src/utils/internal/executeSearch.ts"
-      ]
+      "reason": "Read beside the change: what it says about its own engine or topic still holds.",
+      "evidence": ["docs/adapters.md"]
     },
     "skill:packages/core/skills/test-searches/SKILL.md": {
       "fingerprint": "46df6bfcef045b7a36351642cef79ae72d568ed61edb940f388c66afa557f257",
@@ -231,14 +222,14 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "bdbabd4c77cfadf96e3a4d6aa50718f2b519fdba52d3972312e3492a193cc7e3",
+      "fingerprint": "9356dbca071fa49448c58638aba7a0d172aff027d4d196a898e130eb482a1527",
       "snapshot": {
         "_artifacts/domain_map.yaml": "ae2c027856a53a42bd1938d582902b4703b3a3376a71845b6aeafa6d95281510",
         "_artifacts/skill_spec.md": "8e2dc80f66259015ded14c63fa4891f62692c7cc7a09e1bffe5d1a5f6048e7e7",
         "_artifacts/skill_tree.yaml": "6130c84968a05074120d9c8b6dcd6b94f9bee1a674d2fb71d81fb65ea5b43ea4",
-        "docs/adapters.md": "6bb72238a8dc1f6c17b27ebbcb8d7306c0e6cfe9f795132a93829a4556880169",
+        "docs/adapters.md": "6b64c3ac27f332ec829cc4586cd645a66e36915c6e62529476a8e6dc6ff056cc",
         "docs/facets.md": "5fbbd79a23e6bde3036e74154f3a3f9508061697bfa85ffd0514f293ddcebd47",
-        "docs/filters.md": "993b327b170a92924ba8f0ced3830cb876d789e9134e44c68858c85421ac1679",
+        "docs/filters.md": "f2bd629880a8b06c813b7804ec45f6ebed64f411f06372a52eea88d28686f17c",
         "docs/getting-started.md": "3eff12aa437c84a6a76d864e0baa7171444a219fca0f058926d7efa66b952fab",
         "docs/highlights.md": "28243763ce5b26f17a7c031f9ee7f6c31acf6402dac115f86c1704a7e51fc731",
         "docs/indexes.md": "b19c098237e150b151eed872a9faeef16934e4297c04747a88f5d29a9798a132",
@@ -283,14 +274,14 @@
         "packages/adapters/orama/src/utils/getSearchParameters.ts": "9537c63b18c6214bc928b429ebc1980c87c5e750a4a08d6a30ec24221e895b35",
         "packages/adapters/orama/src/utils/getSortByFromSort.ts": "f80af341aff0b7bf6a34e9d36a3b6190c05c2c88d583cc18ca442a611382f933",
         "packages/adapters/orama/src/utils/getWhereFromFilter.ts": "17aaa56e65039c323989b21e7fd49fd5b8f0c355131819df32f3d3a6430a0f27",
-        "packages/adapters/typesense/skills/typesense-adapter/SKILL.md": "e318c0b3590afc93a14792504885a51b860517d2980936ed3c5934bb9ec497a6",
+        "packages/adapters/typesense/skills/typesense-adapter/SKILL.md": "87a84c43e726075bbe82134c1e4369ec8dc6ef1815b1adee4d2c08f14c6ad75e",
         "packages/adapters/typesense/src/types/TypesenseAdapterOptions.ts": "2512f8d698200587c5d955d2c234d48967540d451ca0e1dcc97daf6b91c591d6",
         "packages/adapters/typesense/src/types/TypesenseSearchOptions.ts": "b5f11fc71dcafb551834e47cf7f89755635eb4e098983d9cd38a019531022fa0",
-        "packages/adapters/typesense/src/typesense.ts": "663cc73888872da4e886bc2aeec670414852b5eb8a3d536fc5e089ff92493ae9",
+        "packages/adapters/typesense/src/typesense.ts": "4376e1e9905e972e33655e47e4282c56136fd7ef112e83419bf05712c9ec7d33",
         "packages/adapters/typesense/src/utils/constants/limits.ts": "e205ea5146b021f1cd0785fa267fcb378ba3de68788abcbc6102f18a657cf1e7",
         "packages/adapters/typesense/src/utils/constants/parameters.ts": "635a4b3e7ade5c941f6bbf486fe23e333fb7b35bf4dcda064446124715e57f07",
         "packages/adapters/typesense/src/utils/getFacetsFromResponse.ts": "8e097a760b849a7a67c7115c552e350d35bde7d46d09a6ebcd09dc6d3f0e9b99",
-        "packages/adapters/typesense/src/utils/getFilterByFromFilter.ts": "eab184477a211461c72df496c9cd4bd084909dc4dbe7fbd782536162e0a696ec",
+        "packages/adapters/typesense/src/utils/getFilterByFromFilter.ts": "3faffd3b6233c17b7935e0babf6694224a9fbdd9376195277c8debc1b9338cca",
         "packages/adapters/typesense/src/utils/getSearchParameters.ts": "0364510b40544766ea9bf095c22c7e57139b184cf20acfcf6b3c3ad283d852e6",
         "packages/adapters/typesense/src/utils/getTotalEntriesCountFromResponse.ts": "156c6cd884aaeb94f05a2804d2d002919919ab3922f76c6782900418e6b88ed1",
         "packages/core/skills/build-searches/SKILL.md": "85fc55a712058c3a88d3440896f7439038674d595f1f22bfc6cf45eb5d5dbb68",
@@ -328,13 +319,13 @@
         "packages/tanstack-query/src/infiniteQueryOptions.ts": "5f1d038498463ae5569a6a02d3348bdb63a49e6f23e36fd069d6bb0bfc5c2114",
         "packages/tanstack-query/src/queryOptions.ts": "18a5f696d7a7061b65d860db355d508587bc23471816cf5993b3ef1bbba83542"
       },
-      "head": "6d1182a51632cd93db7089dfeb10d9a2db460fd5",
+      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
       "outcome": "no-change",
-      "reason": "Read beside the change: no sentence of the skill describes what changed.",
+      "reason": "Read beside the change: what it says about its own engine or topic still holds.",
       "evidence": [
-        "docs/troubleshooting.md",
-        "docs/writing-an-adapter.md",
-        "packages/adapters/minisearch/src/minisearch.ts"
+        "docs/adapters.md",
+        "docs/filters.md",
+        "packages/adapters/typesense/skills/typesense-adapter/SKILL.md"
       ]
     },
     "source:docs/index.md": {
@@ -434,11 +425,11 @@
       ]
     },
     "source:packages/adapters/elasticsearch/README.md": {
-      "fingerprint": "7983e9260cdffa2e4a879cadb701c373a7e71ef5442612d3ae6c81605eb8f3b1",
+      "fingerprint": "7ff6923de63869c04ed82aa1b034d723fe8a5c829a07caa95cc6616b90bdf3d3",
       "snapshot": {
-        "packages/adapters/elasticsearch/README.md": "b80a37078f73ec526098c32526ed0d04c120ede1c11113acc02c30b840345de2"
+        "packages/adapters/elasticsearch/README.md": "8e73fb6997570a6ce42f70be8c08b13dd188433223b47c115da251af8faac018"
       },
-      "head": "bc26464457bab76a3fcb980b23764e73e7f0cd0a",
+      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
       "outcome": "no-change",
       "reason": "Read beside the change: what it says about its own engine or topic still holds.",
       "evidence": ["packages/adapters/elasticsearch/README.md"]
@@ -456,23 +447,21 @@
       ]
     },
     "source:packages/adapters/mongodb/README.md": {
-      "fingerprint": "8460bc573c44e534a51e7f9611c80117c54374af3b936a49bb5201914e44bc49",
+      "fingerprint": "cca40a09098bda83b8843e2a9c7d27275cdc1f71be8dcfbd3e21d92feb66f3d1",
       "snapshot": {
-        "packages/adapters/mongodb/README.md": "a01ff1112721d1e9b06135afa2d7131f043229d23183d705e23a90538c2e524a"
+        "packages/adapters/mongodb/README.md": "580862fad00568a098c45551a9040c886154be4a5093a935b67e648cc67b7cb9"
       },
-      "head": "36cf227c782aa69b4ec455813472b5e518dc97ea",
+      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
       "outcome": "no-change",
-      "reason": "Only versions of dependencies changed, and no skill names one of them.",
-      "evidence": [
-        "Changed: packages/adapters/mongodb/README.md at 36cf227c782aa69b4ec455813472b5e518dc97ea"
-      ]
+      "reason": "Read beside the change: what it says about its own engine or topic still holds.",
+      "evidence": ["packages/adapters/mongodb/README.md"]
     },
     "source:packages/adapters/opensearch/README.md": {
-      "fingerprint": "5ec9c47aacddb2b6f5c8d306c33cb488bd7c51fa981819e6225c0d81c9dbf725",
+      "fingerprint": "71506676f9d4ef100eff9dc7cbbe4a4a754d4e2b6344dcddb109abcf993a8123",
       "snapshot": {
-        "packages/adapters/opensearch/README.md": "e5c6b6e5098c1749766a1e6079794d833ec4152ffd3dd46fd071a059dd25616e"
+        "packages/adapters/opensearch/README.md": "3308c12a5d9684e910c305dbb6e4c9d6514bb5e257285c47e7343c043e93b4c1"
       },
-      "head": "bc26464457bab76a3fcb980b23764e73e7f0cd0a",
+      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
       "outcome": "no-change",
       "reason": "Read beside the change: what it says about its own engine or topic still holds.",
       "evidence": ["packages/adapters/opensearch/README.md"]
@@ -593,13 +582,13 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "cea9388d5897d4209e4a5317f16d8ce1faaab6d89efcc7de657e70dbbfcf3417",
+      "fingerprint": "d7c586bc87babc1f9778cd8fe1fc98e059d77f89c3c6e9973f3d35720f7ef181",
       "snapshot": {
-        "CHANGELOG.md": "ba01443a2d142b39ce9564930fe880e4d6c95e700c4201b507ed1f6a8262db36"
+        "CHANGELOG.md": "e896467663409c6f2e17392ee1a6aadf12a3b433ce3388ac449f75dbfbce968b"
       },
-      "head": "6d1182a51632cd93db7089dfeb10d9a2db460fd5",
+      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
       "outcome": "no-change",
-      "reason": "Read beside the change: no sentence of the skill describes what changed.",
+      "reason": "Read beside the change: what it says about its own engine or topic still holds.",
       "evidence": ["CHANGELOG.md"]
     },
     "source:README.md": {
@@ -615,33 +604,31 @@
       ]
     },
     "source:packages/adapters/meilisearch/README.md": {
-      "fingerprint": "892c7cbdbefcff3d75f6b7a8eb9b30ab8b79dc604edfa2bcb5b1d42e3cd76db7",
+      "fingerprint": "b6e82c5fc5624aaf6e4ee642a1a7f258b699d061a5db3b262ca619a971164fa3",
       "snapshot": {
-        "packages/adapters/meilisearch/README.md": "68222e4eccc21af5f530bae135d87ee993873c7f3c93502a74bd11d306afb3a8"
+        "packages/adapters/meilisearch/README.md": "5522e0021b972a95ce992f0c805f7b28ef9270d5f96b554b81e94ea46023707b"
       },
-      "head": "bc26464457bab76a3fcb980b23764e73e7f0cd0a",
+      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
       "outcome": "no-change",
       "reason": "Read beside the change: what it says about its own engine or topic still holds.",
       "evidence": ["packages/adapters/meilisearch/README.md"]
     },
     "source:packages/adapters/minisearch/README.md": {
-      "fingerprint": "55dce10c6fe67c523992aada58d3a90ed62e1d963a23b83931e61280b544fcde",
+      "fingerprint": "ce6713947cc5f089637c39dfaee6e5b6e8ca62ca6a1d7e8521bc493e4478da0c",
       "snapshot": {
-        "packages/adapters/minisearch/README.md": "cd5483797d173d1eec393d02e1d3cb00797dc510a7c15928b6193900f42505b7"
+        "packages/adapters/minisearch/README.md": "b40ec6f818b051f6fb4a96b7a1d0d2cad824975587cb534d85302e4d2173486e"
       },
-      "head": "a588992fc7cb4c123d4fcee2b14a774128276a8c",
+      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
       "outcome": "no-change",
-      "reason": "Install wording only: the packages install from the default dist-tag",
-      "evidence": [
-        "Changed: packages/adapters/minisearch/README.md at a588992fc7cb4c123d4fcee2b14a774128276a8c"
-      ]
+      "reason": "Read beside the change: what it says about its own engine or topic still holds.",
+      "evidence": ["packages/adapters/minisearch/README.md"]
     },
     "source:packages/adapters/typesense/README.md": {
-      "fingerprint": "e972f5f9caba33a7103db742ab1a8726b84a7d7aaae7afd3711a65eecea11224",
+      "fingerprint": "1181c4c25c098da93741b485bbb59adc9d77906f2a4e2c32ccde7699935d25bd",
       "snapshot": {
-        "packages/adapters/typesense/README.md": "1de85875c4c2f84047ff27505a1f1828282373b4f7784ac906d92b2032c0a3af"
+        "packages/adapters/typesense/README.md": "5532cbfc333761989e57ba146dfc9061982520d8a1743370f9e3e5cfdede031e"
       },
-      "head": "bc26464457bab76a3fcb980b23764e73e7f0cd0a",
+      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
       "outcome": "no-change",
       "reason": "Read beside the change: what it says about its own engine or topic still holds.",
       "evidence": ["packages/adapters/typesense/README.md"]
@@ -1065,13 +1052,13 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "6b05a68776aab9220087611c063e922145486779d6e066adba621393cfa6c4e8",
+      "fingerprint": "2c6eeec1a319dfb7e3e3237f3ccd10f8786904ccee9f186ca2ab238d5baad52c",
       "snapshot": {
-        "scripts/mutants.mjs": "806dbea813fa9e940490795252e15a84c5574ae0ede3752a4c119e5268ce9972"
+        "scripts/mutants.mjs": "48dd9410a4a469f635919593beb89b68b124c87f2826bfb939e8a1224e2b1899"
       },
-      "head": "6d1182a51632cd93db7089dfeb10d9a2db460fd5",
+      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
       "outcome": "no-change",
-      "reason": "Read beside the change: no sentence of the skill describes what changed.",
+      "reason": "Read beside the change: what it says about its own engine or topic still holds.",
       "evidence": ["scripts/mutants.mjs"]
     },
     "source:scripts/mutate.config.mjs": {
@@ -1179,11 +1166,11 @@
       "evidence": ["packages/adapters/elasticsearch/src/elasticsearch.ts"]
     },
     "source:packages/adapters/meilisearch/src/utils/getFilterFromFilter.test.ts": {
-      "fingerprint": "ae68366f33ad7788010a074bd74ea505e7601811b8d5e1cacac625458aa9fd6b",
+      "fingerprint": "97657e831a1cf343cff1e08ddf5e7be56daff8ca43b5e0a74ebe20b9aca261f1",
       "snapshot": {
-        "packages/adapters/meilisearch/src/utils/getFilterFromFilter.test.ts": "1b0b01fff291bb06698adfb45b519f22a781e53bcf929b50aa0949840921f765"
+        "packages/adapters/meilisearch/src/utils/getFilterFromFilter.test.ts": "ac242be0ba22b587b5afb33e17dba333292b32d7c8126190a643bc88be6a4fcd"
       },
-      "head": "bc26464457bab76a3fcb980b23764e73e7f0cd0a",
+      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
       "outcome": "no-change",
       "reason": "Read beside the change: what it says about its own engine or topic still holds.",
       "evidence": [
@@ -1191,11 +1178,11 @@
       ]
     },
     "source:packages/adapters/meilisearch/src/utils/getFilterFromFilter.ts": {
-      "fingerprint": "9c2936f3bcb961c2671dd0238be1da203cab6e7dd25a0495cc964d9f6c8539e4",
+      "fingerprint": "10b5c8fb693834d70fc4f704d29611e20e4e0729f06730db396954116153bf63",
       "snapshot": {
-        "packages/adapters/meilisearch/src/utils/getFilterFromFilter.ts": "aafdf3244a127f22f503738a6c4c13f01ce1f1f47aa5be3017a4b37bb26a4af6"
+        "packages/adapters/meilisearch/src/utils/getFilterFromFilter.ts": "13d2e0bde4df10404f6bf6d2e82eac66f567d07a45360fa256710174c2769be3"
       },
-      "head": "bc26464457bab76a3fcb980b23764e73e7f0cd0a",
+      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
       "outcome": "no-change",
       "reason": "Read beside the change: what it says about its own engine or topic still holds.",
       "evidence": [
@@ -1533,6 +1520,150 @@
       "evidence": [
         "packages/internal/elastic-dsl/src/utils/getHighlightsFromHit.ts"
       ]
+    },
+    "source:packages/adapters/meilisearch/src/cut.backend.test.ts": {
+      "fingerprint": "92494be8255f45976f0d2c4a2385639aef0dceb77e9e514e6b96757d4b949f7d",
+      "snapshot": {
+        "packages/adapters/meilisearch/src/cut.backend.test.ts": "c90371ca18e6f38365898d34e992abfa0e73c7c76a843ca2f1953382da40e600"
+      },
+      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
+      "outcome": "no-change",
+      "reason": "Read beside the change: what it says about its own engine or topic still holds.",
+      "evidence": ["packages/adapters/meilisearch/src/cut.backend.test.ts"]
+    },
+    "source:packages/adapters/meilisearch/src/utils/constants/limits.ts": {
+      "fingerprint": "82e8bff6c9b8cb284343bb85e066786a5c14d6f8a088f974794c0b898544b546",
+      "snapshot": {
+        "packages/adapters/meilisearch/src/utils/constants/limits.ts": "95115931fbf43223e13e7407ca9496d9e01f9ae601fe3af24ffb1a3aca46237d"
+      },
+      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
+      "outcome": "no-change",
+      "reason": "Read beside the change: what it says about its own engine or topic still holds.",
+      "evidence": [
+        "packages/adapters/meilisearch/src/utils/constants/limits.ts"
+      ]
+    },
+    "source:packages/adapters/meilisearch/src/utils/getComparedByteLength.test.ts": {
+      "fingerprint": "4dcc0b72111234b84a1736f95005aab64c288aea9b900b1d7faca81be5b5700e",
+      "snapshot": {
+        "packages/adapters/meilisearch/src/utils/getComparedByteLength.test.ts": "899e1d80286de4d0cc65c03f4ba6ce9c228e6b0c2d71144db13ec319526ec698"
+      },
+      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
+      "outcome": "no-change",
+      "reason": "Read beside the change: what it says about its own engine or topic still holds.",
+      "evidence": [
+        "packages/adapters/meilisearch/src/utils/getComparedByteLength.test.ts"
+      ]
+    },
+    "source:packages/adapters/meilisearch/src/utils/getComparedByteLength.ts": {
+      "fingerprint": "bc6a1294daf81ca370745de22268b2ce0da2e426fa57c4138cb30e53806d1bcc",
+      "snapshot": {
+        "packages/adapters/meilisearch/src/utils/getComparedByteLength.ts": "2889479d4cbdccb1dc02dfb8487acbc82a1d3ed0908b00ae5dffecd0cfca63b9"
+      },
+      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
+      "outcome": "no-change",
+      "reason": "Read beside the change: what it says about its own engine or topic still holds.",
+      "evidence": [
+        "packages/adapters/meilisearch/src/utils/getComparedByteLength.ts"
+      ]
+    },
+    "source:packages/adapters/mongodb/src/cut.backend.test.ts": {
+      "fingerprint": "62dc9d1d388150f422927c3894a16747ae65991e3843576be9218418d1f42767",
+      "snapshot": {
+        "packages/adapters/mongodb/src/cut.backend.test.ts": "575dd56118f96737ae716b67780a0ea99945a8ff02b664711e8676a421254d2f"
+      },
+      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
+      "outcome": "no-change",
+      "reason": "Read beside the change: what it says about its own engine or topic still holds.",
+      "evidence": ["packages/adapters/mongodb/src/cut.backend.test.ts"]
+    },
+    "source:packages/adapters/mongodb/src/utils/constants/limits.ts": {
+      "fingerprint": "3bd12bb527c8a7aacc22386eaf21695fa64287c71e17dee841307bad578a182e",
+      "snapshot": {
+        "packages/adapters/mongodb/src/utils/constants/limits.ts": "886c4dcaa89cfd10d91245d80bae96e43d6aa453f154d080ed18c4db84fb7e12"
+      },
+      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
+      "outcome": "no-change",
+      "reason": "Read beside the change: what it says about its own engine or topic still holds.",
+      "evidence": ["packages/adapters/mongodb/src/utils/constants/limits.ts"]
+    },
+    "source:packages/adapters/mongodb/src/utils/getOperatorFromFilter.test.ts": {
+      "fingerprint": "ccaecaa3cd48ca670313fce3d5d9c86f5a3c6e7d5a9dab9373c49e27e09d9276",
+      "snapshot": {
+        "packages/adapters/mongodb/src/utils/getOperatorFromFilter.test.ts": "8cb97045d2d3a484240ca08f47e8d2a5043752e394c06b819159b603fecfbae7"
+      },
+      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
+      "outcome": "no-change",
+      "reason": "Read beside the change: what it says about its own engine or topic still holds.",
+      "evidence": [
+        "packages/adapters/mongodb/src/utils/getOperatorFromFilter.test.ts"
+      ]
+    },
+    "source:packages/adapters/mongodb/src/utils/getOperatorFromFilter.ts": {
+      "fingerprint": "5cd72e3d62da158223f2b4f794dbea0bb1a2c0ae0ca206115d545abf4647b86d",
+      "snapshot": {
+        "packages/adapters/mongodb/src/utils/getOperatorFromFilter.ts": "4823c46938582745b18079b2db7c7cf905f172aea47c80f072217235591fe0ec"
+      },
+      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
+      "outcome": "no-change",
+      "reason": "Read beside the change: what it says about its own engine or topic still holds.",
+      "evidence": [
+        "packages/adapters/mongodb/src/utils/getOperatorFromFilter.ts"
+      ]
+    },
+    "source:packages/adapters/typesense/src/kept.backend.test.ts": {
+      "fingerprint": "e1ad0d2e6efde75d6e75e2a91e24858d734d6e8339f696fb1cb660a779a36a7a",
+      "snapshot": {
+        "packages/adapters/typesense/src/kept.backend.test.ts": "9fb8ffb30cf62f5b461d80168fc7c87f83a1bbd0667c8c7459dd927ba5d5e5f8"
+      },
+      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
+      "outcome": "no-change",
+      "reason": "Read beside the change: what it says about its own engine or topic still holds.",
+      "evidence": ["packages/adapters/typesense/src/kept.backend.test.ts"]
+    },
+    "source:packages/adapters/typesense/src/typesense.test.ts": {
+      "fingerprint": "b37ae5260f797147f552ad1ece2f392c7c501f03f2cdfe75e804e21acd6c1cb3",
+      "snapshot": {
+        "packages/adapters/typesense/src/typesense.test.ts": "59ec0753e05737f85604f6555ef5ae915e621655835953a914bd9ff4cb6bae7d"
+      },
+      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
+      "outcome": "no-change",
+      "reason": "Read beside the change: what it says about its own engine or topic still holds.",
+      "evidence": ["packages/adapters/typesense/src/typesense.test.ts"]
+    },
+    "source:packages/adapters/typesense/src/utils/assertValuesAreKept.ts": {
+      "fingerprint": "e24f6136f9d399988089fff1b303df6a9e8296a2cbc8e91f3b0942d16e5dcdf8",
+      "snapshot": {
+        "packages/adapters/typesense/src/utils/assertValuesAreKept.ts": "9c661af5c3334bf618ff184fbe4c6c34025b55fe012ecb5f00c386fa325d8b71"
+      },
+      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
+      "outcome": "no-change",
+      "reason": "Read beside the change: what it says about its own engine or topic still holds.",
+      "evidence": [
+        "packages/adapters/typesense/src/utils/assertValuesAreKept.ts"
+      ]
+    },
+    "source:packages/adapters/typesense/src/utils/getProbesFromFilter.ts": {
+      "fingerprint": "77cc16d19f06552af1811246d3e9b2bd1dbb90e2a3aa75ea0bad1ce25de3967f",
+      "snapshot": {
+        "packages/adapters/typesense/src/utils/getProbesFromFilter.ts": "85c9dbc61906bf40be5b113c0727e6c04466c94b04603455a0042d81979503ee"
+      },
+      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
+      "outcome": "no-change",
+      "reason": "Read beside the change: what it says about its own engine or topic still holds.",
+      "evidence": [
+        "packages/adapters/typesense/src/utils/getProbesFromFilter.ts"
+      ]
+    },
+    "source:packages/adapters/typesense/src/utils/getQuotedValue.ts": {
+      "fingerprint": "3faf808fccfd652a1893a29189ba448f9b69a5efcd8d2c3c1875ee3a9e9eb161",
+      "snapshot": {
+        "packages/adapters/typesense/src/utils/getQuotedValue.ts": "5db201764c0b80ebdb928936099fac18de04de6ab76c698a0dfeb228f2fdf700"
+      },
+      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
+      "outcome": "no-change",
+      "reason": "Read beside the change: what it says about its own engine or topic still holds.",
+      "evidence": ["packages/adapters/typesense/src/utils/getQuotedValue.ts"]
     }
   }
 }

@@ -1,5 +1,8 @@
 import { Scout } from "@priemskiyyy/scout";
-import type { AdapterSearchRequest } from "@priemskiyyy/scout";
+import type {
+  AdapterSearchRequest,
+  FilterExpression,
+} from "@priemskiyyy/scout";
 import { expect, test } from "vitest";
 
 import type { TypesenseSearchClient } from "src/types/TypesenseSearchClient";
@@ -202,4 +205,117 @@ test("a failing client reaches the caller as a provider error keeping its cause"
   );
 
   expect(error).toMatchObject({ code: "provider", cause });
+});
+
+const HIDDEN: FilterExpression = {
+  type: "and",
+  expressions: [
+    { type: "comparison", field: "inStock", operator: "eq", value: true },
+    {
+      type: "comparison",
+      field: "brand",
+      operator: "not-in",
+      value: ["---", "Nimbus", "中文"],
+    },
+  ],
+};
+
+const PROBE = "(brand:=[`---`,`中文`] || brand:!=[`---`,`中文`])";
+
+test("a value without a plain letter or digit is asked about, beside the search", async () => {
+  const { fake, adapter } = setup();
+  const { signal } = new AbortController();
+
+  await adapter.search(getRequest({ filter: HIDDEN }), { signal });
+
+  expect(fake.calls).toHaveLength(2);
+  expect(fake.calls[1]).toEqual({
+    q: "*",
+    query_by: "name,brand,tags",
+    per_page: 0,
+    filter_by: PROBE,
+  });
+  expect(fake.signals).toEqual([signal, signal]);
+});
+
+test("a value with a plain letter or digit costs no other request", async () => {
+  const { fake, adapter } = setup();
+
+  await adapter.search(
+    getRequest({
+      filter: {
+        type: "comparison",
+        field: "brand",
+        operator: "in",
+        value: ["Nimbus", "a---", "3 中文"],
+      },
+    }),
+    { signal: new AbortController().signal },
+  );
+
+  expect(fake.calls).toHaveLength(1);
+});
+
+// Alone, the server says so. Behind a scoped key it drops the comparison in
+// silence, and then finds nothing where the probe has to find everything.
+test.each<[string, TypesenseFakeOptions]>([
+  [
+    "with an error",
+    {
+      respond: (response, parameters) => {
+        if (parameters.filter_by === PROBE) {
+          throw new Error(
+            "Request failed with HTTP code 400 | Server said: Error with filter field `brand`: Filter value cannot be empty.",
+          );
+        }
+
+        return response;
+      },
+    },
+  ],
+  [
+    "in silence",
+    {
+      respond: (response, parameters) => {
+        if (parameters.filter_by === PROBE) {
+          return { ...response, found: 0 };
+        }
+
+        return response;
+      },
+    },
+  ],
+])("a value that Typesense drops %s is refused", async (_how, options) => {
+  const { adapter } = setup(options);
+
+  await expect(
+    adapter.search(getRequest({ filter: HIDDEN }), {
+      signal: new AbortController().signal,
+    }),
+  ).rejects.toMatchObject({
+    code: "unsupported-feature",
+    message: expect.stringContaining("brand"),
+  });
+});
+
+test("a collection that shows no document at all is searched, and not refused", async () => {
+  const { adapter } = setup({ documents: [] });
+
+  const response = await adapter.search(getRequest({ filter: HIDDEN }), {
+    signal: new AbortController().signal,
+  });
+
+  expect(response.hits).toEqual([]);
+});
+
+test("a server that is gone gets one request for the search and one for each field", async () => {
+  const { fake, products } = getScout({ fail: new Error("connect refused") });
+
+  await expect(
+    products
+      .search("shoe")
+      .where(() => HIDDEN)
+      .execute(),
+  ).rejects.toMatchObject({ code: "provider" });
+  expect(fake.calls).toHaveLength(2);
 });

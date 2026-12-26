@@ -140,7 +140,8 @@ const search = scout
 - `eq` becomes the exact `:=` in `filter_by`. It never uses the token matching `:`. Typesense still ignores letter case, accents and punctuation in it, so `C++` also finds `C` unless the collection lists the character in `symbols_to_index`.
 - String values are backtick quoted, nothing in a value can end its quotes, and groups are parenthesised.
 - A negation is pushed down to the fields, because Typesense negates a field and never a group. A negated range finds every document that the range does not, also one without the field.
-- An empty string cannot be filtered by, and is refused with `unsupported-feature`.
+- An empty string cannot be filtered by, and is refused with `unsupported-feature`. So is a value of which the collection keeps no character, such as `---`, unless `symbols_to_index` lists it. For a value without a plain letter or digit the adapter sends one more request with `per_page: 0` beside the search.
+- Of a word over 100 characters Typesense compares only the first 100. Do not filter by long tokens or addresses that begin alike.
 
 ### Tune with provider options
 

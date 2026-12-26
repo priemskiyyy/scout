@@ -43,8 +43,9 @@ the wrong way round is refused as you build it, because every engine answers it
 with nothing and no error.
 
 Two engines fold a string before they compare it, in every string filter, and
-no adapter can switch that off. Meilisearch ignores letter case and the spaces
-around a value, so `eq("Red")` also finds `red`. Typesense ignores letter case,
+no adapter can switch that off. Meilisearch ignores letter case, the spaces
+around a value and the form of a character, so `eq("Red")` also finds `red`, and
+`①` is `1`. Typesense ignores letter case,
 accents and punctuation, so `eq("C++")` also finds `C`, unless the collection
 keeps a character through `symbols_to_index`. Do not tell two ids apart on them
 by letter case or punctuation alone.

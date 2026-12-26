@@ -3,10 +3,12 @@ import { createHighlightMarkers } from "@priemskiyyy/scout/adapter";
 
 import type { TypesenseAdapterOptions } from "src/types/TypesenseAdapterOptions";
 import type { TypesenseSearchAdapter } from "src/types/TypesenseSearchAdapter";
+import { assertValuesAreKept } from "src/utils/assertValuesAreKept";
 import { MAX_PAGE_SIZE } from "src/utils/constants/limits";
 import { RESERVED_OPTIONS } from "src/utils/constants/parameters";
 import { getFacetsFromResponse } from "src/utils/getFacetsFromResponse";
 import { getHitsFromResponse } from "src/utils/getHitsFromResponse";
+import { getProbesFromFilter } from "src/utils/getProbesFromFilter";
 import { getSearchParameters } from "src/utils/getSearchParameters";
 import { getTotalEntriesCountFromResponse } from "src/utils/getTotalEntriesCountFromResponse";
 
@@ -58,15 +60,43 @@ export const typesense = ({
     // Made for this search, so no document can be written to contain them.
     const markers = createHighlightMarkers();
 
-    const response = await client
-      .collections(collection)
-      .documents()
-      .search(
-        getSearchParameters(request, profiles?.[request.profile], markers),
-        {
-          abortSignal: signal,
-        },
+    const documents = client.collections(collection).documents();
+    const options = { abortSignal: signal };
+
+    const parameters = getSearchParameters(
+      request,
+      profiles?.[request.profile],
+      markers,
+    );
+
+    const probes =
+      request.filter === null ? [] : getProbesFromFilter(request.filter);
+
+    const answering = documents.search(parameters, options);
+
+    // They run beside the search, so that nobody waits longer for it. When one
+    // refuses it, the answer is dropped, and so is its failure.
+    if (probes.length > 0) {
+      answering.catch(() => undefined);
+
+      await Promise.all(
+        probes.map((probe) =>
+          assertValuesAreKept(probe, (counted) =>
+            documents.search(
+              {
+                q: "*",
+                query_by: request.searchable.join(","),
+                per_page: 0,
+                ...counted,
+              },
+              options,
+            ),
+          ),
+        ),
       );
+    }
+
+    const response = await answering;
 
     // A preset can turn grouping on without the search asking for it.
     if (response.grouped_hits !== undefined) {

@@ -14,6 +14,42 @@ const OPENSEARCH = "packages/adapters/opensearch/src";
 // One mistake each. `find` has to fit exactly one place in `file`, and `describes` says what a user would see.
 export const mutants = [
   {
+    file: `${MONGODB}/utils/constants/limits.ts`,
+    find: "MAX_TOKEN_LENGTH = 8189",
+    replace: "MAX_TOKEN_LENGTH = 8192",
+    describes: "a string that MongoDB cuts compared with a whole one",
+  },
+  {
+    file: `${MEILISEARCH}/utils/constants/limits.ts`,
+    find: "MAX_COMPARED_BYTES = 464",
+    replace: "MAX_COMPARED_BYTES = 468",
+    describes: "a value that Meilisearch cannot tell from a longer one",
+  },
+  {
+    file: `${MEILISEARCH}/utils/getComparedByteLength.ts`,
+    find: '.normalize("NFKD")',
+    replace: "",
+    describes: "a value that Meilisearch cuts after it decomposed it",
+  },
+  {
+    file: `${TYPESENSE}/typesense.ts`,
+    find: "    if (probes.length > 0) {",
+    replace: "    if (probes.length > 1) {",
+    describes: "a value of punctuation switching a Typesense filter off",
+  },
+  {
+    file: `${TYPESENSE}/utils/assertValuesAreKept.ts`,
+    find: "  if (visible > 0) {",
+    replace: "  if (visible > 0 && false) {",
+    describes: "a scoped key hiding that a Typesense filter was dropped",
+  },
+  {
+    file: `${TYPESENSE}/utils/getProbesFromFilter.ts`,
+    find: "const KEPT = /[a-z0-9]/i;",
+    replace: "const KEPT = /[\\p{L}\\p{N}]/u;",
+    describes: "a letter that a Typesense locale drops switching a filter off",
+  },
+  {
     file: `${TYPESENSE}/utils/getFilterByFromFilter.ts`,
     find: "`[${min}..${max},${min}..${max}]`",
     replace: "`[${min}..${max}]`",
@@ -354,8 +390,8 @@ export const mutants = [
   },
   {
     file: `${TYPESENSE}/typesense.ts`,
-    find: "abortSignal: signal,",
-    replace: "abortSignal: null,",
+    find: "{ abortSignal: signal }",
+    replace: "{ abortSignal: null }",
     describes: "a Typesense search that cannot be cancelled on the wire",
   },
   {
@@ -371,13 +407,13 @@ export const mutants = [
     describes: "a Typesense highlight reported for a field nobody asked for",
   },
   {
-    file: `${TYPESENSE}/utils/getFilterByFromFilter.ts`,
+    file: `${TYPESENSE}/utils/getQuotedValue.ts`,
     find: 'value.replaceAll("`", "")',
     replace: "value",
     describes: "a backtick ending a Typesense filter value early",
   },
   {
-    file: `${TYPESENSE}/utils/getFilterByFromFilter.ts`,
+    file: `${TYPESENSE}/utils/getQuotedValue.ts`,
     find: 'if (inert.endsWith("\\\\")) {',
     replace: 'if (inert.startsWith("\\\\")) {',
     describes: "a value that ends in a backslash leaving its Typesense quotes",
@@ -395,7 +431,7 @@ export const mutants = [
     describes: "a negated Typesense range that finds what the range finds",
   },
   {
-    file: `${TYPESENSE}/utils/getFilterByFromFilter.ts`,
+    file: `${TYPESENSE}/utils/getQuotedValue.ts`,
     find: 'if (inert === "") {',
     replace: 'if (inert === " ") {',
     describes: "an empty string left out of a Typesense set in silence",
