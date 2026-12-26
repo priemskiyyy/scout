@@ -23,6 +23,22 @@ const getAbortedError = (index: string, reason: unknown) =>
     cause: reason,
   });
 
+// What nobody may see any more. Disposal wins, because it is the account that
+// changed, and an abort is only one search.
+const assertIsWanted = (
+  { closed, name }: IndexRuntime,
+  caller: AbortSignal,
+  cause?: unknown,
+) => {
+  if (closed.aborted) {
+    throw getDisposedError(name, cause);
+  }
+
+  if (caller.aborted) {
+    throw getAbortedError(name, caller.reason);
+  }
+};
+
 // An engine may ignore cancellation forever, so the caller's promise settles
 // on abort or disposal whatever the adapter does, and a late failure is still
 // observed by the race.
@@ -47,29 +63,21 @@ const callAdapter = async (
     );
   });
 
+  // An adapter that throws at once never gets to the race, which would observe
+  // the rejection.
+  cancelled.catch(() => undefined);
+
   try {
     const response = await Promise.race([
       adapter.search(request, { signal: controller.signal }),
       cancelled,
     ]);
 
-    if (closed.aborted) {
-      throw getDisposedError(name);
-    }
-
-    if (caller.aborted) {
-      throw getAbortedError(name, caller.reason);
-    }
+    assertIsWanted(runtime, caller);
 
     return response;
   } catch (error) {
-    if (closed.aborted) {
-      throw getDisposedError(name, error);
-    }
-
-    if (caller.aborted) {
-      throw getAbortedError(name, caller.reason);
-    }
+    assertIsWanted(runtime, caller, error);
 
     if (error instanceof ScoutError) {
       throw error;
@@ -95,15 +103,9 @@ export const executeSearch = async (
   state: SearchState,
   signal: AbortSignal | undefined,
 ) => {
-  if (runtime.closed.aborted) {
-    throw getDisposedError(runtime.name);
-  }
-
   const caller = signal ?? new AbortController().signal;
 
-  if (caller.aborted) {
-    throw getAbortedError(runtime.name, caller.reason);
-  }
+  assertIsWanted(runtime, caller);
 
   const { request, filter } = resolveSearch(runtime, state);
   // A monotonic clock keeps wall-clock corrections out of elapsed time.
@@ -115,10 +117,16 @@ export const executeSearch = async (
 
   const response = await callAdapter(runtime, request, caller);
 
-  return mapSearchResponse({
+  const result = mapSearchResponse({
     runtime,
     request,
     response,
     elapsed: performance.now() - startedAt,
   });
+
+  // The answer took microtasks to get here, and the index's own `id` and
+  // schema ran, so the search can have ended meanwhile.
+  assertIsWanted(runtime, caller);
+
+  return result;
 };

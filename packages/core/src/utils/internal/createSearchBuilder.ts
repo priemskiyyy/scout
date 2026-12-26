@@ -49,8 +49,9 @@ const getBuilder = (
       }),
     provider: (options) => next({ provider: snapshotValue(options) }),
     key: () => getSearchKey(runtime, state),
-    // Resolution failures reject like every other execute failure.
-    execute: async (context) => executeSearch(runtime, state, context?.signal),
+    // Async itself, so resolution failures reject like every other failure, and
+    // a result reaches the caller without a detour through a second promise.
+    execute: (context) => executeSearch(runtime, state, context?.signal),
   };
 };
 

@@ -1,10 +1,13 @@
 import { expect, onTestFinished, test, vi } from "vitest";
 
+import { createMockSearchAdapter } from "src/mock/createMockSearchAdapter";
 import { product } from "src/utils/internal/testSchema.fixture";
 import {
   createTestScout,
   getAnswer,
+  productIndex,
 } from "src/utils/internal/testScout.fixture";
+import { Scout } from "src/utils/Scout";
 import { ScoutError } from "src/utils/ScoutError";
 
 const getRejection = async (pending: Promise<unknown>) => {
@@ -294,4 +297,91 @@ test("on React Native, whose AbortSignal has no reason, searches answer, abort a
 
   held.scout.dispose();
   await expect(disposed).rejects.toMatchObject({ code: "disposed" });
+});
+
+// The answer passes a few microtasks on its way to the caller, and a sign-out
+// can fall into each of them. The last one is between a promise that has its
+// result and the callback that waits for it, which nobody can take back.
+test("disposal between the answer and the result lets no result out", async () => {
+  const late: number[] = [];
+
+  for (let microtasks = 0; microtasks < 12; microtasks += 1) {
+    const { scout, mock, products } = createTestScout({ hold: true });
+    let isDisposed = false;
+
+    const pending = products
+      .search("shoe")
+      .execute()
+      .then(
+        () => {
+          if (isDisposed) {
+            late.push(microtasks);
+          }
+        },
+        (error: unknown) => {
+          expect(error).toMatchObject({ code: "disposed" });
+        },
+      );
+
+    mock.requests[0]?.settle(getAnswer([product()])());
+
+    for (let passed = 0; passed < microtasks; passed += 1) {
+      await null;
+    }
+
+    scout.dispose();
+    isDisposed = true;
+    await pending;
+  }
+
+  expect(late.length).toBeLessThanOrEqual(1);
+});
+
+test("a search that ended meanwhile does not complain about its late answer", async () => {
+  const { scout, mock, products } = createTestScout({
+    hold: true,
+    ignoreSignal: true,
+  });
+
+  const pending = products.search("shoe").execute();
+
+  mock.requests[0]?.settle(getAnswer([{ broken: true }])());
+  scout.dispose();
+
+  await expect(pending).rejects.toMatchObject({ code: "disposed" });
+});
+
+test("an adapter that aborts its own search and throws leaves no rejection behind", async () => {
+  const unhandled = vi.fn();
+
+  process.on("unhandledRejection", unhandled);
+  onTestFinished(() => {
+    process.off("unhandledRejection", unhandled);
+  });
+
+  const controller = new AbortController();
+
+  const scout = new Scout({
+    indexes: { products: productIndex },
+    adapters: {
+      products: {
+        ...createMockSearchAdapter().adapter,
+        search: () => {
+          controller.abort();
+
+          throw new Error("The engine is gone.");
+        },
+      },
+    },
+  });
+
+  await expect(
+    scout
+      .index("products")
+      .search("shoe")
+      .execute({ signal: controller.signal }),
+  ).rejects.toMatchObject({ code: "aborted" });
+  await new Promise((resolve) => setTimeout(resolve, 0));
+
+  expect(unhandled).not.toHaveBeenCalled();
 });

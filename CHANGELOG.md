@@ -6,6 +6,7 @@
 
 - A provider option set to `undefined` is left out, as it is in the identity. It switched off the same option of a profile on Meilisearch, Algolia and MiniSearch, while both searches shared one cache entry.
 - An adapter that serves several indexes is disposed once.
+- A `Scout` that is disposed in the moment between an engine's answer and the caller's result refuses that result too.
 
 ## @priemskiyyy/scout-algolia
 
