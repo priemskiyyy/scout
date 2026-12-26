@@ -127,3 +127,43 @@ test("every value of a set is found beside one that ends in a backslash", async 
     }),
   ).toEqual(["1", "2"]);
 });
+
+// The list of the first document holds a score on both sides of 5, and the last
+// document has no scores at all.
+test.each<[string, FilterExpression, string[]]>([
+  [
+    "gt",
+    { type: "comparison", field: "scores", operator: "gt", value: 5 },
+    ["2", "3", "4"],
+  ],
+  [
+    "gte",
+    { type: "comparison", field: "scores", operator: "gte", value: 3 },
+    ["3", "4"],
+  ],
+  [
+    "lt",
+    { type: "comparison", field: "scores", operator: "lt", value: 2 },
+    ["2", "3", "4"],
+  ],
+  [
+    "lte",
+    { type: "comparison", field: "scores", operator: "lte", value: 2 },
+    ["3", "4"],
+  ],
+  [
+    "between",
+    {
+      type: "comparison",
+      field: "scores",
+      operator: "between",
+      value: [5, 20],
+    },
+    ["2", "3", "4"],
+  ],
+])(
+  "a negated %s finds every document that the range does not",
+  async (_operator, expression, ids) => {
+    expect(await findIds({ type: "not", expression })).toEqual(ids);
+  },
+);

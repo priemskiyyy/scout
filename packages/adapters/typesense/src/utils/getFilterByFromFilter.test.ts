@@ -101,11 +101,13 @@ test("a negation is pushed down to the fields, because Typesense cannot negate a
         type: "and",
         expressions: [
           getEquality("brand", "eq", "A"),
-          getRange("price", "gte", 100),
+          getEquality("brand", "neq", "B"),
+          getSet("tags", "in", ["C"]),
+          getSet("tags", "not-in", ["D"]),
         ],
       },
     }),
-  ).toBe("(brand:!=`A` || price:<100)");
+  ).toBe("(brand:!=`A` || brand:=`B` || tags:!=[`C`] || tags:=[`D`])");
 });
 
 test("a doubled negation is the expression itself again", () => {
@@ -120,13 +122,16 @@ test("a doubled negation is the expression itself again", () => {
   ).toBe("brand:=`A`");
 });
 
-test("a negated range becomes the two open ranges around it", () => {
-  expect(
-    getFilterByFromFilter({
-      type: "not",
-      expression: getBetween("price", 10, 20),
-    }),
-  ).toBe("(price:<10 || price:>20)");
+// `price:<=5` is no negation of `price:>5`: a list that holds 1 and 10 is in
+// both, and a document without a price in neither.
+test.each([
+  [getRange("price", "gt", 5), "price:!=[>5]"],
+  [getRange("price", "gte", 5), "price:!=[>=5]"],
+  [getRange("price", "lt", 5), "price:!=[<5]"],
+  [getRange("price", "lte", 5), "price:!=[<=5]"],
+  [getBetween("price", -5, 5), "price:!=[-5..5]"],
+])("a negated range excludes what the range finds", (expression, filterBy) => {
+  expect(getFilterByFromFilter({ type: "not", expression })).toBe(filterBy);
 });
 
 // A backtick would end the quoted value early, and Typesense drops it from every

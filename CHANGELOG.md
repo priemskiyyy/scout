@@ -5,6 +5,7 @@
 ### @priemskiyyy/scout-typesense
 
 - **Security.** A filter value that ends in a backslash no longer leaves its quotes. In a set, or beside another string filter, the value after it was read as filter syntax, so values chosen by a user could switch off the other filters of the search.
+- A negated range finds what the range does not. `not(price.gt(5))` on a list field also found a list with a price above 5, and never found a document without a price.
 
 ## @priemskiyyy/scout 0.1.1 - 2026-12-14
 

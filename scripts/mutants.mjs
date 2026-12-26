@@ -285,10 +285,15 @@ export const mutants = [
   },
   {
     file: `${TYPESENSE}/utils/getFilterByFromFilter.ts`,
-    find: 'return { type: "or", expressions: expression.expressions.map(getNegation) };',
-    replace:
-      'return { type: "and", expressions: expression.expressions.map(getNegation) };',
+    find: "members.join(NEGATED_JOINERS[expression.type])",
+    replace: "members.join(FILTER_JOINERS[expression.type])",
     describes: "a negated Typesense and pushed down without De Morgan",
+  },
+  {
+    file: `${TYPESENSE}/utils/getFilterByFromFilter.ts`,
+    find: "return `${field}${EQUALITY.excludes}[${range}]`;",
+    replace: "return `${field}:[${range}]`;",
+    describes: "a negated Typesense range that finds what the range finds",
   },
   {
     file: `${CORE}/utils/internal/resolveSearch.ts`,
