@@ -9,6 +9,13 @@ services:
     tmpfs: ["/data"]
     ports: ["8108:8108"]
 
+  # Old servers read some filters otherwise, and people still run them.
+  typesense-27:
+    image: typesense/typesense:27.1
+    command: ["--data-dir", "/data", "--api-key", "scout-backend-test"]
+    tmpfs: ["/data"]
+    ports: ["8127:8108"]
+
   meilisearch:
     image: getmeili/meilisearch:v1.54.0
     environment:

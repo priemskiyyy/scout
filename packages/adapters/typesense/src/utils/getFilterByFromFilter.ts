@@ -17,28 +17,58 @@ const getValue = (field: string, value: FilterValue): string => {
 
 type Sense = "finds" | "excludes";
 
-// `:=` is exact. `:` matches a token inside the value, so "red" would also
-// find "dark red" and look right while being wrong.
-const EQUALITY: Readonly<Record<Sense, string>> = {
-  finds: ":=",
-  excludes: ":!=",
-};
-
 const OPPOSITE: Readonly<Record<Sense, Sense>> = {
   finds: "excludes",
   excludes: "finds",
 };
 
-// One value is a set too. A field in Japanese divides `한국½` alone in another way
-// than in a set or in the document, and would not find it.
-const getSetTerm = (field: string, values: readonly FilterValue[]) =>
+const getSet = (field: string, values: readonly FilterValue[]) =>
   `[${values.map((value) => getValue(field, value)).join(",")}]`;
+
+// Up to version 28, Typesense takes a set or a range of numbers that excludes
+// every document for no filter, and finds them all. Twice, it does not.
+const getExclusionOfNumbers = (field: string, set: string) =>
+  `(${field}:!=${set} && ${field}:!=${set})`;
+
+const getExclusion = (
+  field: string,
+  values: readonly FilterValue[],
+): string => {
+  if (values.some((value) => typeof value === "string")) {
+    return `${field}:!=${getSet(field, values)}`;
+  }
+
+  // The same versions fail on both booleans too, also when written twice.
+  if (values.length === 1 || typeof values[0] === "boolean") {
+    const terms = values.map((value) => `${field}:!=${String(value)}`);
+
+    return terms.length === 1 ? terms.join("") : `(${terms.join(" && ")})`;
+  }
+
+  return getExclusionOfNumbers(field, getSet(field, values));
+};
+
+// `:=` is exact. `:` matches a token inside the value, so "red" would also
+// find "dark red" and look right while being wrong. One value is a set too: a
+// field in Japanese divides `한국½` alone in another way than in a set or in the
+// document, and would not find it.
+const getEqualityTerm = (
+  field: string,
+  values: readonly FilterValue[],
+  sense: Sense,
+): string => {
+  if (sense === "excludes") {
+    return getExclusion(field, values);
+  }
+
+  return `${field}:=${getSet(field, values)}`;
+};
 
 // The opposite range would be no negation. A list that holds 1 and 10 has a
 // value on both sides of 5, and a document without the field on neither.
 const getRangeTerm = (field: string, range: string, sense: Sense): string => {
   if (sense === "excludes") {
-    return `${field}${EQUALITY.excludes}[${range}]`;
+    return getExclusionOfNumbers(field, `[${range}]`);
   }
 
   return `${field}:${range}`;
@@ -48,19 +78,19 @@ const getComparison = (comparison: FilterComparison, sense: Sense): string => {
   const { field } = comparison;
 
   if (comparison.operator === "eq") {
-    return `${field}${EQUALITY[sense]}${getSetTerm(field, [comparison.value])}`;
+    return getEqualityTerm(field, [comparison.value], sense);
   }
 
   if (comparison.operator === "neq") {
-    return `${field}${EQUALITY[OPPOSITE[sense]]}${getSetTerm(field, [comparison.value])}`;
+    return getEqualityTerm(field, [comparison.value], OPPOSITE[sense]);
   }
 
   if (comparison.operator === "in") {
-    return `${field}${EQUALITY[sense]}${getSetTerm(field, comparison.value)}`;
+    return getEqualityTerm(field, comparison.value, sense);
   }
 
   if (comparison.operator === "not-in") {
-    return `${field}${EQUALITY[OPPOSITE[sense]]}${getSetTerm(field, comparison.value)}`;
+    return getEqualityTerm(field, comparison.value, OPPOSITE[sense]);
   }
 
   if (comparison.operator === "gt") {

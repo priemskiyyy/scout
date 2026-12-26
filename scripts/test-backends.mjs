@@ -26,6 +26,11 @@ const ENGINES = {
     env: { TYPESENSE_URL: "http://localhost:8108" },
     isReady: () => isAnswering("http://localhost:8108/health"),
   },
+  "typesense-27": {
+    project: "typesense",
+    env: { TYPESENSE_URL: "http://localhost:8127" },
+    isReady: () => isAnswering("http://localhost:8127/health"),
+  },
   meilisearch: {
     env: { MEILISEARCH_URL: "http://localhost:7700" },
     isReady: () => isAnswering("http://localhost:7700/health"),
@@ -75,13 +80,16 @@ const waitUntilReady = async (name, isReady) => {
 };
 
 // An engine is tested only when its adapter has a backend test to run.
-const hasBackendTest = (name) =>
-  existsSync(
+const hasBackendTest = (name) => {
+  const project = ENGINES[name].project ?? name;
+
+  return existsSync(
     new URL(
-      `../packages/adapters/${name}/src/${name}.backend.test.ts`,
+      `../packages/adapters/${project}/src/${project}.backend.test.ts`,
       import.meta.url,
     ),
   );
+};
 
 const getNames = (requested) => {
   if (requested.length > 0) {
@@ -115,7 +123,13 @@ for (const name of names) {
 
     const passed = run(
       "node_modules/.bin/vitest",
-      ["run", "--config", "vitest.backends.config.ts", "--project", name],
+      [
+        "run",
+        "--config",
+        "vitest.backends.config.ts",
+        "--project",
+        engine.project ?? name,
+      ],
       engine.env,
     );
 

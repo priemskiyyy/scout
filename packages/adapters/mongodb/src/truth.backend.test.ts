@@ -10,9 +10,12 @@ const client = new MongoClient(
     "mongodb://localhost:27017/?directConnection=true",
 );
 
-const collection = client.db("shop").collection<OracleDocument>("oracle");
+const getCollection = (name: string) =>
+  client.db("shop").collection<OracleDocument>(name);
 
-const isQueryable = async (): Promise<boolean> => {
+const isQueryable = async (
+  collection: ReturnType<typeof getCollection>,
+): Promise<boolean> => {
   const [description] = await collection.listSearchIndexes("default").toArray();
 
   return (
@@ -23,14 +26,16 @@ const isQueryable = async (): Promise<boolean> => {
 };
 
 afterAll(async () => {
-  await collection.drop();
   await client.close();
 });
 
 testAgainstTruth({
   name: "mongodb",
   facets: ["str", "strs"],
-  createAdapter: async (documents) => {
+  removeCollection: (name) => getCollection(name).drop(),
+  createAdapter: async (documents, name) => {
+    const collection = getCollection(name);
+
     await client.connect();
     await collection.insertMany([...documents]);
     await collection.createSearchIndex({
@@ -51,7 +56,7 @@ testAgainstTruth({
       },
     });
 
-    while (!(await isQueryable())) {
+    while (!(await isQueryable(collection))) {
       await setTimeout(1_000);
     }
 
