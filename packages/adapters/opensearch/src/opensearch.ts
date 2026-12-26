@@ -59,7 +59,11 @@ export const opensearch = ({
 
     // The client takes no signal, so the request is aborted through the
     // promise it returned.
-    const handleAbort = () => pending.abort();
+    // `abort` answers with that same promise, and Node ends the process when a
+    // listener hands it one that rejects, so nothing is returned.
+    const handleAbort = () => {
+      pending.abort();
+    };
 
     signal.addEventListener("abort", handleAbort, { once: true });
 

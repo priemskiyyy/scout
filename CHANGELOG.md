@@ -2,7 +2,11 @@
 
 ## Unreleased
 
-### @priemskiyyy/scout
+#### @priemskiyyy/scout-opensearch
+
+- Aborting a running search, or disposing its `Scout`, no longer ends the Node process with an uncaught `RequestAbortedError`. The caller got the right answer, and the process died after it.
+
+## @priemskiyyy/scout
 
 - **Security.** A filter operand of the wrong type is refused with `configuration`, as the documentation says. From JavaScript, or from a filter built by hand out of a URL, `notIn("")` dropped the filter, `in("Sony")` filtered by its letters, and a string for `gt`, `gte`, `lt`, `lte` or `between` was written into the engine's filter without quotes. `null`, a `Date`, a `bigint` and a `Set` are refused too. Correct TypeScript never passed one.
 

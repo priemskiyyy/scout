@@ -109,10 +109,13 @@ export const createOpenSearchFake = (
         });
       });
 
-      // The client rejects an aborted request with a RequestAbortedError.
+      // The client rejects an aborted request with a RequestAbortedError, and
+      // its `abort` answers with the promise of the request itself.
       const abort = () => {
         aborts.push(request);
         rejectSearch(new Error("Request aborted"));
+
+        return pending;
       };
 
       return Object.assign(pending, { abort });

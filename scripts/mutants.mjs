@@ -14,6 +14,12 @@ const OPENSEARCH = "packages/adapters/opensearch/src";
 // One mistake each. `find` has to fit exactly one place in `file`, and `describes` says what a user would see.
 export const mutants = [
   {
+    file: `${OPENSEARCH}/opensearch.ts`,
+    find: "      pending.abort();\n",
+    replace: "      return pending.abort();\n",
+    describes: "an aborted OpenSearch search ending the Node process",
+  },
+  {
     file: `${ELASTIC_DSL}/utils/getRetrievableFromWindow.ts`,
     find: "window - (window % size)",
     replace: "window",
@@ -1033,8 +1039,8 @@ export const mutants = [
   },
   {
     file: `${OPENSEARCH}/opensearch.ts`,
-    find: "const handleAbort = () => pending.abort();",
-    replace: "const handleAbort = () => undefined;",
+    find: "      pending.abort();\n",
+    replace: "",
     describes:
       "an abort that settles the caller and leaves the request running",
   },

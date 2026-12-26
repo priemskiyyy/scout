@@ -1,6 +1,7 @@
 import { Client } from "@opensearch-project/opensearch";
 import { testSearchAdapter } from "@priemskiyyy/scout/testing";
-import { afterAll, beforeAll } from "vitest";
+import { setTimeout } from "node:timers/promises";
+import { afterAll, beforeAll, expect, test, vi } from "vitest";
 
 import { opensearch } from "src/opensearch";
 import { createOpenSearchFake, productIndex } from "src/opensearch.fixture";
@@ -63,4 +64,45 @@ testSearchAdapter({
     equality: { field: "brand", value: "Nimbus" },
     range: { field: "price", min: 100, max: 200 },
   },
+});
+
+// The real client answers `abort` with a promise that rejects. When that
+// reaches the signal, Node reports it as an uncaught exception.
+test("an aborted search leaves nothing behind that ends the process", async () => {
+  const uncaught = vi.fn();
+  const listeners = process.listeners("uncaughtException");
+
+  process.removeAllListeners("uncaughtException");
+  process.on("uncaughtException", uncaught);
+
+  try {
+    const controller = new AbortController();
+
+    const pending = opensearch({ client, index: INDEX }).search(
+      {
+        index: "products",
+        query: "shoe",
+        searchable: ["name"],
+        profile: "default",
+        sort: null,
+        filter: null,
+        facets: [],
+        highlights: [],
+        page: { current: 1, size: 20 },
+        provider: null,
+      },
+      { signal: controller.signal },
+    );
+
+    controller.abort();
+    await expect(pending).rejects.toThrow();
+    await setTimeout(50);
+    expect(uncaught).not.toHaveBeenCalled();
+  } finally {
+    process.removeListener("uncaughtException", uncaught);
+
+    for (const listener of listeners) {
+      process.on("uncaughtException", listener);
+    }
+  }
 });
