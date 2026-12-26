@@ -14,6 +14,12 @@ const OPENSEARCH = "packages/adapters/opensearch/src";
 // One mistake each. `find` has to fit exactly one place in `file`, and `describes` says what a user would see.
 export const mutants = [
   {
+    file: `${ELASTIC_DSL}/utils/getRetrievableFromWindow.ts`,
+    find: "window - (window % size)",
+    replace: "window",
+    describes: "a next page offered that the window refuses",
+  },
+  {
     file: `${CORE}/utils/internal/assertOperandFitsOperator.ts`,
     find: 'return { what: "a number", isValid: isNumber };',
     replace: 'return { what: "a number", isValid: isFilterValue };',
@@ -967,7 +973,7 @@ export const mutants = [
   },
   {
     file: `${ELASTICSEARCH}/elasticsearch.ts`,
-    find: "      retrievable: maxResultWindow,\n",
+    find: "      retrievable: getRetrievableFromWindow(maxResultWindow, size),\n",
     replace: "",
     describes: "paging running past max_result_window",
   },
@@ -1021,7 +1027,7 @@ export const mutants = [
   },
   {
     file: `${OPENSEARCH}/opensearch.ts`,
-    find: "        retrievable: maxResultWindow,\n",
+    find: "        retrievable: getRetrievableFromWindow(maxResultWindow, size),\n",
     replace: "",
     describes: "paging running past max_result_window",
   },

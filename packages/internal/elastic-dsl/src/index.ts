@@ -2,6 +2,7 @@ export { DEFAULT_MAX_RESULT_WINDOW } from "src/utils/constants/limits";
 export { RESERVED_OPTIONS } from "src/utils/constants/parameters";
 export { getFacetsFromResponse } from "src/utils/getFacetsFromResponse";
 export { getHitsFromResponse } from "src/utils/getHitsFromResponse";
+export { getRetrievableFromWindow } from "src/utils/getRetrievableFromWindow";
 export { getSearchBody } from "src/utils/getSearchBody";
 export { getTotalEntriesCountFromResponse } from "src/utils/getTotalEntriesCountFromResponse";
 export type { ElasticBoolQuery } from "src/types/ElasticBoolQuery";

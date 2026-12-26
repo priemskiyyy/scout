@@ -16,6 +16,10 @@
 
 - Filtering by an empty string is refused with `unsupported-feature`. Meilisearch does not index one, so `eq` found nothing and `neq` found every document, those with an empty string too.
 
+### @priemskiyyy/scout-elasticsearch and @priemskiyyy/scout-opensearch
+
+- `page.next` never names a page that the adapter refuses. With pages of 30, page 333 offered page 334, which ends past the default window of 10,000, so an infinite list ended in an error.
+
 ## @priemskiyyy/scout 0.1.1 - 2026-12-14
 
 - Ships the `declare-indexes`, `build-searches`, `scout-lifecycle`, `write-adapter` and `test-searches` agent skills. `npx @tanstack/intent@latest install` adds guidance to load them to an agent config file.

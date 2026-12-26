@@ -316,3 +316,19 @@ test("a failing client reaches the caller as a provider error keeping its cause"
 
   expect(error).toMatchObject({ code: "provider", cause });
 });
+
+// Three documents match, and a window of 3 holds one whole page of 2. The page
+// after it ends at 4, which the adapter refuses, so it is never offered.
+test("the last page that fits the window offers no page that is refused", async () => {
+  const search = getScout({}, { maxResultWindow: 3 })
+    .products.search("shoe")
+    .page({ size: 2 });
+
+  const result = await search.execute();
+
+  expect(result.hits).toHaveLength(2);
+  expect(result.page.next).toBeNull();
+  await expect(search.page({ current: 2 }).execute()).rejects.toMatchObject({
+    code: "unsupported-feature",
+  });
+});
