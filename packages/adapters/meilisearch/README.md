@@ -71,8 +71,8 @@ they win over the profile's.
   `field NOT IN [a, b]`, `field min TO max`, and `AND`, `OR` and `NOT` with
   every member parenthesised. String values are
   double quoted with backslashes and quotes escaped, so a value cannot end its
-  clause and start another. Meilisearch ignores letter case and the spaces
-  around a value when it compares strings.
+  clause and start another. Meilisearch ignores letter case, the spaces
+  around a value and the form of a character (NFKD) when it compares strings.
 - **Sorts.** A sort's fields become the `sort` array, such as
   `["price:asc", "title:desc"]`, and relevance sends none. Each field has to be
   sortable in the index settings.
@@ -116,6 +116,8 @@ Each refusal rejects the search before anything is sent.
   with the code `unsupported-feature`.
 - A filter by an empty string, with the code `unsupported-feature`.
   Meilisearch does not index one, so `neq` would find what it should hide.
+- A filter by a string over 464 bytes, with the code `unsupported-feature`.
+  Meilisearch cuts it in the index, and `neq` would find what it should hide.
 - A filter field that is not a plain attribute name, with the code
   `configuration`. A filter's values need no check here: each operator's value
   is typed, and Scout refuses `NaN` and infinite numbers.

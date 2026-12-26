@@ -6,6 +6,8 @@ import type {
 } from "@priemskiyyy/scout";
 
 import { assertUnreachable } from "src/utils/assertUnreachable";
+import { MAX_COMPARED_BYTES } from "src/utils/constants/limits";
+import { getComparedByteLength } from "src/utils/getComparedByteLength";
 import { FIELD_PATTERN, RANGE_SYMBOLS } from "src/utils/constants/filters";
 
 // Meilisearch reads a double quoted string with backslash escapes. The
@@ -16,6 +18,18 @@ const getValue = (field: string, value: FilterValue): string => {
     throw new ScoutError({
       code: "unsupported-feature",
       message: `Meilisearch cannot filter ${field} by an empty string. Filter by a value that stands for one instead.`,
+    });
+  }
+
+  // It is cut in the index and not in the filter: eq would find nothing, and
+  // neq the document it should hide.
+  if (
+    typeof value === "string" &&
+    getComparedByteLength(value) > MAX_COMPARED_BYTES
+  ) {
+    throw new ScoutError({
+      code: "unsupported-feature",
+      message: `Meilisearch compares no more than ${MAX_COMPARED_BYTES} bytes of a string, and a value that ${field} is filtered by is longer.`,
     });
   }
 

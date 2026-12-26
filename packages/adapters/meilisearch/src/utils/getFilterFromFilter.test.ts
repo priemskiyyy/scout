@@ -134,3 +134,21 @@ test.each([
     );
   },
 );
+
+test.each(["x".repeat(464), ` ${"X".repeat(464)} `, "é".repeat(154)])(
+  "a value that Meilisearch keeps whole is sent",
+  (value) => {
+    expect(getFilterFromFilter(getEquality("brand", "neq", value))).toBe(
+      `brand != "${value}"`,
+    );
+  },
+);
+
+test.each(["x".repeat(465), "é".repeat(155), "İ".repeat(155)])(
+  "a value that Meilisearch cuts is refused",
+  (value) => {
+    expect(() =>
+      getFilterFromFilter(getSet("brand", "not-in", ["a", value])),
+    ).toThrowError(expect.objectContaining({ code: "unsupported-feature" }));
+  },
+);
