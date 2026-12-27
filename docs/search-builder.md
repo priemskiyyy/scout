@@ -54,7 +54,8 @@ const next = base.query("wireless headphones");
 ```
 
 An empty string browses: every document the filter allows, in the requested
-order. The text is sent as it is and never trimmed.
+order. The text is sent as it is and never trimmed, only a shift or an escape
+character (U+000E, U+000F or U+001B) is left out.
 
 ## `profile(name)`
 

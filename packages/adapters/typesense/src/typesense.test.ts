@@ -7,7 +7,10 @@ import type { TypesenseSearchClient } from "src/types/TypesenseSearchClient";
 import type { TypesenseSearchOptions } from "src/types/TypesenseSearchOptions";
 import { typesense } from "src/typesense";
 import { createTypesenseFake, productIndex } from "src/typesense.fixture";
-import type { TypesenseFakeOptions } from "src/typesense.fixture";
+import type {
+  TypesenseFakeOptions,
+  TypesenseFakeProduct,
+} from "src/typesense.fixture";
 import { expect, test } from "vitest";
 
 const setup = (options: TypesenseFakeOptions = {}) => {
@@ -358,4 +361,125 @@ test("a server that is gone gets one request for the search and one for each fie
       .execute(),
   ).rejects.toMatchObject({ code: "provider" });
   expect(fake.calls).toHaveLength(2);
+});
+
+// Typesense compares 100 bytes of a word. The fake answers every question with
+// all of its documents, so they are what a comparison by the long value found.
+const LONG = "a".repeat(98);
+
+const createFound = (...tags: string[][]): TypesenseFakeProduct[] =>
+  tags.map((values, position) => ({
+    id: String(position),
+    name: "Shoe",
+    brand: "Nimbus",
+    price: 1,
+    inStock: true,
+    tags: values,
+  }));
+
+const getTagged = (...values: string[]): FilterExpression => ({
+  type: "and",
+  expressions: [
+    { type: "comparison", field: "tags", operator: "not-in", value: values },
+    { type: "comparison", field: "brand", operator: "eq", value: "Nimbus" },
+  ],
+});
+
+test("a value with a long word is asked about, and searched when Typesense finds only the value itself", async () => {
+  const { fake, adapter } = setup({
+    documents: createFound(["red", `${LONG}-1 b`], [`${LONG}-1 b`]),
+  });
+
+  const { signal } = new AbortController();
+
+  await adapter.search(
+    getRequest({ filter: getTagged("red", `${LONG}-1 b`) }),
+    { signal },
+  );
+
+  expect(fake.calls).toHaveLength(2);
+  expect(fake.calls[1]).toEqual({
+    q: "*",
+    query_by: "name,brand,tags",
+    per_page: 250,
+    include_fields: "tags",
+    filter_by: `tags:=[\`${LONG}-1 b\`]`,
+  });
+  expect(fake.signals).toEqual([signal, signal]);
+});
+
+test.each<[string, TypesenseFakeOptions]>([
+  [
+    "another value that begins alike",
+    { documents: createFound([`${LONG}-1`], [`${LONG}-2`]) },
+  ],
+  [
+    "more documents than it shows",
+    {
+      documents: Array.from({ length: 251 }, () =>
+        createFound([`${LONG}-1`]),
+      ).flat(),
+    },
+  ],
+  [
+    "perhaps more, because it stopped early",
+    {
+      documents: createFound([`${LONG}-1`]),
+      respond: (response) => ({ ...response, search_cutoff: true }),
+    },
+  ],
+])(
+  "a long word by which Typesense finds %s is refused",
+  async (_what, options) => {
+    const { products } = getScout(options);
+
+    await expect(
+      products
+        .search("")
+        .where(() => getTagged(`${LONG}-1`))
+        .execute(),
+    ).rejects.toMatchObject({
+      code: "unsupported-feature",
+      message: expect.stringContaining("tags"),
+    });
+  },
+);
+
+// Typesense ignores the case of every value, a long one as well as a short one.
+test("a long value that only differs in its case is no other value", async () => {
+  const { products } = getScout({
+    documents: createFound([`${LONG}-A`], [`${LONG}-a`]),
+  });
+
+  const result = await products
+    .search("")
+    .where(() => getTagged(`${LONG}-a`))
+    .execute();
+
+  expect(result.hits).toHaveLength(2);
+});
+
+test.each([
+  `3 ${"ж".repeat(50)}`,
+  `3 ${"語".repeat(34)}`,
+  `3 ${"é".repeat(34)}`,
+])("a word counts in bytes: %s", async (value) => {
+  const { fake, adapter } = setup({ documents: createFound([value]) });
+
+  await adapter.search(getRequest({ filter: getTagged(value) }), {
+    signal: new AbortController().signal,
+  });
+
+  expect(fake.calls).toHaveLength(2);
+});
+
+test("a long value of short words costs no other request", async () => {
+  const { fake, adapter } = setup();
+
+  await adapter.search(
+    getRequest({ filter: getTagged("a lot of short words ".repeat(20), LONG) }),
+    { signal: new AbortController().signal },
+  );
+
+  expect(fake.calls).toHaveLength(1);
 });

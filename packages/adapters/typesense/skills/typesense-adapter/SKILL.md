@@ -141,7 +141,7 @@ const search = scout
 - String values are backtick quoted, nothing in a value can end its quotes, and groups are parenthesised.
 - A negation is pushed down to the fields, because Typesense negates a field and never a group. A negated range finds every document that the range does not, also one without the field.
 - An empty string cannot be filtered by, and is refused with `unsupported-feature`. So is a value of which the collection keeps no character, such as `---`, unless `symbols_to_index` lists it. For a value without a plain letter or digit the adapter sends one more request with `per_page: 0` beside the search, and a second, slower one when no document has the value.
-- Of a word over 100 characters Typesense compares only the first 100. Do not filter by long tokens or addresses that begin alike.
+- Of a word Typesense compares only 100 bytes, so two long tokens or addresses that begin alike are equal to it. For a value with a longer word the adapter reads that one field of up to 250 found documents beside the search, and refuses with `unsupported-feature` when another value is among them or when there are more. Filter by an id or a hash in a field of its own instead, and give a field in Japanese, Chinese or Thai its `locale`.
 
 ### Tune with provider options
 

@@ -166,6 +166,9 @@ knows the wire format:
   carries a quote or a backtick stays data instead of becoming syntax. The
   conformance suite sends a quote, a backslash and a colon to every adapter to
   hold it to that.
+- A shift or an escape character (U+000E, U+000F or U+001B), which a copy out of
+  a terminal can hold, stands for nothing in a text. The core refuses a string
+  with one with `"unsupported-feature"`, for every engine.
 
 What an operator the engine lacks becomes is a refusal with
 `"unsupported-feature"`, never a filter dropped or emulated over the page that

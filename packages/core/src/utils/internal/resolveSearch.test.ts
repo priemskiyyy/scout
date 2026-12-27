@@ -231,3 +231,94 @@ test.each([
     expect(mock.requests).toHaveLength(0);
   },
 );
+
+// They switch the alphabet of an old encoding, and arrive with a text that was
+// copied out of a terminal.
+test("a shift or an escape character never reaches an adapter in the query", async () => {
+  const { mock, products } = createTestScout();
+
+  await products.search("red\u001b shoe\u000e\u000f").execute();
+  await products.search("\u001b").execute();
+  await products.search("red\tshoe\n").execute();
+
+  expect(mock.requests.map(({ request }) => request.query)).toEqual([
+    "red shoe",
+    "",
+    "red\tshoe\n",
+  ]);
+});
+
+test.each<[string, FilterExpression]>([
+  [
+    "eq",
+    { type: "comparison", field: "brand", operator: "eq", value: "\u000eAcme" },
+  ],
+  [
+    "neq",
+    {
+      type: "comparison",
+      field: "brand",
+      operator: "neq",
+      value: "Ac\u001b$Bme",
+    },
+  ],
+  [
+    "in",
+    {
+      type: "comparison",
+      field: "brand",
+      operator: "in",
+      value: ["Acme", "\u000f"],
+    },
+  ],
+  [
+    "a negated group",
+    {
+      type: "not",
+      expression: {
+        type: "or",
+        expressions: [
+          { type: "comparison", field: "price", operator: "gt", value: 5 },
+          {
+            type: "comparison",
+            field: "brand",
+            operator: "not-in",
+            value: ["\u001b"],
+          },
+        ],
+      },
+    },
+  ],
+])(
+  "a shift or an escape character in %s is refused before anything is sent",
+  async (_name, filter) => {
+    const { mock, products } = createTestScout();
+
+    await expect(
+      products
+        .search("shoe")
+        .where(() => filter)
+        .execute(),
+    ).rejects.toMatchObject({
+      code: "unsupported-feature",
+      message: expect.stringContaining("brand"),
+    });
+    expect(mock.requests).toEqual([]);
+  },
+);
+
+test("a filter that will be refused still has a key, because a render asks for it", () => {
+  const { products } = createTestScout();
+
+  expect(
+    products
+      .search("shoe")
+      .where((fields) => fields.brand.eq("\u001bAcme"))
+      .key(),
+  ).not.toEqual(
+    products
+      .search("shoe")
+      .where((fields) => fields.brand.eq("Acme"))
+      .key(),
+  );
+});

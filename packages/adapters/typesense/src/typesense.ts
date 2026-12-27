@@ -2,11 +2,14 @@ import { ScoutError } from "@priemskiyyy/scout";
 import { createHighlightMarkers } from "@priemskiyyy/scout/adapter";
 import type { TypesenseAdapterOptions } from "src/types/TypesenseAdapterOptions";
 import type { TypesenseSearchAdapter } from "src/types/TypesenseSearchAdapter";
+import type { TypesenseSearchParameters } from "src/types/TypesenseSearchParameters";
+import { assertLongValuesAreExact } from "src/utils/assertLongValuesAreExact";
 import { assertValuesAreKept } from "src/utils/assertValuesAreKept";
 import { MAX_PAGE_SIZE } from "src/utils/constants/limits";
 import { RESERVED_OPTIONS } from "src/utils/constants/parameters";
 import { getFacetsFromResponse } from "src/utils/getFacetsFromResponse";
 import { getHitsFromResponse } from "src/utils/getHitsFromResponse";
+import { getLongValuesFromFilter } from "src/utils/getLongValuesFromFilter";
 import { getProbesFromFilter } from "src/utils/getProbesFromFilter";
 import { getSearchParameters } from "src/utils/getSearchParameters";
 import { getTotalEntriesCountFromResponse } from "src/utils/getTotalEntriesCountFromResponse";
@@ -71,30 +74,33 @@ export const typesense = ({
     const probes =
       request.filter === null ? [] : getProbesFromFilter(request.filter);
 
+    const longValues =
+      request.filter === null ? [] : getLongValuesFromFilter(request.filter);
+
     const answering = documents.search(parameters, options);
+
+    const ask = (question: TypesenseSearchParameters) =>
+      documents.search(
+        {
+          q: "*",
+          query_by: request.searchable.join(","),
+          per_page: 0,
+          ...question,
+        },
+        options,
+      );
 
     // They run beside the search, so that nobody waits longer for it. When one
     // refuses it, the answer is dropped, and so is its failure.
-    if (probes.length > 0) {
+    if (probes.length > 0 || longValues.length > 0) {
       answering.catch(() => {
         // Whoever awaits it below is told. A refused search never gets there.
       });
 
-      await Promise.all(
-        probes.map((probe) =>
-          assertValuesAreKept(probe, (counted) =>
-            documents.search(
-              {
-                q: "*",
-                query_by: request.searchable.join(","),
-                per_page: 0,
-                ...counted,
-              },
-              options,
-            ),
-          ),
-        ),
-      );
+      await Promise.all([
+        ...probes.map((probe) => assertValuesAreKept(probe, ask)),
+        ...longValues.map((values) => assertLongValuesAreExact(values, ask)),
+      ]);
     }
 
     const response = await answering;

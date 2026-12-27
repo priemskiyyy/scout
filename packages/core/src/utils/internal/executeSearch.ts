@@ -1,5 +1,6 @@
 import type { AdapterSearchRequest } from "src/types/AdapterSearchRequest";
 import type { AdapterSearchResponse } from "src/types/AdapterSearchResponse";
+import { assertFilterHoldsText } from "src/utils/internal/assertFilterHoldsText";
 import type { IndexRuntime } from "src/utils/internal/IndexRuntime";
 import {
   getEmptySearchResult,
@@ -133,6 +134,10 @@ export const executeSearch = async (
 
   if (filter === false) {
     return getEmptySearchResult(request, performance.now() - startedAt);
+  }
+
+  if (request.filter !== null) {
+    assertFilterHoldsText(request.filter);
   }
 
   const response = await callAdapter(runtime, request, caller);

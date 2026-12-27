@@ -3,9 +3,9 @@
   "baseline": "d4e4ba45418b5e9c29c07c2cb92642c48890f943",
   "items": {
     "skill:packages/adapters/fuse/skills/fuse-adapter/SKILL.md": {
-      "fingerprint": "e3b20232d3b59cef2b3025124a4c154e6424cec95eaaeecc533570c83b2f8b11",
+      "fingerprint": "7ec01d58d1f8d7ae6b2b4381f91b2401b81ad08192859bb0220b1bca0f8bda92",
       "snapshot": {
-        "docs/adapters.md": "8d58e8089618890074d1c2c513d87c0bb6dded17d89e05d0d3f18fbb1abf41a2",
+        "docs/adapters.md": "f2d87d6bcd32c44a4d0f89f13c8c0173f8c7c30518cb0a4c4aa1bdec80c34578",
         "packages/adapters/fuse/skills/fuse-adapter/SKILL.md": "814cfc07b86ca68fd7caa53d6b7d4a01c010191e1d48d57d3320d3ec11c9d0af",
         "packages/adapters/fuse/src/fuse.ts": "18eb7d418db6a089c853350d1153ed1c3e462352a1a2155ae94f90bcac866ef9",
         "packages/adapters/fuse/src/types/FuseAdapterOptions.ts": "29b1edc37069e528bc549f16a636ed40e6ac76c77c8bc8f9d924f13d75b7179b",
@@ -14,15 +14,15 @@
         "packages/adapters/fuse/src/utils/getQueryFromRequest.ts": "1f40d0a5dcf5079e6f1a15f31df8ae963d77fc049a778f6ef05e7c4d7b0db5e0",
         "packages/adapters/fuse/src/utils/getSortedHits.ts": "19ad33f00a35a7c72761ca31b191cfcad0dbd631a32962fe2f94b4b4d3c62cfb"
       },
-      "head": "c433c7e495c26a917ee4cd00fa613b981b3a5bb6",
+      "head": "811c77eafe55cc647d9ad6c757c75130baa96168",
       "outcome": "no-change",
-      "reason": "Read beside the change: exhaustive can be unknown, which the skills say already, and Elasticsearch and OpenSearch have no skill.",
+      "reason": "Read beside the change: it is about long words on Typesense and about shift and escape characters, which this skill does not touch.",
       "evidence": ["docs/adapters.md"]
     },
     "skill:packages/adapters/http/skills/http-adapter/SKILL.md": {
-      "fingerprint": "bc2f8cef4869bfb1ec50e2610608f6c7ce2128c5cb517974bf86d42f52b157ff",
+      "fingerprint": "98bc2acb97ea7798d220f9319b28fe617128cdcfe9fe8d8839568049cbba057a",
       "snapshot": {
-        "docs/adapters.md": "8d58e8089618890074d1c2c513d87c0bb6dded17d89e05d0d3f18fbb1abf41a2",
+        "docs/adapters.md": "f2d87d6bcd32c44a4d0f89f13c8c0173f8c7c30518cb0a4c4aa1bdec80c34578",
         "docs/security.md": "ae8f44e3e81e9425b62a23a276b8d7c330fed5f5c84d4bb76454f08c8a22760a",
         "packages/adapters/http/skills/http-adapter/SKILL.md": "ca4e06bdd0878b80df1834264fa18c5c996e455fa70c80c32598dbaa38f60588",
         "packages/adapters/http/src/http.ts": "979283d0e18d6d16606b7d9fce998aa2a5fa0a7b46e186eb1006b6364e8bc0ad",
@@ -32,15 +32,15 @@
         "packages/adapters/http/src/types/ScoutWireResponse.ts": "932999ac81b3ed1f761be883fce6726e23efd528aea523a24e12a4a1e374b284",
         "packages/adapters/http/src/utils/getFacetsFromResponse.ts": "13bf69f578a385a14d1fed0ceccc318c8f57597153a39b90d9e8b9b13075a440"
       },
-      "head": "c433c7e495c26a917ee4cd00fa613b981b3a5bb6",
+      "head": "811c77eafe55cc647d9ad6c757c75130baa96168",
       "outcome": "no-change",
-      "reason": "Read beside the change: exhaustive can be unknown, which the skills say already, and Elasticsearch and OpenSearch have no skill.",
+      "reason": "Read beside the change: it is about long words on Typesense and about shift and escape characters, which this skill does not touch.",
       "evidence": ["docs/adapters.md"]
     },
     "skill:packages/adapters/minisearch/skills/minisearch-adapter/SKILL.md": {
-      "fingerprint": "087974af2c968eaa47668521100b8a7f26e6cf8682ffa5d8eacf338baeab1ac7",
+      "fingerprint": "b5925567fb31ffab18f0881f99c8e1b8111f8b846525dad39afe79b0581b0bd7",
       "snapshot": {
-        "docs/adapters.md": "8d58e8089618890074d1c2c513d87c0bb6dded17d89e05d0d3f18fbb1abf41a2",
+        "docs/adapters.md": "f2d87d6bcd32c44a4d0f89f13c8c0173f8c7c30518cb0a4c4aa1bdec80c34578",
         "packages/adapters/minisearch/skills/minisearch-adapter/SKILL.md": "17c3d796c27c31960c76e1d22005a25d1797040e1b1498f89519bd083dc977b9",
         "packages/adapters/minisearch/src/minisearch.ts": "18c32d589707604ecad11dd1e2d960c9d9d19d5640fba9412226715c285df1bc",
         "packages/adapters/minisearch/src/types/MiniSearchOptions.ts": "a46394a0608a82b777186f4566bdee60a2137abde59364e4746a6b12833543e3",
@@ -50,15 +50,15 @@
         "packages/adapters/minisearch/src/utils/getResultsFromIndex.ts": "12fa2faf621d571840a0a30705955b5764a0b29c131f5f714c79312757ba3fae",
         "packages/adapters/minisearch/src/utils/getSearchOptions.ts": "3ce30a4cb6e7a302a0a8fbe6b7b8d6d80c84c5d3cbed8324ee63c4700a21d0a5"
       },
-      "head": "c433c7e495c26a917ee4cd00fa613b981b3a5bb6",
+      "head": "811c77eafe55cc647d9ad6c757c75130baa96168",
       "outcome": "no-change",
-      "reason": "Read beside the change: exhaustive can be unknown, which the skills say already, and Elasticsearch and OpenSearch have no skill.",
+      "reason": "Read beside the change: it is about long words on Typesense and about shift and escape characters, which this skill does not touch.",
       "evidence": ["docs/adapters.md"]
     },
     "skill:packages/adapters/orama/skills/orama-adapter/SKILL.md": {
-      "fingerprint": "c3ed07d08c7ede62388bef3f71f984af791a03c34f6591de8b714e543e341214",
+      "fingerprint": "8136c567a4363c3fdca211c13c0c9629d19bc8dbec1aab59787f5725e7cee1c3",
       "snapshot": {
-        "docs/adapters.md": "8d58e8089618890074d1c2c513d87c0bb6dded17d89e05d0d3f18fbb1abf41a2",
+        "docs/adapters.md": "f2d87d6bcd32c44a4d0f89f13c8c0173f8c7c30518cb0a4c4aa1bdec80c34578",
         "packages/adapters/orama/skills/orama-adapter/SKILL.md": "4ccd126b151bf430535420fce5c40ead66ea2c18809e1fed02281c14f39ac502",
         "packages/adapters/orama/src/orama.ts": "39b733ca45ffa1d7518790656e5c0a71c92d9709bab203bddc3b2d63be424c60",
         "packages/adapters/orama/src/types/OramaSearchAdapterOptions.ts": "6c8f46043d9a12f3e8614a4b65d91294eca9a9b86cc7eaee3a3a7d5a6cfdfd0e",
@@ -68,30 +68,30 @@
         "packages/adapters/orama/src/utils/getSortByFromSort.ts": "b0b737cfe428510bba4d0f45378c38797d3d00fee5627a470d31a306dd6a33b6",
         "packages/adapters/orama/src/utils/getWhereFromFilter.ts": "12e5a54c20d8d1907a4e425ee905f82698d880dd7d3f03521bb1d107929b994e"
       },
-      "head": "c433c7e495c26a917ee4cd00fa613b981b3a5bb6",
+      "head": "811c77eafe55cc647d9ad6c757c75130baa96168",
       "outcome": "no-change",
-      "reason": "Read beside the change: exhaustive can be unknown, which the skills say already, and Elasticsearch and OpenSearch have no skill.",
+      "reason": "Read beside the change: it is about long words on Typesense and about shift and escape characters, which this skill does not touch.",
       "evidence": ["docs/adapters.md"]
     },
     "skill:packages/adapters/typesense/skills/typesense-adapter/SKILL.md": {
-      "fingerprint": "4fef8698abc66af018042fd16cad63950e4a455c0b60ec5ba3e08f3702f54bf3",
+      "fingerprint": "8dd89295d8909fa6bceff5c2dbfdc603f52b85fc849de98a51a945e7a55c000c",
       "snapshot": {
-        "docs/adapters.md": "8d58e8089618890074d1c2c513d87c0bb6dded17d89e05d0d3f18fbb1abf41a2",
+        "docs/adapters.md": "f2d87d6bcd32c44a4d0f89f13c8c0173f8c7c30518cb0a4c4aa1bdec80c34578",
         "docs/security.md": "ae8f44e3e81e9425b62a23a276b8d7c330fed5f5c84d4bb76454f08c8a22760a",
-        "packages/adapters/typesense/skills/typesense-adapter/SKILL.md": "10909767cb2d85be33286d9479efec3a3da7d34aef510fbfd1095dfdb5357edb",
+        "packages/adapters/typesense/skills/typesense-adapter/SKILL.md": "93fb80fb8fe18553918d757f777bc1085f8b00816edff62cd52e7eb1e756dd64",
         "packages/adapters/typesense/src/types/TypesenseAdapterOptions.ts": "2512f8d698200587c5d955d2c234d48967540d451ca0e1dcc97daf6b91c591d6",
         "packages/adapters/typesense/src/types/TypesenseSearchOptions.ts": "b5f11fc71dcafb551834e47cf7f89755635eb4e098983d9cd38a019531022fa0",
-        "packages/adapters/typesense/src/typesense.ts": "28c3bc962704b0315e0f09da3b7786a6f9554a1d96979410d4a89a672062bac7",
-        "packages/adapters/typesense/src/utils/constants/limits.ts": "e205ea5146b021f1cd0785fa267fcb378ba3de68788abcbc6102f18a657cf1e7",
+        "packages/adapters/typesense/src/typesense.ts": "7d728437206f2f8a7cbce557f19fc42efdc33ac22c24311e0ca4cf48441765ed",
+        "packages/adapters/typesense/src/utils/constants/limits.ts": "3ac01893bfe8648b2582a2c2653d35685c93a7d8bd84cc91d5749acf71bcdd72",
         "packages/adapters/typesense/src/utils/constants/parameters.ts": "635a4b3e7ade5c941f6bbf486fe23e333fb7b35bf4dcda064446124715e57f07",
         "packages/adapters/typesense/src/utils/getFacetsFromResponse.ts": "9e4d23d056c6cb91f98655bef1b784b06a632a44e3a7bc639260ea5870e08cae",
         "packages/adapters/typesense/src/utils/getFilterByFromFilter.ts": "c2acb30b38ee9f7567221c952b001e8ce2d6b47534003dc5812ccfbfb487efeb",
         "packages/adapters/typesense/src/utils/getSearchParameters.ts": "3e46ef524cfa9d37d15dc9b157dfbcf785c54c48c32b3f617dedc2a2628ec08b",
         "packages/adapters/typesense/src/utils/getTotalEntriesCountFromResponse.ts": "0573b3998e9f9e3b835bfdc747d58849ec593da58fcf760e88e70b4eb74fba3e"
       },
-      "head": "c433c7e495c26a917ee4cd00fa613b981b3a5bb6",
+      "head": "811c77eafe55cc647d9ad6c757c75130baa96168",
       "outcome": "updated",
-      "reason": "The skill says when a facet list is complete, may be cut, or was cut.",
+      "reason": "The skill says how a value with a long word is checked, and when it is refused.",
       "evidence": [
         "docs/adapters.md",
         "packages/adapters/typesense/skills/typesense-adapter/SKILL.md",
@@ -99,28 +99,32 @@
       ]
     },
     "skill:packages/core/skills/build-searches/SKILL.md": {
-      "fingerprint": "bca48e36617203578696b06d129973ffed91c69c0a632f9abee3cab7d813506f",
+      "fingerprint": "ab39708349ede1363ea2d3c6937176e831bac55af56558875df69d128b2eae0a",
       "snapshot": {
         "docs/facets.md": "04b25c0250fa666df783f1b65beeea50c1f45e15ce585d0b988d39228d0c9176",
-        "docs/filters.md": "f2bd629880a8b06c813b7804ec45f6ebed64f411f06372a52eea88d28686f17c",
+        "docs/filters.md": "47dcdb34bf1fca274465930f3e19ec74d3a53f6b143284d2cf8e69bd14b4477b",
         "docs/highlights.md": "28243763ce5b26f17a7c031f9ee7f6c31acf6402dac115f86c1704a7e51fc731",
         "docs/pagination.md": "1fb5107aee4b6bfa2c0f8cdcc92456b3b19ddb06db6abb313ac7cc847b490164",
-        "docs/search-builder.md": "d40f05501b72fb59ebc554353be16f687ad56012bf9155f191898eb28be2f747",
+        "docs/search-builder.md": "f388f12e7a8071898ccf74cb760787af4497adb99a292796a5c197981c80f02b",
         "docs/troubleshooting.md": "11f1b20e8272f19a3925743a68e7bacfe26a562070832b8e4a1d4a6c61821e41",
-        "packages/core/skills/build-searches/SKILL.md": "85fc55a712058c3a88d3440896f7439038674d595f1f22bfc6cf45eb5d5dbb68",
+        "packages/core/skills/build-searches/SKILL.md": "aa24bdd2c8130d704d200b297bdc9285b6fefef9ba28adcce6c2d4c5ffc4288c",
         "packages/core/skills/build-searches/references/errors.md": "9e44b60cac76efbfc5364c86cf4a2e50bfca8c05500650afaea0f7be95d366e1",
         "packages/core/src/types/SearchBuilder.ts": "9899833dedd069e6cd8483853f156f091128cdd972e8dfb0f4711ae580e3a1b8",
         "packages/core/src/types/SearchResult.ts": "d0128145f8992f0d93d07d1035a7770304203733a27e50e91a582e392332f6c3",
         "packages/core/src/types/SearchTotal.ts": "7de535152ec01d524c1c9dbf6e41bee82385d049f1831ac65a41355772efacc3",
         "packages/core/src/utils/ScoutError.ts": "58b37c6c881cfa03ecd8bb00cc0f5ed7182aa66f5c2e1a265f733488c75169d2",
         "packages/core/src/utils/internal/createSearchBuilder.ts": "e74b961c757718ebeca40a0442bf2059f97cc805ab51b9a0704e4ae00e9b645d",
-        "packages/core/src/utils/internal/executeSearch.ts": "cb89be3baac34765b084870bd223b52a4a3ef82e76cfae15411eba2fa919445c",
+        "packages/core/src/utils/internal/executeSearch.ts": "3567244f2c307220d6eaa7a194ce047afd25f50616f4e1c29f289d4f1b71f343",
         "packages/core/src/utils/internal/getSearchPage.ts": "0e4ed767f03b8151b39764e45975ca8d9e692ab6506071a15733f29f0299d7dc"
       },
-      "head": "c433c7e495c26a917ee4cd00fa613b981b3a5bb6",
-      "outcome": "no-change",
-      "reason": "Read beside the change: exhaustive can be unknown, which the skills say already, and Elasticsearch and OpenSearch have no skill.",
-      "evidence": ["docs/facets.md"]
+      "head": "11c6b6bdbd7a5a55f715f4f192edea281279b873",
+      "outcome": "updated",
+      "reason": "The skill says what happens to a shift or an escape character.",
+      "evidence": [
+        "docs/filters.md",
+        "docs/search-builder.md",
+        "packages/core/skills/build-searches/SKILL.md"
+      ]
     },
     "skill:packages/core/skills/declare-indexes/SKILL.md": {
       "fingerprint": "13a4b280291002592f497e50a9a7a6459e5cbd79f1542a35e103e46a688f6801",
@@ -144,24 +148,24 @@
       ]
     },
     "skill:packages/core/skills/scout-lifecycle/SKILL.md": {
-      "fingerprint": "890402effe4e190a96cfad0166acfea4083b8edd3f69382c9c4b8098a047768e",
+      "fingerprint": "7aa2566448270f0ac4afd5a28372763fe52c79bff3e86512eef104f97182845c",
       "snapshot": {
-        "docs/adapters.md": "8d58e8089618890074d1c2c513d87c0bb6dded17d89e05d0d3f18fbb1abf41a2",
+        "docs/adapters.md": "f2d87d6bcd32c44a4d0f89f13c8c0173f8c7c30518cb0a4c4aa1bdec80c34578",
         "docs/internals/query-identity.md": "74442e3dd841bc5d7fdffc7a0bde8aa3e95d0bfbdbeba44c6c2183ff251dd90c",
         "docs/native-access.md": "6e41335b0bf8167e1e1766f16632a7590591350667fdfb810f0e3896ada8e7bd",
         "docs/security.md": "ae8f44e3e81e9425b62a23a276b8d7c330fed5f5c84d4bb76454f08c8a22760a",
         "packages/core/skills/scout-lifecycle/SKILL.md": "5b7c42acb4960f35507fc993b7193774ad0c7d2d1e5d002af3dc144462446af9",
         "packages/core/src/types/SearchAdapter.ts": "e0c5a723e0c23944fb5280fc7f953e68567c614fb7beec2c512d9a36ca7341b2",
         "packages/core/src/utils/Scout.ts": "42defe73211ba5d549be154e0751bbb56766e50889efed3c4c3a5b9cefcf952c",
-        "packages/core/src/utils/internal/executeSearch.ts": "cb89be3baac34765b084870bd223b52a4a3ef82e76cfae15411eba2fa919445c"
+        "packages/core/src/utils/internal/executeSearch.ts": "3567244f2c307220d6eaa7a194ce047afd25f50616f4e1c29f289d4f1b71f343"
       },
-      "head": "c433c7e495c26a917ee4cd00fa613b981b3a5bb6",
+      "head": "811c77eafe55cc647d9ad6c757c75130baa96168",
       "outcome": "no-change",
-      "reason": "Read beside the change: exhaustive can be unknown, which the skills say already, and Elasticsearch and OpenSearch have no skill.",
+      "reason": "Read beside the change: it is about long words on Typesense and about shift and escape characters, which this skill does not touch.",
       "evidence": ["docs/adapters.md"]
     },
     "skill:packages/core/skills/test-searches/SKILL.md": {
-      "fingerprint": "9b30759fd17b4fd2811c4de652e0479d69edb4f451e895a06f2d4bb8962ad3e8",
+      "fingerprint": "7be47ce776149dc566374a8951c0966444c1e95e2c915a60579df2f16708df77",
       "snapshot": {
         "docs/installation.md": "2ea5748e538660144dfd278c315dc39ac2ba60bcd3cb48be64225e5476b935d2",
         "docs/writing-an-adapter.md": "27580a04a92dddcfa30c1f047425a568d26b0cd5d2b22c133eec935e190791c7",
@@ -169,18 +173,15 @@
         "packages/core/src/mock/createMockSearchAdapter.ts": "426649f51bbd4cf067ff96d02b7f0e9299b327e28a6a314633f3873e0d9574e6",
         "packages/core/src/mock/types/MockSearchAdapterOptions.ts": "3c09ef72b34815283910d1bcf554fc915cd517e66f06bcfaace00d9a1e5a1730",
         "packages/core/src/mock/types/MockSearchRequest.ts": "1f577f7f4314feaf6167a7a0debd4be3af29e3ed40b5f8e5f269bd452a9c58c2",
-        "packages/core/src/utils/internal/executeSearch.ts": "cb89be3baac34765b084870bd223b52a4a3ef82e76cfae15411eba2fa919445c"
+        "packages/core/src/utils/internal/executeSearch.ts": "3567244f2c307220d6eaa7a194ce047afd25f50616f4e1c29f289d4f1b71f343"
       },
-      "head": "1ba144c912a90862dcdfdb1002fbc29cc04c47f1",
+      "head": "811c77eafe55cc647d9ad6c757c75130baa96168",
       "outcome": "no-change",
-      "reason": "Import order, the spelling of array types and three small rewrites. No package answers otherwise, so what the skills say still holds.",
-      "evidence": [
-        "packages/core/src/mock/types/MockSearchAdapterOptions.ts",
-        "packages/core/src/mock/types/MockSearchRequest.ts"
-      ]
+      "reason": "Read beside the change: it is about long words on Typesense and about shift and escape characters, which this skill does not touch.",
+      "evidence": ["packages/core/src/utils/internal/executeSearch.ts"]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "bc55901bb8316e8f1501b02beecbb6669af8abfbe0682a5126781620bd235a67",
+      "fingerprint": "c55ba130ac6f27c67e637b10a6a0d26c7bba969dee6472be704ecb4be4b14a2d",
       "snapshot": {
         "docs/highlights.md": "28243763ce5b26f17a7c031f9ee7f6c31acf6402dac115f86c1704a7e51fc731",
         "docs/writing-an-adapter.md": "27580a04a92dddcfa30c1f047425a568d26b0cd5d2b22c133eec935e190791c7",
@@ -191,14 +192,14 @@
         "packages/core/src/types/AdapterSearchResponse.ts": "e222facad8ef88a81b525c802cfebb6668775125f66cb31dd5f7eea9b17f3bf7",
         "packages/core/src/types/SearchAdapter.ts": "e0c5a723e0c23944fb5280fc7f953e68567c614fb7beec2c512d9a36ca7341b2",
         "packages/core/src/utils/createHighlightMarkers.ts": "9d0d666a252f34232db3fb6b2ecc8d6882269d8bb858f4bb16a17d711c09a71a",
-        "packages/core/src/utils/internal/executeSearch.ts": "cb89be3baac34765b084870bd223b52a4a3ef82e76cfae15411eba2fa919445c",
+        "packages/core/src/utils/internal/executeSearch.ts": "3567244f2c307220d6eaa7a194ce047afd25f50616f4e1c29f289d4f1b71f343",
         "packages/core/src/utils/matchesFilter.ts": "01e2ba9e91069dff6be0e16ab67ef487c18fb7254d7f71ef4392391586ac1ee5",
         "packages/core/src/utils/splitHighlight.ts": "05af3cbcdb95272f12fa69e3e7666be1e664ff9180ac9d8f2c9e214b2668ffae"
       },
-      "head": "1ba144c912a90862dcdfdb1002fbc29cc04c47f1",
+      "head": "811c77eafe55cc647d9ad6c757c75130baa96168",
       "outcome": "no-change",
-      "reason": "Import order, the spelling of array types and three small rewrites. No package answers otherwise, so what the skills say still holds.",
-      "evidence": ["packages/core/src/testing/testSearchAdapter.ts"]
+      "reason": "Read beside the change: it is about long words on Typesense and about shift and escape characters, which this skill does not touch.",
+      "evidence": ["packages/core/src/utils/internal/executeSearch.ts"]
     },
     "skill:packages/tanstack-query/skills/query-searches/SKILL.md": {
       "fingerprint": "fdc65891811cecc3536372dcbb81be71a528d08b979f073374a892189264124e",
@@ -221,14 +222,14 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "f626c36938254a85a1423b4e9d395f80023597e51b3a31f7d25aba5f5721a0a9",
+      "fingerprint": "345327f03fab9367585784a90b8aa0f6bc8b7e43d5da2eb63bd2ae0284268e84",
       "snapshot": {
         "_artifacts/domain_map.yaml": "ae2c027856a53a42bd1938d582902b4703b3a3376a71845b6aeafa6d95281510",
         "_artifacts/skill_spec.md": "8e2dc80f66259015ded14c63fa4891f62692c7cc7a09e1bffe5d1a5f6048e7e7",
         "_artifacts/skill_tree.yaml": "6130c84968a05074120d9c8b6dcd6b94f9bee1a674d2fb71d81fb65ea5b43ea4",
-        "docs/adapters.md": "8d58e8089618890074d1c2c513d87c0bb6dded17d89e05d0d3f18fbb1abf41a2",
+        "docs/adapters.md": "f2d87d6bcd32c44a4d0f89f13c8c0173f8c7c30518cb0a4c4aa1bdec80c34578",
         "docs/facets.md": "04b25c0250fa666df783f1b65beeea50c1f45e15ce585d0b988d39228d0c9176",
-        "docs/filters.md": "f2bd629880a8b06c813b7804ec45f6ebed64f411f06372a52eea88d28686f17c",
+        "docs/filters.md": "47dcdb34bf1fca274465930f3e19ec74d3a53f6b143284d2cf8e69bd14b4477b",
         "docs/getting-started.md": "3eff12aa437c84a6a76d864e0baa7171444a219fca0f058926d7efa66b952fab",
         "docs/highlights.md": "28243763ce5b26f17a7c031f9ee7f6c31acf6402dac115f86c1704a7e51fc731",
         "docs/indexes.md": "b19c098237e150b151eed872a9faeef16934e4297c04747a88f5d29a9798a132",
@@ -238,7 +239,7 @@
         "docs/pagination.md": "1fb5107aee4b6bfa2c0f8cdcc92456b3b19ddb06db6abb313ac7cc847b490164",
         "docs/profiles-and-sorts.md": "417e4ecb8d9933ec203caf54b8726bfb2f439502cf96ed0154126baeaa9ce454",
         "docs/recipes.md": "a873867d230fbc606cb244aeaf7a4e09b7ed275933ae0bb3f718cf3351e8bae6",
-        "docs/search-builder.md": "d40f05501b72fb59ebc554353be16f687ad56012bf9155f191898eb28be2f747",
+        "docs/search-builder.md": "f388f12e7a8071898ccf74cb760787af4497adb99a292796a5c197981c80f02b",
         "docs/security.md": "ae8f44e3e81e9425b62a23a276b8d7c330fed5f5c84d4bb76454f08c8a22760a",
         "docs/tanstack-query.md": "ba7adfb96c09c1714d146c87f000c3da0f3313a6b247cf44038a5f9b5d09e858",
         "docs/troubleshooting.md": "11f1b20e8272f19a3925743a68e7bacfe26a562070832b8e4a1d4a6c61821e41",
@@ -273,17 +274,17 @@
         "packages/adapters/orama/src/utils/getSearchParameters.ts": "3143b1a248d3884a1cf403c8631724cce71f8a320a29fbb3066cb2f61fcefa17",
         "packages/adapters/orama/src/utils/getSortByFromSort.ts": "b0b737cfe428510bba4d0f45378c38797d3d00fee5627a470d31a306dd6a33b6",
         "packages/adapters/orama/src/utils/getWhereFromFilter.ts": "12e5a54c20d8d1907a4e425ee905f82698d880dd7d3f03521bb1d107929b994e",
-        "packages/adapters/typesense/skills/typesense-adapter/SKILL.md": "10909767cb2d85be33286d9479efec3a3da7d34aef510fbfd1095dfdb5357edb",
+        "packages/adapters/typesense/skills/typesense-adapter/SKILL.md": "93fb80fb8fe18553918d757f777bc1085f8b00816edff62cd52e7eb1e756dd64",
         "packages/adapters/typesense/src/types/TypesenseAdapterOptions.ts": "2512f8d698200587c5d955d2c234d48967540d451ca0e1dcc97daf6b91c591d6",
         "packages/adapters/typesense/src/types/TypesenseSearchOptions.ts": "b5f11fc71dcafb551834e47cf7f89755635eb4e098983d9cd38a019531022fa0",
-        "packages/adapters/typesense/src/typesense.ts": "28c3bc962704b0315e0f09da3b7786a6f9554a1d96979410d4a89a672062bac7",
-        "packages/adapters/typesense/src/utils/constants/limits.ts": "e205ea5146b021f1cd0785fa267fcb378ba3de68788abcbc6102f18a657cf1e7",
+        "packages/adapters/typesense/src/typesense.ts": "7d728437206f2f8a7cbce557f19fc42efdc33ac22c24311e0ca4cf48441765ed",
+        "packages/adapters/typesense/src/utils/constants/limits.ts": "3ac01893bfe8648b2582a2c2653d35685c93a7d8bd84cc91d5749acf71bcdd72",
         "packages/adapters/typesense/src/utils/constants/parameters.ts": "635a4b3e7ade5c941f6bbf486fe23e333fb7b35bf4dcda064446124715e57f07",
         "packages/adapters/typesense/src/utils/getFacetsFromResponse.ts": "9e4d23d056c6cb91f98655bef1b784b06a632a44e3a7bc639260ea5870e08cae",
         "packages/adapters/typesense/src/utils/getFilterByFromFilter.ts": "c2acb30b38ee9f7567221c952b001e8ce2d6b47534003dc5812ccfbfb487efeb",
         "packages/adapters/typesense/src/utils/getSearchParameters.ts": "3e46ef524cfa9d37d15dc9b157dfbcf785c54c48c32b3f617dedc2a2628ec08b",
         "packages/adapters/typesense/src/utils/getTotalEntriesCountFromResponse.ts": "0573b3998e9f9e3b835bfdc747d58849ec593da58fcf760e88e70b4eb74fba3e",
-        "packages/core/skills/build-searches/SKILL.md": "85fc55a712058c3a88d3440896f7439038674d595f1f22bfc6cf45eb5d5dbb68",
+        "packages/core/skills/build-searches/SKILL.md": "aa24bdd2c8130d704d200b297bdc9285b6fefef9ba28adcce6c2d4c5ffc4288c",
         "packages/core/skills/build-searches/references/errors.md": "9e44b60cac76efbfc5364c86cf4a2e50bfca8c05500650afaea0f7be95d366e1",
         "packages/core/skills/declare-indexes/SKILL.md": "fa3914f933b95b1201a33b6810c3f71d69838f9fb2bcfbc41b431ba29d91de5f",
         "packages/core/skills/scout-lifecycle/SKILL.md": "5b7c42acb4960f35507fc993b7193774ad0c7d2d1e5d002af3dc144462446af9",
@@ -307,7 +308,7 @@
         "packages/core/src/utils/createHighlightMarkers.ts": "9d0d666a252f34232db3fb6b2ecc8d6882269d8bb858f4bb16a17d711c09a71a",
         "packages/core/src/utils/defineIndex.ts": "b65ad50f9549e408e9c760466d9e247b9ee79ea13488eb512a648dd93d0e55d4",
         "packages/core/src/utils/internal/createSearchBuilder.ts": "e74b961c757718ebeca40a0442bf2059f97cc805ab51b9a0704e4ae00e9b645d",
-        "packages/core/src/utils/internal/executeSearch.ts": "cb89be3baac34765b084870bd223b52a4a3ef82e76cfae15411eba2fa919445c",
+        "packages/core/src/utils/internal/executeSearch.ts": "3567244f2c307220d6eaa7a194ce047afd25f50616f4e1c29f289d4f1b71f343",
         "packages/core/src/utils/internal/getSearchPage.ts": "0e4ed767f03b8151b39764e45975ca8d9e692ab6506071a15733f29f0299d7dc",
         "packages/core/src/utils/internal/validateDocument.ts": "dfd4995e2729a4baec6d8c7b22da66219ad75e2da7c35ba1df8019c41b24c67e",
         "packages/core/src/utils/matchesFilter.ts": "01e2ba9e91069dff6be0e16ab67ef487c18fb7254d7f71ef4392391586ac1ee5",
@@ -318,12 +319,11 @@
         "packages/tanstack-query/src/infiniteQueryOptions.ts": "5f1d038498463ae5569a6a02d3348bdb63a49e6f23e36fd069d6bb0bfc5c2114",
         "packages/tanstack-query/src/queryOptions.ts": "18a5f696d7a7061b65d860db355d508587bc23471816cf5993b3ef1bbba83542"
       },
-      "head": "c433c7e495c26a917ee4cd00fa613b981b3a5bb6",
+      "head": "11c6b6bdbd7a5a55f715f4f192edea281279b873",
       "outcome": "no-change",
-      "reason": "Read beside the change: exhaustive can be unknown, which the skills say already, and Elasticsearch and OpenSearch have no skill.",
+      "reason": "Covered by the two skills that were updated.",
       "evidence": [
-        "docs/adapters.md",
-        "docs/facets.md",
+        "packages/core/skills/build-searches/SKILL.md",
         "packages/adapters/typesense/skills/typesense-adapter/SKILL.md"
       ]
     },
@@ -581,14 +581,17 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "736f8ca38561b7f234880898166c4a27cbcc2ef5387b82868ca03df70c97440c",
+      "fingerprint": "bde0d55bf2dae365f276d7a99bf00c2f31023e17c5f78f2091fee13d611dac7d",
       "snapshot": {
-        "CHANGELOG.md": "b8b083c3cb3c69597f33a26be31bac5630a5af32872b7084692f864b7640c0ea"
+        "CHANGELOG.md": "bdc84d4e3dfa160cd904b12f5b624c8a265e18d03b6974920eab6f4b9945be74"
       },
-      "head": "c433c7e495c26a917ee4cd00fa613b981b3a5bb6",
+      "head": "811c77eafe55cc647d9ad6c757c75130baa96168",
       "outcome": "no-change",
-      "reason": "Read beside the change: exhaustive can be unknown, which the skills say already, and Elasticsearch and OpenSearch have no skill.",
-      "evidence": ["CHANGELOG.md"]
+      "reason": "Covered by the two skills that were updated.",
+      "evidence": [
+        "packages/core/skills/build-searches/SKILL.md",
+        "packages/adapters/typesense/skills/typesense-adapter/SKILL.md"
+      ]
     },
     "source:README.md": {
       "fingerprint": "d8dc920cf27089b97b14007db3e4f793b77b83d43b0b7a2125eb7d08dcc09fd8",
@@ -1043,14 +1046,17 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "c6054c598c5ace34a0aa720641ecdbc4d76ce2525ce6a082b592960afd9afac9",
+      "fingerprint": "3692e0243c544d88a0841b008bc1edea20062b32294c3ede80b2f60f6f542a21",
       "snapshot": {
-        "scripts/mutants.mjs": "ec473efdf757e69063ba22e49a85e743972ad94473e596e8d6b6a685521020bf"
+        "scripts/mutants.mjs": "1e6f835c6bc4a10341dcbb8c8da9bdaf7d28f934c3a4ab58b3003eca0d2737f3"
       },
-      "head": "c433c7e495c26a917ee4cd00fa613b981b3a5bb6",
+      "head": "811c77eafe55cc647d9ad6c757c75130baa96168",
       "outcome": "no-change",
-      "reason": "Read beside the change: exhaustive can be unknown, which the skills say already, and Elasticsearch and OpenSearch have no skill.",
-      "evidence": ["scripts/mutants.mjs"]
+      "reason": "Covered by the two skills that were updated.",
+      "evidence": [
+        "packages/core/skills/build-searches/SKILL.md",
+        "packages/adapters/typesense/skills/typesense-adapter/SKILL.md"
+      ]
     },
     "source:scripts/mutate.config.mjs": {
       "fingerprint": "a98bea4aabdb81ac3af9a0de23473792c879f3c070e75a6c189cc5e121b82683",
@@ -1243,14 +1249,17 @@
       "evidence": ["packages/core/src/utils/internal/normalizeFilter.ts"]
     },
     "source:packages/core/src/utils/internal/resolveSearch.test.ts": {
-      "fingerprint": "6a7833edfab5fa8d0e09bacf94cebfcf1d522e0599eff9977236703105b052eb",
+      "fingerprint": "41b6c7c4c0eb6f7af5cc7b1bea7ef99d972ea6615656c903a09c53c8c598b4bd",
       "snapshot": {
-        "packages/core/src/utils/internal/resolveSearch.test.ts": "5cc8db4df2b42d29414609734eaee94029be8914d78cef713efd17f140f50c74"
+        "packages/core/src/utils/internal/resolveSearch.test.ts": "ccbfb2ca4983cb465da6a35d77770105e53e99c9fc7426083f44bbc9226658ce"
       },
-      "head": "1ba144c912a90862dcdfdb1002fbc29cc04c47f1",
+      "head": "811c77eafe55cc647d9ad6c757c75130baa96168",
       "outcome": "no-change",
-      "reason": "Import order, the spelling of array types and three small rewrites. No package answers otherwise, so what the skills say still holds.",
-      "evidence": ["packages/core/src/utils/internal/resolveSearch.test.ts"]
+      "reason": "Covered by the two skills that were updated.",
+      "evidence": [
+        "packages/core/skills/build-searches/SKILL.md",
+        "packages/adapters/typesense/skills/typesense-adapter/SKILL.md"
+      ]
     },
     "source:packages/core/src/utils/internal/snapshotFilter.ts": {
       "fingerprint": "ee919b49f41702c22bd9e236b1448deec776d30e58520acc856ac1b30190b5af",
@@ -1601,24 +1610,30 @@
       ]
     },
     "source:packages/adapters/typesense/src/kept.backend.test.ts": {
-      "fingerprint": "6067bac47871f8c3e134d4269f8dfaaf965b736fe7d13b28900197eb4568137e",
+      "fingerprint": "effe5bfeff42bdfd7a8b317b2d88d29dfb68914640022f0e9906886660f61486",
       "snapshot": {
-        "packages/adapters/typesense/src/kept.backend.test.ts": "3d889aa165f5134578842fa85bdfe516f49c896c9a30757306e16deabf032068"
+        "packages/adapters/typesense/src/kept.backend.test.ts": "85ac25d742710b0c622a6cb609896995ccd4be5420c3fc4e92cbd4ca3f7823e5"
       },
-      "head": "1ba144c912a90862dcdfdb1002fbc29cc04c47f1",
+      "head": "811c77eafe55cc647d9ad6c757c75130baa96168",
       "outcome": "no-change",
-      "reason": "Import order, the spelling of array types and three small rewrites. No package answers otherwise, so what the skills say still holds.",
-      "evidence": ["packages/adapters/typesense/src/kept.backend.test.ts"]
+      "reason": "Covered by the two skills that were updated.",
+      "evidence": [
+        "packages/core/skills/build-searches/SKILL.md",
+        "packages/adapters/typesense/skills/typesense-adapter/SKILL.md"
+      ]
     },
     "source:packages/adapters/typesense/src/typesense.test.ts": {
-      "fingerprint": "452faf98fc650a8c3397fd5264f6090fd5dd0a7453537ee43e693eebf88e1115",
+      "fingerprint": "b1c91413db90349c62d2629efd9357565ccc9d6cca537e7cf4a6496a1b04a37e",
       "snapshot": {
-        "packages/adapters/typesense/src/typesense.test.ts": "d8903de4471434cf58ffd672f53d728904c9bbc090625cbcc9a87239eb625795"
+        "packages/adapters/typesense/src/typesense.test.ts": "08b55615c331e01f25170cffbc31ed5a053e569a94d9f5feaf73b97729a29861"
       },
-      "head": "1ba144c912a90862dcdfdb1002fbc29cc04c47f1",
+      "head": "811c77eafe55cc647d9ad6c757c75130baa96168",
       "outcome": "no-change",
-      "reason": "Import order, the spelling of array types and three small rewrites. No package answers otherwise, so what the skills say still holds.",
-      "evidence": ["packages/adapters/typesense/src/typesense.test.ts"]
+      "reason": "Covered by the two skills that were updated.",
+      "evidence": [
+        "packages/core/skills/build-searches/SKILL.md",
+        "packages/adapters/typesense/skills/typesense-adapter/SKILL.md"
+      ]
     },
     "source:packages/adapters/typesense/src/utils/assertValuesAreKept.ts": {
       "fingerprint": "873006e79c3dd7227f0755752d19dad8dd4f48eccf0518df54842f265434097b",
@@ -1633,15 +1648,16 @@
       ]
     },
     "source:packages/adapters/typesense/src/utils/getProbesFromFilter.ts": {
-      "fingerprint": "41891349ccfe9b05bb44694e6c72a97e5dc98f48f39a28c70df1a12b58c17fb5",
+      "fingerprint": "42e396b5a189b18e10097724559e15103d3d4d7a6673826eeef0ee35dfd7fdfe",
       "snapshot": {
-        "packages/adapters/typesense/src/utils/getProbesFromFilter.ts": "3f5dd7097378059426d93e42c8c8c3bda6260a46a9420ba908b391c3347dc5a9"
+        "packages/adapters/typesense/src/utils/getProbesFromFilter.ts": "9ead0abad4ae23d4e7c857e76a415b4d03931029b3fd634bcbba2375b49dcf1d"
       },
-      "head": "1ba144c912a90862dcdfdb1002fbc29cc04c47f1",
+      "head": "811c77eafe55cc647d9ad6c757c75130baa96168",
       "outcome": "no-change",
-      "reason": "Import order, the spelling of array types and three small rewrites. No package answers otherwise, so what the skills say still holds.",
+      "reason": "Covered by the two skills that were updated.",
       "evidence": [
-        "packages/adapters/typesense/src/utils/getProbesFromFilter.ts"
+        "packages/core/skills/build-searches/SKILL.md",
+        "packages/adapters/typesense/skills/typesense-adapter/SKILL.md"
       ]
     },
     "source:packages/adapters/typesense/src/utils/getQuotedValue.ts": {
@@ -5646,6 +5662,136 @@
       "reason": "Read beside the change: exhaustive can be unknown, which the skills say already, and Elasticsearch and OpenSearch have no skill.",
       "evidence": [
         "packages/internal/elastic-dsl/src/utils/assertValuesAreIndexed.ts"
+      ]
+    },
+    "source:packages/adapters/typesense/src/types/TypesenseLongValues.ts": {
+      "fingerprint": "7165faef9afeda800325c741014c4e7ddd0cb8b609372611bee310934591b005",
+      "snapshot": {
+        "packages/adapters/typesense/src/types/TypesenseLongValues.ts": "af83de3bed38f8faf5a751a94772250179df94d3f108cf022d2098e2e84afce9"
+      },
+      "head": "811c77eafe55cc647d9ad6c757c75130baa96168",
+      "outcome": "no-change",
+      "reason": "Covered by the two skills that were updated.",
+      "evidence": [
+        "packages/core/skills/build-searches/SKILL.md",
+        "packages/adapters/typesense/skills/typesense-adapter/SKILL.md"
+      ]
+    },
+    "source:packages/adapters/typesense/src/utils/assertLongValuesAreExact.ts": {
+      "fingerprint": "ca1c8cad09ccea37eaf6cf7381cc6a9d6632c722a31f1607d7b1f82157c7b8b4",
+      "snapshot": {
+        "packages/adapters/typesense/src/utils/assertLongValuesAreExact.ts": "12a4b1bac9c2f7cdaff2bbeb4a4d5e1ebeead1539fc6c91c5b1110dfa23d1775"
+      },
+      "head": "811c77eafe55cc647d9ad6c757c75130baa96168",
+      "outcome": "no-change",
+      "reason": "Covered by the two skills that were updated.",
+      "evidence": [
+        "packages/core/skills/build-searches/SKILL.md",
+        "packages/adapters/typesense/skills/typesense-adapter/SKILL.md"
+      ]
+    },
+    "source:packages/adapters/typesense/src/utils/getComparedByteLength.test.ts": {
+      "fingerprint": "683531f86a8f7fa94c63400cc368e74245f5f130105cc84e24746d48766ca032",
+      "snapshot": {
+        "packages/adapters/typesense/src/utils/getComparedByteLength.test.ts": "475a384996413ec341efa0fd2b2ae0788727d0b306bc7f147fa7c2a385616957"
+      },
+      "head": "811c77eafe55cc647d9ad6c757c75130baa96168",
+      "outcome": "no-change",
+      "reason": "Covered by the two skills that were updated.",
+      "evidence": [
+        "packages/core/skills/build-searches/SKILL.md",
+        "packages/adapters/typesense/skills/typesense-adapter/SKILL.md"
+      ]
+    },
+    "source:packages/adapters/typesense/src/utils/getComparedByteLength.ts": {
+      "fingerprint": "26108095a774c3f08a70ea0fbff1e66bbc11af9cc619a74feca7e6ad0d7fe1a9",
+      "snapshot": {
+        "packages/adapters/typesense/src/utils/getComparedByteLength.ts": "83d8bae1fb0929092c2e92291cc891ff7185abe8a06052a1eeed6dab752d40f5"
+      },
+      "head": "811c77eafe55cc647d9ad6c757c75130baa96168",
+      "outcome": "no-change",
+      "reason": "Covered by the two skills that were updated.",
+      "evidence": [
+        "packages/core/skills/build-searches/SKILL.md",
+        "packages/adapters/typesense/skills/typesense-adapter/SKILL.md"
+      ]
+    },
+    "source:packages/adapters/typesense/src/utils/getLongValuesFromFilter.ts": {
+      "fingerprint": "9cb7016b89fb0d4e44c41355e36455395c8f03f962b3f0f0c82cd96275e43b25",
+      "snapshot": {
+        "packages/adapters/typesense/src/utils/getLongValuesFromFilter.ts": "9c8838740b85c847f03da6b14a00ce81f699512869ae7c823e9b31a16e420791"
+      },
+      "head": "811c77eafe55cc647d9ad6c757c75130baa96168",
+      "outcome": "no-change",
+      "reason": "Covered by the two skills that were updated.",
+      "evidence": [
+        "packages/core/skills/build-searches/SKILL.md",
+        "packages/adapters/typesense/skills/typesense-adapter/SKILL.md"
+      ]
+    },
+    "source:packages/adapters/typesense/src/utils/getStringsFromFilter.ts": {
+      "fingerprint": "699f06a674993210b4aa428bf83b7d1ea2ad38723ed9580e66b23c36e7eb1e3c",
+      "snapshot": {
+        "packages/adapters/typesense/src/utils/getStringsFromFilter.ts": "a559d32d9e632c7981651f98611ef38f83cc3d4898543c4f7d7ecc6b1b418f04"
+      },
+      "head": "811c77eafe55cc647d9ad6c757c75130baa96168",
+      "outcome": "no-change",
+      "reason": "Covered by the two skills that were updated.",
+      "evidence": [
+        "packages/core/skills/build-searches/SKILL.md",
+        "packages/adapters/typesense/skills/typesense-adapter/SKILL.md"
+      ]
+    },
+    "source:packages/core/src/utils/internal/assertFilterHoldsText.ts": {
+      "fingerprint": "5967658c8f5b7d6e30923af9d29ca0f94208df807ab538ae22f9302109c2d630",
+      "snapshot": {
+        "packages/core/src/utils/internal/assertFilterHoldsText.ts": "f5532db998cda1ae430590cbec34390fdf439a8db47ce5faa301df5c91c50870"
+      },
+      "head": "811c77eafe55cc647d9ad6c757c75130baa96168",
+      "outcome": "no-change",
+      "reason": "Covered by the two skills that were updated.",
+      "evidence": [
+        "packages/core/skills/build-searches/SKILL.md",
+        "packages/adapters/typesense/skills/typesense-adapter/SKILL.md"
+      ]
+    },
+    "source:packages/core/src/utils/internal/getQueryText.ts": {
+      "fingerprint": "ea17b9e72214d792b8e9f456a7c52a7d5476798e91dd775f57e7d66dbe17aa40",
+      "snapshot": {
+        "packages/core/src/utils/internal/getQueryText.ts": "01d258105484902ba2bca2f16702bdd87a1cd6d4d34435832d8ac529cfb9f544"
+      },
+      "head": "811c77eafe55cc647d9ad6c757c75130baa96168",
+      "outcome": "no-change",
+      "reason": "Covered by the two skills that were updated.",
+      "evidence": [
+        "packages/core/skills/build-searches/SKILL.md",
+        "packages/adapters/typesense/skills/typesense-adapter/SKILL.md"
+      ]
+    },
+    "source:packages/core/src/utils/internal/resolveSearch.ts": {
+      "fingerprint": "5d7ec8c33e0f305855fe2d695a7b4ba880a23d1b9f588349f1afbd1195184ec1",
+      "snapshot": {
+        "packages/core/src/utils/internal/resolveSearch.ts": "8079ffc9935f735cbe274bf647644d62a80e374e732a387aac0a7100f305de23"
+      },
+      "head": "811c77eafe55cc647d9ad6c757c75130baa96168",
+      "outcome": "no-change",
+      "reason": "Covered by the two skills that were updated.",
+      "evidence": [
+        "packages/core/skills/build-searches/SKILL.md",
+        "packages/adapters/typesense/skills/typesense-adapter/SKILL.md"
+      ]
+    },
+    "source:packages/core/src/utils/internal/switchCharacters.ts": {
+      "fingerprint": "50f65b34de0b73867fb607f1a33bb5e582510364c7b5f2b332d970e80c538e99",
+      "snapshot": {
+        "packages/core/src/utils/internal/switchCharacters.ts": "7d0a3d708c5415e9a9127e36eeeddc161ad01cccceea3d36774ba633b56b45e5"
+      },
+      "head": "811c77eafe55cc647d9ad6c757c75130baa96168",
+      "outcome": "no-change",
+      "reason": "Covered by the two skills that were updated.",
+      "evidence": [
+        "packages/core/skills/build-searches/SKILL.md",
+        "packages/adapters/typesense/skills/typesense-adapter/SKILL.md"
       ]
     }
   }

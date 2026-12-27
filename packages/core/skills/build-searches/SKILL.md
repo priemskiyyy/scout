@@ -131,7 +131,7 @@ const search = scout
 - A malformed operand, such as a string for `gt`, a string instead of an array for `in`, or `null`, is refused with `configuration` by `key()` and `execute()`. Parse what comes from a URL into the field's type first.
 - `between` is inclusive, and reversed bounds throw a `configuration` error as you build it.
 - `in([])` matches nothing, so the core answers with an empty page, an exact total of 0 and `result.native === null` without calling the engine. `notIn([])` restricts nothing.
-- An engine whose filter grammar cannot hold a tree refuses it with `unsupported-feature` rather than sending something else.
+- An engine whose filter grammar cannot hold a tree refuses it with `unsupported-feature` rather than sending something else. The core refuses a filter by a string that holds a shift or an escape character (U+000E, U+000F or U+001B) the same way, and leaves one out of the query, so handle that code where a user types the value.
 
 ### Pass a signal to every execute
 
