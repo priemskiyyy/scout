@@ -3,6 +3,7 @@ import type { FilterExpression } from "src/types/FilterExpression";
 import { assertUnreachable } from "src/utils/internal/assertUnreachable";
 import { canonicalize } from "src/utils/internal/canonicalize";
 import { getOwnValue } from "src/utils/internal/getOwnValue";
+import { getQueryText } from "src/utils/internal/getQueryText";
 import type { IndexRuntime } from "src/utils/internal/IndexRuntime";
 import { normalizeFilter } from "src/utils/internal/normalizeFilter";
 import type { SearchState } from "src/utils/internal/SearchState";
@@ -168,7 +169,7 @@ export const resolveSearch = (
     filter,
     request: Object.freeze({
       index: name,
-      query: state.query,
+      query: getQueryText(state.query),
       searchable,
       profile: state.profile,
       sort,

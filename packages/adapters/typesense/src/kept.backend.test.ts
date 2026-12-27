@@ -184,6 +184,59 @@ test.each([
   },
 );
 
+// Of a word Typesense keeps 100 bytes. By a longer one the adapter finds and
+// hides exactly, or refuses, in every collection.
+test.each(["admin", "scoped"] satisfies (keyof typeof clients)[])(
+  "the %s key cannot reach a document whose long value only begins alike",
+  async (key) => {
+    const long = "a".repeat(100);
+    const address = `https://shop.test/${"summer-sale-".repeat(9)}`;
+    const sentence = "日本語の長い文章".repeat(5);
+
+    const alone = [`${"b".repeat(120)}1`, `${"語".repeat(40)}1`];
+    const alike = [long, address, sentence].flatMap((s) => [`${s}1`, `${s}2`]);
+
+    await admin
+      .collections("plain")
+      .documents()
+      .import(
+        [...alone, ...alike].map((label, position) => ({
+          id: `long-${position}`,
+          label,
+          visible: true,
+        })),
+        { action: "upsert" },
+      );
+
+    const labels = getLabels("plain", clients[key])
+      .search("")
+      .page({ size: 100 });
+
+    for (const value of alone) {
+      const found = await labels
+        .where((label) => label.label.eq(value))
+        .execute();
+
+      const others = await labels.where(() => without(value, "b")).execute();
+
+      expect(found.hits.map((hit) => hit.document.label)).toEqual([value]);
+      expect(others.hits.map((hit) => hit.document.label)).not.toContain(value);
+      expect(others.hits.length).toBeGreaterThan(alike.length);
+    }
+
+    for (const value of alike) {
+      for (const filter of [
+        without(value, "b"),
+        without("b", `${alone[0]}`, value),
+      ]) {
+        await expect(
+          labels.where(() => filter).execute(),
+        ).rejects.toMatchObject({ code: "unsupported-feature" });
+      }
+    }
+  },
+);
+
 // A field in Japanese divides a value beside such a sign differently, alone and
 // in a set. What the adapter asks and what it searches have to be the same.
 test("a value on a field in Japanese is found and hidden exactly, or refused", async () => {

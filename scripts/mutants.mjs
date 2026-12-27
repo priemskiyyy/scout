@@ -39,9 +39,28 @@ export const mutants = [
   },
   {
     file: `${TYPESENSE}/typesense.ts`,
-    find: "    if (probes.length > 0) {",
-    replace: "    if (probes.length > 1) {",
+    find: "        ...probes.map((probe) => assertValuesAreKept(probe, ask)),\n",
+    replace: "",
     describes: "a value of punctuation switching a Typesense filter off",
+  },
+  {
+    file: `${TYPESENSE}/typesense.ts`,
+    find: "    if (probes.length > 0 || longValues.length > 0) {",
+    replace: "    if (probes.length > 0) {",
+    describes: "a long word showing what a Typesense filter should hide",
+  },
+  {
+    file: `${TYPESENSE}/utils/assertLongValuesAreExact.ts`,
+    find: "exact.length === found && ",
+    replace: "exact.length === hits?.length && ",
+    describes: "more documents by a long word than Typesense shows believed",
+  },
+  {
+    file: `${TYPESENSE}/utils/getLongValuesFromFilter.ts`,
+    find: "getComparedByteLength(word) >= MAX_COMPARED_BYTES",
+    replace: "word.length >= MAX_COMPARED_BYTES",
+    describes:
+      "a long word counted in characters, where Typesense counts bytes",
   },
   {
     file: `${TYPESENSE}/utils/assertValuesAreKept.ts`,
@@ -290,6 +309,18 @@ export const mutants = [
     find: "assertFilterFieldsAreDeclared(name, declaration.filterable, expression);",
     replace: "",
     describes: "a hand built filter on an undeclared field reaching the engine",
+  },
+  {
+    file: `${CORE}/utils/internal/resolveSearch.ts`,
+    find: "query: getQueryText(state.query),",
+    replace: "query: state.query,",
+    describes: "an escape character in a query sent to an engine",
+  },
+  {
+    file: `${CORE}/utils/internal/executeSearch.ts`,
+    find: "    assertFilterHoldsText(request.filter);\n",
+    replace: "",
+    describes: "an escape character in a filter sent to an engine",
   },
   {
     file: `${CORE}/utils/internal/executeSearch.ts`,
