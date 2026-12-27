@@ -12,7 +12,7 @@ metadata:
   purpose: "Teach how to test code that builds and runs Scout searches against the mock adapter, so tests assert the request the core resolved and the result it mapped instead of mocking Scout itself."
   type: core
   library: "@priemskiyyy/scout"
-  library_version: "0.1.1"
+  library_version: "0.1.2"
 sources:
   - src/mock/createMockSearchAdapter.ts
   - src/mock/types/MockSearchAdapterOptions.ts

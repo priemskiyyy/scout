@@ -1,8 +1,6 @@
 # Changelog
 
-## Unreleased
-
-### @priemskiyyy/scout
+## @priemskiyyy/scout 0.1.2 - 2026-12-27
 
 - **Security.** A filter operand of the wrong type is refused with `configuration`, as the documentation says. From JavaScript, or from a filter built by hand out of a URL, `notIn("")` dropped the filter, `in("Sony")` filtered by its letters, and a string for `gt`, `gte`, `lt`, `lte` or `between` was written into the engine's filter without quotes. `null`, a `Date`, a `bigint` and a `Set` are refused too. Correct TypeScript never passed one.
 - A provider option set to `undefined` is left out, as it is in the identity. It switched off the same option of a profile on Meilisearch, Algolia and MiniSearch, while both searches shared one cache entry.
@@ -11,47 +9,6 @@
 - A `Scout` that is disposed in the moment between an engine's answer and the caller's result refuses that result too.
 - A schema or an `id` that throws rejects the search with a `validation` error, and an answer of the wrong shape with a `provider` error, each with the original as `cause`. They came out as they were thrown.
 - The conformance suite passes an engine that refuses to browse, and fails an evaluating adapter that drops highlights or counts without the filter.
-
-### @priemskiyyy/scout-typesense
-
-- **Security.** A filter value that ends in a backslash no longer leaves its quotes. In a set, or beside another string filter, the value after it was read as filter syntax, so values chosen by a user could switch off the other filters of the search.
-- A negated range finds what the range does not. `not(price.gt(5))` on a list field also found a list with a price above 5, and never found a document without a price.
-- Filtering by an empty string is refused with `unsupported-feature`. Alone it was a `provider` error, and in a set Typesense ignored it in silence.
-- `between` on a list field counts a document once. Typesense counted it for each value inside of the range, and the total was called exact.
-- **Security.** A value of which Typesense keeps no character, such as `---`, no longer switches a filter off. Inside of an `and` Typesense drops such a comparison without an error, so `notIn(["---", "b"])` beside another filter found `b` too. The adapter asks Typesense about a value without a plain letter or digit, in one small request beside the search and a second one when no document has the value, and refuses the search with `unsupported-feature` when the collection does not keep it.
-- **Security.** A backtick inside a word is compared as the document has it on a field with a `locale`. Typesense divides the word there and the filter joined it, so `eq` did not find the document, and `neq` and `notIn` found what they should hide.
-- **Security.** `eq` and `neq` send their value as a set. On a field with the `locale` `ja`, Typesense divides some values differently alone, such as `한국½`, so `eq` missed the document and `neq` showed it.
-- **Security.** A filter by a value with a long word is exact, or refused with `unsupported-feature`. Typesense compares only 100 bytes of a word, so `eq` by a long address also found others that begin alike, and `neq` and `notIn` hid them. For a value with a word of 100 bytes or more the adapter reads that field of what Typesense finds, in one more request beside the search. It refuses when another value is among it, or when it is more than 250 documents.
-- **Security.** On Typesense 27 and 28, `notIn` with numbers or with both booleans, and a negated range, hide what they should where every document of the collection matches. Those versions took such an exclusion for no filter at all, and found every document.
-- A facet list as long as `max_facet_values`, 10 unless you raise it, says `exhaustive: "unknown"`, and `false` when Typesense counted more values. It said `true`, also for a list that was cut.
-
-### @priemskiyyy/scout-opensearch
-
-- Aborting a running search, or disposing its `Scout`, no longer ends the Node process with an uncaught `RequestAbortedError`. The caller got the right answer, and the process died after it.
-
-### @priemskiyyy/scout-elasticsearch and @priemskiyyy/scout-opensearch
-
-- `ignoreAbove: { brand: 256 }` tells the adapter which values the index leaves out, and a filter by a longer one is refused with `unsupported-feature`. Without it `neq` shows what it should hide.
-- `page.next` never names a page that the adapter refuses. With pages of 30, page 333 offered page 334, which ends past the default window of 10,000, so an infinite list ended in an error.
-- A highlight says `truncated: false` only when it carries the whole value. OpenSearch cuts the spaces around one, which is `"unknown"` now.
-
-### @priemskiyyy/scout-meilisearch
-
-- Filtering by an empty string is refused with `unsupported-feature`. Meilisearch does not index one, so `eq` found nothing and `neq` found every document, those with an empty string too.
-- **Security.** A filter by a string longer than 464 bytes is refused with `unsupported-feature`. Meilisearch cuts a longer one in the index and not in the filter, so `neq` and `notIn` found the document they should hide, and `eq` found nothing. The character U+FEFF at either end counts too, which JavaScript trims and Meilisearch does not.
-
-### @priemskiyyy/scout-mongodb
-
-- **Security.** A filter by a string longer than 8189 characters is refused with `unsupported-feature`. MongoDB Search cuts a longer one in the index and not in the filter, so `neq` and `notIn` found the document they should hide.
-
-### @priemskiyyy/scout-minisearch
-
-- A stored field named `score`, `terms`, `queryTerms` or `match` stays in the document, and can be filtered and sorted by. It was taken for MiniSearch's own.
-- A sort by a boolean field orders the hits, `false` before `true` when ascending. It was ignored.
-
-### @priemskiyyy/scout-algolia
-
-- With `restrictHighlightAndSnippetArrays`, a highlight of a list no longer names a wrong position, and with `replaceSynonymsInHighlight` one no longer claims to be the whole value.
 
 ## @priemskiyyy/scout 0.1.1 - 2026-12-14
 
@@ -83,6 +40,19 @@
 - No caching, staleness or retry default is set here. Those belong to the application.
 - Requires `@priemskiyyy/scout` 0.1.
 
+## @priemskiyyy/scout-typesense 0.1.2 - 2026-12-27
+
+- **Security.** A filter value that ends in a backslash no longer leaves its quotes. In a set, or beside another string filter, the value after it was read as filter syntax, so values chosen by a user could switch off the other filters of the search.
+- **Security.** A value of which Typesense keeps no character, such as `---`, no longer switches a filter off. Inside of an `and` Typesense drops such a comparison without an error, so `notIn(["---", "b"])` beside another filter found `b` too. The adapter asks Typesense about a value without a plain letter or digit, in one small request beside the search and a second one when no document has the value, and refuses the search with `unsupported-feature` when the collection does not keep it.
+- **Security.** A backtick inside a word is compared as the document has it on a field with a `locale`. Typesense divides the word there and the filter joined it, so `eq` did not find the document, and `neq` and `notIn` found what they should hide.
+- **Security.** `eq` and `neq` send their value as a set. On a field with the `locale` `ja`, Typesense divides some values differently alone, such as `한국½`, so `eq` missed the document and `neq` showed it.
+- **Security.** A filter by a value with a long word is exact, or refused with `unsupported-feature`. Typesense compares only 100 bytes of a word, so `eq` by a long address also found others that begin alike, and `neq` and `notIn` hid them. For a value with a word of 100 bytes or more the adapter reads that field of what Typesense finds, in one more request beside the search. It refuses when another value is among it, or when it is more than 250 documents.
+- **Security.** On Typesense 27 and 28, `notIn` with numbers or with both booleans, and a negated range, hide what they should where every document of the collection matches. Those versions took such an exclusion for no filter at all, and found every document.
+- A negated range finds what the range does not. `not(price.gt(5))` on a list field also found a list with a price above 5, and never found a document without a price.
+- Filtering by an empty string is refused with `unsupported-feature`. Alone it was a `provider` error, and in a set Typesense ignored it in silence.
+- `between` on a list field counts a document once. Typesense counted it for each value inside of the range, and the total was called exact.
+- A facet list as long as `max_facet_values`, 10 unless you raise it, says `exhaustive: "unknown"`, and `false` when Typesense counted more values. It said `true`, also for a list that was cut.
+
 ## @priemskiyyy/scout-typesense 0.1.1 - 2026-12-14
 
 - Ships the `typesense-adapter` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
@@ -95,6 +65,10 @@
 - The client is injected, so this package imports no SDK at runtime, and the signal reaches it.
 - Requires `@priemskiyyy/scout` 0.1 and `typesense` 3.
 
+## @priemskiyyy/scout-algolia 0.1.1 - 2026-12-27
+
+- With `restrictHighlightAndSnippetArrays`, a highlight of a list no longer names a wrong position, and with `replaceSynonymsInHighlight` one no longer claims to be the whole value.
+
 ## @priemskiyyy/scout-algolia 0.1.0 - 2026-12-14
 
 - First release. Sorts are served by replicas, keyed by the index's sort names and checked against them at compile time and when the Scout is built.
@@ -104,6 +78,11 @@
 - The client is injected, so this package imports no SDK at runtime. The Algolia client takes no signal, so an aborted search settles at once but may still run.
 - Requires `@priemskiyyy/scout` 0.1 and `algoliasearch` 5.
 
+## @priemskiyyy/scout-meilisearch 0.1.1 - 2026-12-27
+
+- **Security.** A filter by a string longer than 464 bytes is refused with `unsupported-feature`. Meilisearch cuts a longer one in the index and not in the filter, so `neq` and `notIn` found the document they should hide, and `eq` found nothing. The character U+FEFF at either end counts too, which JavaScript trims and Meilisearch does not.
+- Filtering by an empty string is refused with `unsupported-feature`. Meilisearch does not index one, so `eq` found nothing and `neq` found every document, those with an empty string too.
+
 ## @priemskiyyy/scout-meilisearch 0.1.0 - 2026-10-30
 
 - First release. One Meilisearch index behind the portable contract, with `attributesToSearchOn` from the profile, `sort` from the index's sorts, one based pages in either page or offset mode, and safe highlight parts from per search markers.
@@ -112,9 +91,10 @@
 - The index client is injected, so this package imports no SDK at runtime, and the signal reaches it.
 - Requires `@priemskiyyy/scout` 0.1 and `meilisearch` 0.50 or newer.
 
-## @priemskiyyy/scout-mongodb 0.1.1 - 2026-12-25
+## @priemskiyyy/scout-mongodb 0.1.1 - 2026-12-27
 
-- Requires `mongodb` 7.8 or newer within 7. Older drivers of that line have a known critical hole: the check of an SRV record can send the traffic of a database outside of the expected domain. If yours is older, update it first with `pnpm add mongodb@7`. The adapter itself behaves as before.
+- **Security.** A filter by a string longer than 8189 characters is refused with `unsupported-feature`. MongoDB Search cuts a longer one in the index and not in the filter, so `neq` and `notIn` found the document they should hide.
+- Requires `mongodb` 7.8 or newer within 7. Older drivers of that line have a known critical hole: the check of an SRV record can send the traffic of a database outside of the expected domain. If yours is older, update it first with `pnpm add mongodb@7`.
 
 ## @priemskiyyy/scout-mongodb 0.1.0 - 2026-10-30
 
@@ -124,6 +104,12 @@
 - The collection is injected, so the package imports no driver at runtime, and the signal reaches `aggregate`.
 - Requires `@priemskiyyy/scout` 0.1 and `mongodb` 7.
 
+## @priemskiyyy/scout-elasticsearch 0.1.1 - 2026-12-27
+
+- `ignoreAbove: { brand: 256 }` tells the adapter which values the index leaves out, and a filter by a longer one is refused with `unsupported-feature`. Without it `neq` shows what it should hide.
+- `page.next` never names a page that the adapter refuses. With pages of 30, page 333 offered page 334, which ends past the default window of 10,000, so an infinite list ended in an error.
+- A highlight says `truncated: false` only when it carries the whole value. OpenSearch cuts the spaces around one, which is `"unknown"` now.
+
 ## @priemskiyyy/scout-elasticsearch 0.1.0 - 2026-10-30
 
 - First release. One Elasticsearch index behind the portable contract: the filter as a JSON `bool` query, sorts, facets as terms aggregations, per search highlight markers parsed into safe parts, and pages that end at `max_result_window`, reported as `retrievable`.
@@ -132,6 +118,13 @@
 - Refuses a page past `max_result_window` and a provider option Scout writes itself.
 - The client is injected, so this package imports no SDK at runtime, and the signal reaches it.
 - Requires `@priemskiyyy/scout` 0.1 and `@elastic/elasticsearch` 9.
+
+## @priemskiyyy/scout-opensearch 0.1.1 - 2026-12-27
+
+- Aborting a running search, or disposing its `Scout`, no longer ends the Node process with an uncaught `RequestAbortedError`. The caller got the right answer, and the process died after it.
+- `ignoreAbove: { brand: 256 }` tells the adapter which values the index leaves out, and a filter by a longer one is refused with `unsupported-feature`. Without it `neq` shows what it should hide.
+- `page.next` never names a page that the adapter refuses. With pages of 30, page 333 offered page 334, which ends past the default window of 10,000, so an infinite list ended in an error.
+- A highlight says `truncated: false` only when it carries the whole value. OpenSearch cuts the spaces around one, which is `"unknown"` now.
 
 ## @priemskiyyy/scout-opensearch 0.1.0 - 2026-10-30
 
@@ -163,6 +156,11 @@
 - `request` resolves with the answer typed as a `ScoutWireResponse`, which your client owns the way it owns the address, and validates first if its backend is untrusted. A `{ "refusal": { "message" } }` answer reaches the caller as `unsupported-feature`, and anything that fails otherwise is a `provider` error.
 - A backend can say how far paging reaches with `retrievable`.
 - No SDK and no runtime dependency.
+
+## @priemskiyyy/scout-minisearch 0.1.2 - 2026-12-27
+
+- A stored field named `score`, `terms`, `queryTerms` or `match` stays in the document, and can be filtered and sorted by. It was taken for MiniSearch's own.
+- A sort by a boolean field orders the hits, `false` before `true` when ascending. It was ignored.
 
 ## @priemskiyyy/scout-minisearch 0.1.1 - 2026-12-14
 

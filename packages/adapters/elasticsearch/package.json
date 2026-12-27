@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/scout-elasticsearch",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Elasticsearch adapter for Scout: the portable filter as a JSON bool query, sorts, facets as terms aggregations, per search highlight markers parsed into safe parts, and honest totals.",
   "type": "module",
   "license": "MIT",

@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/scout-minisearch",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "MiniSearch adapter for Scout: an in-process index behind the portable search contract, with exact totals, filters and sorts over every match, and the facets and highlights MiniSearch cannot produce refused rather than emulated.",
   "type": "module",
   "license": "MIT",
