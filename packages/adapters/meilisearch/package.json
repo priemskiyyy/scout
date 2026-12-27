@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/scout-meilisearch",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Meilisearch adapter for Scout: filter translation, honest totals, and safe highlight parts behind the portable search contract.",
   "type": "module",
   "license": "MIT",

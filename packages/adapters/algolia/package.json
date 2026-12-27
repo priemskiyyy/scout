@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/scout-algolia",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Algolia search adapter for Scout: replica backed sorts, honest totals under paginationLimitedTo, forgery proof highlight parts, and a filter translator that escapes what it sends.",
   "type": "module",
   "license": "MIT",

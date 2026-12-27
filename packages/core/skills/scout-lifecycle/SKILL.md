@@ -12,7 +12,7 @@ metadata:
   purpose: "Teach who creates, owns and disposes a Scout, so results computed under one account, tenant or request can never reach another, and so code observes the current instance instead of a copied, disposed one."
   type: core
   library: "@priemskiyyy/scout"
-  library_version: "0.1.1"
+  library_version: "0.1.2"
 sources:
   - src/utils/Scout.ts
   - src/utils/internal/executeSearch.ts
