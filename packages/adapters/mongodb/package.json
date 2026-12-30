@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/scout-mongodb",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "MongoDB Search adapter for Scout: the portable filter as a compound $search, sorts, facets through $$SEARCH_META, highlights as safe parts, and honest totals.",
   "type": "module",
   "license": "MIT",
