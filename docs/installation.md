@@ -27,7 +27,7 @@ never opens a connection or holds a client of its own.
 | `@priemskiyyy/scout-typesense`      | Typesense adapter                          | `@priemskiyyy/scout`, `typesense` 3                      |
 | `@priemskiyyy/scout-algolia`        | Algolia adapter                            | `@priemskiyyy/scout`, `algoliasearch` 5                  |
 | `@priemskiyyy/scout-meilisearch`    | Meilisearch adapter                        | `@priemskiyyy/scout`, `meilisearch` 0.50 or newer        |
-| `@priemskiyyy/scout-mongodb`        | MongoDB Search adapter, server only        | `@priemskiyyy/scout`, `mongodb` 7.8                      |
+| `@priemskiyyy/scout-mongodb`        | MongoDB Search adapter, server only        | `@priemskiyyy/scout`, `mongodb` >=7.8 <9                 |
 | `@priemskiyyy/scout-elasticsearch`  | Elasticsearch adapter, server only         | `@priemskiyyy/scout`, `@elastic/elasticsearch` 9         |
 | `@priemskiyyy/scout-opensearch`     | OpenSearch adapter, server only            | `@priemskiyyy/scout`, `@opensearch-project/opensearch` 3 |
 | `@priemskiyyy/scout-orama`          | Orama adapter, in process                  | `@priemskiyyy/scout`, `@orama/orama` 3                   |

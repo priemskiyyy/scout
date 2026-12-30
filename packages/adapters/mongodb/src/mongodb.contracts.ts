@@ -14,7 +14,7 @@ import type { MongoSearchRow } from "src/types/MongoSearchRow";
 
 /**
  * Pins the structural collection, and the fake that stands in for it, to the
- * real `mongodb` 7.10.1 driver types.
+ * real `mongodb` 8.0.0 driver types.
  *
  * The adapter imports no driver, so nothing else would notice if the driver
  * renamed a getter or stopped taking a signal. The driver types every stage

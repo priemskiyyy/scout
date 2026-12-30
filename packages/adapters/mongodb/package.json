@@ -52,7 +52,7 @@
   "homepage": "https://priemskiyyy.github.io/scout/",
   "peerDependencies": {
     "@priemskiyyy/scout": ">=0.1.0 <0.2",
-    "mongodb": ">=7.8.0 <8"
+    "mongodb": ">=7.8.0 <9"
   },
   "devDependencies": {
     "@priemskiyyy/scout": "workspace:*",

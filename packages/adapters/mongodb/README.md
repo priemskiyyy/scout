@@ -167,7 +167,7 @@ is strict where MongoDB is: it rejects a string compared on a field not mapped
 as `token` and an option `$search` does not know, and a compound of `mustNot`
 alone matches every other document. The adapter's own tests pin the pipeline
 it sends. `src/mongodb.contracts.ts` pins the fake and the structural
-collection to the real `mongodb` 7.10.1 types. The driver types every stage as
+collection to the real `mongodb` 8.0.0 types. The driver types every stage as
 a plain document, so nothing in the driver checks the `$search` stage.
 
 `src/mongodb.backend.test.ts` runs the same suite against MongoDB Search in the
