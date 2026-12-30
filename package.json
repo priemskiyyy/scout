@@ -64,7 +64,7 @@
     "jsdom": "27.4.0",
     "meilisearch": "0.62.0",
     "minisearch": "7.2.0",
-    "mongodb": "7.10.1",
+    "mongodb": "8.0.0",
     "prettier": "3.10.3",
     "prettier-plugin-svelte": "4.2.0",
     "publint": "0.3.25",
