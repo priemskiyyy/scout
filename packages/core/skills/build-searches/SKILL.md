@@ -12,7 +12,7 @@ metadata:
   purpose: "Teach how to build an immutable Scout search, execute it with a signal, and read its result without discarding what the engine admitted about totals, pages, facets and highlights."
   type: core
   library: "@priemskiyyy/scout"
-  library_version: "0.1.2"
+  library_version: "0.1.3"
 sources:
   - src/types/SearchBuilder.ts
   - src/utils/internal/createSearchBuilder.ts

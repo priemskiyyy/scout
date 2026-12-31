@@ -12,7 +12,7 @@ metadata:
   purpose: "Teach how to declare an index as the portable contract every search is typed from, and how to bind exactly one adapter to each index, so that undeclared fields, sorts and engines fail at compile time instead of at a call site."
   type: core
   library: "@priemskiyyy/scout"
-  library_version: "0.1.2"
+  library_version: "0.1.3"
 sources:
   - src/utils/defineIndex.ts
   - src/utils/Scout.ts

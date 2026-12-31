@@ -99,7 +99,7 @@
       ]
     },
     "skill:packages/core/skills/build-searches/SKILL.md": {
-      "fingerprint": "777819d4b2cc5843f7d2b5d4f287e2048f7e641aff88cb5d3e7f253d71a0a1ab",
+      "fingerprint": "ddc6c9c438cdfd8a3a9f6d7ca170030bdd2c1c261cf17e87d9956125dfde7db0",
       "snapshot": {
         "docs/facets.md": "04b25c0250fa666df783f1b65beeea50c1f45e15ce585d0b988d39228d0c9176",
         "docs/filters.md": "47dcdb34bf1fca274465930f3e19ec74d3a53f6b143284d2cf8e69bd14b4477b",
@@ -107,7 +107,7 @@
         "docs/pagination.md": "1fb5107aee4b6bfa2c0f8cdcc92456b3b19ddb06db6abb313ac7cc847b490164",
         "docs/search-builder.md": "f388f12e7a8071898ccf74cb760787af4497adb99a292796a5c197981c80f02b",
         "docs/troubleshooting.md": "11f1b20e8272f19a3925743a68e7bacfe26a562070832b8e4a1d4a6c61821e41",
-        "packages/core/skills/build-searches/SKILL.md": "132a6ca6a65c5920c7a5f891584c15aa0178b5c5f2a25b0433f1e7416f430325",
+        "packages/core/skills/build-searches/SKILL.md": "7c2bde2ebdb1e2717c91b49cb2227f69f79fa2cbd0d63b504a12b08a4df2f4cb",
         "packages/core/skills/build-searches/references/errors.md": "9e44b60cac76efbfc5364c86cf4a2e50bfca8c05500650afaea0f7be95d366e1",
         "packages/core/src/types/SearchBuilder.ts": "9899833dedd069e6cd8483853f156f091128cdd972e8dfb0f4711ae580e3a1b8",
         "packages/core/src/types/SearchResult.ts": "d0128145f8992f0d93d07d1035a7770304203733a27e50e91a582e392332f6c3",
@@ -117,76 +117,76 @@
         "packages/core/src/utils/internal/executeSearch.ts": "3567244f2c307220d6eaa7a194ce047afd25f50616f4e1c29f289d4f1b71f343",
         "packages/core/src/utils/internal/getSearchPage.ts": "0e4ed767f03b8151b39764e45975ca8d9e692ab6506071a15733f29f0299d7dc"
       },
-      "head": "a5ec355796efcc7f68904806587087df9e75c8c0",
+      "head": "093dd20228b54db9e38290cef5dde37cdb23d5ae",
       "outcome": "no-change",
-      "reason": "Only versions and the changelog changed, for a release.",
+      "reason": "Plain provider options and dates of another JavaScript realm are taken like ours, and scout-mongodb takes version 8 of its driver too. No API, option or advice of a skill changed, only the version line of core's skills.",
       "evidence": [
-        "Changed: packages/core/skills/build-searches/SKILL.md at a5ec355796efcc7f68904806587087df9e75c8c0"
+        "Changed: packages/core/skills/build-searches/SKILL.md at 093dd20228b54db9e38290cef5dde37cdb23d5ae"
       ]
     },
     "skill:packages/core/skills/declare-indexes/SKILL.md": {
-      "fingerprint": "08842cebcaaf2b6ee2ba0fa30d045afe071dc58230d40940b6dfd8886bc6e9d5",
+      "fingerprint": "bf53176850e0e543ca823b5f6a8ed5666e1662d2622b6d7c0df8b6fbeeadfbdd",
       "snapshot": {
         "docs/getting-started.md": "3eff12aa437c84a6a76d864e0baa7171444a219fca0f058926d7efa66b952fab",
         "docs/indexes.md": "b19c098237e150b151eed872a9faeef16934e4297c04747a88f5d29a9798a132",
         "docs/profiles-and-sorts.md": "417e4ecb8d9933ec203caf54b8726bfb2f439502cf96ed0154126baeaa9ce454",
-        "packages/core/skills/declare-indexes/SKILL.md": "632c866dcb2452fb0b0fa1cc0ff2e71df7aadfb34f4d9b792eb6e2b30bb16f1c",
+        "packages/core/skills/declare-indexes/SKILL.md": "e2a6fea75f7eab7219ac09bdf810a00211848a87489fab466ec383b100159d2a",
         "packages/core/src/types/FilterField.ts": "4d745132be4b9d24571ea3c7d1e3f7346d72010abfceb2c472a829129631ff50",
         "packages/core/src/types/IndexDefinition.ts": "313176c436cb2574ab13845aa30050bff02d55d017798e4dec09288f657f9731",
         "packages/core/src/utils/Scout.ts": "42defe73211ba5d549be154e0751bbb56766e50889efed3c4c3a5b9cefcf952c",
         "packages/core/src/utils/defineIndex.ts": "b65ad50f9549e408e9c760466d9e247b9ee79ea13488eb512a648dd93d0e55d4",
         "packages/core/src/utils/internal/validateDocument.ts": "dfd4995e2729a4baec6d8c7b22da66219ad75e2da7c35ba1df8019c41b24c67e"
       },
-      "head": "a5ec355796efcc7f68904806587087df9e75c8c0",
+      "head": "093dd20228b54db9e38290cef5dde37cdb23d5ae",
       "outcome": "no-change",
-      "reason": "Only versions and the changelog changed, for a release.",
+      "reason": "Plain provider options and dates of another JavaScript realm are taken like ours, and scout-mongodb takes version 8 of its driver too. No API, option or advice of a skill changed, only the version line of core's skills.",
       "evidence": [
-        "Changed: packages/core/skills/declare-indexes/SKILL.md at a5ec355796efcc7f68904806587087df9e75c8c0"
+        "Changed: packages/core/skills/declare-indexes/SKILL.md at 093dd20228b54db9e38290cef5dde37cdb23d5ae"
       ]
     },
     "skill:packages/core/skills/scout-lifecycle/SKILL.md": {
-      "fingerprint": "28fbf4a0d9dfcca43f74a3ba282ac4fcd3ce65ce95817b7359c307ab6f51e6c8",
+      "fingerprint": "c4b31c68fdb09ccbd8d7993fbc8d99b98c86a52dfa4b11e7cb26eb999bf6fff9",
       "snapshot": {
         "docs/adapters.md": "f2d87d6bcd32c44a4d0f89f13c8c0173f8c7c30518cb0a4c4aa1bdec80c34578",
         "docs/internals/query-identity.md": "74442e3dd841bc5d7fdffc7a0bde8aa3e95d0bfbdbeba44c6c2183ff251dd90c",
         "docs/native-access.md": "6e41335b0bf8167e1e1766f16632a7590591350667fdfb810f0e3896ada8e7bd",
         "docs/security.md": "ae8f44e3e81e9425b62a23a276b8d7c330fed5f5c84d4bb76454f08c8a22760a",
-        "packages/core/skills/scout-lifecycle/SKILL.md": "ec20f7a7418d9d5f13654f41ec126f00b9736397cf2cc42bcda9ac07d248bd51",
+        "packages/core/skills/scout-lifecycle/SKILL.md": "7baa83ce3919dbcd59d74e24e0ca958cc631e828127016e69862574e28e21dd8",
         "packages/core/src/types/SearchAdapter.ts": "e0c5a723e0c23944fb5280fc7f953e68567c614fb7beec2c512d9a36ca7341b2",
         "packages/core/src/utils/Scout.ts": "42defe73211ba5d549be154e0751bbb56766e50889efed3c4c3a5b9cefcf952c",
         "packages/core/src/utils/internal/executeSearch.ts": "3567244f2c307220d6eaa7a194ce047afd25f50616f4e1c29f289d4f1b71f343"
       },
-      "head": "a5ec355796efcc7f68904806587087df9e75c8c0",
+      "head": "093dd20228b54db9e38290cef5dde37cdb23d5ae",
       "outcome": "no-change",
-      "reason": "Only versions and the changelog changed, for a release.",
+      "reason": "Plain provider options and dates of another JavaScript realm are taken like ours, and scout-mongodb takes version 8 of its driver too. No API, option or advice of a skill changed, only the version line of core's skills.",
       "evidence": [
-        "Changed: packages/core/skills/scout-lifecycle/SKILL.md at a5ec355796efcc7f68904806587087df9e75c8c0"
+        "Changed: packages/core/skills/scout-lifecycle/SKILL.md at 093dd20228b54db9e38290cef5dde37cdb23d5ae"
       ]
     },
     "skill:packages/core/skills/test-searches/SKILL.md": {
-      "fingerprint": "9368ea219a8fc3fda5cd94068b40e3f449f2a6083b863d3d9f77a1cf4099bded",
+      "fingerprint": "1dafc2dc2be9ceb3e94eefc367b00aaacd0e880d825d9ba43a2ca742d6f6f720",
       "snapshot": {
-        "docs/installation.md": "2ea5748e538660144dfd278c315dc39ac2ba60bcd3cb48be64225e5476b935d2",
+        "docs/installation.md": "4e2ac3c2e5e7c53810633aa704382fe1ec7c82d505cd7391e57048f64222ade2",
         "docs/writing-an-adapter.md": "27580a04a92dddcfa30c1f047425a568d26b0cd5d2b22c133eec935e190791c7",
-        "packages/core/skills/test-searches/SKILL.md": "a7536100ccf53d5d1ef33cc09ce26223559a16e3e479b22f9ea304c636750a34",
+        "packages/core/skills/test-searches/SKILL.md": "b3aa9b46fdd17e957a89dcc613d016766a816c4cac8217c704e8e003376b082c",
         "packages/core/src/mock/createMockSearchAdapter.ts": "426649f51bbd4cf067ff96d02b7f0e9299b327e28a6a314633f3873e0d9574e6",
         "packages/core/src/mock/types/MockSearchAdapterOptions.ts": "3c09ef72b34815283910d1bcf554fc915cd517e66f06bcfaace00d9a1e5a1730",
         "packages/core/src/mock/types/MockSearchRequest.ts": "1f577f7f4314feaf6167a7a0debd4be3af29e3ed40b5f8e5f269bd452a9c58c2",
         "packages/core/src/utils/internal/executeSearch.ts": "3567244f2c307220d6eaa7a194ce047afd25f50616f4e1c29f289d4f1b71f343"
       },
-      "head": "a5ec355796efcc7f68904806587087df9e75c8c0",
+      "head": "093dd20228b54db9e38290cef5dde37cdb23d5ae",
       "outcome": "no-change",
-      "reason": "Only versions and the changelog changed, for a release.",
+      "reason": "Plain provider options and dates of another JavaScript realm are taken like ours, and scout-mongodb takes version 8 of its driver too. No API, option or advice of a skill changed, only the version line of core's skills.",
       "evidence": [
-        "Changed: packages/core/skills/test-searches/SKILL.md at a5ec355796efcc7f68904806587087df9e75c8c0"
+        "Changed: docs/installation.md, packages/core/skills/test-searches/SKILL.md at 093dd20228b54db9e38290cef5dde37cdb23d5ae"
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "d393045d299ed9f30d453d405e9e59485fbd5d77583e084fc0e824013056fc7d",
+      "fingerprint": "a06ab48fb84b56e408c688a24776a6c14ed4c3b49d3d5c6d7457948510c40d96",
       "snapshot": {
         "docs/highlights.md": "28243763ce5b26f17a7c031f9ee7f6c31acf6402dac115f86c1704a7e51fc731",
         "docs/writing-an-adapter.md": "27580a04a92dddcfa30c1f047425a568d26b0cd5d2b22c133eec935e190791c7",
-        "packages/core/skills/write-adapter/SKILL.md": "c164c98aeef514bd203805b60c4ec859a05d609ef1414b794aaa86ce57ddff30",
+        "packages/core/skills/write-adapter/SKILL.md": "5b4102c95403cda2faeb7a0887ee1acf0e2880c441005fb0ad37147ff1c5ee76",
         "packages/core/skills/write-adapter/references/remote-engine.md": "a5543563e6107cbbb2b091b613b9ce6c1eb348d233ca0003923428a6fb0efa12",
         "packages/core/src/testing/testSearchAdapter.ts": "60d81611cd2a6572b45a833490421468ae1a02a406c78ff2ff4a4091ec2a60cf",
         "packages/core/src/types/AdapterSearchRequest.ts": "a4542ca42db79c921f2324bcb91e684c613fa3bac1e02a14c74f420788b5df33",
@@ -197,11 +197,11 @@
         "packages/core/src/utils/matchesFilter.ts": "01e2ba9e91069dff6be0e16ab67ef487c18fb7254d7f71ef4392391586ac1ee5",
         "packages/core/src/utils/splitHighlight.ts": "05af3cbcdb95272f12fa69e3e7666be1e664ff9180ac9d8f2c9e214b2668ffae"
       },
-      "head": "a5ec355796efcc7f68904806587087df9e75c8c0",
+      "head": "093dd20228b54db9e38290cef5dde37cdb23d5ae",
       "outcome": "no-change",
-      "reason": "Only versions and the changelog changed, for a release.",
+      "reason": "Plain provider options and dates of another JavaScript realm are taken like ours, and scout-mongodb takes version 8 of its driver too. No API, option or advice of a skill changed, only the version line of core's skills.",
       "evidence": [
-        "Changed: packages/core/skills/write-adapter/SKILL.md at a5ec355796efcc7f68904806587087df9e75c8c0"
+        "Changed: packages/core/skills/write-adapter/SKILL.md at 093dd20228b54db9e38290cef5dde37cdb23d5ae"
       ]
     },
     "skill:packages/tanstack-query/skills/query-searches/SKILL.md": {
@@ -225,7 +225,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "cfc673ba68e90e5d2d1d974fb0ecde837572a90c077d50faa23b1c557c526ee6",
+      "fingerprint": "fc519abb861bc6ee70dbe8f85ba23460318bac1096873eef5a268077c1d43990",
       "snapshot": {
         "_artifacts/domain_map.yaml": "ae2c027856a53a42bd1938d582902b4703b3a3376a71845b6aeafa6d95281510",
         "_artifacts/skill_spec.md": "8e2dc80f66259015ded14c63fa4891f62692c7cc7a09e1bffe5d1a5f6048e7e7",
@@ -236,7 +236,7 @@
         "docs/getting-started.md": "3eff12aa437c84a6a76d864e0baa7171444a219fca0f058926d7efa66b952fab",
         "docs/highlights.md": "28243763ce5b26f17a7c031f9ee7f6c31acf6402dac115f86c1704a7e51fc731",
         "docs/indexes.md": "b19c098237e150b151eed872a9faeef16934e4297c04747a88f5d29a9798a132",
-        "docs/installation.md": "2ea5748e538660144dfd278c315dc39ac2ba60bcd3cb48be64225e5476b935d2",
+        "docs/installation.md": "4e2ac3c2e5e7c53810633aa704382fe1ec7c82d505cd7391e57048f64222ade2",
         "docs/internals/query-identity.md": "74442e3dd841bc5d7fdffc7a0bde8aa3e95d0bfbdbeba44c6c2183ff251dd90c",
         "docs/native-access.md": "6e41335b0bf8167e1e1766f16632a7590591350667fdfb810f0e3896ada8e7bd",
         "docs/pagination.md": "1fb5107aee4b6bfa2c0f8cdcc92456b3b19ddb06db6abb313ac7cc847b490164",
@@ -287,12 +287,12 @@
         "packages/adapters/typesense/src/utils/getFilterByFromFilter.ts": "c2acb30b38ee9f7567221c952b001e8ce2d6b47534003dc5812ccfbfb487efeb",
         "packages/adapters/typesense/src/utils/getSearchParameters.ts": "3e46ef524cfa9d37d15dc9b157dfbcf785c54c48c32b3f617dedc2a2628ec08b",
         "packages/adapters/typesense/src/utils/getTotalEntriesCountFromResponse.ts": "0573b3998e9f9e3b835bfdc747d58849ec593da58fcf760e88e70b4eb74fba3e",
-        "packages/core/skills/build-searches/SKILL.md": "132a6ca6a65c5920c7a5f891584c15aa0178b5c5f2a25b0433f1e7416f430325",
+        "packages/core/skills/build-searches/SKILL.md": "7c2bde2ebdb1e2717c91b49cb2227f69f79fa2cbd0d63b504a12b08a4df2f4cb",
         "packages/core/skills/build-searches/references/errors.md": "9e44b60cac76efbfc5364c86cf4a2e50bfca8c05500650afaea0f7be95d366e1",
-        "packages/core/skills/declare-indexes/SKILL.md": "632c866dcb2452fb0b0fa1cc0ff2e71df7aadfb34f4d9b792eb6e2b30bb16f1c",
-        "packages/core/skills/scout-lifecycle/SKILL.md": "ec20f7a7418d9d5f13654f41ec126f00b9736397cf2cc42bcda9ac07d248bd51",
-        "packages/core/skills/test-searches/SKILL.md": "a7536100ccf53d5d1ef33cc09ce26223559a16e3e479b22f9ea304c636750a34",
-        "packages/core/skills/write-adapter/SKILL.md": "c164c98aeef514bd203805b60c4ec859a05d609ef1414b794aaa86ce57ddff30",
+        "packages/core/skills/declare-indexes/SKILL.md": "e2a6fea75f7eab7219ac09bdf810a00211848a87489fab466ec383b100159d2a",
+        "packages/core/skills/scout-lifecycle/SKILL.md": "7baa83ce3919dbcd59d74e24e0ca958cc631e828127016e69862574e28e21dd8",
+        "packages/core/skills/test-searches/SKILL.md": "b3aa9b46fdd17e957a89dcc613d016766a816c4cac8217c704e8e003376b082c",
+        "packages/core/skills/write-adapter/SKILL.md": "5b4102c95403cda2faeb7a0887ee1acf0e2880c441005fb0ad37147ff1c5ee76",
         "packages/core/skills/write-adapter/references/remote-engine.md": "a5543563e6107cbbb2b091b613b9ce6c1eb348d233ca0003923428a6fb0efa12",
         "packages/core/src/mock/createMockSearchAdapter.ts": "426649f51bbd4cf067ff96d02b7f0e9299b327e28a6a314633f3873e0d9574e6",
         "packages/core/src/mock/types/MockSearchAdapterOptions.ts": "3c09ef72b34815283910d1bcf554fc915cd517e66f06bcfaace00d9a1e5a1730",
@@ -322,11 +322,11 @@
         "packages/tanstack-query/src/infiniteQueryOptions.ts": "5f1d038498463ae5569a6a02d3348bdb63a49e6f23e36fd069d6bb0bfc5c2114",
         "packages/tanstack-query/src/queryOptions.ts": "18a5f696d7a7061b65d860db355d508587bc23471816cf5993b3ef1bbba83542"
       },
-      "head": "a5ec355796efcc7f68904806587087df9e75c8c0",
+      "head": "093dd20228b54db9e38290cef5dde37cdb23d5ae",
       "outcome": "no-change",
-      "reason": "Only versions and the changelog changed, for a release.",
+      "reason": "Plain provider options and dates of another JavaScript realm are taken like ours, and scout-mongodb takes version 8 of its driver too. No API, option or advice of a skill changed, only the version line of core's skills.",
       "evidence": [
-        "Changed: packages/adapters/minisearch/skills/minisearch-adapter/SKILL.md, packages/adapters/typesense/skills/typesense-adapter/SKILL.md, packages/core/skills/build-searches/SKILL.md, packages/core/skills/declare-indexes/SKILL.md, packages/core/skills/scout-lifecycle/SKILL.md, packages/core/skills/test-searches/SKILL.md, packages/core/skills/write-adapter/SKILL.md at a5ec355796efcc7f68904806587087df9e75c8c0"
+        "Changed: docs/installation.md, packages/core/skills/build-searches/SKILL.md, packages/core/skills/declare-indexes/SKILL.md, packages/core/skills/scout-lifecycle/SKILL.md, packages/core/skills/test-searches/SKILL.md, packages/core/skills/write-adapter/SKILL.md at 093dd20228b54db9e38290cef5dde37cdb23d5ae"
       ]
     },
     "source:docs/index.md": {
@@ -354,14 +354,16 @@
       ]
     },
     "source:docs/verification.md": {
-      "fingerprint": "2ddeeeb8d9e58b24102565b0cf992aca291cb839a47807796052c68b33b1621b",
+      "fingerprint": "2aa4e0dbb3647f6f33d9bdb08ef25afb9a771a94c87e14750f96b6cae5083602",
       "snapshot": {
-        "docs/verification.md": "642deeae42fdaa6101ffd9eba675885a21709b36e93239133593da1d2f0c8894"
+        "docs/verification.md": "9c2cf66d985a50e1d54b9caba291f5cb4a5fc71538352d80276c5b4c0a3b3c3c"
       },
-      "head": "d5cbec2f4745dad0ff9d16e59e889f401421f57d",
+      "head": "093dd20228b54db9e38290cef5dde37cdb23d5ae",
       "outcome": "no-change",
-      "reason": "The skill says that a negation is pushed down and that a negated range finds what the range does not, which is true on more versions now.",
-      "evidence": ["docs/verification.md"]
+      "reason": "Plain provider options and dates of another JavaScript realm are taken like ours, and scout-mongodb takes version 8 of its driver too. No API, option or advice of a skill changed, only the version line of core's skills.",
+      "evidence": [
+        "Changed: docs/verification.md at 093dd20228b54db9e38290cef5dde37cdb23d5ae"
+      ]
     },
     "source:packages/adapters/fuse/README.md": {
       "fingerprint": "153265fd8416971eb8abea89037385360ac7ece4f298c23464918e4880c4ccf1",
@@ -446,14 +448,16 @@
       ]
     },
     "source:packages/adapters/mongodb/README.md": {
-      "fingerprint": "cca40a09098bda83b8843e2a9c7d27275cdc1f71be8dcfbd3e21d92feb66f3d1",
+      "fingerprint": "c6e8f31dcb4a6f921db7ffc5f45c0e221fca125576c3e399b2e6a74c26e6caec",
       "snapshot": {
-        "packages/adapters/mongodb/README.md": "580862fad00568a098c45551a9040c886154be4a5093a935b67e648cc67b7cb9"
+        "packages/adapters/mongodb/README.md": "655d91a36a977f985c3da50e8c8c73d967dd1e732edb91b86ab76a5f57004417"
       },
-      "head": "c3207ae46ec5e0379071e4feaee13e8c38429758",
+      "head": "093dd20228b54db9e38290cef5dde37cdb23d5ae",
       "outcome": "no-change",
-      "reason": "Read beside the change: what it says about its own engine or topic still holds.",
-      "evidence": ["packages/adapters/mongodb/README.md"]
+      "reason": "Plain provider options and dates of another JavaScript realm are taken like ours, and scout-mongodb takes version 8 of its driver too. No API, option or advice of a skill changed, only the version line of core's skills.",
+      "evidence": [
+        "Changed: packages/adapters/mongodb/README.md at 093dd20228b54db9e38290cef5dde37cdb23d5ae"
+      ]
     },
     "source:packages/adapters/opensearch/README.md": {
       "fingerprint": "9f9b846f42174f9805af43e5e5c38f649dde3d3bb4b10ca6a005dacf0c6e4b89",
@@ -583,15 +587,15 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "a262e8392fb6939390606a4e56d8e14021fcfd87c50353a6541276c1c3be18ce",
+      "fingerprint": "2e1aa8eea8c6d6199b5427de4b81bd692be416f540cde3b78790c9ff51a4c6fb",
       "snapshot": {
-        "CHANGELOG.md": "83901370204bb3a234d78294fba014d7bca9a3ced38fdc8466ef6ad91db6258b"
+        "CHANGELOG.md": "4999f040df63b590d412c4d4e2b30648b392d11abd987dbac6185a9b939d0575"
       },
-      "head": "a5ec355796efcc7f68904806587087df9e75c8c0",
+      "head": "093dd20228b54db9e38290cef5dde37cdb23d5ae",
       "outcome": "no-change",
-      "reason": "Only versions and the changelog changed, for a release.",
+      "reason": "Plain provider options and dates of another JavaScript realm are taken like ours, and scout-mongodb takes version 8 of its driver too. No API, option or advice of a skill changed, only the version line of core's skills.",
       "evidence": [
-        "Changed: CHANGELOG.md at a5ec355796efcc7f68904806587087df9e75c8c0"
+        "Changed: CHANGELOG.md at 093dd20228b54db9e38290cef5dde37cdb23d5ae"
       ]
     },
     "source:README.md": {
@@ -649,15 +653,15 @@
       ]
     },
     "source:packages/adapters/mongodb/src/mongodb.contracts.ts": {
-      "fingerprint": "a186f74d12b5c6b0ee11e276aa45432e6023472fbd0bc076645aafcfc013da15",
+      "fingerprint": "8f1bb559be50dbd599174041acc4df4569ab29bce4148c126de12a459092fe9a",
       "snapshot": {
-        "packages/adapters/mongodb/src/mongodb.contracts.ts": "340cd17a7ac68f0ff6a6b0ee5e207de801e635b5678c6af0f08e3c6b7f242f68"
+        "packages/adapters/mongodb/src/mongodb.contracts.ts": "14115080e09795be6c0ed638ae367d4e64d6ef92d89c224ee36a31db193f18de"
       },
-      "head": "36cf227c782aa69b4ec455813472b5e518dc97ea",
+      "head": "093dd20228b54db9e38290cef5dde37cdb23d5ae",
       "outcome": "no-change",
-      "reason": "Only versions of dependencies changed, and no skill names one of them.",
+      "reason": "Plain provider options and dates of another JavaScript realm are taken like ours, and scout-mongodb takes version 8 of its driver too. No API, option or advice of a skill changed, only the version line of core's skills.",
       "evidence": [
-        "Changed: packages/adapters/mongodb/src/mongodb.contracts.ts at 36cf227c782aa69b4ec455813472b5e518dc97ea"
+        "Changed: packages/adapters/mongodb/src/mongodb.contracts.ts at 093dd20228b54db9e38290cef5dde37cdb23d5ae"
       ]
     },
     "source:pnpm-workspace.yaml": {
@@ -967,26 +971,28 @@
       ]
     },
     "source:packages/core/src/utils/internal/canonicalize.ts": {
-      "fingerprint": "44837ff0d296869dd145b88a0aaf169527d616247abd6e03997c64daefaa6e2b",
+      "fingerprint": "125dad9a474b15ca975e8a391b432ac915c1ba4af0ac2efea62d642c78b758a9",
       "snapshot": {
-        "packages/core/src/utils/internal/canonicalize.ts": "be46a4d42cf987bbcd7a51ee4f188a38b132673a4445afe6c895363bcbdb3642"
+        "packages/core/src/utils/internal/canonicalize.ts": "6d29b911ef0a2cf0909d06536d28e6535108a8990d2909bd6fb340555d57b370"
       },
-      "head": "aeee9b91d754a328feb96ede9db706381c8b3c05",
+      "head": "093dd20228b54db9e38290cef5dde37cdb23d5ae",
       "outcome": "no-change",
-      "reason": "The compilers, the test runner and the gates changed. No API or behavior that a skill describes did.",
+      "reason": "Plain provider options and dates of another JavaScript realm are taken like ours, and scout-mongodb takes version 8 of its driver too. No API, option or advice of a skill changed, only the version line of core's skills.",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/canonicalize.ts at aeee9b91d754a328feb96ede9db706381c8b3c05"
+        "Changed: packages/core/src/utils/internal/canonicalize.ts at 093dd20228b54db9e38290cef5dde37cdb23d5ae"
       ]
     },
     "source:packages/core/src/utils/internal/snapshotValue.ts": {
-      "fingerprint": "9a034515ba2549cf0a991df40bcb7f7295986bffd8f993309b3582002e768f70",
+      "fingerprint": "c287ea966e6bcb5c711b806bb0e810d71602a807f3dbfb9c77ba0dcd27ef739c",
       "snapshot": {
-        "packages/core/src/utils/internal/snapshotValue.ts": "933ac3a4eba8733a0e70aadb57129c69b6f0b16c2a3fcb8bdaeac466b881177a"
+        "packages/core/src/utils/internal/snapshotValue.ts": "993bdea81b98404701596f3f072bbeead8477401f51926a3cc227ad7bd422516"
       },
-      "head": "6d1182a51632cd93db7089dfeb10d9a2db460fd5",
+      "head": "093dd20228b54db9e38290cef5dde37cdb23d5ae",
       "outcome": "no-change",
-      "reason": "Read beside the change: no sentence of the skill describes what changed.",
-      "evidence": ["packages/core/src/utils/internal/snapshotValue.ts"]
+      "reason": "Plain provider options and dates of another JavaScript realm are taken like ours, and scout-mongodb takes version 8 of its driver too. No API, option or advice of a skill changed, only the version line of core's skills.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/snapshotValue.ts at 093dd20228b54db9e38290cef5dde37cdb23d5ae"
+      ]
     },
     "source:packages/core/tsconfig.json": {
       "fingerprint": "55e0e31fc1c24dc89fab68289dcedd0dbfce877419c7fe5b5481a9a5842b4aae",
@@ -1047,16 +1053,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "3692e0243c544d88a0841b008bc1edea20062b32294c3ede80b2f60f6f542a21",
+      "fingerprint": "c7f58c9b6dcb817da315b22e5d7b11b3d6a6913adc3cb8393fb6a440158c8388",
       "snapshot": {
-        "scripts/mutants.mjs": "1e6f835c6bc4a10341dcbb8c8da9bdaf7d28f934c3a4ab58b3003eca0d2737f3"
+        "scripts/mutants.mjs": "269cdc11eb633cdca6455504878b3a42aac5a60fd84fa074469a7c4d078adfc0"
       },
-      "head": "811c77eafe55cc647d9ad6c757c75130baa96168",
+      "head": "093dd20228b54db9e38290cef5dde37cdb23d5ae",
       "outcome": "no-change",
-      "reason": "Covered by the two skills that were updated.",
+      "reason": "Plain provider options and dates of another JavaScript realm are taken like ours, and scout-mongodb takes version 8 of its driver too. No API, option or advice of a skill changed, only the version line of core's skills.",
       "evidence": [
-        "packages/core/skills/build-searches/SKILL.md",
-        "packages/adapters/typesense/skills/typesense-adapter/SKILL.md"
+        "Changed: scripts/mutants.mjs at 093dd20228b54db9e38290cef5dde37cdb23d5ae"
       ]
     },
     "source:scripts/mutate.config.mjs": {
@@ -1465,15 +1470,15 @@
       "evidence": ["packages/core/src/utils/Scout.test.ts"]
     },
     "source:packages/core/src/utils/internal/createSearchBuilder.test.ts": {
-      "fingerprint": "da1fb835b825c71b355288a2aa288611e8da543ceda3b28c19cfb4b5d36cb981",
+      "fingerprint": "395e392667c7f23ec3a4acdbe149050be8f0df9926c42921c90e317013b26a28",
       "snapshot": {
-        "packages/core/src/utils/internal/createSearchBuilder.test.ts": "a0359375f1b4efc11f07f22d2ac76b631c9bc1640b0638f473acab10f96eb63d"
+        "packages/core/src/utils/internal/createSearchBuilder.test.ts": "ebaa8e1d2ea74b4ab48305562e0a07d325d9f8edf6b03f5511551dac996612b7"
       },
-      "head": "1ba144c912a90862dcdfdb1002fbc29cc04c47f1",
+      "head": "093dd20228b54db9e38290cef5dde37cdb23d5ae",
       "outcome": "no-change",
-      "reason": "Import order, the spelling of array types and three small rewrites. No package answers otherwise, so what the skills say still holds.",
+      "reason": "Plain provider options and dates of another JavaScript realm are taken like ours, and scout-mongodb takes version 8 of its driver too. No API, option or advice of a skill changed, only the version line of core's skills.",
       "evidence": [
-        "packages/core/src/utils/internal/createSearchBuilder.test.ts"
+        "Changed: packages/core/src/utils/internal/createSearchBuilder.test.ts at 093dd20228b54db9e38290cef5dde37cdb23d5ae"
       ]
     },
     "source:packages/core/src/utils/internal/executeSearch.test.ts": {
@@ -5793,6 +5798,30 @@
       "evidence": [
         "packages/core/skills/build-searches/SKILL.md",
         "packages/adapters/typesense/skills/typesense-adapter/SKILL.md"
+      ]
+    },
+    "source:packages/core/src/utils/internal/isDate.ts": {
+      "fingerprint": "10369823fe74741257a7068d56de2ce809c147300351b0b9b4b7eec52956f5f7",
+      "snapshot": {
+        "packages/core/src/utils/internal/isDate.ts": "c18499727ff7064959fe3378ebc077041bedba531cfe2a64314068e6ed1b8be2"
+      },
+      "head": "093dd20228b54db9e38290cef5dde37cdb23d5ae",
+      "outcome": "no-change",
+      "reason": "Plain provider options and dates of another JavaScript realm are taken like ours, and scout-mongodb takes version 8 of its driver too. No API, option or advice of a skill changed, only the version line of core's skills.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/isDate.ts at 093dd20228b54db9e38290cef5dde37cdb23d5ae"
+      ]
+    },
+    "source:packages/core/src/utils/internal/isPlainObject.ts": {
+      "fingerprint": "fe68f7eb2c464dc50dcd79436b8421a0db1a51f881a852c48b17a12c032cea70",
+      "snapshot": {
+        "packages/core/src/utils/internal/isPlainObject.ts": "f094adb70c447220f7e7a934c79c71ea238f7bf3fd7eadbafd21e07b619107b8"
+      },
+      "head": "093dd20228b54db9e38290cef5dde37cdb23d5ae",
+      "outcome": "no-change",
+      "reason": "Plain provider options and dates of another JavaScript realm are taken like ours, and scout-mongodb takes version 8 of its driver too. No API, option or advice of a skill changed, only the version line of core's skills.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/isPlainObject.ts at 093dd20228b54db9e38290cef5dde37cdb23d5ae"
       ]
     }
   }
