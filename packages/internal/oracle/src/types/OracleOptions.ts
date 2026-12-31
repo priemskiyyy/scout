@@ -21,6 +21,10 @@ export type OracleOptions = {
   facets?: readonly OracleField[];
   /** Strings the engine refuses to filter by, which its own tests cover. */
   without?: readonly string[];
+  /** The adapter refuses some filters as `unsupported-feature`. They are skipped, and another is played instead. */
+  refuses?: boolean;
   /** What the engine makes of a string before it compares it. */
   fold?: (text: string) => string;
+  /** What the engine makes of a number before it compares it. */
+  round?: (number: number) => number;
 };
