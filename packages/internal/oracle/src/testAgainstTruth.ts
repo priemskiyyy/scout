@@ -1,11 +1,11 @@
-import { index, Scout } from "@priemskiyyy/scout";
+import { index, Scout, ScoutError } from "@priemskiyyy/scout";
 import type { FilterExpression, StandardSchema } from "@priemskiyyy/scout";
 import { matchesFilter } from "@priemskiyyy/scout/adapter";
 import fc from "fast-check";
 import type { OracleDocument } from "src/types/OracleDocument";
 import type { OracleField } from "src/types/OracleField";
 import type { OracleOptions } from "src/types/OracleOptions";
-import { foldDocument, foldFilter } from "src/utils/foldStrings";
+import { foldDocument, foldFilter } from "src/utils/foldValues";
 import { getFilterArbitrary } from "src/utils/getFilterArbitrary";
 import { getOracleDocuments } from "src/utils/getOracleDocuments";
 import { STRINGS } from "src/utils/oracleValues";
@@ -72,6 +72,9 @@ const oracleIndex = index({
   sorts: { up: { num: "asc" }, down: { num: "desc" } },
 });
 
+const isRefusal = (error: unknown) =>
+  error instanceof ScoutError && error.code === "unsupported-feature";
+
 const countValues = (
   documents: readonly OracleDocument[],
   field: OracleField,
@@ -109,8 +112,11 @@ export const testAgainstTruth = ({
   fields = ALL_FIELDS,
   facets = [],
   without = [],
+  refuses = false,
   fold = (text) => text,
+  round = (number) => number,
 }: OracleOptions) => {
+  const seen = { text: fold, number: round };
   const strings = STRINGS.filter((value) => !without.includes(value));
 
   describe.each([
@@ -146,10 +152,10 @@ export const testAgainstTruth = ({
     });
 
     const findTruth = (filter: FilterExpression) => {
-      const folded = foldFilter(filter, fold);
+      const folded = foldFilter(filter, seen);
 
       return documents.filter((document) =>
-        matchesFilter(folded, foldDocument(document, fold)),
+        matchesFilter(folded, foldDocument(document, seen)),
       );
     };
 
@@ -177,7 +183,15 @@ export const testAgainstTruth = ({
       let current = 1;
 
       for (;;) {
-        const result = await search.page({ current }).execute();
+        const result = await search
+          .page({ current })
+          .execute()
+          .catch((error: unknown) => {
+            // Skips this filter, and another one is played in its place.
+            fc.pre(!(refuses && isRefusal(error)));
+
+            throw error;
+          });
 
         found.push(...result.hits.map((hit) => hit.document));
 
