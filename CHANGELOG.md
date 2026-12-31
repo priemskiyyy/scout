@@ -1,5 +1,11 @@
 # Changelog
 
+## @priemskiyyy/scout-algolia 0.1.2 - 2026-12-31
+
+- A filter by a very small or a very large number, such as `1e-7` or `1e21`, works. It was sent with an exponent, which Algolia's grammar does not know, so the whole search failed.
+- A filter by a string that is empty or only blanks is refused with `unsupported-feature` before anything is sent. Algolia failed the search for an empty one, and found nothing for blanks, so `neq` would have found what it should hide.
+- The adapter has run against hosted Algolia: the shared suite, and random filters compared with a plain list. The README now says how Algolia compares: strings without case, accents and outer spaces, and numbers to the third decimal.
+
 ## @priemskiyyy/scout 0.1.3 - 2026-12-31
 
 - Provider options of another JavaScript realm are plain data. A test in Jest runs in a realm of its own, so what `await response.json()` and `structuredClone()` give there comes from another one. `key()` and `execute()` refused such options as "an instance of Object", and a Date in them as "an instance of Date". A finished app is hardly affected, because it has one realm. A Map and a class instance are refused as before.
