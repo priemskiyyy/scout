@@ -1,3 +1,4 @@
+import { runInNewContext } from "node:vm";
 import { createTestScout } from "src/utils/internal/testScout.fixture";
 import { expect, test } from "vitest";
 
@@ -31,6 +32,33 @@ test("mutating caller-owned provider options cannot change a stored search", asy
   expect(mock.requests[0]?.request.provider).toEqual({
     ranking: { fields: ["name"] },
   });
+});
+
+test("provider options of another realm are the same options, and are copied too", async () => {
+  const { mock, products } = createTestScout();
+  const source = '({ ranking: { fields: ["name"] }, since: new Date(0) })';
+  const options: Record<string, unknown> = runInNewContext(source);
+  const search = products.search("shoe").provider(options);
+  const own = { ranking: { fields: ["name"] }, since: new Date(0) };
+
+  runInNewContext('options.ranking.fields.push("price")', { options });
+  runInNewContext("options.since.setTime(1)", { options });
+
+  expect(search.key()).toEqual(products.search("shoe").provider(own).key());
+  await search.execute();
+  expect(mock.requests[0]?.request.provider).toEqual(own);
+});
+
+test("a class instance of another realm is no plain data", () => {
+  const { products } = createTestScout();
+
+  const options: Record<string, unknown> = runInNewContext(
+    "({ shoe: new (class Shoe {})() })",
+  );
+
+  expect(() => products.search("shoe").provider(options).key()).toThrowError(
+    "provider.shoe is an instance of Shoe",
+  );
 });
 
 test("mutating a filter operand cannot change a stored search", async () => {
