@@ -398,6 +398,9 @@ importers:
       '@priemskiyyy/scout':
         specifier: workspace:*
         version: link:../../core
+      '@priemskiyyy/scout-oracle':
+        specifier: workspace:*
+        version: link:../../internal/oracle
 
   packages/adapters/elasticsearch:
     dependencies:

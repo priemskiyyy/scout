@@ -31,6 +31,7 @@
     "test:lint": "node scripts/verify-lint-rules.mjs",
     "test:package": "node scripts/verify-packages.mjs",
     "test:backends": "node scripts/test-backends.mjs",
+    "test:algolia": "vitest run --config vitest.backends.config.ts --project algolia",
     "test:examples": "pnpm build && playwright test -c examples/playwright.config.ts",
     "verify:release": "node scripts/verify-release.mjs",
     "check:release": "pnpm check && pnpm attack && pnpm build:docs && pnpm verify:docs && pnpm test:package && pnpm --filter example-expo build && pnpm --filter example-expo build:native"
