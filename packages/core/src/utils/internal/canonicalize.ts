@@ -1,10 +1,6 @@
+import { isDate } from "src/utils/internal/isDate";
+import { isPlainObject } from "src/utils/internal/isPlainObject";
 import { ScoutError } from "src/utils/ScoutError";
-
-const isPlainObject = (value: object): value is Record<string, unknown> => {
-  const prototype: unknown = Object.getPrototypeOf(value);
-
-  return prototype === Object.prototype || prototype === null;
-};
 
 const getCanonicalError = (path: string, what: string) =>
   new ScoutError({
@@ -71,7 +67,7 @@ export const canonicalize = (
     throw getCanonicalError(path, "undefined");
   }
 
-  if (value instanceof Date) {
+  if (isDate(value)) {
     if (Number.isNaN(value.getTime())) {
       throw getCanonicalError(path, "an invalid Date");
     }

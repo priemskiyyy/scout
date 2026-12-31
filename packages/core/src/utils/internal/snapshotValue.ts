@@ -1,3 +1,6 @@
+import { isDate } from "src/utils/internal/isDate";
+import { isPlainObject } from "src/utils/internal/isPlainObject";
+
 /** Copies caller-owned search data without freezing the caller's objects. */
 export const snapshotValue = (
   value: unknown,
@@ -7,7 +10,7 @@ export const snapshotValue = (
     return value;
   }
 
-  if (value instanceof Date) {
+  if (isDate(value)) {
     return new Date(value.getTime());
   }
 
@@ -30,9 +33,7 @@ export const snapshotValue = (
     return Object.freeze(copy);
   }
 
-  const prototype: unknown = Object.getPrototypeOf(value);
-
-  if (prototype !== Object.prototype && prototype !== null) {
+  if (!isPlainObject(value)) {
     // Defer unsupported-value errors to key() and execute().
     return value;
   }

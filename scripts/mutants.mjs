@@ -242,6 +242,18 @@ export const mutants = [
     describes: "a deciding constant hiding a later invalid operand",
   },
   {
+    file: `${CORE}/utils/internal/isPlainObject.ts`,
+    find: 'Object.hasOwn(prototype, "isPrototypeOf")',
+    replace: "prototype === Object.prototype",
+    describes: "provider options of another realm refused",
+  },
+  {
+    file: `${CORE}/utils/internal/isDate.ts`,
+    find: 'Object.prototype.toString.call(value) === "[object Date]"',
+    replace: "value instanceof Date",
+    describes: "a date of another realm refused",
+  },
+  {
     file: `${CORE}/utils/internal/canonicalize.ts`,
     find: "Object.keys(value).sort()",
     replace: "Object.keys(value)",
