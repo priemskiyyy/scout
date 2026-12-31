@@ -130,6 +130,8 @@ Algolia only accepts AND clauses of OR groups. An AND inside an OR, a negated
 group or range, or an OR mixing numeric, facet and tag filters is refused. See
 the
 [Algolia boolean grammar](https://www.algolia.com/doc/guides/managing-results/refine-results/filtering/in-depth/combining-boolean-operators).
+So is a filter by a string that is empty or only blanks. Algolia compares strings
+without case and accents, and numbers to the third decimal.
 
 ## Meilisearch
 

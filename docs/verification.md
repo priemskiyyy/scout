@@ -55,7 +55,8 @@ missing values, are compared with `matchesFilter` over a plain list, together
 with the pages, the exact totals, the facet counts and a numeric sort. That runs
 in process for Orama, MiniSearch and Fuse.js, and against the real servers of
 Typesense, Meilisearch, MongoDB Search, Elasticsearch and OpenSearch. A failure
-prints its seed. Algolia and the HTTP adapter have no such run.
+prints its seed. `pnpm test:algolia` plays it against hosted Algolia, by hand. The
+HTTP adapter has no such run.
 
 **Adapter tests** are each engine's own: the filter strings it emits, escaping
 against values built to break out, page translation, accuracy mapping, every
@@ -63,13 +64,13 @@ refusal and highlight construction.
 
 ## The matrix
 
-|                                    | Typesense       | Algolia         | Meilisearch     | MongoDB Search  | Elasticsearch   | OpenSearch      | Orama           | MiniSearch      | HTTP                         | Fuse.js         |
-| ---------------------------------- | --------------- | --------------- | --------------- | --------------- | --------------- | --------------- | --------------- | --------------- | ---------------------------- | --------------- |
-| Conformance suite                  | yes             | yes             | yes             | yes             | yes             | yes             | yes             | yes             | yes                          | yes             |
-| Engine used in tests               | in-process fake | in-process fake | in-process fake | in-process fake | in-process fake | in-process fake | **real engine** | **real engine** | in-process fake `fetch`      | **real engine** |
-| Filters really evaluated in tests  | no              | no              | no              | **yes**         | **yes**         | **yes**         | **yes**         | **yes**         | **yes**                      | **yes**         |
-| Real backend run                   | **yes, Docker** | not possible    | **yes, Docker** | **yes, Docker** | **yes, Docker** | **yes, Docker** | by construction | by construction | not applicable               | by construction |
-| Type contract against the real SDK | yes             | yes             | yes             | yes             | yes             | yes             | yes             | yes             | against the platform `fetch` | yes             |
+|                                    | Typesense       | Algolia          | Meilisearch     | MongoDB Search  | Elasticsearch   | OpenSearch      | Orama           | MiniSearch      | HTTP                         | Fuse.js         |
+| ---------------------------------- | --------------- | ---------------- | --------------- | --------------- | --------------- | --------------- | --------------- | --------------- | ---------------------------- | --------------- |
+| Conformance suite                  | yes             | yes              | yes             | yes             | yes             | yes             | yes             | yes             | yes                          | yes             |
+| Engine used in tests               | in-process fake | in-process fake  | in-process fake | in-process fake | in-process fake | in-process fake | **real engine** | **real engine** | in-process fake `fetch`      | **real engine** |
+| Filters really evaluated in tests  | no              | no               | no              | **yes**         | **yes**         | **yes**         | **yes**         | **yes**         | **yes**                      | **yes**         |
+| Real backend run                   | **yes, Docker** | **yes, by hand** | **yes, Docker** | **yes, Docker** | **yes, Docker** | **yes, Docker** | by construction | by construction | not applicable               | by construction |
+| Type contract against the real SDK | yes             | yes              | yes             | yes             | yes             | yes             | yes             | yes             | against the platform `fetch` | yes             |
 
 Orama, MiniSearch and Fuse.js run in process, so their tests build a real database,
 insert real documents and search it. Those results are real by construction.
@@ -103,10 +104,17 @@ exact request sent to a fake, which is what pins the translation between runs.
 The pinned images are Typesense 27.1 and 30.2, Meilisearch 1.54.0, MongoDB Atlas Local
 8.3.11, Elasticsearch 9.5.3 and OpenSearch 3.8.0.
 
-Algolia is hosted only. There is no local Algolia to run against, so it cannot
-have a credential-free real backend suite at all. **Hosted Algolia delivery is
-untested here.** Its behaviour is pinned by a structural fake plus a type
-contract against the real `algoliasearch` 5.59.0 declarations.
+Algolia is hosted only, so CI cannot run it without somebody's credentials. There
+its behaviour is pinned by a structural fake plus a type contract against the real
+`algoliasearch` 5.59.0 declarations. `pnpm test:algolia` runs the conformance suite
+and the random filters against hosted Algolia with an application of your own:
+
+```sh
+ALGOLIA_APP_ID=… ALGOLIA_API_KEY=… pnpm test:algolia
+```
+
+It last passed on 2026-12-31, by hand. It creates indices whose names begin with
+`scout_test_` and deletes them again.
 
 ## What none of this proves
 
@@ -147,7 +155,7 @@ each one stands, including the remaining infrastructure gaps.
 | Unicode highlighting                                    | met        | Meilisearch tests accents, CJK and an astral-plane emoji and asserts the parts rejoin. Typesense asserts code-point counts around ASCII markers. Fuse.js rejects boundaries inside surrogate pairs.                                                                                                                  |
 | Deterministic TanStack keys                             | met        | The query key tests, the canonicalisation mutants, and the infinite-versus-page collision test.                                                                                                                                                                                                                      |
 | No credentials in keys or logs                          | met        | `canonicalize` refuses a value with no canonical form rather than dropping it; the conformance suite asserts a fingerprint carries no credential.                                                                                                                                                                    |
-| Real provider tests for the remote adapters             | partly met | Typesense, Meilisearch, MongoDB Search, Elasticsearch and OpenSearch pass the conformance suite against their official images in `pnpm test:backends`. Algolia is hosted only, so it cannot have a credential-free real backend suite.                                                                               |
+| Real provider tests for the remote adapters             | partly met | Typesense, Meilisearch, MongoDB Search, Elasticsearch and OpenSearch pass the conformance suite against their official images in `pnpm test:backends`. Algolia is hosted only, so `pnpm test:algolia` runs there by hand.                                                                                            |
 | Exports work in Node, bundlers and React Native tooling | partly met | `verify-packages.mjs` packs every tarball, installs it into a throwaway consumer and typechecks against the published declarations. Every entry carries `types`, `import` and `default` on one ESM file, which is what React Native's Jest needs. The Expo example runs in Hermes on an iPhone and an Android phone. |
 | Docs separate portable from provider behaviour          | met        | `adapters.md` is one table of engine differences, and every refusal in it is read from the adapter source.                                                                                                                                                                                                           |
 

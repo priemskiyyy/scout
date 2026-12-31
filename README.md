@@ -18,7 +18,7 @@ This npm preview includes the core, TanStack Query integration,
 HTTP, Typesense, Algolia, Meilisearch, MongoDB Search, Elasticsearch,
 OpenSearch, Orama, MiniSearch and Fuse.js adapters.
 
-Hosted-provider verification of the Algolia adapter continues. See
+Every engine's adapter has run against the real engine, Algolia's by hand. See
 [verification](docs/verification.md) for the tested environments and remaining
 limits. The API may change during the preview.
 
