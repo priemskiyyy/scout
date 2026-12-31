@@ -1,5 +1,9 @@
 # Changelog
 
+## @priemskiyyy/scout 0.1.3 - 2026-12-31
+
+- Provider options of another JavaScript realm are plain data. A test in Jest runs in a realm of its own, so what `await response.json()` and `structuredClone()` give there comes from another one. `key()` and `execute()` refused such options as "an instance of Object", and a Date in them as "an instance of Date". A finished app is hardly affected, because it has one realm. A Map and a class instance are refused as before.
+
 ## @priemskiyyy/scout-mongodb 0.1.2 - 2026-12-30
 
 - It takes version 8 of the `mongodb` driver too. The shared suite ran with it against a real MongoDB Search. That driver needs Node.js 22.24 or newer. With version 7 nothing changes.
