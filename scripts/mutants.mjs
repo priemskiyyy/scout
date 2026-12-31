@@ -867,6 +867,18 @@ export const mutants = [
   },
   {
     file: `${ALGOLIA}/utils/getFiltersFromFilter.ts`,
+    find: 'if (!text.includes("e")) {',
+    replace: 'if (text !== "e") {',
+    describes: "a number sent to Algolia with an exponent",
+  },
+  {
+    file: `${ALGOLIA}/utils/getFiltersFromFilter.ts`,
+    find: 'value.trim() === ""',
+    replace: 'value === ""',
+    describes: "a blank string that Algolia compares with nothing",
+  },
+  {
+    file: `${ALGOLIA}/utils/getFiltersFromFilter.ts`,
     find: 'if (expression.operator === "in") {\n    if (new Set(getKinds(expression)).size > 1) {',
     replace:
       'if (expression.operator === "in") {\n    if (new Set(getKinds(expression)).size > 2) {',
