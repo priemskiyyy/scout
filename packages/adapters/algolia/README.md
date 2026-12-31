@@ -76,6 +76,7 @@ different result set. The fingerprint never carries an API key.
   a plain identifier and quoted when it is not. Numbers are compared with
   Algolia's numeric operators, and a range is `price:10 TO 100`, inclusive at
   both ends.
+  A number is written without an exponent, because Algolia's grammar has none.
 - **Pages.** Algolia pages are zero based, so Scout's page 1 is sent as page 0.
 - **Profiles.** A profile's parameters are added to every search that names
   it, and `.provider()` options are added after them.
@@ -93,6 +94,20 @@ different result set. The fingerprint never carries an API key.
 | `price.gte(10)`                 | `price >= 10`                           |
 | `price.between(10, 100)`        | `price:10 TO 100`                       |
 
+## How Algolia compares
+
+The filter language decides what a filter finds, not Scout. Measured against
+hosted Algolia:
+
+- **Strings** are compared without case, without accents and without the spaces
+  around them. `brand.eq("red")` finds `Red` and ` red` too, `eq("e")` finds
+  `é`, and `neq` leaves all of them out.
+- **Numbers** are cut after the third decimal: `0.0014` and `0.0016` are the
+  same, and so are `0.0004` and `0`. From 9 × 10¹⁵ on, every number is the same.
+  For finer steps, index a whole number, such as cents.
+- **A missing field** counts as different, so `neq` and `notIn` find documents
+  without it.
+
 ## What it refuses
 
 Each refusal is a `ScoutError`, and nothing is sent.
@@ -104,6 +119,7 @@ Each refusal is a `ScoutError`, and nothing is sent.
 | An OR group mixing numeric, facet and tag filters                        | `unsupported-feature` |
 | A set mixing numbers and facet values                                    | `unsupported-feature` |
 | A negated group, range or comparison, since Algolia negates one equality | `unsupported-feature` |
+| A filter by a string that is empty or only blanks                        | `unsupported-feature` |
 | A sort with no replica                                                   | `configuration`       |
 | A provider option or profile parameter Scout writes itself               | `configuration`       |
 
@@ -166,7 +182,7 @@ Algolia's `_highlightResult`, `_snippetResult`, `_rankingInfo` and
 
 ## Tests
 
-Algolia is hosted only, so the tests run against an in process fake of the
+Algolia is hosted only, so the tests in CI run against an in process fake of the
 client in `src/algolia.fixture.ts`. `src/algolia.contracts.ts` pins that fake
 and the adapter's structural types to the real `algoliasearch` 5.59.0 typings.
 The fake answers the query, the page, `restrictSearchableAttributes`, facets
@@ -174,5 +190,10 @@ and highlights from a small corpus, and rejects a page over 1000 as Algolia
 does. It does not interpret `filters` or a replica's order: only Algolia knows
 what those mean, so the tests assert the exact string the adapter sends. Each
 helper in `src/utils/` is tested on its own beside it, and
-`src/algolia.test.ts` covers the adapter as a whole. The adapter has not run
-against hosted Algolia.
+`src/algolia.test.ts` covers the adapter as a whole.
+
+`pnpm test:algolia` runs against hosted Algolia, by hand and with an application
+of your own. The shared suite searches a real index with a replica, and random
+filters are compared with the same filter over a plain list, together with the
+pages, the totals, the facet counts and both orders of a sort. It last passed on
+2026-12-31 with `algoliasearch` 5.59.0.
