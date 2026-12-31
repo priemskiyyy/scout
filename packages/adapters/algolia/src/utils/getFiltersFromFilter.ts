@@ -20,7 +20,32 @@ const getAttribute = (field: string) => {
   return quote(field);
 };
 
+// Algolia's grammar has no exponent: it reads `1e-7` as a string and refuses
+// the search. JavaScript writes one below 1e-6 and from 1e21 on.
+const getNumber = (value: number) => {
+  const text = String(value);
+
+  if (!text.includes("e")) {
+    return text;
+  }
+
+  if (Math.abs(value) < 1) {
+    return value.toFixed(20);
+  }
+
+  return String(BigInt(value));
+};
+
 const getEqualTerm = (field: string, value: FilterValue): string => {
+  // Algolia refuses an empty string and finds nothing for one of blanks, so
+  // neq would find what it should hide.
+  if (typeof value === "string" && value.trim() === "") {
+    throw new ScoutError({
+      code: "unsupported-feature",
+      message: `Algolia cannot filter ${field} by a blank string. Filter by a value that stands for one instead.`,
+    });
+  }
+
   if (typeof value === "string") {
     return `${getAttribute(field)}:${quote(value)}`;
   }
@@ -29,14 +54,14 @@ const getEqualTerm = (field: string, value: FilterValue): string => {
     return `${getAttribute(field)}:${String(value)}`;
   }
 
-  return `${getAttribute(field)} = ${String(value)}`;
+  return `${getAttribute(field)} = ${getNumber(value)}`;
 };
 
 // `NOT price = 3` is outside the numeric grammar, so a number is negated with
 // Algolia's own `!=`.
 const getNotEqualTerm = (field: string, value: FilterValue): string => {
   if (typeof value === "number") {
-    return `${getAttribute(field)} != ${String(value)}`;
+    return `${getAttribute(field)} != ${getNumber(value)}`;
   }
 
   return `NOT ${getEqualTerm(field, value)}`;
@@ -129,26 +154,26 @@ const getComparison = (
   }
 
   if (expression.operator === "gt") {
-    return `${getAttribute(field)} > ${String(expression.value)}`;
+    return `${getAttribute(field)} > ${getNumber(expression.value)}`;
   }
 
   if (expression.operator === "gte") {
-    return `${getAttribute(field)} >= ${String(expression.value)}`;
+    return `${getAttribute(field)} >= ${getNumber(expression.value)}`;
   }
 
   if (expression.operator === "lt") {
-    return `${getAttribute(field)} < ${String(expression.value)}`;
+    return `${getAttribute(field)} < ${getNumber(expression.value)}`;
   }
 
   if (expression.operator === "lte") {
-    return `${getAttribute(field)} <= ${String(expression.value)}`;
+    return `${getAttribute(field)} <= ${getNumber(expression.value)}`;
   }
 
   // Algolia reads `price:10 TO 100` as inclusive at both ends.
   if (expression.operator === "between") {
     const [min, max] = expression.value;
 
-    return `${getAttribute(field)}:${String(min)} TO ${String(max)}`;
+    return `${getAttribute(field)}:${getNumber(min)} TO ${getNumber(max)}`;
   }
 
   return assertUnreachable(expression.operator);

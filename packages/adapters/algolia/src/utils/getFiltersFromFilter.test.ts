@@ -1,3 +1,4 @@
+import { ScoutError } from "@priemskiyyy/scout";
 import type { FilterExpression, FilterValue } from "@priemskiyyy/scout";
 import { getFiltersFromFilter } from "src/utils/getFiltersFromFilter";
 import { expect, test } from "vitest";
@@ -193,6 +194,57 @@ test("a set mixing numbers and facet values is refused", () => {
     expect.objectContaining({
       code: "unsupported-feature",
       message: "Algolia cannot mix numeric and facet values in one set filter.",
+    }),
+  );
+});
+
+// Algolia's grammar reads "1e-7" as a string and refuses the whole search.
+test.each([
+  [1e-7, "price = 0.00000010000000000000"],
+  [-2.5e-9, "price = -0.00000000250000000000"],
+  [1e21, "price = 1000000000000000000000"],
+  [-1.5e22, "price = -15000000000000000000000"],
+  [0.000001, "price = 0.000001"],
+  [1e20, "price = 100000000000000000000"],
+])("%d is written without an exponent", (value, filters) => {
+  expect(getFiltersFromFilter(getEquality("price", "eq", value))).toBe(filters);
+});
+
+test("a negation, a comparison and a range write no exponent either", () => {
+  expect(getFiltersFromFilter(getEquality("price", "neq", 1e21))).toBe(
+    "price != 1000000000000000000000",
+  );
+  expect(getFiltersFromFilter(getRange("price", "gt", 1e-7))).toBe(
+    "price > 0.00000010000000000000",
+  );
+  expect(getFiltersFromFilter(getRange("price", "gte", 1e21))).toBe(
+    "price >= 1000000000000000000000",
+  );
+  expect(getFiltersFromFilter(getRange("price", "lt", 1e21))).toBe(
+    "price < 1000000000000000000000",
+  );
+  expect(getFiltersFromFilter(getRange("price", "lte", 1e-7))).toBe(
+    "price <= 0.00000010000000000000",
+  );
+  expect(getFiltersFromFilter(getBetween("price", 1e-7, 1e21))).toBe(
+    "price:0.00000010000000000000 TO 1000000000000000000000",
+  );
+});
+
+// Algolia refuses an empty string, and finds nothing for one of blanks: neq
+// would find the documents it was asked to hide.
+test.each([
+  getEquality("brand", "eq", ""),
+  getEquality("brand", "neq", ""),
+  getEquality("brand", "neq", "  "),
+  getSet("brand", "in", ["", "acme"]),
+  getSet("brand", "not-in", [" ", "acme"]),
+])("a blank string is refused before it is sent", (filter) => {
+  expect(() => getFiltersFromFilter(filter)).toThrow(
+    new ScoutError({
+      code: "unsupported-feature",
+      message:
+        "Algolia cannot filter brand by a blank string. Filter by a value that stands for one instead.",
     }),
   );
 });
